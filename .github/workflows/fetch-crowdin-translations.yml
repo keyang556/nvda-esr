@@ -5,12 +5,7 @@ name: Fetch Crowdin Translations
 
 on:
   workflow_dispatch:
-  schedule:
-    # Every Monday at 00:00 UTC
-    # This is because the translation freeze should end at 11:59 UTC on a Sunday.
-    # And we want to perform beta/rc releases soon after 00:00 UTC on a Monday.
-    # Cron jobs are run from the master branch.
-    - cron: '0 0 * * 1'
+  # ESR does not currently integrate Crowdin. Keep this workflow manual only.
 
 jobs:
   download-from-crowdin:

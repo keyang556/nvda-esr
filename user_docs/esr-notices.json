@@ -1,0 +1,206 @@
+{
+  "en": [
+    "About NVDA ESR",
+    "NVDA ESR (Extended Support Release) is an unofficial community-maintained version based on NVDA 2025.3.3. The original system requirements remain unchanged. If your system meets the [requirements of NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), we recommend installing the latest official version from [NV Access](https://www.nvaccess.org/download/). Maintenance is limited to backporting upstream security and bug fixes and fixing ESR-specific bugs. Issues and pull requests for new features are not accepted here; please submit them to the [official NVDA repository](https://github.com/nvaccess/nvda)."
+  ],
+  "am": [
+    "ስለ NVDA ESR",
+    "NVDA ESR በNVDA 2025.3.3 ላይ የተመሰረተ ማህበረሰቡ የሚጠብቀው ኦፊሴላዊ ያልሆነ የተራዘመ ድጋፍ ስሪት ነው። የቀድሞው የስርዓት መስፈርቶች አይቀየሩም። ስርዓትዎ [የNVDA 2026.1 መስፈርቶችን](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements) ካሟላ የቅርብ ጊዜውን ኦፊሴላዊ ስሪት ከ[NV Access](https://www.nvaccess.org/download/) ይጫኑ። ጥገናው የኦፊሴላዊውን ፕሮጀክት የደህንነትና የስህተት ማስተካከያዎች ማስተላለፍና የESR ልዩ ስህተቶችን ማስተካከል ብቻ ነው። አዲስ ባህሪያትን የሚጠይቁ issues እና pull requests አይቀበሉም፤ ወደ [ኦፊሴላዊው NVDA ፕሮጀክት](https://github.com/nvaccess/nvda) ይላኩ።"
+  ],
+  "an": [
+    "Sobre NVDA ESR",
+    "NVDA ESR ye una versión no oficial de soporte prolongau, mantenida por a comunidat y basada en NVDA 2025.3.3. Mantiene os requisitos orichinals d'o sistema. Si o tuyo sistema cumple os [requisitos de NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), recomendamos instalar a zaguer versión oficial dende [NV Access](https://www.nvaccess.org/download/). Nomás se trasladan correccions de seguranza y d'errors d'o prochecto oficial y se correchen errors propios de ESR. No s'acceptan incidencias ni pull requests de nuevas funzions; ninvía-las a o [repositorio oficial de NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "ar": [
+    "حول NVDA ESR",
+    "NVDA ESR (إصدار الدعم الممتد) هو إصدار غير رسمي قائم على NVDA 2025.3.3 ويتولى المجتمع صيانته. يحتفظ بمتطلبات النظام الأصلية. إذا كان نظامك يستوفي [متطلبات NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements)، فنوصي بتثبيت أحدث إصدار رسمي من [NV Access](https://www.nvaccess.org/download/). تقتصر الصيانة على نقل إصلاحات الأمان والأخطاء من المشروع الرسمي وإصلاح الأخطاء الخاصة بإصدار ESR. لا نقبل بلاغات أو طلبات دمج تقترح ميزات جديدة؛ يرجى تقديمها إلى [مستودع NVDA الرسمي](https://github.com/nvaccess/nvda)."
+  ],
+  "bg": [
+    "За NVDA ESR",
+    "NVDA ESR (версия с удължена поддръжка) е неофициална версия, поддържана от общността и базирана на NVDA 2025.3.3. Първоначалните системни изисквания се запазват. Ако системата ви отговаря на [изискванията на NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), препоръчваме най-новата официална версия от [NV Access](https://www.nvaccess.org/download/). Поддръжката се ограничава до пренасяне на поправки на сигурността и грешките от официалния проект и поправяне на специфични за ESR грешки. Не приемаме заявки и pull requests за нови функции; изпращайте ги в [официалното хранилище на NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "bs": [
+    "O NVDA ESR-u",
+    "NVDA ESR (izdanje s produženom podrškom) neslužbena je verzija koju održava zajednica, zasnovana na NVDA 2025.3.3. Zadržava originalne sistemske zahtjeve. Ako vaš sistem ispunjava [zahtjeve NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), preporučujemo najnoviju službenu verziju sa stranice [NV Access](https://www.nvaccess.org/download/). Održavanje obuhvata samo prenošenje sigurnosnih ispravki i ispravki grešaka iz službenog projekta te ispravljanje grešaka specifičnih za ESR. Prijave i pull requestovi za nove funkcije se ne prihvataju; pošaljite ih u [službeni repozitorij NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "ca": [
+    "Quant a NVDA ESR",
+    "NVDA ESR (versió de suport ampliat) és una versió no oficial mantinguda per la comunitat i basada en NVDA 2025.3.3. Manté els requisits de sistema originals. Si el vostre sistema compleix els [requisits de NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), recomanem instal·lar la darrera versió oficial des de [NV Access](https://www.nvaccess.org/download/). El manteniment es limita a incorporar correccions de seguretat i d'errors del projecte oficial i a corregir errors específics d'ESR. No s'accepten incidències ni sol·licituds d'incorporació de funcions noves; adreceu-les al [repositori oficial de NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "cs": [
+    "O NVDA ESR",
+    "NVDA ESR (verze s prodlouženou podporou) je neoficiální komunitní verze založená na NVDA 2025.3.3. Zachovává původní systémové požadavky. Pokud váš systém splňuje [požadavky NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), doporučujeme nainstalovat nejnovější oficiální verzi z webu [NV Access](https://www.nvaccess.org/download/). Údržba zahrnuje pouze přenos bezpečnostních oprav a oprav chyb z oficiálního projektu a opravy chyb specifických pro ESR. Požadavky na nové funkce ani příslušné pull requesty nepřijímáme; posílejte je do [oficiálního repozitáře NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "da": [
+    "Om NVDA ESR",
+    "NVDA ESR (version med udvidet support) er en uofficiel version baseret på NVDA 2025.3.3, som vedligeholdes af fællesskabet. De oprindelige systemkrav bevares. Hvis dit system opfylder [kravene til NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), anbefaler vi at installere den nyeste officielle version fra [NV Access](https://www.nvaccess.org/download/). Vedligeholdelsen omfatter kun tilbageførsel af sikkerheds- og fejlrettelser fra det officielle projekt samt rettelse af ESR-specifikke fejl. Issues og pull requests med nye funktioner accepteres ikke her; send dem til [det officielle NVDA-repository](https://github.com/nvaccess/nvda)."
+  ],
+  "de": [
+    "Über NVDA ESR",
+    "NVDA ESR (Version mit verlängertem Support) ist eine inoffizielle, von der Community gepflegte Version auf Basis von NVDA 2025.3.3. Die ursprünglichen Systemanforderungen bleiben bestehen. Wenn Ihr System die [Anforderungen von NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements) erfüllt, empfehlen wir die neueste offizielle Version von [NV Access](https://www.nvaccess.org/download/). Die Wartung beschränkt sich auf die Rückportierung von Sicherheits- und Fehlerkorrekturen aus dem offiziellen Projekt sowie die Behebung ESR-spezifischer Fehler. Issues und Pull Requests für neue Funktionen werden hier nicht angenommen; richten Sie diese bitte an das [offizielle NVDA-Repository](https://github.com/nvaccess/nvda)."
+  ],
+  "el": [
+    "Σχετικά με το NVDA ESR",
+    "Το NVDA ESR (έκδοση εκτεταμένης υποστήριξης) είναι μια ανεπίσημη έκδοση που συντηρείται από την κοινότητα και βασίζεται στο NVDA 2025.3.3. Διατηρεί τις αρχικές απαιτήσεις συστήματος. Αν το σύστημά σας πληροί τις [απαιτήσεις του NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), συνιστούμε την τελευταία επίσημη έκδοση από το [NV Access](https://www.nvaccess.org/download/). Η συντήρηση περιορίζεται στη μεταφορά διορθώσεων ασφαλείας και σφαλμάτων από το επίσημο έργο και στη διόρθωση σφαλμάτων ειδικών για το ESR. Δεν γίνονται δεκτά issues ή pull requests για νέες λειτουργίες· υποβάλετέ τα στο [επίσημο αποθετήριο NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "es": [
+    "Acerca de NVDA ESR",
+    "NVDA ESR (versión de soporte extendido) es una versión no oficial mantenida por la comunidad y basada en NVDA 2025.3.3. Conserva los requisitos de sistema originales. Si tu sistema cumple los [requisitos de NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), recomendamos instalar la última versión oficial desde [NV Access](https://www.nvaccess.org/download/). El mantenimiento se limita a incorporar correcciones de seguridad y de errores del proyecto oficial y a corregir errores específicos de ESR. No se aceptan incidencias ni pull requests para nuevas funciones; envíalos al [repositorio oficial de NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "fa": [
+    "دربارهٔ NVDA ESR",
+    "NVDA ESR (نسخهٔ پشتیبانی تمدیدشده) نسخه‌ای غیررسمی بر پایهٔ NVDA 2025.3.3 است که جامعه آن را نگهداری می‌کند. نیازمندی‌های اصلی سیستم بدون تغییر می‌مانند. اگر سیستم شما [نیازمندی‌های NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements) را برآورده می‌کند، نصب تازه‌ترین نسخهٔ رسمی از [NV Access](https://www.nvaccess.org/download/) را توصیه می‌کنیم. نگهداری فقط شامل انتقال اصلاحات امنیتی و رفع اشکالات پروژهٔ رسمی و رفع اشکالات ویژهٔ ESR است. گزارش‌ها و درخواست‌های ادغام برای قابلیت‌های جدید پذیرفته نمی‌شوند؛ آن‌ها را به [مخزن رسمی NVDA](https://github.com/nvaccess/nvda) ارسال کنید."
+  ],
+  "fi": [
+    "Tietoja NVDA ESR:stä",
+    "NVDA ESR (laajennetun tuen julkaisu) on epävirallinen, yhteisön ylläpitämä NVDA 2025.3.3:een perustuva versio. Alkuperäiset järjestelmävaatimukset säilyvät. Jos järjestelmäsi täyttää [NVDA 2026.1:n vaatimukset](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), suosittelemme uusimman virallisen version asentamista [NV Accessin](https://www.nvaccess.org/download/) sivustolta. Ylläpito rajoittuu virallisen projektin tietoturva- ja virhekorjausten siirtämiseen sekä ESR:lle ominaisten virheiden korjaamiseen. Uusia ominaisuuksia koskevia ilmoituksia tai pull requesteja ei hyväksytä täällä; lähetä ne [NVDA:n viralliseen lähdekoodivarastoon](https://github.com/nvaccess/nvda)."
+  ],
+  "fr": [
+    "À propos de NVDA ESR",
+    "NVDA ESR (version à support étendu) est une version non officielle maintenue par la communauté et basée sur NVDA 2025.3.3. Elle conserve la configuration système requise d'origine. Si votre système répond aux [exigences de NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), nous recommandons d'installer la dernière version officielle depuis [NV Access](https://www.nvaccess.org/download/). La maintenance se limite au rétroportage des correctifs de sécurité et de bogues du projet officiel ainsi qu'à la correction des bogues propres à ESR. Les tickets et pull requests proposant de nouvelles fonctionnalités ne sont pas acceptés ici ; adressez-les au [dépôt officiel de NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "ga": [
+    "Maidir le NVDA ESR",
+    "Is leagan neamhoifigiúil é NVDA ESR (eisiúint tacaíochta sínte), bunaithe ar NVDA 2025.3.3 agus á chothabháil ag an bpobal. Coinnítear na bunriachtanais chórais. Má chomhlíonann do chóras [riachtanais NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), molaimid an leagan oifigiúil is déanaí a shuiteáil ó [NV Access](https://www.nvaccess.org/download/). Ní dhéantar ach ceartúcháin slándála agus fabhtanna ón tionscadal oifigiúil a aistriú siar agus fabhtanna a bhaineann go sonrach le ESR a cheartú. Ní ghlactar anseo le tuairiscí ná pull requests le haghaidh gnéithe nua; seol chuig [stór oifigiúil NVDA](https://github.com/nvaccess/nvda) iad."
+  ],
+  "gl": [
+    "Sobre NVDA ESR",
+    "NVDA ESR (versión de soporte estendido) é unha versión non oficial mantida pola comunidade e baseada en NVDA 2025.3.3. Mantén os requisitos de sistema orixinais. Se o teu sistema cumpre os [requisitos de NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), recomendamos instalar a última versión oficial desde [NV Access](https://www.nvaccess.org/download/). O mantemento limítase a incorporar correccións de seguridade e de erros do proxecto oficial e a corrixir erros específicos de ESR. Non se aceptan incidencias nin pull requests para novas funcións; envíaas ao [repositorio oficial de NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "he": [
+    "אודות NVDA ESR",
+    "NVDA ESR (גרסה עם תמיכה מורחבת) היא גרסה לא רשמית המתוחזקת על ידי הקהילה ומבוססת על NVDA 2025.3.3. דרישות המערכת המקוריות נשארות ללא שינוי. אם המערכת שלך עומדת ב[דרישות NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), מומלץ להתקין את הגרסה הרשמית העדכנית ביותר מ־[NV Access](https://www.nvaccess.org/download/). התחזוקה מוגבלת להעברת תיקוני אבטחה ותיקוני באגים מהמיזם הרשמי ולתיקון באגים ייחודיים ל־ESR. לא מתקבלים דיווחים או בקשות מיזוג עבור תכונות חדשות; יש לשלוח אותם אל [המאגר הרשמי של NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "hi": [
+    "NVDA ESR के बारे में",
+    "NVDA ESR (विस्तारित समर्थन संस्करण) NVDA 2025.3.3 पर आधारित समुदाय द्वारा अनुरक्षित एक अनाधिकारिक संस्करण है। मूल सिस्टम आवश्यकताएँ अपरिवर्तित रहती हैं। यदि आपका सिस्टम [NVDA 2026.1 की आवश्यकताएँ](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements) पूरी करता है, तो [NV Access](https://www.nvaccess.org/download/) से नवीनतम आधिकारिक संस्करण स्थापित करें। रखरखाव केवल आधिकारिक परियोजना से सुरक्षा और बग सुधारों को पुराने संस्करण में लाने तथा ESR के विशिष्ट बग ठीक करने तक सीमित है। नई सुविधाओं के लिए Issues और Pull Requests यहाँ स्वीकार नहीं किए जाते; उन्हें [आधिकारिक NVDA रिपॉज़िटरी](https://github.com/nvaccess/nvda) में भेजें।"
+  ],
+  "hr": [
+    "O NVDA ESR-u",
+    "NVDA ESR (izdanje s produljenom podrškom) neslužbena je verzija koju održava zajednica, a temelji se na NVDA 2025.3.3. Zadržava izvorne sistemske zahtjeve. Ako vaš sustav ispunjava [zahtjeve za NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), preporučujemo najnoviju službenu verziju s web-stranice [NV Access](https://www.nvaccess.org/download/). Održavanje je ograničeno na prijenos sigurnosnih ispravaka i ispravaka pogrešaka iz službenog projekta te ispravljanje pogrešaka specifičnih za ESR. Prijave i pull requestovi za nove funkcije ne prihvaćaju se; pošaljite ih u [službeni repozitorij NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "hu": [
+    "Az NVDA ESR névjegye",
+    "Az NVDA ESR (kiterjesztett támogatású kiadás) az NVDA 2025.3.3-on alapuló, közösség által karbantartott, nem hivatalos verzió. Megőrzi az eredeti rendszerkövetelményeket. Ha rendszere megfelel az [NVDA 2026.1 követelményeinek](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), javasoljuk a legújabb hivatalos verzió telepítését az [NV Access](https://www.nvaccess.org/download/) webhelyéről. A karbantartás kizárólag a hivatalos projekt biztonsági és hibajavításainak visszaportolására, valamint az ESR-specifikus hibák javítására terjed ki. Új funkciókra vonatkozó hibajegyeket és pull requesteket nem fogadunk el; küldje azokat a [hivatalos NVDA-tárolóba](https://github.com/nvaccess/nvda)."
+  ],
+  "id": [
+    "Tentang NVDA ESR",
+    "NVDA ESR (rilis dukungan diperpanjang) adalah versi tidak resmi berbasis NVDA 2025.3.3 yang dipelihara oleh komunitas. Persyaratan sistem asli tetap dipertahankan. Jika sistem Anda memenuhi [persyaratan NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), kami menyarankan versi resmi terbaru dari [NV Access](https://www.nvaccess.org/download/). Pemeliharaan hanya mencakup penerapan kembali perbaikan keamanan dan bug dari proyek resmi serta perbaikan bug khusus ESR. Issue dan pull request untuk fitur baru tidak diterima di sini; kirimkan ke [repositori resmi NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "is": [
+    "Um NVDA ESR",
+    "NVDA ESR (útgáfa með framlengdum stuðningi) er óopinber útgáfa byggð á NVDA 2025.3.3 sem samfélagið viðheldur. Upprunalegar kerfiskröfur haldast óbreyttar. Ef kerfið þitt uppfyllir [kröfur NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements) mælum við með nýjustu opinberu útgáfunni frá [NV Access](https://www.nvaccess.org/download/). Viðhald takmarkast við að flytja öryggis- og villuleiðréttingar úr opinbera verkefninu og laga villur sem eru sértækar fyrir ESR. Ekki er tekið við málum eða pull requests um nýja eiginleika; sendu þau í [opinbera NVDA kóðasafnið](https://github.com/nvaccess/nvda)."
+  ],
+  "it": [
+    "Informazioni su NVDA ESR",
+    "NVDA ESR (versione a supporto esteso) è una versione non ufficiale mantenuta dalla comunità e basata su NVDA 2025.3.3. Mantiene i requisiti di sistema originali. Se il sistema soddisfa i [requisiti di NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), consigliamo di installare l'ultima versione ufficiale da [NV Access](https://www.nvaccess.org/download/). La manutenzione si limita al backport delle correzioni di sicurezza e dei bug del progetto ufficiale e alla correzione dei bug specifici di ESR. Non si accettano issue e pull request per nuove funzionalità; inviarle al [repository ufficiale di NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "ja": [
+    "NVDA ESR について",
+    "NVDA ESR（延長サポートリリース）は、NVDA 2025.3.3 をベースにコミュニティが保守する非公式版です。元のシステム要件は変更しません。お使いの環境が [NVDA 2026.1 のシステム要件](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements)を満たす場合は、[NV Access](https://www.nvaccess.org/download/) から最新の公式版をインストールすることを推奨します。保守は公式プロジェクトのセキュリティ修正と不具合修正のバックポート、および ESR 固有の不具合修正に限定します。新機能に関する Issue や Pull Request は受け付けません。[NVDA 公式リポジトリ](https://github.com/nvaccess/nvda) に提出してください。"
+  ],
+  "ko": [
+    "NVDA ESR 소개",
+    "NVDA ESR(확장 지원 릴리스)은 NVDA 2025.3.3을 기반으로 커뮤니티에서 유지 관리하는 비공식 버전입니다. 기존 시스템 요구 사항을 그대로 유지합니다. 시스템이 [NVDA 2026.1의 요구 사항](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements)을 충족한다면 [NV Access](https://www.nvaccess.org/download/)에서 최신 공식 버전을 설치하는 것을 권장합니다. 유지 관리는 공식 프로젝트의 보안 및 버그 수정 사항을 백포트하고 ESR 고유의 버그를 수정하는 데 한정됩니다. 새로운 기능에 관한 이슈와 풀 리퀘스트는 받지 않으므로 [공식 NVDA 저장소](https://github.com/nvaccess/nvda)에 제출해 주세요."
+  ],
+  "ky": [
+    "NVDA ESR жөнүндө",
+    "NVDA ESR (кеңейтилген колдоо чыгарылышы) — NVDA 2025.3.3 негизиндеги, коомчулук тейлеген расмий эмес версия. Баштапкы системалык талаптар өзгөрбөйт. Тутумуңуз [NVDA 2026.1 талаптарына](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements) жооп берсе, [NV Access](https://www.nvaccess.org/download/) сайтынан эң акыркы расмий версияны орнотууну сунуштайбыз. Тейлөө расмий долбоордогу коопсуздук жана ката оңдоолорун көчүрүү жана ESRге гана тиешелүү каталарды оңдоо менен чектелет. Жаңы функциялар боюнча issues жана pull requests кабыл алынбайт; аларды [NVDAнын расмий репозиторийине](https://github.com/nvaccess/nvda) жөнөтүңүз."
+  ],
+  "mk": [
+    "За NVDA ESR",
+    "NVDA ESR (издание со продолжена поддршка) е неофицијална верзија базирана на NVDA 2025.3.3, одржувана од заедницата. Ги задржува првичните системски барања. Ако системот ги исполнува [барањата на NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), препорачуваме да ја инсталирате најновата официјална верзија од [NV Access](https://www.nvaccess.org/download/). Одржувањето е ограничено на пренесување безбедносни и други поправки од официјалниот проект и поправка на грешки специфични за ESR. Не се прифаќаат пријави и pull requests за нови функции; испратете ги во [официјалното складиште на NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "mn": [
+    "NVDA ESR-ийн тухай",
+    "NVDA ESR (өргөтгөсөн дэмжлэгтэй хувилбар) нь NVDA 2025.3.3-д суурилсан, олон нийтийн хөгжүүлдэг албан бус хувилбар юм. Системийн анхны шаардлагыг хэвээр хадгална. Таны систем [NVDA 2026.1-ийн шаардлагыг](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements) хангаж байвал [NV Access](https://www.nvaccess.org/download/)-аас хамгийн сүүлийн албан ёсны хувилбарыг суулгахыг зөвлөж байна. Засвар үйлчилгээ нь албан ёсны төслийн аюулгүй байдал болон алдааны засварыг буцаан нэвтрүүлэх, ESR-д хамаарах алдааг засахад хязгаарлагдана. Шинэ боломжийн issue болон pull request хүлээн авахгүй; [NVDA-ийн албан ёсны репозиторид](https://github.com/nvaccess/nvda) илгээнэ үү."
+  ],
+  "my": [
+    "NVDA ESR အကြောင်း",
+    "NVDA ESR (တိုးချဲ့ပံ့ပိုးမှု ထုတ်ဝေမှု) သည် NVDA 2025.3.3 ကို အခြေခံပြီး အသိုင်းအဝိုင်းက ထိန်းသိမ်းသော တရားဝင်မဟုတ်သည့် ဗားရှင်းဖြစ်သည်။ မူလစနစ် လိုအပ်ချက်များကို မပြောင်းလဲပါ။ သင့်စနစ်သည် [NVDA 2026.1 ၏ လိုအပ်ချက်များ](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements) နှင့် ကိုက်ညီပါက [NV Access](https://www.nvaccess.org/download/) မှ နောက်ဆုံး တရားဝင်ဗားရှင်းကို တပ်ဆင်ရန် အကြံပြုပါသည်။ တရားဝင်ပရောဂျက်မှ လုံခြုံရေးနှင့် ချို့ယွင်းချက်ပြင်ဆင်မှုများကို ပြန်လည်ထည့်သွင်းခြင်းနှင့် ESR သီးသန့် ချို့ယွင်းချက်များ ပြင်ဆင်ခြင်းကိုသာ လုပ်ဆောင်ပါမည်။ လုပ်ဆောင်ချက်အသစ်များအတွက် issues နှင့် pull requests များကို လက်မခံပါ၊ [NVDA ၏ တရားဝင် repository](https://github.com/nvaccess/nvda) သို့ ပေးပို့ပါ။"
+  ],
+  "nb_NO": [
+    "Om NVDA ESR",
+    "NVDA ESR (utgivelse med utvidet støtte) er en uoffisiell, fellesskapsvedlikeholdt versjon basert på NVDA 2025.3.3. De opprinnelige systemkravene beholdes. Hvis systemet ditt oppfyller [kravene til NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), anbefaler vi å installere nyeste offisielle versjon fra [NV Access](https://www.nvaccess.org/download/). Vedlikeholdet omfatter bare tilbakeføring av sikkerhets- og feilrettinger fra det offisielle prosjektet og retting av ESR-spesifikke feil. Issues og pull requests for nye funksjoner godtas ikke her; send dem til [det offisielle NVDA-repositoriet](https://github.com/nvaccess/nvda)."
+  ],
+  "ne": [
+    "NVDA ESR बारे",
+    "NVDA ESR (विस्तारित समर्थन संस्करण) NVDA 2025.3.3 मा आधारित समुदायले मर्मत गर्ने अनौपचारिक संस्करण हो। मूल प्रणाली आवश्यकताहरू यथावत् रहन्छन्। तपाईंको प्रणालीले [NVDA 2026.1 का आवश्यकताहरू](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements) पूरा गर्छ भने [NV Access](https://www.nvaccess.org/download/) बाट नवीनतम आधिकारिक संस्करण स्थापना गर्न सिफारिस गर्छौं। मर्मत आधिकारिक परियोजनाका सुरक्षा र त्रुटि सुधारहरू पुरानो संस्करणमा ल्याउने तथा ESR का विशिष्ट त्रुटिहरू सच्याउने काममा सीमित छ। नयाँ सुविधाका issues र pull requests स्वीकार गरिँदैनन्; तिनलाई [आधिकारिक NVDA रिपोजिटरी](https://github.com/nvaccess/nvda) मा पठाउनुहोस्।"
+  ],
+  "nl": [
+    "Over NVDA ESR",
+    "NVDA ESR (versie met uitgebreide ondersteuning) is een onofficiële, door de gemeenschap onderhouden versie op basis van NVDA 2025.3.3. De oorspronkelijke systeemvereisten blijven gelden. Als uw systeem voldoet aan de [vereisten van NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), raden we aan de nieuwste officiële versie van [NV Access](https://www.nvaccess.org/download/) te installeren. Het onderhoud beperkt zich tot het terugporteren van beveiligings- en foutcorrecties uit het officiële project en het oplossen van ESR-specifieke fouten. Issues en pull requests voor nieuwe functies worden niet geaccepteerd; dien ze in bij de [officiële NVDA-repository](https://github.com/nvaccess/nvda)."
+  ],
+  "pl": [
+    "O NVDA ESR",
+    "NVDA ESR (wydanie z przedłużonym wsparciem) to nieoficjalna wersja oparta na NVDA 2025.3.3, utrzymywana przez społeczność. Zachowuje pierwotne wymagania systemowe. Jeśli system spełnia [wymagania NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), zalecamy instalację najnowszej oficjalnej wersji ze strony [NV Access](https://www.nvaccess.org/download/). Utrzymanie ogranicza się do przenoszenia poprawek bezpieczeństwa i błędów z oficjalnego projektu oraz naprawiania błędów specyficznych dla ESR. Zgłoszenia i pull requesty dotyczące nowych funkcji nie są akceptowane; należy je przesyłać do [oficjalnego repozytorium NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "pt_BR": [
+    "Sobre o NVDA ESR",
+    "O NVDA ESR (versão de suporte estendido) é uma versão não oficial mantida pela comunidade e baseada no NVDA 2025.3.3. Mantém os requisitos de sistema originais. Se seu sistema atender aos [requisitos do NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), recomendamos instalar a versão oficial mais recente do [NV Access](https://www.nvaccess.org/download/). A manutenção limita-se a portar correções de segurança e de erros do projeto oficial e a corrigir erros específicos do ESR. Issues e pull requests para novos recursos não são aceitos aqui; envie-os ao [repositório oficial do NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "pt_PT": [
+    "Acerca do NVDA ESR",
+    "O NVDA ESR (versão de suporte alargado) é uma versão não oficial mantida pela comunidade e baseada no NVDA 2025.3.3. Mantém os requisitos de sistema originais. Se o seu sistema cumprir os [requisitos do NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), recomendamos a instalação da versão oficial mais recente do [NV Access](https://www.nvaccess.org/download/). A manutenção limita-se à integração de correcções de segurança e de erros do projecto oficial e à correcção de erros específicos do ESR. Não são aceites issues nem pull requests para novas funcionalidades; envie-os para o [repositório oficial do NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "ro": [
+    "Despre NVDA ESR",
+    "NVDA ESR (versiune cu suport extins) este o versiune neoficială, întreținută de comunitate, bazată pe NVDA 2025.3.3. Cerințele de sistem originale rămân neschimbate. Dacă sistemul îndeplinește [cerințele NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), recomandăm instalarea celei mai recente versiuni oficiale de la [NV Access](https://www.nvaccess.org/download/). Întreținerea se limitează la portarea corecțiilor de securitate și de erori din proiectul oficial și la remedierea erorilor specifice ESR. Nu acceptăm issue-uri sau pull request-uri pentru funcții noi; trimiteți-le la [depozitul oficial NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "ru": [
+    "О NVDA ESR",
+    "NVDA ESR (выпуск с расширенной поддержкой) — неофициальная версия на базе NVDA 2025.3.3, поддерживаемая сообществом. Исходные системные требования сохраняются. Если ваша система соответствует [требованиям NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), рекомендуем установить последнюю официальную версию с сайта [NV Access](https://www.nvaccess.org/download/). Сопровождение ограничивается переносом исправлений безопасности и ошибок из официального проекта и устранением ошибок, специфичных для ESR. Заявки и pull requests на новые функции не принимаются; направляйте их в [официальный репозиторий NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "sk": [
+    "O NVDA ESR",
+    "NVDA ESR (verzia s rozšírenou podporou) je neoficiálna verzia založená na NVDA 2025.3.3, ktorú udržiava komunita. Pôvodné systémové požiadavky zostávajú nezmenené. Ak váš systém spĺňa [požiadavky NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), odporúčame nainštalovať najnovšiu oficiálnu verziu zo stránky [NV Access](https://www.nvaccess.org/download/). Údržba sa obmedzuje na prenos bezpečnostných opráv a opráv chýb z oficiálneho projektu a opravy chýb špecifických pre ESR. Požiadavky a pull requesty na nové funkcie neprijímame; posielajte ich do [oficiálneho repozitára NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "sl": [
+    "O NVDA ESR",
+    "NVDA ESR (izdaja z razširjeno podporo) je neuradna različica, ki jo vzdržuje skupnost in temelji na NVDA 2025.3.3. Prvotne sistemske zahteve ostajajo nespremenjene. Če vaš sistem izpolnjuje [zahteve NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), priporočamo namestitev najnovejše uradne različice s strani [NV Access](https://www.nvaccess.org/download/). Vzdrževanje je omejeno na prenos varnostnih popravkov in popravkov napak iz uradnega projekta ter odpravljanje napak, značilnih za ESR. Zahtev in pull requestov za nove funkcije ne sprejemamo; pošljite jih v [uradni repozitorij NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "sq": [
+    "Rreth NVDA ESR",
+    "NVDA ESR (version me mbështetje të zgjatur) është një version jozyrtar i mirëmbajtur nga komuniteti, bazuar në NVDA 2025.3.3. Kërkesat fillestare të sistemit mbeten të pandryshuara. Nëse sistemi juaj plotëson [kërkesat e NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), rekomandojmë të instaloni versionin më të fundit zyrtar nga [NV Access](https://www.nvaccess.org/download/). Mirëmbajtja kufizohet në bartjen e korrigjimeve të sigurisë dhe gabimeve nga projekti zyrtar dhe korrigjimin e gabimeve specifike të ESR. Nuk pranohen issues ose pull requests për funksione të reja; dërgojini në [depon zyrtare të NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "sr": [
+    "О NVDA ESR-у",
+    "NVDA ESR (издање са продуженом подршком) је незванична верзија заснована на NVDA 2025.3.3 коју одржава заједница. Задржава првобитне системске захтеве. Ако ваш систем испуњава [захтеве NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), препоручујемо инсталирање најновије званичне верзије са сајта [NV Access](https://www.nvaccess.org/download/). Одржавање је ограничено на преношење безбедносних исправки и исправки грешака из званичног пројекта и исправљање грешака специфичних за ESR. Пријаве и pull requests за нове функције се не прихватају; пошаљите их у [званично NVDA складиште](https://github.com/nvaccess/nvda)."
+  ],
+  "sv": [
+    "Om NVDA ESR",
+    "NVDA ESR (version med utökat stöd) är en inofficiell version baserad på NVDA 2025.3.3 som underhålls av gemenskapen. De ursprungliga systemkraven behålls. Om ditt system uppfyller [kraven för NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements) rekommenderar vi att installera den senaste officiella versionen från [NV Access](https://www.nvaccess.org/download/). Underhållet begränsas till att bakåtportera säkerhets- och felrättningar från det officiella projektet och rätta ESR-specifika fel. Issues och pull requests för nya funktioner accepteras inte här; skicka dem till [det officiella NVDA-kodförrådet](https://github.com/nvaccess/nvda)."
+  ],
+  "ta": [
+    "NVDA ESR குறித்து",
+    "NVDA ESR (நீட்டிக்கப்பட்ட ஆதரவு வெளியீடு) என்பது NVDA 2025.3.3 அடிப்படையில் சமூகத்தால் பராமரிக்கப்படும் அதிகாரப்பூர்வமற்ற பதிப்பாகும். அசல் கணினித் தேவைகள் மாறாது. உங்கள் கணினி [NVDA 2026.1 இன் தேவைகளை](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements) நிறைவேற்றினால், [NV Access](https://www.nvaccess.org/download/) தளத்திலிருந்து சமீபத்திய அதிகாரப்பூர்வ பதிப்பை நிறுவப் பரிந்துரைக்கிறோம். அதிகாரப்பூர்வ திட்டத்திலிருந்து பாதுகாப்பு மற்றும் பிழைத் திருத்தங்களைப் பழைய பதிப்பிற்கு கொண்டுவருவதும், ESR சார்ந்த பிழைகளைத் திருத்துவதும் மட்டுமே பராமரிப்பில் அடங்கும். புதிய அம்சங்களுக்கான issues மற்றும் pull requests ஏற்கப்படாது; அவற்றை [அதிகாரப்பூர்வ NVDA களஞ்சியத்திற்கு](https://github.com/nvaccess/nvda) அனுப்புங்கள்."
+  ],
+  "tr": [
+    "NVDA ESR hakkında",
+    "NVDA ESR (Genişletilmiş Destek Sürümü), NVDA 2025.3.3 tabanlı, topluluk tarafından sürdürülen resmî olmayan bir sürümdür. Özgün sistem gereksinimleri değişmez. Sisteminiz [NVDA 2026.1 gereksinimlerini](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements) karşılıyorsa [NV Access](https://www.nvaccess.org/download/) üzerinden en yeni resmî sürümü yüklemenizi öneririz. Bakım, resmî projeden güvenlik ve hata düzeltmelerinin geriye taşınması ve ESR'ye özgü hataların düzeltilmesiyle sınırlıdır. Yeni özellikler için issue ve pull request kabul edilmez; bunları [resmî NVDA deposuna](https://github.com/nvaccess/nvda) gönderin."
+  ],
+  "uk": [
+    "Про NVDA ESR",
+    "NVDA ESR (випуск із розширеною підтримкою) — неофіційна версія на основі NVDA 2025.3.3, яку підтримує спільнота. Початкові системні вимоги залишаються незмінними. Якщо ваша система відповідає [вимогам NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), радимо встановити найновішу офіційну версію з сайту [NV Access](https://www.nvaccess.org/download/). Супровід обмежується перенесенням виправлень безпеки та помилок з офіційного проєкту й виправленням помилок, специфічних для ESR. Запити й pull requests щодо нових функцій не приймаються; надсилайте їх до [офіційного репозиторію NVDA](https://github.com/nvaccess/nvda)."
+  ],
+  "vi": [
+    "Giới thiệu NVDA ESR",
+    "NVDA ESR (bản phát hành hỗ trợ mở rộng) là phiên bản không chính thức do cộng đồng duy trì, dựa trên NVDA 2025.3.3. Các yêu cầu hệ thống ban đầu được giữ nguyên. Nếu hệ thống đáp ứng [yêu cầu của NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), chúng tôi khuyến nghị cài đặt phiên bản chính thức mới nhất từ [NV Access](https://www.nvaccess.org/download/). Việc bảo trì chỉ giới hạn ở việc chuyển các bản sửa lỗi bảo mật và lỗi phần mềm từ dự án chính thức về phiên bản cũ, đồng thời sửa các lỗi riêng của ESR. Không chấp nhận issue và pull request cho tính năng mới; vui lòng gửi chúng đến [kho mã nguồn NVDA chính thức](https://github.com/nvaccess/nvda)."
+  ],
+  "zh_CN": [
+    "关于 NVDA ESR",
+    "NVDA ESR（延长支持版本）是基于 NVDA 2025.3.3、由社区维护的非官方版本，保留原有系统要求。如果您的系统符合 [NVDA 2026.1 的系统要求](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements)，建议直接从 [NV Access](https://www.nvaccess.org/download/) 安装最新官方版本。本项目仅向后移植官方后续的安全修复和错误修复，并修复 ESR 特有的错误。不接受有关新功能的 Issue 和 Pull Request，请直接向 [NVDA 官方代码仓库](https://github.com/nvaccess/nvda) 提交。"
+  ],
+  "zh_TW": [
+    "關於 NVDA ESR",
+    "NVDA ESR（延長支援版本）是以 NVDA 2025.3.3 為基礎、由社群維護的非官方版本，維持原有的系統需求。如果您的系統符合 [NVDA 2026.1 的系統需求](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements)，建議直接從 [NV Access](https://www.nvaccess.org/download/) 安裝最新的官方版本。本專案僅將官方後續的安全性修正與錯誤修正移植回此版本，並修正 ESR 特有的錯誤。不接受與新功能有關的 Issue 和 Pull Request，請直接向 [NVDA 官方儲存庫](https://github.com/nvaccess/nvda) 提交。"
+  ],
+  "de_CH": [
+    "Über NVDA ESR",
+    "NVDA ESR (Version mit verlängertem Support) ist eine inoffizielle, von der Community gepflegte Version auf Basis von NVDA 2025.3.3. Die ursprünglichen Systemanforderungen bleiben bestehen. Wenn Ihr System die [Anforderungen von NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements) erfüllt, empfehlen wir die neueste offizielle Version von [NV Access](https://www.nvaccess.org/download/). Die Wartung beschränkt sich auf die Rückportierung von Sicherheits- und Fehlerkorrekturen aus dem offiziellen Projekt sowie die Behebung ESR-spezifischer Fehler. Issues und Pull Requests für neue Funktionen werden hier nicht angenommen; richten Sie diese bitte an das [offizielle NVDA-Repository](https://github.com/nvaccess/nvda)."
+  ],
+  "es_CO": [
+    "Acerca de NVDA ESR",
+    "NVDA ESR (versión de soporte extendido) es una versión no oficial mantenida por la comunidad y basada en NVDA 2025.3.3. Conserva los requisitos de sistema originales. Si tu sistema cumple los [requisitos de NVDA 2026.1](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements), recomendamos instalar la última versión oficial desde [NV Access](https://www.nvaccess.org/download/). El mantenimiento se limita a incorporar correcciones de seguridad y de errores del proyecto oficial y a corregir errores específicos de ESR. No se aceptan incidencias ni pull requests para nuevas funciones; envíalos al [repositorio oficial de NVDA](https://github.com/nvaccess/nvda)."
+  ]
+}

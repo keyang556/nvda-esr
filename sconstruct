@@ -343,7 +343,7 @@ for mdFile in env.Glob(os.path.join(userDocsDir.path, "*", "*.md")):
 			installedLogo
 		],
 	)
-	env.Depends(htmlFile, mdFile)
+	env.Depends(htmlFile, [mdFile, File("source/md2html.py"), File("user_docs/esr-notices.json")])
 
 # Create key commands files
 for userGuideFileSub in env.Glob(os.path.join(userDocsDir.path, "*", "userGuide.md.sub")):
@@ -353,7 +353,7 @@ for userGuideFileSub in env.Glob(os.path.join(userDocsDir.path, "*", "userGuide.
 		source=userGuideFileSub,
 		action=[f'@"{sys.executable}" source/md2html.py -l {lang} -t keyCommands "$SOURCE" "$TARGET"'],
 	)
-	env.Depends(keyCommandsHtmlFile, userGuideFileSub)
+	env.Depends(keyCommandsHtmlFile, [userGuideFileSub, File("source/md2html.py"), File("user_docs/esr-notices.json")])
 
 # Build unicode CLDR dictionaries
 env.SConscript("cldrDict_sconscript", exports=["env", "sourceDir"])

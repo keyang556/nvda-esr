@@ -1,46 +1,54 @@
-# NVDA
+# NVDA ESR
 
-NVDA (NonVisual Desktop Access) is a free, open source screen reader for Microsoft Windows.
-It is developed by NV Access in collaboration with a global community of contributors.
-To learn more about NVDA or download a copy, visit the main [NV Access](http://www.nvaccess.org/) website.
+NVDA ESR (Extended Support Release) is an unofficial, community-maintained continuation of [NVDA 2025.3.3](https://github.com/nvaccess/nvda/tree/release-2025.3.3), intended for users who cannot migrate to newer official releases because of their operating system or architecture.
 
-Please note: the NVDA project has a [Citizen and Contributor Code of Conduct](CODE_OF_CONDUCT.md). NV Access expects that all contributors and other community members will read and abide by the rules set out in this document while participating or contributing to this project.
+NVDA (NonVisual Desktop Access) is a free and open source screen reader for Microsoft Windows developed by [NV Access](https://www.nvaccess.org/) and the wider NVDA community. This independent project is not an official NV Access release.
 
-The NVDA project is guided by a [product vision statement and set of principles](./projectDocs/product_vision.md).
-The vision and principles should be always considered when planning features and prioritizing work.
-NV Access also maintains a [development roadmap](https://www.nvaccess.org/post/nvda-roadmap/) of NVDA features and supporting infrastructure work.
+## System requirements
 
-NVDA is available under a modified GNU General Public License version 2.
-Please refer to [our license](./copying.txt) for more information.
+NVDA ESR retains the original system requirements of NVDA 2025.3.3: 32-bit and 64-bit Windows 8.1, Windows 10 and Windows 11, and Windows Server 2012 R2 or later, with at least 500 MB of storage. This does not extend Microsoft's support for obsolete operating systems or guarantee that all security vulnerabilities can be fixed.
 
-## Important temporary notice for contributors: Proposed license update
+If your system meets the minimum requirements of NVDA 2026.1, we recommend installing the **latest official stable NVDA** instead of ESR from [the NV Access download page](https://www.nvaccess.org/download/).
 
-We are proposing an update to the NVDA license and are seeking feedback from all historical contributors.
-To ensure you have an opportunity to contribute to the discussion, please review the proposal:
-[Proposed update to the NVDA license](https://github.com/nvaccess/nvda/discussions/18574).
-The consultation period ends on 28 September 2025.
+NVDA 2026.1 requires:
 
-## Acknowledgements
+* 64-bit Windows 10 (version 1507 or later, AMD64) or Windows 11 (AMD64 or ARM64).
+* Or 64-bit Windows Server 2016, 2019, 2022 or 2025.
+* At least 500 MB of storage.
+* Windows 8.1, 32-bit Windows and Windows 10 on ARM64 are not supported.
 
-We would like to extend our sincere gratitude to [SignPath](https://www.signpath.io/) for their generous support in providing code signing services to many open source projects, including NVDA.
-Their contribution helps us maintain the security and integrity of our releases.
+NV Access distinguishes minimum requirements from actively supported systems: Windows 10 versions before 22H2 and Windows Server versions before 2022 are no longer actively supported by NV Access.
 
-## NVDA Community
+See the official [NVDA 2026.1 user guide](https://download.nvaccess.org/releases/2026.1/documentation/userGuide.html#MinimumSystemRequirements) and [release notes](https://download.nvaccess.org/releases/2026.1/documentation/en/changes.html) for details.
 
-* [Support and information for NVDA users](https://www.nvaccess.org/get-help/)
-* [Report an issue or feature request](./projectDocs/issues/readme.md)
-* [Getting add-ons](https://download.nvaccess.org/documentation/userGuide.html#AddonsManager)
-* [Contact list](./projectDocs/community/expertsList.md) for NV Access and community experts.
-* [More important links and community information](./projectDocs/community/readme.md)
+## Maintenance scope
 
-## Contributing to NVDA
+This is a maintenance-only project, not an alternative feature-development branch of NVDA.
 
-If you would like to contribute to NVDA, you can read more information in our [contributing guide](./.github/CONTRIBUTING.md).
-This includes information on reporting issues, triaging issues, testing, translating, contributing code/documentation and creating add-ons.
+* Backport security fixes and bug fixes from subsequent official NVDA releases where applicable.
+* Fix bugs specific to NVDA ESR, including regressions introduced by backports.
+* Preserve the original system requirements and functionality as far as possible.
+* No new features, including feature requests and pull requests for functionality absent from official NVDA. New features from upstream are also outside the scope of ESR.
+
+Issues and pull requests concerning security fixes, applicable upstream bug-fix backports, or ESR-specific bugs are welcome. For feature requests, new feature contributions, and general NVDA issues not specific to ESR, please use the [official NVDA repository](https://github.com/nvaccess/nvda). For vulnerabilities, do not publish sensitive details in a public issue; follow the [upstream security policy](https://github.com/nvaccess/nvda/security/policy) for upstream vulnerabilities.
+
+No fixed support end date or guarantee of complete security coverage is currently announced. ESR is not a substitute for a supported operating system.
+
+## Documentation and translations
+
+The original NVDA 2025.3.3 documentation and translations are retained. Localized ESR notices are maintained in [user_docs/esr-notices.json](user_docs/esr-notices.json) and included when building the user guide, change log and commands quick reference. Crowdin integration is not planned in the short term.
+
+* [ESR releases](https://github.com/keyang556/nvda-esr/releases)
+* [Report an ESR issue](https://github.com/keyang556/nvda-esr/issues)
+* [Official NVDA support](https://www.nvaccess.org/get-help/)
+* [Official NVDA source and contributions](https://github.com/nvaccess/nvda)
+* [Original developer documentation](projectDocs/dev/)
+
+## License and acknowledgements
+
+The project retains the license of its NVDA 2025.3.3 base. See [copying.txt](copying.txt) for the full license and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for the code of conduct. Thanks to NV Access and all upstream NVDA contributors for their work.
 
 ## Status checks
 
-* Alpha build status: [![view latest alpha builds](https://github.com/nvaccess/nvda/actions/workflows/testAndPublish.yml/badge.svg?branch=master)](https://github.com/nvaccess/nvda/actions/workflows/testAndPublish.yml?query=branch%3Amaster+event%3Apush)
-* Beta build status: [![view latest beta builds](https://github.com/nvaccess/nvda/actions/workflows/testAndPublish.yml/badge.svg?branch=beta)](https://github.com/nvaccess/nvda/actions/workflows/testAndPublish.yml?query=branch%3Abeta+event%3Apush)
-* Pre-commit status (master): [![view pre-commit checks on master](https://results.pre-commit.ci/badge/github/nvaccess/nvda/master.svg)](https://results.pre-commit.ci/latest/github/nvaccess/nvda/master)
-* CodeQL security analysis status (master): [![view CodeQL security analysis checks on master](https://github.com/nvaccess/nvda/actions/workflows/github-code-scanning/codeql/badge.svg?branch=master)](https://github.com/nvaccess/nvda/actions/workflows/github-code-scanning/codeql?query=branch%3Amaster)
+* [ESR CI/CD](https://github.com/keyang556/nvda-esr/actions/workflows/testAndPublish.yml)
+* [ESR CodeQL](https://github.com/keyang556/nvda-esr/actions/workflows/codeql.yml)

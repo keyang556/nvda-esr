@@ -6,6 +6,8 @@
 import argparse
 from copy import deepcopy
 import io
+import json
+from pathlib import Path
 import re
 import shutil
 from typing import Any
@@ -157,6 +159,20 @@ def _generateSanitizedHTML(md: str, isKeyCommands: bool = False) -> str:
 	return htmlOutput
 
 
+def _addEsrNotice(html: str, lang: str) -> str:
+	"""Insert the localized ESR policy after the document title."""
+	noticePath = Path(__file__).resolve().parent.parent / "user_docs" / "esr-notices.json"
+	with noticePath.open(encoding="utf-8") as noticeFile:
+		notices = json.load(noticeFile)
+	heading, body = notices.get(lang, notices["en"])
+	# Keep the existing heading structure, anchors and key-command extraction unchanged.
+	notice = _generateSanitizedHTML(f"## {heading} {{#AboutNVDAESR}}\n\n{body}\n")
+	match = re.search(r"</h1>", html, re.IGNORECASE)
+	if match is None:
+		return notice + "\n" + html
+	return html[:match.end()] + "\n" + notice + "\n" + html[match.end():]
+
+
 def main(source: str, dest: str, lang: str = "en", docType: str | None = None):
 	print(f"Converting {docType or 'document'} ({lang=}) at {source} to {dest}")
 	isUserGuide = docType == "userGuide"
@@ -190,6 +206,8 @@ def main(source: str, dest: str, lang: str = "en", docType: str | None = None):
 	)
 
 	htmlOutput = _generateSanitizedHTML(mdStr, isKeyCommands)
+	if isUserGuide or isChanges or isKeyCommands:
+		htmlOutput = _addEsrNotice(htmlOutput, lang)
 	# Make next write append at end of buffer
 	htmlBuffer.seek(0, io.SEEK_END)
 	htmlBuffer.write(htmlOutput)
