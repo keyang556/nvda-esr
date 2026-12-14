@@ -1,5 +1,19 @@
 # Các tính năng Mới của NVDA
 
+## 2025.3.4
+
+Phiên bản này khắc phục các vấn đề bảo mật.
+
+### Các bản sửa lỗi bảo mật
+
+[Chính sách bảo mật](https://github.com/nvaccess/nvda/blob/master/security.md)
+
+* Đã sửa lỗi làm lộ khóa truy cập từ xa. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
+* Đã cập nhật certifi lên 2026.10.23. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))
+* Ngăn chặn tình trạng từ chối dịch vụ do tin nhắn truy cập từ xa quá lớn. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
+* Thông tin nhạy cảm không còn lưu trên màn hình chữ nổi khi tắt hoặc khởi động lại máy tính. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
+* Đã sửa lỗi kết nối với máy chủ truy cập từ xa không đáng tin cậy. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+
 ## 2024.3
 
 Cửa Hàng Add-on giờ đây sẽ thông báo cho bạn nếu có cập nhật cho bất kì add-on nào trong khi khởi động NVDA.

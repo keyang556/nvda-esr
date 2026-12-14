@@ -4,6 +4,20 @@
     <skeleton>
 # $(ID:4bf3ec03-2d43-474a-aef0-92b334e594ed)
 
+## $(ID:9906587c-879c-50d9-bbb9-b9f9caf57c6c)
+
+$(ID:0200b203-5b19-5569-b8f0-8cfdef315c92)
+
+### $(ID:874d6b95-f8d6-5731-8cb0-c2d75186d181)
+
+$(ID:047b8236-8e4d-565b-be66-677163bde9e7)
+
+* $(ID:0120cad2-9814-5732-934a-6553d6127685)
+* $(ID:5249b186-1b0f-59a0-a378-a0fb2c08483c)
+* $(ID:44ef2491-7079-5568-a11f-63d8c6ec2962)
+* $(ID:e5f7bd37-38c4-5788-a223-9b4554b9b1a9)
+* $(ID:a4fb8680-3f22-5362-83ae-5af004c24bc1)
+
 ## $(ID:3ed4cdd2-f214-47d5-9579-85301a16852c)
 
 $(ID:aea7658d-c81b-42e5-b8c0-b6a8c12bb472)
@@ -5592,6 +5606,94 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
       <segment state="final">
         <source>What's New in NVDA</source>
         <target>NVDA'daki Yenilikler</target>
+      </segment>
+    </unit>
+    <unit id="9906587c-879c-50d9-bbb9-b9f9caf57c6c">
+      <notes>
+        <note appliesTo="source">line: 4</note>
+        <note appliesTo="source">prefix: ## </note>
+      </notes>
+      <segment state="translated">
+        <source>2025.3.4</source>
+        <target>2025.3.4</target>
+      </segment>
+    </unit>
+    <unit id="0200b203-5b19-5569-b8f0-8cfdef315c92">
+      <notes>
+        <note appliesTo="source">line: 6</note>
+      </notes>
+      <segment state="translated">
+        <source>This is a patch release to fix security issues.</source>
+        <target>Bu sürüm güvenlik sorunlarını giderir.</target>
+      </segment>
+    </unit>
+    <unit id="874d6b95-f8d6-5731-8cb0-c2d75186d181">
+      <notes>
+        <note appliesTo="source">line: 8</note>
+        <note appliesTo="source">prefix: ### </note>
+      </notes>
+      <segment state="translated">
+        <source>Security fixes</source>
+        <target>Güvenlik düzeltmeleri</target>
+      </segment>
+    </unit>
+    <unit id="047b8236-8e4d-565b-be66-677163bde9e7">
+      <notes>
+        <note appliesTo="source">line: 10</note>
+      </notes>
+      <segment state="translated">
+        <source>Please responsibly disclose security issues following NVDA's [security policy](https://github.com/nvaccess/nvda/blob/master/security.md).</source>
+        <target>[Güvenlik ilkesi](https://github.com/nvaccess/nvda/blob/master/security.md)</target>
+      </segment>
+    </unit>
+    <unit id="0120cad2-9814-5732-934a-6553d6127685">
+      <notes>
+        <note appliesTo="source">line: 12</note>
+        <note appliesTo="source">prefix: * </note>
+      </notes>
+      <segment state="translated">
+        <source>Fixed NVDA leaking the Remote Access key. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))</source>
+        <target>Uzaktan erişim anahtarının açığa çıkması önlendi. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))</target>
+      </segment>
+    </unit>
+    <unit id="5249b186-1b0f-59a0-a378-a0fb2c08483c">
+      <notes>
+        <note appliesTo="source">line: 13</note>
+        <note appliesTo="source">prefix: * </note>
+      </notes>
+      <segment state="translated">
+        <source>Updated certifi to 2026.10.23. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))</source>
+        <target>certifi 2026.10.23 sürümüne güncellendi. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))</target>
+      </segment>
+    </unit>
+    <unit id="44ef2491-7079-5568-a11f-63d8c6ec2962">
+      <notes>
+        <note appliesTo="source">line: 14</note>
+        <note appliesTo="source">prefix: * </note>
+      </notes>
+      <segment state="translated">
+        <source>Prevented denial of service caused by oversized Remote Access messages. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)</source>
+        <target>Aşırı büyük uzaktan erişim iletilerinin hizmet reddine neden olması önlendi. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)</target>
+      </segment>
+    </unit>
+    <unit id="e5f7bd37-38c4-5788-a223-9b4554b9b1a9">
+      <notes>
+        <note appliesTo="source">line: 15</note>
+        <note appliesTo="source">prefix: * </note>
+      </notes>
+      <segment state="translated">
+        <source>Prevents showing potentially sensitive information on braille displays when the computer is shut down or restarted. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))</source>
+        <target>Bilgisayar kapatılırken veya yeniden başlatılırken hassas bilgilerin braille ekranda kalması önlendi. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))</target>
+      </segment>
+    </unit>
+    <unit id="a4fb8680-3f22-5362-83ae-5af004c24bc1">
+      <notes>
+        <note appliesTo="source">line: 16</note>
+        <note appliesTo="source">prefix: * </note>
+      </notes>
+      <segment state="translated">
+        <source>Fixed an issue which could cause NVDA to connect to an untrusted Remote Access server. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))</source>
+        <target>Güvenilmeyen uzaktan erişim sunucularına bağlanma sorunu giderildi. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))</target>
       </segment>
     </unit>
     <unit id="3ed4cdd2-f214-47d5-9579-85301a16852c">

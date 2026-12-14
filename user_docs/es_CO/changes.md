@@ -1,6 +1,20 @@
 # Novedades de NVDA
 
 
+## 2025.3.4
+
+Esta versión corrige problemas de seguridad.
+
+### Correcciones de seguridad
+
+[política de seguridad](https://github.com/nvaccess/nvda/blob/master/security.md)
+
+* Se corrigió la filtración de la clave de acceso remoto. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
+* Se actualizó certifi a 2026.10.23. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))
+* Se evita la denegación de servicio por mensajes de acceso remoto demasiado grandes. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
+* Se evita que queden datos sensibles en la línea braille al apagar o reiniciar el equipo. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
+* Se corrigió la conexión a servidores de acceso remoto no confiables. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+
 ## 2019.2.1
 
 Esta es una versión menor para corregir varios bloqueos que se presentan en 2019.2. Las correcciones incluyen:
