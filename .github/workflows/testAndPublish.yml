@@ -175,7 +175,7 @@ jobs:
 
   checkPot:
     name: Check translator comments
-    runs-on: windows-2025
+    runs-on: windows-2022
     needs: buildNVDA
     steps:
     - name: Checkout cached build
