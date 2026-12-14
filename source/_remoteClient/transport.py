@@ -536,20 +536,21 @@ class TCPTransport(Transport):
 		:note: Handlers execute asynchronously on wx main thread
 		"""
 		obj = self.serializer.deserialize(line)
-		if configuration._isDebugForRemoteClient():
-			log.debug(f"Received message: {obj!r}")
 		if "type" not in obj:
-			log.warn(f"Received message without type: {obj!r}")
+			log.warn("Received message without type")
 			return
 		try:
 			messageType = RemoteMessageType(obj["type"])
 		except ValueError:
-			log.warn(f"Received message with invalid type: {obj!r}")
+			log.warn("Received message with invalid type")
 			return
+		# Remote Access payloads can contain the connection key.
+		if configuration._isDebugForRemoteClient():
+			log.debug(f"Received message: {messageType}")
 		del obj["type"]
 		extensionPoint = self.inboundHandlers.get(messageType)
 		if not extensionPoint:
-			log.warn(f"Received message with unhandled type: {messageType} {obj!r}")
+			log.warn(f"Received message with unhandled type: {messageType}")
 			return
 		wx.CallAfter(extensionPoint.notify, **obj)
 
@@ -562,10 +563,10 @@ class TCPTransport(Transport):
 		"""
 		while True:
 			item = self.queue.get()
-			if configuration._isDebugForRemoteClient():
-				log.debug(f"Sending outbound message: {item!r}")
 			if item is None:
 				return
+			if configuration._isDebugForRemoteClient():
+				log.debug(f"Sending outbound message ({len(item)} bytes)")
 			try:
 				with self.serverSockLock:
 					self.serverSock.sendall(item)
@@ -583,7 +584,7 @@ class TCPTransport(Transport):
 		if self.connected:
 			obj = self.serializer.serialize(type=type, **kwargs)
 			if configuration._isDebugForRemoteClient():
-				log.debug(f"Enqueuing outbound message: {obj!r}")
+				log.debug(f"Enqueuing outbound message: {type}")
 			self.queue.put(obj)
 		else:
 			log.debugWarning(f"Attempted to send message {type} while not connected")
