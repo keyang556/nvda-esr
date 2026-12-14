@@ -34,6 +34,10 @@ Issues and pull requests concerning security fixes, applicable upstream bug-fix 
 
 No fixed support end date or guarantee of complete security coverage is currently announced. ESR is not a substitute for a supported operating system.
 
+## Known issues
+
+Some software with accessibility optimizations for official NVDA builds may not work correctly with NVDA ESR, including antivirus products such as Avast, AVG and Norton. Their self-protection or real-time protection may interfere with accessibility. Temporarily disabling the relevant protection may be necessary for troubleshooting, but reduces security. Prefer a supported accessible alternative and re-enable protection immediately after testing.
+
 ## Documentation and translations
 
 The original NVDA 2025.3.3 documentation and translations are retained. Localized ESR notices are maintained in [user_docs/esr-notices.json](user_docs/esr-notices.json) and included when building the user guide, change log and commands quick reference. Crowdin integration is not planned in the short term.
