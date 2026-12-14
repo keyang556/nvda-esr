@@ -14,6 +14,7 @@ Tato verze opravuje bezpečnostní problémy.
 * Příliš velké zprávy vzdáleného přístupu již nezpůsobí odepření služby. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
 * Po vypnutí nebo restartování počítače nezůstávají na braillském řádku citlivé údaje. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
 * Opraveno připojování k nedůvěryhodným serverům vzdáleného přístupu. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Je-li clona obrazovky zapnutá v obou konfiguracích, při obnovení nebo resetování nastavení se obrazovka již na okamžik neodkryje. (#21163)
 
 ## 2017.4
 

@@ -14,6 +14,7 @@ Această versiune corectează probleme de securitate.
 * Mesajele prea mari nu mai pot bloca serviciul de acces la distanță. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
 * La oprire sau repornire, datele sensibile nu mai rămân pe afișajul braille. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
 * S-a remediat conectarea la servere de acces la distanță care nu sunt de încredere. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Dacă perdeaua de ecran este activă în ambele configurații, ecranul nu mai devine vizibil pentru scurt timp la restaurarea sau resetarea configurației. (#21163)
 
 ## 2023.2
 

@@ -14,6 +14,7 @@ Aquesta versió corregeix problemes de seguretat.
 * S’evita la denegació de servei per missatges d’accés remot massa grans. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
 * No queden dades sensibles a la línia braille en apagar o reiniciar l’ordinador. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
 * S’ha corregit la connexió a servidors d’accés remot no fiables. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Si la cortina de pantalla està activa en totes dues configuracions, la pantalla ja no es mostra breument en restaurar o reinicialitzar la configuració. (#21163)
 
 ## 2015.4
 

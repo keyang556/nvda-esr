@@ -14,6 +14,7 @@ Diese Version behebt Sicherheitsprobleme.
 * Zu grosse Nachrichten können den Fernzugriff nicht mehr lahmlegen. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
 * Beim Herunterfahren oder Neustart bleiben keine sensiblen Daten auf der Braillezeile stehen. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
 * Verbindungen zu nicht vertrauenswürdigen Fernzugriffsservern werden verhindert. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Ist der Bildschirmvorhang in beiden Konfigurationen aktiv, bleibt der Bildschirm beim Wiederherstellen oder Zurücksetzen der Konfiguration durchgehend abgedunkelt. (#21163)
 
 ## 2020.3
 

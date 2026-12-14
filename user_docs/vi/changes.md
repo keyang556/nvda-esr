@@ -13,6 +13,7 @@ Phiên bản này khắc phục các vấn đề bảo mật.
 * Ngăn chặn tình trạng từ chối dịch vụ do tin nhắn truy cập từ xa quá lớn. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
 * Thông tin nhạy cảm không còn lưu trên màn hình chữ nổi khi tắt hoặc khởi động lại máy tính. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
 * Đã sửa lỗi kết nối với máy chủ truy cập từ xa không đáng tin cậy. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Nếu rèm màn hình được bật trong cả hai cấu hình, màn hình không còn hiện thoáng qua khi khôi phục hoặc đặt lại cấu hình. (#21163)
 
 ## 2024.3
 

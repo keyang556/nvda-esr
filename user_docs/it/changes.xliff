@@ -17,6 +17,7 @@ $(ID:047b8236-8e4d-565b-be66-677163bde9e7)
 * $(ID:44ef2491-7079-5568-a11f-63d8c6ec2962)
 * $(ID:e5f7bd37-38c4-5788-a223-9b4554b9b1a9)
 * $(ID:a4fb8680-3f22-5362-83ae-5af004c24bc1)
+* $(ID:dd569aa3-366b-5562-b7c9-6dac0062dc99)
 
 ## $(ID:3ed4cdd2-f214-47d5-9579-85301a16852c)
 
@@ -5694,6 +5695,16 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
       <segment state="translated">
         <source>Fixed an issue which could cause NVDA to connect to an untrusted Remote Access server. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))</source>
         <target>Impedita la connessione a server di accesso remoto non attendibili. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))</target>
+      </segment>
+    </unit>
+    <unit id="dd569aa3-366b-5562-b7c9-6dac0062dc99">
+      <notes>
+        <note appliesTo="source">line: 17</note>
+        <note appliesTo="source">prefix: * </note>
+      </notes>
+      <segment state="translated">
+        <source>The screen is no longer briefly revealed when reverting or resetting the configuration if Screen Curtain is enabled in both the old and new configurations. (#21163)</source>
+        <target>Se la tenda schermo è attiva in entrambe le configurazioni, lo schermo non viene più mostrato brevemente durante il ripristino o la reimpostazione. (#21163)</target>
       </segment>
     </unit>
     <unit id="3ed4cdd2-f214-47d5-9579-85301a16852c">
