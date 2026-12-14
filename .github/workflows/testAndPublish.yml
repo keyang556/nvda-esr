@@ -56,7 +56,7 @@ jobs:
   buildNVDA:
     name: Build NVDA
     needs: matrix
-    runs-on: windows-2025
+    runs-on: windows-2022
     strategy:
       fail-fast: false
       matrix:
@@ -120,7 +120,7 @@ jobs:
 
   typeCheck:
     name: Check types with Pyright
-    runs-on: windows-2025
+    runs-on: windows-2022
     needs: buildNVDA
     steps:
     - name: Checkout cached build
@@ -141,7 +141,7 @@ jobs:
 
   checkPo:
     name: Check po files for errors
-    runs-on: windows-2025
+    runs-on: windows-2022
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
@@ -175,7 +175,7 @@ jobs:
 
   checkPot:
     name: Check translator comments
-    runs-on: windows-2025
+    runs-on: windows-2022
     needs: buildNVDA
     steps:
     - name: Checkout cached build
@@ -204,7 +204,7 @@ jobs:
 
   licenseCheck:
     name: Check license compatibility of dependencies
-    runs-on: windows-2025
+    runs-on: windows-2022
     needs: buildNVDA
     steps:
     - name: Checkout cached build
@@ -225,7 +225,7 @@ jobs:
 
   unitTests:
     name: Run unit tests
-    runs-on: windows-2025
+    runs-on: windows-2022
     needs: [matrix, buildNVDA]
     strategy:
       fail-fast: false
@@ -274,7 +274,7 @@ jobs:
 
   crowdinUpload:
     name: Upload translations to Crowdin
-    runs-on: windows-2025
+    runs-on: windows-2022
     needs: [buildNVDA, checkPot]
     if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/beta' && vars.CROWDIN_PROJECT_ID }}
     steps:
@@ -304,7 +304,7 @@ jobs:
 
   createLauncher:
     name: Create launcher
-    runs-on: windows-2025
+    runs-on: windows-2022
     needs: [matrix, buildNVDA]
     strategy:
       fail-fast: false
@@ -388,7 +388,7 @@ jobs:
 
   systemTests:
     name: Run system tests
-    runs-on: windows-2025
+    runs-on: windows-2022
     needs: [matrix, createLauncher]
     strategy:
       fail-fast: false
@@ -450,7 +450,7 @@ jobs:
 
   createSymbols:
     name: Create symbols
-    runs-on: windows-2025
+    runs-on: windows-2022
     needs: [matrix, buildNVDA]
     strategy:
       fail-fast: false
@@ -500,7 +500,7 @@ jobs:
 
   uploadSymbols:
     name: Upload symbols
-    runs-on: windows-2025
+    runs-on: windows-2022
     needs: createSymbols
     if: ${{ github.event_name == 'push' && vars.feature_uploadSymbolsToMozilla }}
     steps:
