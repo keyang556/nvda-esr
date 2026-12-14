@@ -2,7 +2,11 @@ $ErrorActionPreference = "Stop";
 
 $pythonVersion = (py --version)
 Write-Output $pythonVersion
-if ($env:GITHUB_REF_TYPE -eq "tag" -and $env:GITHUB_REF_NAME.StartsWith("release-")) {
+if ($env:GITHUB_EVENT_NAME -eq "workflow_dispatch" -and $env:GITHUB_REF_NAME -eq "codex/build-2025.3.4beta1") {
+	$version = "2025.3.4beta1"
+	$release = 1
+	Write-Output "release=1" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+} elseif ($env:GITHUB_REF_TYPE -eq "tag" -and $env:GITHUB_REF_NAME.StartsWith("release-")) {
 	# Strip "release-" prefix.
 	$version = $env:GITHUB_REF_NAME.Substring(8)
 	$release = 1
