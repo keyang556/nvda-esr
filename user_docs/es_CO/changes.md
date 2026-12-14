@@ -14,6 +14,7 @@ Esta versión corrige problemas de seguridad.
 * Se evita la denegación de servicio por mensajes de acceso remoto demasiado grandes. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
 * Se evita que queden datos sensibles en la línea braille al apagar o reiniciar el equipo. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
 * Se corrigió la conexión a servidores de acceso remoto no confiables. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Si la cortina de pantalla está activa en ambas configuraciones, la pantalla ya no se muestra brevemente al restaurar o restablecer la configuración. (#21163)
 
 ## 2019.2.1
 

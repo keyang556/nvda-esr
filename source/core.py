@@ -323,9 +323,10 @@ def resetConfiguration(factoryDefaults=False):
 	import hwIo
 	import tones
 	import audio
+	import queueHandler
 
-	log.debug("Terminating vision")
-	vision.terminate()
+	log.debug("Preparing vision for configuration reset")
+	vision.handler.prepareForConfigReset()
 	log.debug("Terminating braille")
 	braille.terminate()
 	log.debug("Terminating brailleInput")
@@ -388,7 +389,7 @@ def resetConfiguration(factoryDefaults=False):
 	braille.initialize()
 	# Vision
 	log.debug("initializing vision")
-	vision.initialize()
+	queueHandler.queueFunction(queueHandler.eventQueue, vision.handler.postGuiInit)
 	log.debug("Reloading user and locale input gesture maps")
 	inputCore.manager.loadUserGestureMap()
 	inputCore.manager.loadLocaleGestureMap()

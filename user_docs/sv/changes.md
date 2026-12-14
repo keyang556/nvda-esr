@@ -14,6 +14,7 @@ Den här versionen åtgärdar säkerhetsproblem.
 * För stora meddelanden kan inte längre blockera fjärråtkomst. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
 * Känslig information finns inte kvar på punktskriftsdisplayen vid avstängning eller omstart. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
 * Anslutningar till opålitliga servrar för fjärråtkomst förhindras. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Om skärmridån är aktiverad i båda konfigurationerna visas skärmen inte längre tillfälligt när inställningarna återställs. (#21163)
 
 ## 2014.3
 

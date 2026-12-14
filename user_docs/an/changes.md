@@ -14,6 +14,7 @@ Ista versión correche problemas de seguranza.
 * Se priva a denegación de servicio por mensaches d'acceso remoto masiau grans. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
 * Se priva que queden datos sensibles en a linia braille en amortar u reiniciar l'ordinador. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
 * Correchida a connexión a servidors d'acceso remoto no fiables. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Si a cortina de pantalla ye activa en as dos configuracions, a pantalla ya no s’amuestra breument en restaurar u restablir a configuración. (#21163)
 
 ## 2021.3
 

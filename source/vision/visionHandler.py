@@ -296,6 +296,19 @@ class VisionHandler(AutoPropertyObject):
 			# to stop a provider from loading successfully.
 			log.debugWarning("Error in initial navigator object after provider load", exc_info=True)
 
+	def prepareForConfigReset(self) -> None:
+		"""Keep Screen Curtain active until postGuiInit checks the new configuration."""
+		from visionEnhancementProviders.screenCurtain import ScreenCurtainSettings
+
+		config.post_configProfileSwitch.unregister(self.handleConfigProfileSwitch)
+		for providerId, instance in list(self._providers.items()):
+			if providerId != ScreenCurtainSettings.getId():
+				instance.terminate()
+				del self._providers[providerId]
+		# Screen Curtain uses no event extensions. Discard callbacks from the old providers.
+		self.extensionPoints = EventExtensionPoints()
+		self._allProviders = []
+
 	def terminate(self) -> None:
 		self.extensionPoints = None
 		config.post_configProfileSwitch.unregister(self.handleConfigProfileSwitch)

@@ -14,6 +14,7 @@ Ez a kiadás biztonsági hibákat javít.
 * A túl nagy üzenetek már nem okoznak szolgáltatásmegtagadást távoli hozzáféréskor. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
 * Leállításkor vagy újraindításkor nem maradnak érzékeny adatok a Braille-kijelzőn. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
 * Javítva a nem megbízható távoli hozzáférési kiszolgálókhoz való csatlakozás. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Ha a képernyőfüggöny mindkét konfigurációban aktív, a beállítások visszaállításakor a képernyő tartalma egy pillanatra sem válik láthatóvá. (#21163)
 
 ## 2024.3
 

@@ -14,6 +14,7 @@
 * Of stór skilaboð geta ekki lengur hindrað fjaraðgang. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
 * Viðkvæmar upplýsingar verða ekki eftir á punktaletursskjánum við lokun eða endurræsingu. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
 * Komið var í veg fyrir tengingar við ótrausta fjaraðgangsþjóna. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Ef skjátjaldið er virkt í báðum stillingum birtist skjárinn ekki lengur í smástund þegar stillingar eru endurheimtar eða endurstilltar. (#21163)
 
 ## 2013.1
 

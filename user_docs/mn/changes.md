@@ -14,6 +14,7 @@
 * Хэт том зурвасаас болж алсын хандалтын үйлчилгээ тасалдахаас сэргийлсэн. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
 * Компьютерыг унтраах эсвэл дахин асаахад брайл дэлгэц дээр нууц мэдээлэл үлдэхгүй. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
 * Найдваргүй алсын хандалтын серверт холбогдох алдааг зассан. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Хуучин болон шинэ тохиргоонд дэлгэцийн хөшиг идэвхтэй бол тохиргоог сэргээх эсвэл дахин тохируулахад дэлгэц түр харагдахгүй. (#21163)
 
 ## 2018.4
 
