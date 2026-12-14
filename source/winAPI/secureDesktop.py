@@ -34,6 +34,7 @@ post_secureDesktopStateChange.unregister(onSecureDesktopChange)
 
 def _handleSecureDesktopChange():
 	import api
+	import braille
 	import keyboardHandler
 	from NVDAObjects import NVDAObject
 	from speech.priorities import SpeechPriority
@@ -48,6 +49,9 @@ def _handleSecureDesktopChange():
 	# cancel speech so that speech does not overlap with the new instance of NVDA
 	# started on the secure desktop.
 	cancelSpeech()
+	# Clear stale text even when braille messages are disabled.
+	if braille.handler is not None:
+		braille.handler._clearAll()
 
 	# Translators: Message to indicate User Account Control (UAC) or other secure desktop screen is active.
 	ui.message(_("Secure Desktop"), speechPriority=SpeechPriority.NOW)
