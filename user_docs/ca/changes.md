@@ -1,6 +1,21 @@
 # Què hi ha de nou al NVDA
 
 
+## 2025.3.4
+
+Aquesta versió corregeix problemes de seguretat.
+
+### Correccions de seguretat
+
+[Política de seguretat](https://github.com/nvaccess/nvda/blob/master/security.md)
+
+* S’ha corregit la filtració de la clau d’accés remot. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
+* S’ha actualitzat certifi a 2026.10.23. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))
+* S’evita la denegació de servei per missatges d’accés remot massa grans. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
+* No queden dades sensibles a la línia braille en apagar o reiniciar l’ordinador. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
+* S’ha corregit la connexió a servidors d’accés remot no fiables. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Si la cortina de pantalla està activa en totes dues configuracions, la pantalla ja no es mostra breument en restaurar o reinicialitzar la configuració. (#21163)
+
 ## 2015.4
 
 ### Noves característiques

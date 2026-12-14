@@ -440,6 +440,13 @@ class Client:
 
 	_idCounter = count(1)
 
+	_MAX_UNAUTHENTICATED_MESSAGE_SIZE_BYTES: Final[int] = 64 * 1024
+	"""Authentication messages are small, so use a lower limit before authentication
+	to minimize the memory an unauthenticated client can retain."""
+
+	_MAX_MESSAGE_SIZE_BYTES: Final[int] = 10 * 1024 * 1024
+	"""Authenticated messages can include larger payloads such as clipboard text."""
+
 	def __init__(self, server: LocalRelayServer, socket: ssl.SSLSocket) -> None:
 		"""Initialize a client connection.
 
@@ -467,19 +474,34 @@ class Client:
 			self.close()
 			return
 		data = self.buffer + sockData
-		if b"\n" not in data:
-			self.buffer = data
-			return
 		self.buffer = b""
 		while b"\n" in data:
-			line, sep, data = data.partition(b"\n")
+			line, _sep, data = data.partition(b"\n")
+			if not self._isMessageWithinSizeLimit(line):
+				return
 			try:
 				self.parse(line)
 			except ValueError:
-				log.error(f"Error parsing message from client {self.id}", exc_info=True)
+				log.exception(f"Error parsing message from client {self.id}")
 				self.close()
 				return
-		self.buffer += data
+		if not self._isMessageWithinSizeLimit(data):
+			return
+		self.buffer = data
+
+	def _isMessageWithinSizeLimit(self, data: bytes) -> bool:
+		messageSizeLimit = (
+			self._MAX_MESSAGE_SIZE_BYTES
+			if self.authenticated
+			else self._MAX_UNAUTHENTICATED_MESSAGE_SIZE_BYTES
+		)
+		if len(data) <= messageSizeLimit:
+			return True
+		log.warning(
+			f"Client {self.id} exceeded the maximum message size of {messageSizeLimit} bytes",
+		)
+		self.close()
+		return False
 
 	def parse(self, line: bytes) -> None:
 		"""Parse and handle an incoming message line."""

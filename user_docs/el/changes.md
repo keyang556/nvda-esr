@@ -1,6 +1,21 @@
 # Τι νέο υπάρχει στο nvda
 
 
+## 2025.3.4
+
+Αυτή η έκδοση διορθώνει προβλήματα ασφαλείας.
+
+### Διορθώσεις ασφαλείας
+
+[Πολιτική ασφαλείας](https://github.com/nvaccess/nvda/blob/master/security.md)
+
+* Διορθώθηκε η διαρροή του κλειδιού απομακρυσμένης πρόσβασης. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
+* Το certifi ενημερώθηκε στην έκδοση 2026.10.23. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))
+* Αποτρέπεται η άρνηση υπηρεσίας λόγω υπερβολικά μεγάλων μηνυμάτων απομακρυσμένης πρόσβασης. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
+* Δεν παραμένουν ευαίσθητα δεδομένα στην οθόνη μπράιγ κατά τον τερματισμό ή την επανεκκίνηση. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
+* Διορθώθηκε η σύνδεση σε μη αξιόπιστους διακομιστές απομακρυσμένης πρόσβασης. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Αν η κουρτίνα οθόνης είναι ενεργή και στις δύο διαμορφώσεις, η οθόνη δεν εμφανίζεται πλέον στιγμιαία κατά την επαναφορά ή τον μηδενισμό των ρυθμίσεων. (#21163)
+
 ## 2016.4
 
 Στα σημαντικότερα σημεία αυτής της κυκλοφορίας συμπεριλαμβάνονται η βελτιωμένη υποστήριξη για το Microsoft Edge; η λειτουργία περιήγησης για την εφαρμογή Mail των Windows 10; και σημαντικές βελτιώσεις στα παράθυρα διαλόγου του NVDA.

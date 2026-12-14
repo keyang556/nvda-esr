@@ -1,6 +1,21 @@
 # Hvað er nýtt í NVDA
 
 
+## 2025.3.4
+
+Þessi útgáfa lagar öryggisvandamál.
+
+### Öryggislagfæringar
+
+[Öryggisstefna](https://github.com/nvaccess/nvda/blob/master/security.md)
+
+* Komið var í veg fyrir að lykill að fjaraðgangi leki. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
+* certifi var uppfært í 2026.10.23. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))
+* Of stór skilaboð geta ekki lengur hindrað fjaraðgang. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
+* Viðkvæmar upplýsingar verða ekki eftir á punktaletursskjánum við lokun eða endurræsingu. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
+* Komið var í veg fyrir tengingar við ótrausta fjaraðgangsþjóna. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Ef skjátjaldið er virkt í báðum stillingum birtist skjárinn ekki lengur í smástund þegar stillingar eru endurheimtar eða endurstilltar. (#21163)
+
 ## 2013.1
 
 Það sem ber hæst í þessari útgáfu er meðal annars eðlislægara og samhæfðara snið á fartölvu lyklaborðs haminum; grunn stuðningur við Microsoft Powerpoint; stuðningur við lengri lýsingar á efni í vöfrum; og stuðningur við inntak punktaleturs í punktaletursskjáum sem eru með innbyggt punktaleturs lyklaborð

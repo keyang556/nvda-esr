@@ -235,6 +235,19 @@ class TestSendQueue(unittest.TestCase):
 		self.transport.serverSockLock = threading.Lock()
 		self.transport.queue = Queue()
 
+	@mock.patch("_remoteClient.transport.configuration._isDebugForRemoteClient", return_value=True)
+	def test_channelIsNotLogged(self, _isDebug):
+		key = "private-channel"
+		self.transport.connected = True
+		reply = self.serializer.serialize(type=RemoteMessageType.CHANNEL_JOINED, channel=key)
+		with self.assertLogs(logHandler.log, level="DEBUG") as logs:
+			self.transport.send(RemoteMessageType.JOIN, channel=key)
+			self.transport.queue.put(None)
+			self.transport.sendQueue()
+			self.transport.parse(reply)  # Also exercises the unhandled message warning.
+		self.assertEqual(self.serializer.deserialize(self.transport.serverSock.sent[0])["channel"], key)
+		self.assertNotIn(key, "\n".join(logs.output))
+
 	def test_sendQueueSendsMessages(self):
 		item1 = b"msg1"
 		item2 = b"msg2"

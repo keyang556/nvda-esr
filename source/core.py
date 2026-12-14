@@ -11,6 +11,7 @@ from typing import (
 	TYPE_CHECKING,
 	Any,
 	List,
+	Literal,
 	Optional,
 )
 import comtypes
@@ -322,9 +323,10 @@ def resetConfiguration(factoryDefaults=False):
 	import hwIo
 	import tones
 	import audio
+	import queueHandler
 
-	log.debug("Terminating vision")
-	vision.terminate()
+	log.debug("Preparing vision for configuration reset")
+	vision.handler.prepareForConfigReset()
 	log.debug("Terminating braille")
 	braille.terminate()
 	log.debug("Terminating brailleInput")
@@ -387,7 +389,7 @@ def resetConfiguration(factoryDefaults=False):
 	braille.initialize()
 	# Vision
 	log.debug("initializing vision")
-	vision.initialize()
+	queueHandler.queueFunction(queueHandler.eventQueue, vision.handler.postGuiInit)
 	log.debug("Reloading user and locale input gesture maps")
 	inputCore.manager.loadUserGestureMap()
 	inputCore.manager.loadLocaleGestureMap()
@@ -612,6 +614,7 @@ def _setUpWxApp() -> "wx.App":
 	import config
 	import nvwave
 	import speech
+	import braille
 
 	log.info(f"Using wx version {wx.version()} with six version {six.__version__}")
 
@@ -646,10 +649,16 @@ def _setUpWxApp() -> "wx.App":
 
 	app.Bind(wx.EVT_QUERY_END_SESSION, onQueryEndSession)
 
+	def returnFalse() -> Literal[False]:
+		return False
+
 	def onEndSession(evt):
 		# NVDA will be terminated as soon as this function returns, so save configuration if appropriate.
 		config.saveOnExit()
 		speech.cancelSpeech()
+		braille.decide_enabled.register(returnFalse)
+		if (brailleHandler := braille.handler) is not None:
+			brailleHandler._clearAll()
 		if not globalVars.appArgs.minimal and config.conf["general"]["playStartAndExitSounds"]:
 			try:
 				nvwave.playWaveFile(

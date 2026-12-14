@@ -1,6 +1,21 @@
 # ﻿NVDA программын шинэлэг онцлогууд
 
 
+## 2025.3.4
+
+Энэ хувилбар аюулгүй байдлын алдаануудыг зассан.
+
+### Аюулгүй байдлын засварууд
+
+[Аюулгүй байдлын бодлого](https://github.com/nvaccess/nvda/blob/master/security.md)
+
+* Алсын хандалтын түлхүүр задрах алдааг зассан. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
+* certifi-г 2026.10.23 хувилбар болгон шинэчилсэн. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))
+* Хэт том зурвасаас болж алсын хандалтын үйлчилгээ тасалдахаас сэргийлсэн. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
+* Компьютерыг унтраах эсвэл дахин асаахад брайл дэлгэц дээр нууц мэдээлэл үлдэхгүй. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
+* Найдваргүй алсын хандалтын серверт холбогдох алдааг зассан. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Хуучин болон шинэ тохиргоонд дэлгэцийн хөшиг идэвхтэй бол тохиргоог сэргээх эсвэл дахин тохируулахад дэлгэц түр харагдахгүй. (#21163)
+
 ## 2018.4
 
 Энэ удаагийн шинэчлэлийн онцлогууд нь Mozilla Firefox хөтөч програмтай ажиллах үзүүлэлтүүдийг сайжруулсан, бүхий л яригч хоолойнууд нь emoji тэмдэгтүүд унших болон microsoft outlook програмын хариу бичсэн зэрэг статусыг уншидаг болсоноос гадна олон алдаануудыг зассан.

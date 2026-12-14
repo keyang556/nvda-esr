@@ -1,6 +1,21 @@
 # Qué bi ha de Nuevo en o NVDA
 
 
+## 2025.3.4
+
+Ista versión correche problemas de seguranza.
+
+### Correccions de seguranza
+
+[Politica de seguranza](https://github.com/nvaccess/nvda/blob/master/security.md)
+
+* Correchida a filtración d'a clau d'acceso remoto. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
+* Actualizau certifi a 2026.10.23. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))
+* Se priva a denegación de servicio por mensaches d'acceso remoto masiau grans. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
+* Se priva que queden datos sensibles en a linia braille en amortar u reiniciar l'ordinador. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
+* Correchida a connexión a servidors d'acceso remoto no fiables. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Si a cortina de pantalla ye activa en as dos configuracions, a pantalla ya no s’amuestra breument en restaurar u restablir a configuración. (#21163)
+
 ## 2021.3
 
 Ista versión introduz lo suporte pa la nueva especificación braille HID.

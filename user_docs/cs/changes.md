@@ -1,6 +1,21 @@
 # Co je nového v programu NVDA 
 
 
+## 2025.3.4
+
+Tato verze opravuje bezpečnostní problémy.
+
+### Bezpečnostní opravy
+
+[Zásady zabezpečení](https://github.com/nvaccess/nvda/blob/master/security.md)
+
+* Opraven únik klíče vzdáleného přístupu. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
+* certifi bylo aktualizováno na verzi 2026.10.23. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))
+* Příliš velké zprávy vzdáleného přístupu již nezpůsobí odepření služby. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
+* Po vypnutí nebo restartování počítače nezůstávají na braillském řádku citlivé údaje. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
+* Opraveno připojování k nedůvěryhodným serverům vzdáleného přístupu. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Je-li clona obrazovky zapnutá v obou konfiguracích, při obnovení nebo resetování nastavení se obrazovka již na okamžik neodkryje. (#21163)
+
 ## 2017.4
 
 Nejvýznamnější funkce této verze jsou mnohá vylepšení podpory webu včetně výchozího prohlížení webových dialogů, zlepšení hlášení názvů skupin prvků v režimu prohlížení, podpora technologií ve Windows 10 jako strážce aplikace Windows Defender a Windows 10 na ARM64, a automatické hlášení pro otáčení obrazovky a stav baterie.

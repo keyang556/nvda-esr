@@ -1,6 +1,21 @@
 # Што е ново во НВДА
 
 
+## 2025.3.4
+
+Оваа верзија поправа безбедносни проблеми.
+
+### Безбедносни поправки
+
+[Безбедносна политика](https://github.com/nvaccess/nvda/blob/master/security.md)
+
+* Спречено е откривањето на клучот за далечински пристап. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
+* certifi е ажуриран на 2026.10.23. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))
+* Преголемите пораки веќе не ја блокираат услугата за далечински пристап. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
+* При исклучување или рестартирање не остануваат чувствителни податоци на брајовиот екран. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
+* Спречено е поврзувањето со недоверливи сервери за далечински пристап. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Ако завесата на екранот е вклучена во двете конфигурации, екранот повеќе не се појавува накратко при враќање или ресетирање на поставките. (#21163)
+
 ## 2017.4
 
 ### Новите функции

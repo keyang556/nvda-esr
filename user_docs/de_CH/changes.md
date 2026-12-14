@@ -1,6 +1,21 @@
 # Was ist neu in NVDA
 
 
+## 2025.3.4
+
+Diese Version behebt Sicherheitsprobleme.
+
+### Sicherheitskorrekturen
+
+[Sicherheitsrichtlinie](https://github.com/nvaccess/nvda/blob/master/security.md)
+
+* Der Schlüssel für den Fernzugriff wird nicht mehr offengelegt. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
+* certifi wurde auf 2026.10.23 aktualisiert. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))
+* Zu grosse Nachrichten können den Fernzugriff nicht mehr lahmlegen. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
+* Beim Herunterfahren oder Neustart bleiben keine sensiblen Daten auf der Braillezeile stehen. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
+* Verbindungen zu nicht vertrauenswürdigen Fernzugriffsservern werden verhindert. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Ist der Bildschirmvorhang in beiden Konfigurationen aktiv, bleibt der Bildschirm beim Wiederherstellen oder Zurücksetzen der Konfiguration durchgehend abgedunkelt. (#21163)
+
 ## 2020.3
 
 Diese Version enthält mehrere große Verbesserungen der Stabilität und Leistung, insbesondere bei Microsoft Office-Anwendungen. Es gibt neue Einstellungen zum Umschalten zwischen Touchscreen-Unterstützung und Ansage von Grafiken.
