@@ -42,6 +42,7 @@ Some software with accessibility optimizations for official NVDA builds may not 
 
 The original NVDA 2025.3.3 documentation and translations are retained. Localized ESR notices are maintained in [user_docs/esr-notices.json](user_docs/esr-notices.json) and included when building the user guide, change log and commands quick reference. Crowdin integration is not planned in the short term.
 
+* [NVDA ESR website](https://keyang556.github.io/nvda-esr/)
 * [ESR releases](https://github.com/keyang556/nvda-esr/releases)
 * [Report an ESR issue](https://github.com/keyang556/nvda-esr/issues)
 * [Official NVDA support](https://www.nvaccess.org/get-help/)

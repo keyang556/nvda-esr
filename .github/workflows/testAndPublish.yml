@@ -614,6 +614,7 @@ jobs:
     permissions:
       contents: write
       deployments: write
+      discussions: write
     runs-on: ubuntu-latest
     needs: [buildNVDA, createLauncher, createSymbols, allTestsPass]
     if: startsWith(github.ref_name, 'release-')
@@ -688,6 +689,7 @@ jobs:
         gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json body --jq .body 2>/dev/null \
           | tr -d '\r' | sed "/^$MARKER\$/,\$d" > /tmp/releaseNotes.md || true
         echo "$MARKER" >> /tmp/releaseNotes.md
+        echo "* Highlights can be found in the [NVDA ESR news](https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/news.html#${{ steps.getReleaseNotes.outputs.RELEASE_NAME }})." >> /tmp/releaseNotes.md
         echo "* [What's new](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/user_docs/en/changes.md)" >> /tmp/releaseNotes.md
         if [ -n "$VT_URL" ]; then
           echo "* [VirusTotal scan results]($VT_URL)" >> /tmp/releaseNotes.md
@@ -712,7 +714,8 @@ jobs:
           --prerelease=$IS_PRERELEASE \
           --title "${{ steps.getReleaseNotes.outputs.RELEASE_NAME }}" \
           --notes-file /tmp/releaseNotes.md \
-          --verify-tag
+          --verify-tag \
+          --discussion-category Announcements
     - name: Upload exe to release assets
       shell: bash
       env:
