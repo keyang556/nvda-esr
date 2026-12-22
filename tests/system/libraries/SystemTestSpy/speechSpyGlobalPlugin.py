@@ -88,6 +88,11 @@ class NVDASpyLib:
 
 		postNvdaStartup.register(self._onNvdaStartupComplete)
 
+		# Don't ask whether to continue running NVDA ESR during tests, as test systems can run the official version.
+		import winVersion
+
+		winVersion.isSupportedByOfficialNVDA = lambda: False
+
 		# This file (`speechSpyGlobalPlugin.py`) is moved to
 		# "scratchpad/globalPlugins/speechSpyGlobalPlugin/__init__.py"
 		# Import path must be valid after `speechSpySynthDriver.py` is moved to "scratchpad/synthDrivers/"

@@ -15,6 +15,14 @@ Please responsibly disclose security issues following NVDA's [security policy](h
 * Fixed an issue which could cause NVDA to connect to an untrusted Remote Access server. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
 * The screen is no longer briefly revealed when reverting or resetting the configuration if Screen Curtain is enabled in both the old and new configurations. (#21163)
 
+### Changes
+
+* When NVDA ESR starts on a system that meets the system requirements of NVDA 2026.1, it asks whether to continue and offers to open the download page for the official version.
+
+### Bug Fixes
+
+* NVDA ESR identifies itself to add-ons and the Add-on Store as NVDA 2025.3.3. This fixes an issue where the Add-on Store could not load compatible add-ons.
+
 ## 2025.3.3
 
 This is a patch release to fix a security issue.

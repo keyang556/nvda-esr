@@ -15,6 +15,14 @@ Phiên bản này khắc phục các vấn đề bảo mật.
 * Đã sửa lỗi kết nối với máy chủ truy cập từ xa không đáng tin cậy. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
 * Nếu rèm màn hình được bật trong cả hai cấu hình, màn hình không còn hiện thoáng qua khi khôi phục hoặc đặt lại cấu hình. (#21163)
 
+### Các thay đổi
+
+* Khi NVDA ESR khởi động trên hệ thống đáp ứng yêu cầu của NVDA 2026.1, chương trình sẽ hỏi bạn có muốn tiếp tục không và đề nghị mở trang tải phiên bản chính thức.
+
+### Sửa lỗi
+
+* NVDA ESR tự nhận dạng với các add-on và Cửa hàng Add-on là NVDA 2025.3.3. Điều này sửa lỗi Cửa hàng Add-on không thể tải các add-on tương thích.
+
 ## 2024.3
 
 Cửa Hàng Add-on giờ đây sẽ thông báo cho bạn nếu có cập nhật cho bất kì add-on nào trong khi khởi động NVDA.

@@ -16,5 +16,13 @@ Den här versionen åtgärdar säkerhetsproblem.
 * Anslutningar till opålitliga servrar för fjärråtkomst förhindras. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
 * Om skärmridån är aktiverad i båda konfigurationerna visas skärmen inte längre tillfälligt när inställningarna återställs. (#21163)
 
+### Ändringar
+
+* När NVDA ESR startas på ett system som uppfyller kraven för NVDA 2026.1 frågar programmet om du vill fortsätta och erbjuder att öppna nedladdningssidan för den officiella versionen.
+
+### Felrättningar
+
+* NVDA ESR identifierar sig för tillägg och Tilläggsbutiken som NVDA 2025.3.3. Detta åtgärdar ett problem där Tilläggsbutiken inte kunde läsa in kompatibla tillägg.
+
 ## 2014.3
 

@@ -16,6 +16,14 @@ Esta versión corrige problemas de seguridad.
 * Se corrigió la conexión a servidores de acceso remoto no confiables. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
 * Si la cortina de pantalla está activa en ambas configuraciones, la pantalla ya no se muestra brevemente al restaurar o restablecer la configuración. (#21163)
 
+### Cambios
+
+* Cuando NVDA ESR se inicia en un sistema que cumple los requisitos de NVDA 2026.1, pregunta si quieres continuar y ofrece abrir la página de descarga de la versión oficial.
+
+### Corrección de Fallos
+
+* NVDA ESR se identifica ante los complementos y la Tienda de Complementos como NVDA 2025.3.3. Esto corrige un problema por el que la Tienda de Complementos no podía cargar los complementos compatibles.
+
 ## 2019.2.1
 
 Esta es una versión menor para corregir varios bloqueos que se presentan en 2019.2. Las correcciones incluyen:

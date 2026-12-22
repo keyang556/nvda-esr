@@ -16,6 +16,14 @@ Tato verze opravuje bezpečnostní problémy.
 * Opraveno připojování k nedůvěryhodným serverům vzdáleného přístupu. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
 * Je-li clona obrazovky zapnutá v obou konfiguracích, při obnovení nebo resetování nastavení se obrazovka již na okamžik neodkryje. (#21163)
 
+### Změny
+
+* Při spuštění na systému, který splňuje požadavky NVDA 2026.1, se NVDA ESR zeptá, zda chcete pokračovat, a nabídne otevření stránky ke stažení oficiální verze.
+
+### Opravy
+
+* NVDA ESR se doplňkům a Katalogu doplňků hlásí jako NVDA 2025.3.3. Tím je opravena chyba, kdy Katalog doplňků nemohl načíst kompatibilní doplňky.
+
 ## 2017.4
 
 Nejvýznamnější funkce této verze jsou mnohá vylepšení podpory webu včetně výchozího prohlížení webových dialogů, zlepšení hlášení názvů skupin prvků v režimu prohlížení, podpora technologií ve Windows 10 jako strážce aplikace Windows Defender a Windows 10 na ARM64, a automatické hlášení pro otáčení obrazovky a stav baterie.

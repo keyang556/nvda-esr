@@ -16,6 +16,14 @@ Aquesta versió corregeix problemes de seguretat.
 * S’ha corregit la connexió a servidors d’accés remot no fiables. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
 * Si la cortina de pantalla està activa en totes dues configuracions, la pantalla ja no es mostra breument en restaurar o reinicialitzar la configuració. (#21163)
 
+### Canvis
+
+* Quan NVDA ESR s'inicia en un sistema que compleix els requisits de NVDA 2026.1, pregunta si voleu continuar i ofereix obrir la pàgina de baixada de la versió oficial.
+
+### Correccions d'errors
+
+* NVDA ESR s'identifica davant dels complements i de la Botiga de complements com a NVDA 2025.3.3. Això corregeix un problema pel qual la Botiga de complements no podia carregar els complements compatibles.
+
 ## 2015.4
 
 ### Noves característiques
