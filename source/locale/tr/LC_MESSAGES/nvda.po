@@ -14791,6 +14791,27 @@ msgstr "Taşınabilir ko&pya oluştur"
 msgid "&Continue running"
 msgstr "Geçi&ci Kopyayla Devam Et"
 
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+#: gui\startupDialogs.py
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"Sisteminiz, NVDA'nın daha yeni resmî sürümünün sistem gereksinimlerini karşılıyor.\n"
+"Resmî sürümü NV Access'ten indirmenizi öneririz.\n"
+"NVDA ESR'yi kullanmaya devam etmek istiyor musunuz?"
+
+#. Translators: The label of a button to continue using NVDA ESR.
+#: gui\startupDialogs.py
+msgid "&Continue using NVDA ESR"
+msgstr "NVDA ESR'yi kullanmaya &devam et"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+#: gui\startupDialogs.py
+msgid "&Download the official version"
+msgstr "&Resmî sürümü indir"
+
 #. Translators: The label of the license text which will be shown when NVDA installation program starts.
 #: gui\startupDialogs.py:221
 msgid "License Agreement"

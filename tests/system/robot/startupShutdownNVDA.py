@@ -150,6 +150,11 @@ def test_desktop_shortcut():
 	sendKeyboardEvent(VK_CONTROL, 0, KEYEVENTF_KEYUP, 0)
 
 	# Takes some time to exit a running process and start a new one
+	# This copy runs without the spy, so NVDA ESR asks whether to continue running first.
+	waitUntilWindowFocused("NVDA ESR", timeoutSecs=15)
+	VK_RETURN = 13
+	sendKeyboardEvent(VK_RETURN, 0, KEYEVENTF_KEYDOWN, 0)
+	sendKeyboardEvent(VK_RETURN, 0, KEYEVENTF_KEYUP, 0)
 	waitUntilWindowFocused("Welcome to NVDA", timeoutSecs=7)
 
 

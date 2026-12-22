@@ -14758,6 +14758,27 @@ msgstr "&फिरन्ते प्रति बनाउ ।"
 msgid "&Continue running"
 msgstr "&कार्यको निरन्तरता"
 
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+#: gui\startupDialogs.py
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"तपाईंको प्रणालीले NVDA को नयाँ आधिकारिक संस्करणका प्रणाली आवश्यकताहरू पूरा गर्छ।\n"
+"हामी NV Access बाट आधिकारिक संस्करण डाउनलोड गर्न सिफारिस गर्छौं।\n"
+"के तपाईं NVDA ESR प्रयोग गर्न जारी राख्न चाहनुहुन्छ?"
+
+#. Translators: The label of a button to continue using NVDA ESR.
+#: gui\startupDialogs.py
+msgid "&Continue using NVDA ESR"
+msgstr "NVDA ESR प्रयोग गर्न जारी राख्नुहोस् (&C)"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+#: gui\startupDialogs.py
+msgid "&Download the official version"
+msgstr "आधिकारिक संस्करण डाउनलोड गर्नुहोस् (&D)"
+
 #. Translators: The label of the license text which will be shown when NVDA installation program starts.
 #: gui\startupDialogs.py:221
 msgid "License Agreement"

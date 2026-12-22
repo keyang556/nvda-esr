@@ -16,6 +16,14 @@ Ista versión correche problemas de seguranza.
 * Correchida a connexión a servidors d'acceso remoto no fiables. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
 * Si a cortina de pantalla ye activa en as dos configuracions, a pantalla ya no s’amuestra breument en restaurar u restablir a configuración. (#21163)
 
+### Cambeos
+
+* Quan NVDA ESR s'inicia en un sistema que cumple os requisitos de NVDA 2026.1, pregunta si quiers continar y ofreix ubrir a pachina de descarga d'a versión oficial.
+
+### Corrección d'errors
+
+* NVDA ESR s'identifica debant d'os complementos y d'a Botiga de complementos como NVDA 2025.3.3. Isto corriche un problema que privaba que a Botiga de complementos cargase complementos compatibles.
+
 ## 2021.3
 
 Ista versión introduz lo suporte pa la nueva especificación braille HID.

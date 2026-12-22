@@ -4,6 +4,8 @@
 # This file may be used under the terms of the GNU General Public License, version 2 or later.
 # For more details see: https://www.gnu.org/licenses/gpl-2.0.html
 
+from collections.abc import Callable
+import os
 from typing import Set
 import weakref
 import wx
@@ -19,6 +21,7 @@ import gui.guiHelper
 import keyboardHandler
 from logHandler import log
 import versionInfo
+import winVersion
 
 
 class WelcomeDialog(
@@ -261,6 +264,58 @@ class LauncherDialog(
 		d = cls(gui.mainFrame)
 		d.Show()
 		gui.mainFrame.postPopup()
+
+
+def askContinueRunningESR(onContinue: Callable[[], None]) -> None:
+	"""If the system can run the newer official version of NVDA, ask whether to continue running NVDA ESR.
+
+	NVDA also keeps running if the user chooses to download the official version,
+	as they may need it to complete the download.
+
+	:param onContinue: Called when NVDA should continue starting.
+	"""
+	# Links must not be opened in secure mode.
+	if globalVars.appArgs.secure or not winVersion.isSupportedByOfficialNVDA():
+		onContinue()
+		return
+	from gui.message import Button, MessageDialog, ReturnCode
+
+	result = MessageDialog(
+		parent=None,
+		message=_(
+			# Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+			"Your system meets the system requirements of the newer official version of NVDA.\n"
+			"We recommend downloading the official version from NV Access.\n"
+			"Do you want to continue using NVDA ESR?",
+		),
+		title="NVDA ESR",
+		buttons=(
+			Button(
+				id=ReturnCode.YES,
+				# Translators: The label of a button to continue using NVDA ESR.
+				label=_("&Continue using NVDA ESR"),
+				defaultFocus=True,
+				fallbackAction=True,
+			),
+			Button(
+				id=ReturnCode.CUSTOM_1,
+				# Translators: The label of a button to open the download page for the official version of NVDA.
+				label=_("&Download the official version"),
+			),
+			# Translators: The label for a button to exit NVDA.
+			Button(id=ReturnCode.NO, label=_("E&xit")),
+		),
+	).ShowModal()
+	if result == ReturnCode.NO:
+		if not core.triggerNVDAExit():
+			log.error("NVDA already in process of exiting, this indicates a logic error.")
+		return
+	if result == ReturnCode.CUSTOM_1:
+		try:
+			os.startfile(f"{versionInfo.url}/download/")
+		except OSError:
+			log.exception("Unable to open the NVDA download page")
+	onContinue()
 
 
 class AskAllowUsageStatsDialog(

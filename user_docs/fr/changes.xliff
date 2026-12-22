@@ -19,6 +19,14 @@ $(ID:047b8236-8e4d-565b-be66-677163bde9e7)
 * $(ID:a4fb8680-3f22-5362-83ae-5af004c24bc1)
 * $(ID:dd569aa3-366b-5562-b7c9-6dac0062dc99)
 
+### $(ID:b1f7c1d2-5a0e-4c39-9d4e-6f0a8f3e2a71)
+
+* $(ID:3c9e42a6-7f1b-4d58-8a27-15d0c6b94e02)
+
+### $(ID:e85d0f37-2c64-4b9a-b3f1-9a7c5e1d8043)
+
+* $(ID:70a6b9c4-d3e8-4f12-a5c7-48b2f06d9e35)
+
 ## $(ID:3ed4cdd2-f214-47d5-9579-85301a16852c)
 
 $(ID:aea7658d-c81b-42e5-b8c0-b6a8c12bb472)
@@ -5705,6 +5713,46 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
       <segment state="translated">
         <source>The screen is no longer briefly revealed when reverting or resetting the configuration if Screen Curtain is enabled in both the old and new configurations. (#21163)</source>
         <target>Si le rideau d’écran est activé dans les deux configurations, l’écran n’est plus brièvement visible lors de la restauration ou de la réinitialisation. (#21163)</target>
+      </segment>
+    </unit>
+    <unit id="b1f7c1d2-5a0e-4c39-9d4e-6f0a8f3e2a71">
+      <notes>
+        <note appliesTo="source">line: 19</note>
+        <note appliesTo="source">prefix: ### </note>
+      </notes>
+      <segment state="translated">
+        <source>Changes</source>
+        <target>Changements</target>
+      </segment>
+    </unit>
+    <unit id="3c9e42a6-7f1b-4d58-8a27-15d0c6b94e02">
+      <notes>
+        <note appliesTo="source">line: 21</note>
+        <note appliesTo="source">prefix: * </note>
+      </notes>
+      <segment state="translated">
+        <source>When NVDA ESR starts on a system that meets the system requirements of NVDA 2026.1, it asks whether to continue and offers to open the download page for the official version.</source>
+        <target>Lorsque NVDA ESR démarre sur un système répondant aux exigences de NVDA 2026.1, il demande si vous souhaitez continuer et propose d'ouvrir la page de téléchargement de la version officielle.</target>
+      </segment>
+    </unit>
+    <unit id="e85d0f37-2c64-4b9a-b3f1-9a7c5e1d8043">
+      <notes>
+        <note appliesTo="source">line: 23</note>
+        <note appliesTo="source">prefix: ### </note>
+      </notes>
+      <segment state="translated">
+        <source>Bug Fixes</source>
+        <target>Corrections de Bogues</target>
+      </segment>
+    </unit>
+    <unit id="70a6b9c4-d3e8-4f12-a5c7-48b2f06d9e35">
+      <notes>
+        <note appliesTo="source">line: 25</note>
+        <note appliesTo="source">prefix: * </note>
+      </notes>
+      <segment state="translated">
+        <source>NVDA ESR identifies itself to add-ons and the Add-on Store as NVDA 2025.3.3. This fixes an issue where the Add-on Store could not load compatible add-ons.</source>
+        <target>NVDA ESR s'identifie auprès des extensions et de l'Add-on Store comme NVDA 2025.3.3. Cela corrige un problème empêchant l'Add-on Store de charger les extensions compatibles.</target>
       </segment>
     </unit>
     <unit id="3ed4cdd2-f214-47d5-9579-85301a16852c">

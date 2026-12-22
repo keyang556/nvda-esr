@@ -16,6 +16,14 @@ Această versiune corectează probleme de securitate.
 * S-a remediat conectarea la servere de acces la distanță care nu sunt de încredere. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
 * Dacă perdeaua de ecran este activă în ambele configurații, ecranul nu mai devine vizibil pentru scurt timp la restaurarea sau resetarea configurației. (#21163)
 
+### Modificări
+
+* Când NVDA ESR pornește pe un sistem care îndeplinește cerințele NVDA 2026.1, întreabă dacă doriți să continuați și oferă deschiderea paginii de descărcare a versiunii oficiale.
+
+### Defecte rezolvate
+
+* NVDA ESR se identifică față de suplimente și Magazinul de suplimente ca NVDA 2025.3.3. Aceasta remediază o problemă din cauza căreia Magazinul de suplimente nu putea încărca suplimentele compatibile.
+
 ## 2023.2
 
 Această versiune vine la pachet cu Magazinul de Suplimente, care înlocuiește Administratorul de Suplimente.

@@ -944,13 +944,13 @@ def main():
 			braille.handler.message(_("NVDA started"))
 		except:  # noqa: E722
 			log.error("", exc_info=True)
-		if globalVars.appArgs.launcher:
-			from gui.startupDialogs import LauncherDialog
+		from gui.startupDialogs import askContinueRunningESR, LauncherDialog
 
-			LauncherDialog.run()
-			# LauncherDialog will call doStartupDialogs() afterwards if required.
-		else:
-			wx.CallAfter(doStartupDialogs)
+		# LauncherDialog will call doStartupDialogs() afterwards if required.
+		wx.CallAfter(
+			askContinueRunningESR,
+			LauncherDialog.run if globalVars.appArgs.launcher else doStartupDialogs,
+		)
 	import queueHandler
 
 	# Queue the handling of initial focus,

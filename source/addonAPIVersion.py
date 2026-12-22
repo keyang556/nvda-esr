@@ -18,11 +18,12 @@ how the API has changed as well as the range of API versions supported by this b
 
 AddonApiVersionT = Tuple[int, int, int]
 
-CURRENT: AddonApiVersionT = (
-	buildVersion.version_year,
-	buildVersion.version_major,
-	buildVersion.version_minor,
-)
+CURRENT: AddonApiVersionT = (2025, 3, 3)
+"""
+NVDA ESR always identifies itself to add-ons and the Add-on Store as NVDA 2025.3.3,
+the official release it is based on, regardless of the version in buildVersion.
+The Add-on Store server rejects API versions which were never officially released.
+"""
 
 BACK_COMPAT_TO: AddonApiVersionT = (2025, 1, 0)
 """

@@ -16,6 +16,14 @@ Diese Version behebt Sicherheitsprobleme.
 * Verbindungen zu nicht vertrauenswürdigen Fernzugriffsservern werden verhindert. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
 * Ist der Bildschirmvorhang in beiden Konfigurationen aktiv, bleibt der Bildschirm beim Wiederherstellen oder Zurücksetzen der Konfiguration durchgehend abgedunkelt. (#21163)
 
+### Änderungen
+
+* Wenn NVDA ESR auf einem System startet, das die Anforderungen von NVDA 2026.1 erfüllt, wird gefragt, ob Sie fortfahren möchten, und angeboten, die Download-Seite der offiziellen Version zu öffnen.
+
+### Fehlerbehebungen
+
+* NVDA ESR gibt sich gegenüber NVDA-Erweiterungen und dem Store für NVDA-Erweiterungen als NVDA 2025.3.3 aus. Dies behebt ein Problem, bei dem der Store für NVDA-Erweiterungen kompatible Erweiterungen nicht laden konnte.
+
 ## 2020.3
 
 Diese Version enthält mehrere große Verbesserungen der Stabilität und Leistung, insbesondere bei Microsoft Office-Anwendungen. Es gibt neue Einstellungen zum Umschalten zwischen Touchscreen-Unterstützung und Ansage von Grafiken.

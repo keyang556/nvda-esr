@@ -14870,6 +14870,27 @@ msgstr "Cruthaigh cói&p inaistrithe"
 msgid "&Continue running"
 msgstr "&coinnigh ar siúl"
 
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+#: gui\startupDialogs.py
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"Comhlíonann do chóras riachtanais chórais an leagain oifigiúil níos nuaí de NVDA.\n"
+"Molaimid an leagan oifigiúil a íoslódáil ó NV Access.\n"
+"Ar mhaith leat leanúint ar aghaidh ag úsáid NVDA ESR?"
+
+#. Translators: The label of a button to continue using NVDA ESR.
+#: gui\startupDialogs.py
+msgid "&Continue using NVDA ESR"
+msgstr "&Lean ar aghaidh le NVDA ESR"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+#: gui\startupDialogs.py
+msgid "&Download the official version"
+msgstr "&Íoslódáil an leagan oifigiúil"
+
 #. Translators: The label of the license text which will be shown when NVDA installation program starts.
 #: gui\startupDialogs.py:221
 msgid "License Agreement"

@@ -16,6 +16,14 @@
 * Komið var í veg fyrir tengingar við ótrausta fjaraðgangsþjóna. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
 * Ef skjátjaldið er virkt í báðum stillingum birtist skjárinn ekki lengur í smástund þegar stillingar eru endurheimtar eða endurstilltar. (#21163)
 
+### Breytingar
+
+* Þegar NVDA ESR er ræst á kerfi sem uppfyllir kröfur NVDA 2026.1 spyr það hvort halda eigi áfram og býðst til að opna niðurhalssíðu opinberu útgáfunnar.
+
+### Villulagfæringar
+
+* NVDA ESR auðkennir sig gagnvart viðbótum og viðbótaversluninni (Add-on Store) sem NVDA 2025.3.3. Þetta lagfærir villu þar sem viðbótaverslunin gat ekki hlaðið samhæfðum viðbótum.
+
 ## 2013.1
 
 Það sem ber hæst í þessari útgáfu er meðal annars eðlislægara og samhæfðara snið á fartölvu lyklaborðs haminum; grunn stuðningur við Microsoft Powerpoint; stuðningur við lengri lýsingar á efni í vöfrum; og stuðningur við inntak punktaleturs í punktaletursskjáum sem eru með innbyggt punktaleturs lyklaborð

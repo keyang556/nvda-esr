@@ -16,6 +16,14 @@ Ez a kiadás biztonsági hibákat javít.
 * Javítva a nem megbízható távoli hozzáférési kiszolgálókhoz való csatlakozás. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
 * Ha a képernyőfüggöny mindkét konfigurációban aktív, a beállítások visszaállításakor a képernyő tartalma egy pillanatra sem válik láthatóvá. (#21163)
 
+### Változások
+
+* Ha az NVDA ESR olyan rendszeren indul el, amely megfelel az NVDA 2026.1 követelményeinek, megkérdezi, hogy folytatja-e, és felajánlja a hivatalos verzió letöltési oldalának megnyitását.
+
+### Hibajavítások
+
+* Az NVDA ESR a bővítmények és a Bővítménykezelő (Add-on Store) felé NVDA 2025.3.3 verzióként azonosítja magát. Ez javítja azt a hibát, amely miatt a Bővítménykezelő nem tudta betölteni a kompatibilis bővítményeket.
+
 ## 2024.3
 
 Az NVDA elindulás után most már figyelmeztet, ha frissítés érhető el valamelyik telepített bővítményéhez.
