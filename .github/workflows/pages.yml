@@ -6,6 +6,7 @@ on:
       - master
     paths:
       - 'site/**'
+      - 'user_docs/esr-notices.json'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -28,10 +29,12 @@ jobs:
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
+    - name: Build website
+      run: python3 site/build.py _site
     - name: Upload website
       uses: actions/upload-pages-artifact@v3
       with:
-        path: site
+        path: _site
     - name: Deploy website
       id: deployment
       uses: actions/deploy-pages@v4

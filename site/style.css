@@ -30,7 +30,7 @@ body {
 	margin: 0;
 	background: var(--bg);
 	color: var(--text);
-	font: 1.125rem/1.6 system-ui, "Microsoft JhengHei UI", sans-serif;
+	font: 1.125rem/1.6 system-ui, sans-serif;
 	overflow-wrap: break-word;
 }
 
@@ -81,6 +81,7 @@ nav ul {
 }
 
 nav a,
+summary,
 .skip {
 	display: inline-block;
 	padding-block: 0.6rem;
@@ -89,6 +90,18 @@ nav a,
 nav a[aria-current] {
 	font-weight: bold;
 	text-decoration-thickness: 0.2em;
+}
+
+summary {
+	cursor: pointer;
+}
+
+summary::before {
+	content: "+ " / "";
+}
+
+details[open] summary::before {
+	content: "- " / "";
 }
 
 .site-name {
