@@ -16,6 +16,7 @@ from SystemTestSpy import (
 	_blockUntilConditionMet,
 )
 from SystemTestSpy.windows import (
+	GetForegroundWindowTitle,
 	getWindowHandle,
 	sendKeyboardEvent,
 	waitUntilWindowFocused,
@@ -151,10 +152,17 @@ def test_desktop_shortcut():
 
 	# Takes some time to exit a running process and start a new one
 	# This copy runs without the spy, so NVDA ESR asks whether to continue running first.
-	waitUntilWindowFocused("NVDA ESR", timeoutSecs=15)
-	VK_RETURN = 13
-	sendKeyboardEvent(VK_RETURN, 0, KEYEVENTF_KEYDOWN, 0)
-	sendKeyboardEvent(VK_RETURN, 0, KEYEVENTF_KEYUP, 0)
+	# The dialog is skipped on systems which can't run the official version.
+	_blockUntilConditionMet(
+		getValue=GetForegroundWindowTitle,
+		giveUpAfterSeconds=15,
+		shouldStopEvaluator=lambda title: title in ("NVDA ESR", "Welcome to NVDA"),
+		errorMessage="Timed out waiting for NVDA to start from the desktop shortcut",
+	)
+	if GetForegroundWindowTitle() == "NVDA ESR":
+		VK_RETURN = 13
+		sendKeyboardEvent(VK_RETURN, 0, KEYEVENTF_KEYDOWN, 0)
+		sendKeyboardEvent(VK_RETURN, 0, KEYEVENTF_KEYUP, 0)
 	waitUntilWindowFocused("Welcome to NVDA", timeoutSecs=7)
 
 
