@@ -3,7 +3,6 @@
 # This file may be used under the terms of the GNU General Public License, version 2 or later.
 # For more details see: https://www.gnu.org/licenses/gpl-2.0.html
 
-from collections.abc import Generator
 from contextlib import contextmanager
 from ctypes import WINFUNCTYPE, FormatError, GetLastError, byref, c_int, sizeof, windll
 from ctypes.wintypes import BOOL, DWORD, HANDLE, LPVOID, PDWORD, PHANDLE
@@ -13,6 +12,7 @@ from typing import (
 	Any,
 	BinaryIO,
 	Callable,
+	Generator,
 	List,
 	Optional,
 	Set,
@@ -512,7 +512,7 @@ class _TokenAccessRight(IntEnum):
 
 
 @contextmanager
-def _getCurrentProcessToken() -> Generator[HANDLE]:
+def _getCurrentProcessToken() -> Generator[HANDLE, None, None]:
 	currentProcessToken = HANDLE()
 	if not _OpenProcessToken(_GetCurrentProcess(), _TokenAccessRight.QUERY, byref(currentProcessToken)):
 		raise OSError(None, FormatError(), None, GetLastError())

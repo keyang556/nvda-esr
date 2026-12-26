@@ -25,6 +25,8 @@ dependencies = [
 	# pinned to a commit in tool.uv.sources
 	"configobj",
 	"requests==2.32.4",
+	# A dependency of requests. py2exe does not support the layout of newer versions.
+	"charset-normalizer==3.4.4",
 	"typing-extensions==4.13.2",
 	# NVDA_DMP requires diff-match-patch
 	"fast-diff-match-patch==2.1.0",

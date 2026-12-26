@@ -13,6 +13,7 @@ import weakref
 import winUser
 import winVersion
 from functools import lru_cache
+from typing import Optional
 from logHandler import log
 from .constants import WinConsoleAPILevel
 
@@ -371,7 +372,7 @@ def _shouldUseWindowsTerminalNotifications() -> bool:
 	return config.conf["terminals"]["wtStrategy"] == WindowsTerminalStrategyFlag.NOTIFICATIONS
 
 
-def _getCachedWindowHandleFromEvent(sender: "UIAHandler.UIA.IUIAutomationElement") -> int | None:
+def _getCachedWindowHandleFromEvent(sender: "UIAHandler.UIA.IUIAutomationElement") -> Optional[int]:
 	"""Get the native window handle for a UIA event's sender element.
 
 	This only ever reads the I{cached} native window handle. NVDA registers all event

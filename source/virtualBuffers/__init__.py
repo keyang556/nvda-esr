@@ -12,6 +12,7 @@ import itertools
 from typing import (
 	Optional,
 	Dict,
+	Tuple,
 )
 import weakref
 import wx
@@ -47,7 +48,7 @@ VBufStorage_findDirection_up=2
 VBufRemote_nodeHandle_t=ctypes.c_ulonglong
 
 
-def _normalizeIdentifier(docHandle: int | None, ID: int | None) -> tuple[int, int]:
+def _normalizeIdentifier(docHandle: Optional[int], ID: Optional[int]) -> Tuple[int, int]:
 	return (docHandle if docHandle is not None else 0, ID if ID is not None else 0)
 
 

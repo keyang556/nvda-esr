@@ -256,8 +256,8 @@ class WordDocument(IAccessible, EditableTextWithoutAutoSelectDetection, winWordW
 				# Translators: a message reported in the SetRowHeader script for Microsoft Word.
 				ui.message(_("Removed row {rowNumber} column {columnNumber}  from row headers").format(rowNumber=cell.rowIndex,columnNumber=cell.columnIndex))
 			else:
-				# Translators: a message reported in the SetRowHeader script for Microsoft Word.
 				ui.message(
+					# Translators: a message reported in the SetRowHeader script for Microsoft Word.
 					_("Cannot find row {rowNumber} column {columnNumber}  in row headers").format(
 						rowNumber=cell.rowIndex, columnNumber=cell.columnIndex
 					)

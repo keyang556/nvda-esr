@@ -5,6 +5,7 @@
 
 """Unit tests for the addonStore.network module."""
 
+from __future__ import annotations
 from concurrent.futures import Future
 from typing import Any
 import unittest

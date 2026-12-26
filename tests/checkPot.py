@@ -57,7 +57,6 @@ EXPECTED_MESSAGES_WITHOUT_COMMENTS = {
 	'left',
 	'right',
 	'NVDA &web site',
-	'E&xit',
 	'Error renaming profile.',
 	'Use this profile for:',
 	'This change requires administrator privileges.',

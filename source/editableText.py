@@ -10,6 +10,7 @@
 
 import time
 from numbers import Real
+from typing import Optional
 from speech import sayAll
 import api
 import review
@@ -58,7 +59,7 @@ class EditableText(TextContainerObject,ScriptableObject):
 	_caretMovementTimeoutMultiplier: Real = 1
 	"""A multiplier to apply to the caret movement timeout to increase or decrease it in a subclass."""
 
-	_supportsSentenceNavigation: bool | None = None
+	_supportsSentenceNavigation: Optional[bool] = None
 	"""Whether the editable text supports sentence navigation.
 	When `None` (default), the state is undetermined, e.g. sentence navigation will be attempted, when it fails, the gesture will be send to the OS.
 	When `True`, sentence navigation is explicitly supported and will be performed. When it fails, the gesture is discarded.

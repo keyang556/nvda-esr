@@ -77,10 +77,12 @@ DELETEDIR_SUFFIX=".delete"
 isCLIParamKnown = extensionPoints.AccumulatingDecider(defaultDecision=False)
 
 
-AddonStateDictT = Dict[AddonStateCategory, CaseInsensitiveSet[str]]
+AddonStateDictT = Dict[AddonStateCategory, CaseInsensitiveSet]
 
 
-class AddonsState(collections.UserDict[AddonStateCategory, CaseInsensitiveSet[str]]):
+# In future versions of python (3.9+) UserDict[AddonStateCategory, CaseInsensitiveSet[str]]
+# can have type information added.
+class AddonsState(collections.UserDict):
 	"""
 	Subclasses `collections.UserDict` to preserve backwards compatibility.
 	AddonStateCategory string enums mapped to a set of the add-on "name/id" currently in that state.
