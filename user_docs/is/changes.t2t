@@ -3,6 +3,250 @@ Hvað er nýtt í NVDA
 
 %!includeconf: ../changes.t2tconf
 
+= 2023.3.5 =
+Þetta er útgáfa af NVDA ESR fyrir Windows 7 Service Pack 1 og nýrri. Hún inniheldur öryggislagfæringar, villulagfæringar og uppfærslur á íhlutum úr nýrri útgáfum af NVDA.
+Vinsamlegast tilkynnið öryggisvandamál á ábyrgan hátt í samræmi við [öryggisstefnu https://github.com/nvaccess/nvda/blob/master/security.md] NVDA.
+
+== Öryggislagfæringar ==
+- Kemur í veg fyrir að mögulega viðkvæmar upplýsingar birtist á punktaletursskjáum þegar tækið er læst. ([GHSA-8f8q-2jc3-6rf4 https://github.com/nvaccess/nvda/security/advisories/GHSA-8f8q-2jc3-6rf4])
+- Kemur í veg fyrir að mögulega viðkvæmar upplýsingar birtist á punktaletursskjáum þegar slökkt er á tölvunni eða hún endurræst. ([GHSA-qhjv-3xf4-9c66 https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66])
+- Kemur í veg fyrir aðstæður þar sem NVDA gæti óvænt keyrt sem kerfisstjóri. [GHSA-cq78-fjp7-3rp5 https://github.com/nvaccess/nvda/security/advisories/ghsa-cq78-fjp7-3rp5]
+- Kemur í veg fyrir að uppsetningarforritið hlaði óæskilegum DLL skrám úr möppu sinni. ([GHSA-qf5h-qw92-rx2f https://github.com/nvaccess/nvda/security/advisories/GHSA-qf5h-qw92-rx2f])
+- Python var uppfært í 3.8.20. ([python-build-standalone https://github.com/astral-sh/python-build-standalone])
+- certifi var uppfært í 2026.11.20. ([GHSA-3j65-46c5-4grp https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp])
+- Requests var uppfært í 2.32.4. ([GHSA-9hjg-9r4m-mvj7 https://github.com/advisories/GHSA-9hjg-9r4m-mvj7], [GHSA-9wx4-h78v-vm56 https://github.com/advisories/GHSA-9wx4-h78v-vm56])
+-
+
+== Breytingar ==
+- Þegar NVDA ESR er ræst á Windows 8.1 eða nýrra er spurt hvort halda eigi áfram og boðið upp á að opna niðurhalssíðu nýrri útgáfu af NVDA.
+- Á Windows 7 þarf öryggisuppfærslan KB2533623, eða nýrri uppfærsla sem kemur í hennar stað eins og KB3063858, að vera uppsett.
+- Uppfærslur á íhlutum:
+  - Liblouis var uppfært í [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
+    - Nýjum töflum bætt við fyrir kirgisísku og fyrir úkraínsku með evrópskum bókstöfum.
+    - Nýjum töflum bætt við fyrir elfdælsku, samísku, maórísku, nýsjálenskt samræmt enskt blindraletur og haítískt kreól, norskri töflu fyrir spænskan texta og fleiri sænskum 6 og 8 punkta afbrigðum.
+    - Nýjum ítölskum og eistneskum 6 punkta töflum bætt við.
+    - Japönsku (Rokuten Kanji) blindraletri, óstyttu makedónsku blindraletri og ensku stigi 3 bætt við.
+    -
+  - eSpeak NG var uppfært í [commit ``c6c19ba85`` https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986].
+    - Stuðningi við lígúrísku og abkasísku bætt við.
+    -
+  - CLDR var uppfært í 48.2. (#20234, @OzancanKaratas)
+  -
+-
+
+== Villulagfæringar ==
+- Viðbótaverslun:
+  - NVDA hrynur ekki lengur þegar ekki er hægt að hreinsa niðurhalsmöppu viðbótaverslunarinnar vegna villna í skráarheimildum. (#19202, @christopherpross)
+  - Virkjarar stillingasniða virkjast nú þegar viðbótaverslunin er opin. (#19583, @bramd)
+  - Þegar ýtt er á ``ctrl+tab`` færist fókus rétt á titil nýja virka flipans. (#14986, @ABuffEr)
+  - NVDA endurræsist ekki lengur ef skyndiminnisskrár eru ekki réttar. (#16362, @nvdaes)
+  - Þegar staða viðbótar breytist á meðan hún er með fókus, t.d. úr "sæki" í "sótt", er uppfærða atriðið nú rétt tilkynnt. (#15859, @LeonarddeR)
+  - Þegar viðbætur eru settar upp skyggir endurræsingarglugginn ekki lengur á uppsetningarspurningar. (#15613, @lukaszgo1)
+  - Þegar ósamhæfð viðbót er sett upp aftur er hún ekki lengur gerð óvirk með valdi. (#15584, @lukaszgo1)
+  - Nú er hægt að uppfæra óvirkar og ósamhæfðar viðbætur. (#15568, #15029)
+  - NVDA jafnar sig nú og birtir villu ef ekki tekst að sækja viðbót rétt. (#15796)
+  - NVDA bregst ekki lengur stundum að endurræsast eftir að viðbótaverslunin er opnuð og henni lokað. (#16019, @lukaszgo1)
+  -
+- Í Start valmyndinni í Windows 11 24H2: (#17951, @jcsteh)
+  - NVDA skiptir ekki lengur stundum ranglega yfir í vafraham stuttu eftir að farið er í Start valmyndina.
+  - NVDA frýs ekki lengur stundum þegar farið er um í vafraham.
+  - Leitartillögur eru nú tilkynntar áreiðanlega.
+  -
+- Tal:
+  - Lagfært vandamál þar sem samfelldur lestur (lesa allt) stöðvaðist í lok fyrstu setningar með sumum SAPI5 talgervlum. (#16691, @gexgd0419)
+  - Raddstillingar, eins og hraði og hljóðstyrkur, fara ekki lengur aftur í sjálfgefin gildi þegar talgervlastillingahringurinn er notaður til að skipta um rödd í SAPI5 og SAPI4 talgervlunum. (#17693, #2320, @gexgd0419)
+  - Lagfært vandamál þar sem ekki var hægt að hlaða sumum SAPI4 röddum (t.d. IBM TTS Chinese). (#17726, @gexgd0419)
+  -
+- Hljóð:
+  - NVDA frýs ekki lengur stuttlega þegar mörg hljóð eru spiluð í hraðri röð. (#15311, #15757, @jcsteh)
+  - Ef hljóðúttakstækið er stillt á annað en sjálfgefið tæki og það verður aftur tiltækt skiptir NVDA nú aftur yfir á stillta tækið í stað þess að halda áfram að nota sjálfgefna tækið. (#15759, @jcsteh)
+  - NVDA heldur nú hljóði áfram ef stillingar úttakstækisins breytast eða annað forrit sleppir einkastjórn á tækinu. (#15758, #15775, @jcsteh)
+  -
+- Punktaletur:
+  - Þegar Seika Notetaker er notað birtast skipanir með bili og bili með punktum nú rétt í glugganum fyrir innsláttarskipanir. (#17047, @school510587)
+  - Punktaletursskjáir með mörgum línum valda ekki lengur hruni í BRLTTY reklinum og er farið með þá sem einn samfelldan skjá. (#15386)
+  - Fleiri hlutir sem innihalda gagnlegan texta finnast og textinn er birtur á punktaletri. (#15605)
+  - Innsláttur á styttu punktaletri virkar aftur rétt. (#15773, @aaclause)
+  - Punktaletur uppfærist nú við fleiri aðstæður þegar flakkhluturinn er færður milli töflureita. (#15755, @Emil-18)
+  - Albatross punktaletursrekillinn meðhöndlar ekki lengur Esp32 örstýringu sem Albatross skjá. (#15671)
+  -
+- Lagfæringar á punktaletri:
+  - Nú er hægt að nota bendilhnappa punktaletursskjás til að færa textabendilinn í Microsoft PowerPoint. (#9101)
+  - Þegar Microsoft Word er notað án UI Automation birtir NVDA ekki lengur ruslstafi í töfluhausum sem skilgreindir eru með skipunum fyrir raða- og dálkahausa. (#7212)
+  - Seika Notetaker rekillinn býr nú til réttan punktaletursinnslátt fyrir bil, backspace og punkta með bili/backspace. (#16642, @school510587)
+  - Bendilfærsla er nú mun áreiðanlegri þegar lína inniheldur einn eða fleiri Unicode afbrigðavalstafi eða sundurliðaða stafi. (#10960, @mltony, @LeonarddeR)
+  - NVDA er ekki lengur óstöðugt eftir endurræsingu á meðan sjálfvirk Bluetooth leit að punktaletursskjáum stendur yfir. (#16933)
+  -
+- Microsoft Office:
+  - Í Excel bregst einingalistinn (``NVDA+f7``) ekki lengur að telja upp athugasemdir eða formúlur á sumum kerfum sem eru ekki á ensku. (#11366, @CyrilleB79)
+  - Í Word er áfangareiturinn nú rétt tilkynntur þegar skipanir Word fyrir töfluflakk eru notaðar: ``alt+home``, ``alt+end``, ``alt+pageUp`` og ``alt+pageDown``. (#15805, @CyrilleB79)
+  - Endurbætur í PowerPoint:
+    - Tilkynning um staðsetningu bendils bilar ekki lengur þegar texti inniheldur breiða stafi, eins og tjákn. (#17006 , @LeonarddeR)
+    - Tilkynning um staðsetningu stafs er nú nákvæm (t.d. þegar ýtt er á ``NVDA+delete``). (#9941, @LeonarddeR)
+    - NVDA byrjar ekki lengur að lesa allt þegar skyggnusýning hefst ef vafrahamsstillingin "Lesa allt efni sjálfkrafa um leið og síða hleðst inn" er óvirk. (#17488, @LeonarddeR)
+    -
+  -
+- LibreOffice:
+  - Þegar Microsoft Pinyin innsláttaraðferðin fyrir kínversku er notuð með samhæfnivalkostinum til að nota fyrri útgáfu veldur innsláttur í Writer (og mögulega öðrum forritum) á meðan IME gluggi birtist ekki lengur villu. (#17198, @michaelweghorn)
+  - Núverandi staða gátreita (valið/ekki valið) í gluggum er nú einnig tilkynnt á punktaletri, ekki aðeins með tali. (#17218, @michaelweghorn)
+  - Tilkynning um fyrirsagnastig virkar nú einnig í LibreOffice 24.2 og nýrri. (#15881, @michaelweghorn)
+  -
+- Stærðfræði:
+  - Lestur stærðfræði hefur verið lagfærður fyrir sumar vefeiningar.
+  - Stærðfræðijöfnur sem aðeins eru sýndar með mynd og varatexta án MathML fyrir ítarlegt flakk eru nú meðhöndlaðar eins og venjulegar myndir í stað stærðfræði án innihalds, þannig að notandinn getur hoppað að þeim með ``g`` og farið um varatextann staf fyrir staf með örvum. (#16007)
+  -
+- Lagfæringar fyrir vafra:
+  - Villuskilaboð sem vísað er til með ``aria-errormessage`` eru nú tilkynnt í Google Chrome og Mozilla Firefox. (#8318)
+  - Ef það er til staðar notar NVDA nú ``aria-labelledby`` til að gefa töflum aðgengileg heiti í Mozilla Firefox. (#5183)
+  - NVDA tilkynnir rétt valmyndaratriði með valhnöppum og gátreitum þegar fyrst er farið í undirvalmyndir í Google Chrome og Mozilla Firefox. (#14550)
+  - Leit NVDA í vafraham er nú nákvæmari þegar síðan inniheldur tjákn. (#16317, @LeonarddeR)
+  - Í Mozilla Firefox tilkynnir NVDA nú rétt núverandi staf, orð og línu þegar bendillinn er á innsetningarstað í lok línu. (#3156, @jcsteh)
+  - Google Chrome hrynur ekki lengur þegar skjali er lokað eða hætt er í Chrome. (#16893)
+  -
+- Lagfæringar fyrir Windows 11:
+  - NVDA tilkynnir aftur sýnilega valkosti þegar IME viðmótið er opnað. (#14023, @josephsl)
+  - NVDA tilkynnir aftur innsláttartillögur frá vélbúnaðarlyklaborði. (#16283, @josephsl)
+  -
+- Þróunarumhverfi:
+  - NVDA hrynur ekki lengur þegar allur texti er valinn í ákveðnum frumkóðaskrám í Android Studio eða IntelliJ Idea. (#17418, @thgcode)
+  - Í Visual Studio Code tekur NVDA ekki lengur yfir ``alt+örUpp`` og ``alt+örNiður`` til að fara á milli setninga. (#17082, @LeonarddeR)
+  - Ákveðnar section einingar eru nú rétt þekktar sem breytanlegar stýringar í Visual Studio Code. (#17573, @Cary-rowen)
+  - Í Notepad og öðrum UIA skjölum, og Notepad++ skjölum á Windows 11, færir "skipunin næsta punktaleturslína" bendilinn í síðustu línu ef hún er auð.
+  -
+- Stillingasnið:
+  - Punktaletur bilar ekki lengur þegar "lesa allt" er virkjað með tengdu stillingasniði. (#17163, @LeonarddeR)
+  - Lagfært vandamál þar sem ákveðnar stillingar voru sérstaklega vistaðar í virka stillingasniðið jafnvel þótt gildið væri hið sama og í grunnstillingunum. (#17157, @leonarddeR)
+  -
+- NVDA ræsist nú þótt stillingaskráin sé skemmd og endurheimtir sjálfgefnar stillingar eins og áður. (#15690, @CyrilleB79)
+- Spilun NVDA hljóða mistekst ekki lengur á mónó hljóðtæki. (#16770, @jcsteh)
+- NVDA tekur nú betur á því þegar uppsetning viðbóta mistekst. (#16704)
+- Uppfærsla á NVDA á meðan uppfærslur viðbóta bíða veldur því ekki lengur að viðbótin sé fjarlægð. (#16837)
+- Þegar forrit eins og Skype, Discord, Signal og Phone Link eru notuð fyrir hljóðsamskipti lækkar hljóðstyrkur tals og hljóða NVDA ekki lengur. (#17349, @jcsteh)
+- Lagfærður lestur stærðfræðieiginda í Adobe Reader, sem olli lélegu eða röngu tali og punktaletri. (#17980)
+- Lagfært að sjónræn auðkenning virkaði ekki með sjálfvirkum útfyllingarlistum tengiliða í Outlook. (#18483, @Nerlant)
+- Ákveðnar stillingar eru ekki lengur ranglega vistaðar á disk þegar NVDA er keyrt úr ræsiforritinu. (#18171)
+- Rangar upplýsingar birtast ekki lengur á punktaletri þegar farið er um skilaboðalistann í klassíska Outlook. (#18993, @nvdaes)
+- Punktaletur ætti ekki lengur að hætta að fylgja fókus þegar farið er um Microsoft Copilot forritið. (#19646, @Emil-18)
+- NVDA reynir að jafna sig hraðar á frosti í sumum forritum, sérstaklega þeim sem eru skrifuð í Java. (#14396, @thgcode)
+- Í Excel er reiturinn með fókus nú rétt auðkenndur þegar sjónræn auðkenning er virk. (#19641, @CyrilleB79)
+- Í Foxit PDF Editor getur NVDA aftur vafrað um PDF skjöl. (#20440, @cary-rowen)
+- Þegar forrit hættir að svara frýs NVDA ekki lengur né fyllir atvikaskrána af villum; það svarar áfram og hunsar UIA og MSAA atburði frá forritinu þar til það jafnar sig. (#16749, @heath-toby)
+- Minni töf á UI Automation atburðum vegna textabreytinga, sem bætir svörun stýringa eins og fellilista og File Explorer, með því að nota heiti einingaklasa úr skyndiminni í stað beinnar fyrirspurnar milli ferla. (#16749, @heath-toby)
+- NVDA jafnar sig hraðar þegar forrit hættir að svara; einkum svarar NVDA strax aftur þegar skipt er úr frosnu forriti. (#20169, @heath-toby)
+- Eftir að upphaf texta hefur verið merkt fyrir afritun með yfirferðarbendli með ``NVDA+f9`` veldur færsla með Finna eða Fara á því ekki lengur að ``NVDA+f10`` tilkynni að ekkert upphafsmerki sé stillt. (#13864, @Cary-rowen)
+- Tryggt er að glugginn fyrir innsláttarskipanir sé áfram aðgengilegur þótt nýrri skipun sé ekki bætt við. (#21058, @theshippeys)
+- Lagfærð villa í Windows 10 þar sem klassíski verkefnaskiptirinn ``alt+tab`` tilkynnti ekki lengur um breytingu á völdu verkefni. (#21052, @Cary-rowen)
+- Í klassíska Microsoft Outlook og í Microsoft Word með UI Automation virkt er síðasta línan nú lesin í stað fyrri línu þegar ýtt er á ör niður í síðustu línu eða á Control+End. (#21047, @chojiro)
+- Lagfært vandamál sem gat gert NVDA smám saman hægara í hvert sinn sem Windows Terminal, Windows Console eða Microsoft Word skjal sem opnað er í gegnum UI Automation fékk aftur fókus. (#21326, @codeofdusk)
+- Ef viðbætur eru endurhlaðnar á meðan vafranleg skilaboð eru opin bregst NVDA ekki lengur að tilkynna síðari færslur á fókus. (#17323, @CyrilleB79)
+- Lagfærður stuðningur við textaeininguna málsgrein fyrir mús í Java forritum. (#18231, @hwf1324)
+- NVDA endurræsist nú áreiðanlega þegar óskað er eftir því að lokinni uppsetningu viðbótarpakka úr File Explorer. (#17925, @cary-rowen)
+- Ef talgervillinn er stilltur á eSpeak NG og ekki tekst að hlaða honum þegar NVDA ræsist reynir NVDA nú að nota OneCore áður en það endar án tals. (#19603)
+- Í Mozilla Firefox virkar tilkynning um upplýsingar athugasemda nú rétt í fókusham á stýringum sem eru ekki breytanlegur texti. (#20208, @jcsteh)
+- Skipunin ``NVDA+k`` tilkynnir nú rétt áfangastað tengla sem innihalda sniðinn texta, eins og feitletraðan eða skáletraðan. (#19428, @Cary-rowen)
+- NVDA tilkynnir innihald fleiri glugga í Windows 10 og 11. (#15729, @josephsl)
+- NVDA bregst ekki lengur að lesa nýhlaðna síðu í Microsoft Edge þegar UI Automation er notað. (#15736)
+- Þegar lesa allt eða skipanir sem stafa texta eru notaðar styttast þagnir milli setninga eða stafa ekki lengur smám saman með tímanum. (#15739, @jcsteh)
+- NVDA frýs ekki lengur stundum þegar mikið magn texta er lesið. (#15752, @jcsteh)
+- Ekki er lengur hægt að skrifa yfir feril Python stjórnborðs NVDA. (#15792, @CyrilleB79)
+- Þegar Microsoft Edge er notað með UI Automation getur NVDA virkjað fleiri stýringar í vafraham. (#14612)
+- Lagfærður stuðningur við System List view (``SysListView32``) stýringar í Windows Forms forritum. (#15283, @LeonarddeR)
+- NVDA getur aftur fylgt fókus í forritum sem keyra innan Windows Defender Application Guard (WDAG). (#15164)
+- Backspace virkar nú rétt þegar Nudi 6.1 er notað með NVDA stillinguna "Meðhöndla lykla frá öðrum forritum" virka. (#15822, @jcsteh)
+- Lagfærð villa þar sem hljóðhnit voru spiluð á meðan forritið var í svefnham þegar "Spila hljóðhnit þegar mús hreyfist" er virkt. (#8059, @hwf1324)
+- NVDA skiptir aftur yfir í vafraham þegar fellilistum er lokað með ``escape`` eða ``alt+örUpp`` í Firefox eða Chrome. (#15653)
+- Örvar upp og niður í fellilistum í iTunes skipta ekki lengur ranglega aftur yfir í vafraham. (#15653)
+- Í Adobe Reader hunsar NVDA ekki lengur varatexta sem settur er á formúlur í PDF skjölum. (#12715)
+- Lagfærð villa sem olli því að NVDA las ekki borðann og valkosti í Geekbench. (#16251, @mzanm)
+- Lagfært sjaldgæft tilvik þar sem ekki voru öll snið vistuð þegar stillingar voru vistaðar. (#16343, @CyrilleB79)
+- Í Firefox og Chromium-vöfrum fer NVDA rétt í fókusham þegar ýtt er á enter í framsetningarlista (ul / ol) innan breytanlegs efnis. (#16325)
+- Breyting á stöðu dálks er nú rétt tilkynnt þegar dálkar eru valdir til birtingar í skilaboðalista Thunderbird. (#16323)
+- NVDA tilkynnir rétt sjálfvirkar útfyllingartillögur í Eclipse og öðrum Eclipse-umhverfum á Windows 11. (#16416, @thgcode)
+- NVDA tilkynnir rétt um breytingar á vali þegar texta reits er breytt í Microsoft Excel. (#15843)
+- Bættur áreiðanleiki sjálfvirks textalesturs, sérstaklega í skipanalínuforritum. (#15850, #16027, @Danstiv)
+- Skipanalínurofinn ``-h``/``--help`` virkar aftur rétt. (#16522, @XLTechie)
+- Í forritum sem nota Java Access Bridge les NVDA nú rétt síðustu auðu línu texta í stað þess að endurtaka fyrri línu. (#9376, @dmitrii-drobotov)
+- Þegar farið er með örvalyklum um textareiti í forritum sem nota UI Automation tilkynnir NVDA ekki lengur stundum rangan staf, orð o.s.frv. (#16711, @jcsteh)
+- Þegar límt er í reiknivél Windows 10/11 tilkynnir NVDA nú rétt alla töluna sem límd var. (#16573, @TristanBurchett)
+- Bætt við stuðningi við skipanir fyrir textaskoðun á heiti hlutar í Visual Studio Code. (#16248, @Cary-Rowen)
+- Tal er ekki lengur hljóðlaust eftir að tenging við fjarskjáborðslotu er rofin og henni komið á aftur. (#16722, @jcsteh)
+- NVDA tilkynnir netföng þegar farið er með örvum um reitina Til/Afrit/Falið afrit á outlook.com og í nýja Outlook. (#16856)
+- Í Mozilla Firefox er texti nú tilkynntur áreiðanlega þegar mús er færð yfir texta á undan eða eftir tengli. (#15990, @jcsteh)
+- NVDA bregst ekki lengur stundum að opna vafranleg skilaboð (eins og þegar ýtt er tvisvar á ``NVDA+f``). (#16806, @LeonarddeR)
+- Nú er hægt að nota valskipanir yfirferðarbendils til að velja texta í Microsoft PowerPoint. (#17004)
+- NVDA hættir ekki lengur að svara eftir að örvalykli er haldið lengi niðri í vafraham, sérstaklega í Microsoft Word og Microsoft Outlook. (#16812)
+- NVDA er ekki lengur jafn hægt þegar farið er upp og niður með örvum í stórum skrám í VS Code. (#17039)
+- Nú er hægt að nota fellilista fyrir gagnastaðfestingu í Microsoft Excel 365. (#15138)
+- NVDA getur lesið atriði í sprettiundirvalmynd á leitarniðurstöðusíðu Thunderbird. (#4708, @thgcode)
+- Opnun Python stjórnborðs NVDA mistekst ekki lengur ef villa kemur upp við að sækja skyndimyndarbreytur. (#17391, @CyrilleB79)
+- Í vöfrum bregst ekki lengur stundum að tilkynna breytingar á textavali í breytanlegum textastýringum. (#17501, @jcsteh)
+- Humanware Brailliant BI 40X tæki með fastbúnaðarútgáfu 2.4 virka nú eins og búist er við. (#17518, @bramd)
+- Lagfærð villa við lestur stærðfræði í Chromium vöfrum (Chrome, Edge). (#17421, @NSoiffer)
+- Þegar akkeristenglar vísa á sama hlut og sýndarbendillinn er á bregst NVDA ekki lengur að skruna að áfangastað tengilsins. (#17669, @nvdaes)
+- Tákn auðkenningarglugga NVDA situr ekki lengur fast á verkstikunni eftir endurræsingu Explorer. (#17696, @hwf1324)
+- Í WinUI 3 forritum, þar á meðal Microsoft Copilot og hlutum File Explorer í Windows 11, bregst NVDA ekki lengur að tilkynna stýringar þegar mús og snerting eru notuð. (#17407, #17771, @josephsl)
+- Lagfærð nokkur sjaldgæf tilvik þar sem hljóðspilun NVDA gat valdið óvæntum villum. (#17918, @LeonarddeR)
+- Í Geekbench 6.4 getur NVDA aftur lesið borðann og valkosti hans. (#17892, @mzanm)
+- Í Microsoft Word sýnir NVDA ekki lengur óþörf töflulokamerki á punktaletri þegar bendillinn er í töflureit og UIA er virkt. (#15828, @LeonarddeR)
+- NVDA virðir nú stillingu sína um tilkynningu línunúmera í Microsoft SQL Server Management Studio 21. (#18176, @LeonarddeR)
+- Í Notepad í Windows 11 tilkynnir NVDA gildi sem slegin eru inn í reitinn "Línunúmer" í glugganum "Fara á línu" þegar "lesa ritaða stafi" er stillt á "aðeins í innsláttarreitum". (#18208, @josephsl)
+- Þegar skrifað er í reit í Microsoft Excel uppfærist punktaletursskjárinn nú rétt til að sýna nýja innihaldið. (#18391)
+- Lagfærð villa með margar stærðfræðisegðir í sömu línu í Microsoft Word skjölum: allt á eftir fyrstu segðinni var hvorki lesið né birt á punktaletri. (#18386, @NSoiffer)
+- Þegar staðsetning bendils er tilkynnt í klassískum útgáfum Notepad og öðrum Win32 innsláttarstýringum er textastaðan nú nákvæmari. (#18767, @LeonarddeR)
+- NVDA bregst ekki lengur að lesa innihald wx Web View stýringa. (#17273, @LeonarddeR)
+- Auðkenning vafrahamsbendils birtist nú í niðurstöðum efnisgreiningar, eins og þegar Windows OCR er notað. (#19168, @hwf1324)
+- Í glugganum fyrir innsláttarskipanir birtast skipanir sem innihalda aðgerðartákn með Num Lock á nú rétt. (#19214, @CyrilleB79)
+- NVDA spilar ekki lengur hljóð fyrir stafsetningarvillur við innslátt ef talhamur er stilltur á eftir þörfum eða slökkt. (#19323, @CyrilleB79)
+- Í Microsoft Word með UIA virkt eru síðuskipti nú rétt tilkynnt þegar farið er um töfluraðir sem ná yfir margar síður. (#19386, @akj)
+- Í vafraham Firefox er aðgengilegt heiti eyðublaðastýringa (eins og gátreita og valhnappa) nú rétt tilkynnt þegar stýringin hefur ``aria-label`` og tengda ``<label>`` einingu sem inniheldur aðeins ``aria-hidden`` efni. (#19409, @bramd)
+- Lagfært að NVDA fraus þegar farið var um þróunarumhverfi JetBrains. (#16741, @christopherpross)
+- Þegar farið er í reit ARIA hnitanets í fókusham í vöfrum tilkynnir NVDA ekki lengur bæði raða- og dálkahaus ef aðeins röðin eða aðeins dálkurinn breyttist. (#17750, @jcsteh)
+- NVDA tilkynnir nú fyrirsagnir, málsgreinar, lista og listaatriði inni í viðvörunum á vefsíðum (``role="alert"``). (#14990, @mehm8128)
+- Lagfært að UAC sleðinn var ekki lesinn þegar gildum var breytt með örvalyklum. (#9356, @tareh7z)
+- Fókus er ekki lengur hljóðlaus á listaatriðum í Qt forritum (eins og Telegram Desktop). (#20255, @rezabakhshilaktasaraei)
+- Í Notepad++ heldur NVDA nú áfram að tilkynna IME samsetningartexta með tali og punktaletri þegar valið er eða farið um kínverska IME samsetningu. (#14140, #14152, @keyang556)
+- Í PowerPoint og öðrum Office forritum les NVDA nú innsláttarreiti í glugganum til að setja inn tengil og fer rétt um þá. (#17390, @aryanchoudharypro)
+- Stillingin fyrir hermun HID lyklaborðsinnsláttar á ALVA punktaletursskjáum er nú munuð við endurtengingar og endurræsingar. (#20455, @Cary-rowen)
+- Punktaletur fylgir nú lesna textanum þegar allt er lesið í vafraham og punktaletur er bundið við fókus. (#3287, @LeonarddeR)
+- Á HumanWare Brailliant skjáum með C lyklum færa skipanalyklarnir ``c1``, ``c2``, ``c3`` og ``c5`` nú punktaletursskjáinn í fyrri línu, skruna honum til baka, færa hann í næstu línu og skruna honum áfram.
+- NVDA tilkynnir nú valin ToolStrip valmyndaratriði í .NET Framework Windows Forms forritum sem nota UI Automation. (#19335, @Cary-rowen)
+- Í Windows Terminal er ólíklegra að NVDA tilkynni úrelta stafi þegar bendillinn er færður í hægum fjarlotum eins og SSH. (#19503, @sheldon-im)
+- Lýsingar hluta eru nú tilkynntar fyrir ToolStrip valmyndaratriði í .NET Framework Windows Forms sem birt eru í gegnum UI Automation. (#20486, @Cary-rowen)
+- NVDA fyllir ekki lengur atvikaskrána af villum á meðan Windows er læst og vafrahamsskjal heldur áfram að uppfærast í bakgrunni, eins og myndband í spilun í Mozilla Firefox. (#18861, @bramd)
+- Lagfært vandamál þar sem formúlur og athugasemdir voru ekki í einingalista Excel þegar hann var opnaður úr blaði með mörgum völdum reitum. (#20806, @CyrilleB79)
+- Í vafraham í Mozilla Firefox bregst NVDA ekki lengur að lesa efni með ógild XML eigindaheiti í ívafi. (#7173, @akj)
+- Í vöfrum tilkynnir NVDA nú merkingar umlykjandi svæða og hópa þegar farið er með tab á einingu með hlutverkið application. (#20753)
+- Komið í veg fyrir að sömu skipun sé bætt tvisvar við sömu skriftu. (#20890, @theshippeys)
+- Í Microsoft Word sýnir NVDA, þegar UIA er virkt, ekki lengur óþörf töfluupphafsmerki á punktaletri í upphafi töflureita og við staðsetningu bendils, og sleppir ekki innihaldi reits á undan bendlinum. (#20938, @LeonarddeR)
+- Nú er hægt að hætta við stillingaglugga NVDA eftir að skipt er um talgervil eða stillingar endurheimtar á meðan hann er opinn, og raddstillingar teiknast ekki lengur hver ofan á aðra. (#6469, @akj)
+- Í Adobe Acrobat tilkynnir NVDA nú réttan dálk fyrir hvern reit í töflum þar sem haus eða reitur í síðasta dálki nær yfir nokkrar raðir, þannig að töfluflakk sleppir reitnum ekki lengur né tilkynnir "brún töflu". (#21020, #5140, @raebened)
+- Í Chromium-vöfrum færist fókus ekki lengur aftur í vafraham þegar samhengisvalmynd er opnuð úr vafraham með forritalyklinum eða ``shift+f10``. (#18670, @nibarAhmed)
+- OneCore tal heldur áfram þegar hljóðtæki verður tiltækt eftir að NVDA var ræst án þess, til dæmis í fjarskjáborðslotu. (#21212, @helmsaccess)
+- NVDA tilkynnir ekki lengur "út úr tengill" þegar farið er línu fyrir línu í sumum skjölum eða innsláttarreitum, eins og í Microsoft Word, Microsoft PowerPoint og LibreOffice. (#21182, @daarshnicsanjeev)
+- NVDA tilkynnir nú gluggann sem fékk fókus eftir að skipt er um glugga með ``alt+tab`` eða ``windows+tab``, eins og úr Windows Terminal í Firefox, eða eftir að glugga er lokað eða hann falinn.
+- Í vöfrum eins og Google Chrome og Microsoft Edge veldur skipting milli ARIA flipa með örvalyklum því ekki lengur að nývaldi flipinn sé tilkynntur tvisvar. (#21166, @daarshnicsanjeev)
+-
+
+== Breytingar fyrir forritara ==
+- NVDA ESR auðkennir sig gagnvart viðbótum og viðbótaversluninni (Add-on Store) sem NVDA 2023.3.4.
+- Uppfæra þarf viðbætur sem innihalda tvíundareiningar þýddar fyrir Python 3.7 til að þær virki með Python 3.8.
+- Uppfærslur á íhlutum:
+  - wxPython í 4.2.2.
+  - comtypes í 1.4.12.
+  - py2exe í 0.13.0.2.
+  - typing-extensions í 4.13.2.
+  - scons í 4.11.1.
+  - NSIS í 3.11.
+  - setuptools í 75.3.4.
+  - robotframework í 7.5.1.
+  - Configobj í commit ``8be54629``
+  - IAccessible2 í commit ``c9ae003`` (#19196)
+  - Sonic í commit ``b93885d``
+  - WAI-ARIA Authoring Practices Guide í commit ``84b921a0`` (#19196)
+  - Windows Implementation Libraries (WIL) í commit ``7cf4193`` (#19196)
+  -
+-
+
 = 2013.1 =
 Það sem ber hæst í þessari útgáfu er meðal annars eðlislægara og samhæfðara snið á fartölvu lyklaborðs haminum; grunn stuðningur við Microsoft Powerpoint; stuðningur við lengri lýsingar á efni í vöfrum; og stuðningur við inntak punktaleturs í punktaletursskjáum sem eru með innbyggt punktaleturs lyklaborð
 

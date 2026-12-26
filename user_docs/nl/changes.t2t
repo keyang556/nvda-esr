@@ -4,6 +4,250 @@ Wat is Nieuw in NVDA
 %!includeconf: ../changes.t2tconf
 %!includeconf: ./locale.t2tconf
 
+= 2023.3.5 =
+Dit is een uitgave van NVDA ESR voor Windows 7 Service Pack 1 en hoger. Deze bevat beveiligingsoplossingen, probleemoplossingen en updates van componenten uit nieuwere versies van NVDA.
+Maak op een verantwoorde manier beveiligingsproblemen bekend volgens het [beveiligingsbeleid https://github.com/nvaccess/nvda/blob/master/security.md] van NVDA.
+
+== Beveiligingsoplossingen ==
+- Voorkomt dat mogelijk gevoelige informatie op brailleleesregels wordt weergegeven wanneer het apparaat is vergrendeld. ([GHSA-8f8q-2jc3-6rf4 https://github.com/nvaccess/nvda/security/advisories/GHSA-8f8q-2jc3-6rf4])
+- Voorkomt dat potentieel gevoelige informatie op brailleleesregels wordt weergegeven wanneer de computer wordt afgesloten of opnieuw wordt opgestart. ([GHSA-qhjv-3xf4-9c66 https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66])
+- Voorkomt een situatie waarin NVDA onverwacht als administrator kan worden uitgevoerd. [GHSA-cq78-fjp7-3rp5 https://github.com/nvaccess/nvda/security/advisories/ghsa-cq78-fjp7-3rp5]
+- Voorkomt dat het installatieprogramma ongewenste DLL's uit zijn eigen map laadt. ([GHSA-qf5h-qw92-rx2f https://github.com/nvaccess/nvda/security/advisories/GHSA-qf5h-qw92-rx2f])
+- Python bijgewerkt naar 3.8.20. ([python-build-standalone https://github.com/astral-sh/python-build-standalone])
+- certifi is bijgewerkt naar 2026.11.20. ([GHSA-3j65-46c5-4grp https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp])
+- Requests bijgewerkt naar 2.32.4. ([GHSA-9hjg-9r4m-mvj7 https://github.com/advisories/GHSA-9hjg-9r4m-mvj7], [GHSA-9wx4-h78v-vm56 https://github.com/advisories/GHSA-9wx4-h78v-vm56])
+-
+
+== Veranderingen ==
+- Wanneer NVDA ESR wordt gestart op Windows 8.1 of hoger, wordt gevraagd of u wilt doorgaan en wordt aangeboden de downloadpagina voor een nieuwere versie van NVDA te openen.
+- Op Windows 7 moet beveiligingsupdate KB2533623 of een latere update die deze vervangt, zoals KB3063858, zijn geïnstalleerd.
+- Updates van onderdelen:
+  - De Liblouis-braillevertaler bijgewerkt naar [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
+    - Nieuwe tabellen toegevoegd voor Kirgizisch en voor Oekraïens met Europese letters.
+    - Nieuwe tabellen toegevoegd voor Elfdalisch, Sami, Māori, Nieuw-Zeelands verenigd Engels braille en Haïtiaans Creools, een Noorse tabel voor Spaanse tekst en aanvullende Zweedse varianten met 6 en 8 punten.
+    - Nieuwe Italiaanse en Estse 6-puntstabellen toegevoegd.
+    - Japans (Rokuten Kanji) braille, Macedonisch niet-verkort braille en Engels graad 3 toegevoegd.
+    -
+  - eSpeak NG bijgewerkt naar [commit ``c6c19ba85`` https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986].
+    - Ondersteuning voor het Ligurisch en Abchazisch toegevoegd.
+    -
+  - CLDR bijgewerkt naar versie 48.2. (#20234, @OzancanKaratas)
+  -
+-
+
+== Opgeloste problemen ==
+- Add-on Store:
+  - NVDA crasht niet langer wanneer de downloadmap van de Add-on Store niet kan worden opgeschoond vanwege fouten met bestandsrechten. (#19202, @christopherpross)
+  - Triggers voor configuratieprofielen worden nu geactiveerd wanneer de Add-on Store geopend is. (#19583, @bramd)
+  - Bij het indrukken van ``ctrl+tab``, verplaatst de focus correct naar de nieuwe huidige tabtitel. (#14986, @ABuffEr)
+  - Als cachebestanden niet correct zijn, zal NVDA niet opnieuw opstarten. (#16362, @nvdaes)
+  - Wanneer de status van een add-on verandert terwijl deze is gefocust, bijv. een wijziging van "downloaden" naar "gedownload", wordt het bijgewerkte item nu correct aangekondigd. (#15859, @LeonarddeR)
+  - Wanneer add-ons worden geïnstalleerd, worden installatieprompten niet langer overlapt door het herstartdialoogvenster. (#15613, @lukaszgo1)
+  - Wanneer een incompatibele add-on opnieuw wordt geïnstalleerd, wordt deze niet langer gedwongen uitgeschakeld. (#15584, @lukaszgo1)
+  - Uitgeschakelde en incompatibele add-ons kunnen nu worden bijgewerkt. (#15568, #15029)
+  - NVDA herstelt zich nu en toont een fout in het geval dat een add-on niet correct kan worden gedownload. (#15796)
+  - NVDA start niet langer af en toe niet opnieuw op na het openen en sluiten van de Add-on Store. (#16019, @lukaszgo1)
+  -
+- In het Startmenu van Windows 11 24H2: (#17951, @jcsteh)
+  - NVDA schakelt niet langer soms ten onrechte over naar bladermodus kort na het openen van het Startmenu.
+  - NVDA loopt niet langer soms vast bij het navigeren in bladermodus.
+  - Zoeksuggesties worden nu betrouwbaar gemeld.
+  -
+- Spraak:
+  - Een probleem opgelost waardoor doorlopend lezen (alles lezen) aan het einde van de eerste zin stopte bij gebruik van sommige SAPI5-synthesizers. (#16691, @gexgd0419)
+  - Stemparameters, zoals snelheid en volume, worden niet langer teruggezet op de standaardwaarde wanneer u met de ring voor synthesizerinstellingen van stem wisselt in de SAPI5- en SAPI4-synthesizer. (#17693, #2320, @gexgd0419)
+  - Een probleem opgelost waardoor sommige SAPI4-stemmen (bijv. IBM TTS Chinees) niet konden worden geladen. (#17726, @gexgd0419)
+  -
+- Audio:
+  - NVDA bevriest niet langer kort wanneer meerdere geluiden snel achter elkaar worden afgespeeld. (#15311, #15757, @jcsteh)
+  - Als het audio-uitvoerapparaat is ingesteld op iets anders dan het standaardapparaat en dat apparaat weer beschikbaar wordt nadat het niet beschikbaar was, schakelt NVDA nu terug naar het geconfigureerde apparaat in plaats van het standaardapparaat te blijven gebruiken. (#15759, @jcsteh)
+  - NVDA hervat nu audio als de configuratie van het uitvoerapparaat verandert of wanneer een andere toepassing het exclusieve gebruik van het apparaat vrijgeeft. (#15758, #15775, @jcsteh)
+  -
+- Braille:
+  - Bij gebruik van de Seika Notetaker worden invoerhandelingen met spatie en spatie met punten nu correct weergegeven in het dialoogvenster Invoerhandelingen. (#17047, @school510587)
+  - Meerdere regels braille-displays zorgen niet langer voor een crash in de BRLTTY-driver en worden behandeld als één doorlopend display. (#15386)
+  - Meer objecten die nuttige tekst bevatten, worden nu gedetecteerd en de tekstinhoud wordt weergegeven in braille. (#15605)
+  - Gecontracteerde braille-invoer werkt weer correct. (#15773, @aaclause)
+  - Braille wordt nu bijgewerkt wanneer het navigator-object tussen tabelcellen wordt verplaatst in meer situaties. (#15755, @Emil-18)
+  - De Albatross-brailledriver behandelt een Esp32-microcontroller niet langer als een Albatross-display. (#15671)
+  -
+- Braille-oplossingen:
+  - Het is nu mogelijk om routingtoetsen van brailleleesregels te gebruiken om de tekstcursor in Microsoft PowerPoint te verplaatsen. (#9101)
+  - Bij het openen van Microsoft Word zonder UI Automation voert NVDA niet langer ongeldige tekens uit in tabelkoppen die zijn gedefinieerd met de opdrachten voor rij- en kolomkoppen instellen. (#7212)
+  - Het Seika Notetaker-stuurprogramma genereert nu correct braille-invoer voor spatie, backspace en punten met spatie/backspace-bewegingen. (#16642, @school510587)
+  - Cursorroutering is nu veel betrouwbaarder wanneer een regel een of meer Unicode-variatieselectors of gedecomponeerde tekens bevat. (#10960, @mltony, @LeonarddeR)
+  - NVDA is niet langer instabiel na het herstarten van NVDA tijdens een automatische Braille Bluetooth scan. (#16933)
+  -
+- Microsoft Office:
+  - In Excel toont het dialoogvenster Elementenlijst (``NVDA+f7``) opmerkingen en formules nu ook op sommige niet-Engelstalige systemen. (#11366, @CyrilleB79)
+  - In Word wordt de landingscel nu correct gerapporteerd bij het gebruik van de native Word-commando's voor tabelnavigatie ``alt+home``, ``alt+end``, ``alt+pageUp`` en ``alt+pageDown``. (#15805, @CyrilleB79)
+  - Verbeteringen in PowerPoint:
+    - Het melden van de invoegpositie werkt weer goed wanneer tekst brede tekens bevat, zoals emoji. (#17006 , @LeonarddeR)
+    - Het melden van de tekenlocatie is nu nauwkeurig (bijv. bij het indrukken van ``NVDA+delete``). (#9941, @LeonarddeR)
+    - NVDA start niet langer met alles lezen bij het starten van een diavoorstelling als de bladermodusinstelling "Automatisch alles lezen bij laden van pagina" is uitgeschakeld. (#17488, @LeonarddeR)
+    -
+  -
+- LibreOffice:
+  - Bij gebruik van de Microsoft Pinyin-invoermethode voor Chinees met de Pinyin-compatibiliteitsoptie om de vorige versie te gebruiken, veroorzaakt typen in Writer (en mogelijk andere toepassingen) terwijl een IME-pop-up wordt weergegeven niet langer een fout. (#17198, @michaelweghorn)
+  - De huidige status (ingeschakeld/uitgeschakeld) van selectievakjes in dialoogvensters wordt nu ook in braille gemeld, niet alleen in spraak. (#17218, @michaelweghorn)
+  - Aankondiging van kopniveau's werkt nu ook in LibreOffice-versies 24.2 en nieuwer. (#15881, @michaelweghorn)
+  -
+- Wiskunde:
+  - Het voorlezen van wiskunde is hersteld voor sommige webelementen.
+  - Wiskundige vergelijkingen die alleen worden weergegeven door een afbeelding met alternatieve tekst, zonder MathML voor uitgebreide navigatie, worden nu behandeld als gewone afbeeldingen in plaats van als wiskunde zonder inhoud, zodat de gebruiker er met ``g`` naartoe kan springen en met de pijltjestoetsen per teken door de alternatieve tekst kan gaan. (#16007)
+  -
+- Oplossingen voor webbrowsers:
+  - Foutmeldingen die worden verwezen met ``aria-errormessage`` worden nu gerapporteerd in Google Chrome en Mozilla Firefox. (#8318)
+  - Indien aanwezig, gebruikt NVDA nu ``aria-labelledby`` om toegankelijke namen voor tabellen te geven in Mozilla Firefox. (#5183)
+  - NVDA kondigt correct radio- en selectievakjesmenu-items aan wanneer je voor het eerst submenu's betreedt in Google Chrome en Mozilla Firefox. (#14550)
+  - NVDA's zoekfunctionaliteit in de bladermodus is nu nauwkeuriger wanneer de pagina emoji's bevat. (#16317, @LeonarddeR)
+  - In Mozilla Firefox rapporteert NVDA nu correct het huidige teken, woord en regel wanneer de cursor zich op het invoegpunt aan het einde van een regel bevindt. (#3156, @jcsteh)
+  - Zorgt er niet langer voor dat Google Chrome crasht bij het sluiten van een document of afsluiten van Chrome. (#16893)
+  -
+- Windows 11-fixes:
+  - NVDA zal opnieuw zichtbare kandidaten aankondigen bij het openen van de IME-interface. (#14023, @josephsl)
+  - NVDA kondigt opnieuw suggesties voor hardwaretoetsenbordinvoer aan. (#16283, @josephsl)
+  -
+- Ontwikkelomgevingen:
+  - NVDA loopt niet langer vast bij het selecteren van alle tekst in bepaalde bronbestanden in Android Studio of IntelliJ Idea. (#17418, @thgcode)
+  - In Visual Studio Code neemt NVDA de sneltoetsen ``alt+pijlOmhoog`` en ``alt+pijlOmlaag`` niet langer over voor navigatie per zin. (#17082, @LeonarddeR)
+  - Bepaalde sectie-elementen worden nu correct herkend als bewerkbare besturingselementen in Visual Studio Code. (#17573, @Cary-rowen)
+  - In Kladblok en andere UIA-documenten, en Notepad++-documenten op Windows 11, verplaatst de "opdracht volgende brailleregel" de cursor naar de laatste regel als deze leeg is.
+  -
+- Configuratieprofielen:
+  - Braille werkt niet langer verkeerd wanneer "alles lezen" wordt geactiveerd met een gekoppeld configuratieprofiel. (#17163, @LeonarddeR)
+  - Een probleem opgelost waarbij bepaalde instellingen expliciet in het actieve configuratieprofiel werden opgeslagen, zelfs wanneer de waarde van die instelling gelijk was aan de waarde in de basisconfiguratie. (#17157, @leonarddeR)
+  -
+- NVDA zal niet meer falen om te starten wanneer het configuratiebestand beschadigd is, maar het zal de configuratie herstellen naar de standaardinstellingen zoals het in het verleden deed. (#15690, @CyrilleB79)
+- Het afspelen van NVDA-geluiden mislukt niet langer op een mono-audioapparaat. (#16770, @jcsteh)
+- NVDA behandelt add-oninstallatiefouten nu op een elegantere manier. (#16704)
+- Het bijwerken van NVDA terwijl add-on-updates in behandeling zijn, resulteert niet langer in het verwijderen van de add-on. (#16837)
+- Bij gebruik van toepassingen zoals Skype, Discord, Signal en Telefoonkoppeling voor audiocommunicatie neemt het volume van spraak en geluiden van NVDA niet langer af. (#17349, @jcsteh)
+- Het voorlezen van wiskundeattributen in Adobe Reader is hersteld; dit leidde tot slechte of onjuiste spraak en braille. (#17980)
+- Opgelost dat de Markeerder niet werkte met de lijsten voor automatisch aanvullen van contactpersonen in Outlook. (#18483, @Nerlant)
+- Bepaalde instellingen worden niet langer ten onrechte op schijf opgeslagen wanneer NVDA vanuit het opstartprogramma wordt uitgevoerd. (#18171)
+- Er wordt niet langer onjuiste informatie in braille weergegeven bij het navigeren door de berichtenlijst in Outlook Classic. (#18993, @nvdaes)
+- Braille zou niet langer moeten stoppen met het volgen van de focus wanneer je je verplaatst in de Microsoft Copilot-applicatie. (#19646, @Emil-18)
+- NVDA zal proberen sneller te herstellen van vastlopen in sommige toepassingen, vooral die welke in Java zijn geschreven. (#14396, @thgcode)
+- Wanneer in Excel visuele markering is ingeschakeld, wordt de cel met focus nu correct gemarkeerd. (#19641, @CyrilleB79)
+- In Foxit PDF Editor kan NVDA opnieuw door PDF-documenten bladeren. (#20440, @cary-rowen)
+- Wanneer een toepassing niet meer reageert, loopt NVDA niet langer vast en wordt het logboek niet langer overspoeld met foutmeldingen. NVDA blijft reageren en negeert UIA- en MSAA-gebeurtenissen van de niet-reagerende toepassing totdat deze weer reageert. (#16749, @heath-toby)
+- De vertraging bij tekstwijzigingsgebeurtenissen van UI Automation verminderd, waardoor besturingselementen zoals vervolgkeuzelijsten en Verkenner sneller reageren. Hiervoor wordt de in de cache opgeslagen elementklassenaam gebruikt in plaats van deze live bij een ander proces op te vragen. (#16749, @heath-toby)
+- NVDA herstelt sneller wanneer een toepassing niet meer reageert; met name wanneer je overschakelt van een vastgelopen toepassing, reageert NVDA onmiddellijk weer. (#20169, @heath-toby)
+- Nadat je met ``NVDA+f9`` het begin van een tekstselectie voor kopiëren met de leescursor hebt gemarkeerd, zorgt navigeren met Zoeken of Ga naar er niet langer voor dat ``NVDA+f10`` meldt dat er geen beginmarkering is ingesteld. (#13864, @Cary-rowen)
+- Zorgt ervoor dat het dialoogvenster Invoerhandelingen toegankelijk blijft, ook als er geen nieuwe invoerhandeling wordt toegevoegd. (#21058, @theshippeys)
+- Een fout opgelost waardoor op Windows 10 de klassieke taakwisselaar ``alt+tab`` de wijziging van de geselecteerde taak niet meer meldde. (#21052, @Cary-rowen)
+- In klassiek Microsoft Outlook en in Microsoft Word met UI Automation ingeschakeld wordt bij het indrukken van pijl omlaag op de laatste regel of bij het indrukken van Control+End nu de laatste regel voorgelezen in plaats van een eerdere regel. (#21047, @chojiro)
+- Een probleem opgelost waardoor NVDA geleidelijk minder snel kon reageren telkens wanneer Windows Terminal, de Windows-console of een Microsoft Word-document dat via UI Automation wordt benaderd, opnieuw de focus kreeg. (#21326, @codeofdusk)
+- Als de plug-ins opnieuw worden geladen terwijl een doorbladerbaar bericht is geopend, meldt NVDA latere focusverplaatsingen weer. (#17323, @CyrilleB79)
+- Ondersteuning voor de muisteksteenheid alinea in Java-toepassingen hersteld. (#18231, @hwf1324)
+- NVDA wordt nu betrouwbaar opnieuw gestart wanneer daarom wordt gevraagd na het installeren van een add-onpakket vanuit Verkenner. (#17925, @cary-rowen)
+- Als de spraaksynthesizer is ingesteld op eSpeak NG en deze niet kan worden geladen wanneer NVDA start, probeert NVDA nu terug te vallen op OneCore voordat wordt overgegaan op geen spraak. (#19603)
+- In Mozilla Firefox worden annotatiedetails nu correct gemeld in de focusmodus bij besturingselementen die geen bewerkbare tekstvelden zijn. (#20208, @jcsteh)
+- Het commando ``NVDA+k`` rapporteert nu correct de bestemming van links die opgemaakte tekst bevatten, zoals vet of cursief. (#19428, @Cary-rowen)
+- NVDA zal nu de dialooginhoud aankondigen voor meer Windows 10- en 11-dialoogvensters. (#15729, @josephsl)
+- NVDA zal niet langer falen bij het lezen van een pas geladen pagina in Microsoft Edge wanneer UI Automation wordt gebruikt. (#15736)
+- Bij gebruik van "alles voorlezen" of opdrachten die tekst spellen, zullen pauzes tussen zinnen of tekens niet langer geleidelijk afnemen. (#15739, @jcsteh)
+- NVDA bevriest niet langer soms bij het uitspreken van een grote hoeveelheid tekst. (#15752, @jcsteh)
+- Het is niet langer mogelijk om de geschiedenis van NVDA's Python-console te overschrijven. (#15792, @CyrilleB79)
+- Bij toegang tot Microsoft Edge via UI Automation kan NVDA meer bedieningselementen activeren in de browse-modus. (#14612)
+- Ondersteuning voor "System List view" (``SysListView32``) besturingselementen in Windows Forms-toepassingen is hersteld. (#15283, @LeonarddeR)
+- NVDA kan opnieuw de focus volgen in toepassingen die binnen Windows Defender Application Guard (WDAG) draaien. (#15164)
+- Backspace werkt nu correct bij gebruik van Nudi 6.1 met NVDA's instelling "Handle keys from other applications" ingeschakeld. (#15822, @jcsteh)
+- Een bug opgelost waarbij audiocoördinaten werden afgespeeld terwijl de applicatie in slaapstand stond wanneer "Speel audiocoördinaten af wanneer de muis beweegt" is ingeschakeld. (#8059, @hwf1324)
+- NVDA schakelt weer terug naar de browse-modus bij het sluiten van keuzelijsten met ``escape`` of ``alt+omhoog`` in Firefox of Chrome. (#15653)
+- Bij het omhoog en omlaag bewegen in keuzelijsten in iTunes wordt niet langer ongepast teruggeschakeld naar de browse-modus. (#15653)
+- In Adobe Reader negeert NVDA niet langer alternatieve tekst ingesteld op formules in PDF's. (#12715)
+- Een bug verholpen die ervoor zorgde dat NVDA de ribbon en opties binnen Geekbench niet kon lezen. (#16251, @mzanm)
+- Een zeldzaam geval opgelost waarbij het opslaan van de configuratie mogelijk niet alle profielen opsloeg. (#16343, @CyrilleB79)
+- In Firefox en Chromium-gebaseerde browsers zal NVDA correct de focusmodus activeren wanneer op enter wordt gedrukt wanneer de cursor binnen een presentatie-lijst (ul / ol) in bewerkbare inhoud staat. (#16325)
+- Kolomstatuswijzigingen worden nu correct gerapporteerd bij het selecteren van kolommen om weer te geven in de Thunderbird-berichtenlijst. (#16323)
+- NVDA kondigt correct de autosuggesties aan in Eclipse en andere Eclipse-gebaseerde omgevingen op Windows 11. (#16416, @thgcode)
+- NVDA kondigt correct wijzigingen in de selectie aan bij het bewerken van de tekst in een cel in Microsoft Excel. (#15843)
+- Verbeterde betrouwbaarheid van automatische tekstuitvoer, met name in terminaltoepassingen. (#15850, #16027, @Danstiv)
+- De commandoregeloptie ``-h``/``--help`` werkt weer correct. (#16522, @XLTechie)
+- In toepassingen die gebruikmaken van Java Access Bridge leest NVDA nu correct de laatste lege regel van een tekst in plaats van de vorige regel te herhalen. (#9376, @dmitrii-drobotov)
+- Bij het navigeren met de pijltjestoetsen in tekstvakken in toepassingen die UI Automation gebruiken, meldt NVDA niet langer soms het verkeerde teken, woord, enz. (#16711, @jcsteh)
+- Bij het plakken in de rekenmachine van Windows 10/11 rapporteert NVDA nu correct het volledige geplakte nummer. (#16573, @TristanBurchett)
+- Ondersteuning toegevoegd voor tekstrecensieopdrachten voor de naam van een object in Visual Studio Code. (#16248, @Cary-Rowen)
+- Spraak is niet langer stil na het loskoppelen en opnieuw verbinden met een Remote Desktop-sessie. (#16722, @jcsteh)
+- NVDA meldt adressen bij het doorlopen van de velden Aan/CC/BCC in outlook.com / Moderne Outlook. (#16856)
+- In Mozilla Firefox geeft het bewegen van de muis over tekst voor of na een koppeling nu betrouwbaar de tekst weer. (#15990, @jcsteh)
+- NVDA slaagt er niet langer af en toe niet in om berichten in de bladermodus te openen (zoals twee keer op ``NVDA+f`` drukken). (#16806, @LeonarddeR)
+- Het is nu mogelijk om de opdrachten voor leescursorselectie te gebruiken om tekst te selecteren in Microsoft PowerPoint. (#17004)
+- NVDA reageert niet langer niet als je een pijltjestoets lang ingedrukt houdt in de bladermodus, met name in Microsoft Word en Microsoft Outlook. (#16812)
+- NVDA is niet meer zo traag bij het omhoog en omlaag pijlen door grote bestanden in VS Code. (#17039)
+- Het is nu mogelijk om te werken met vervolgkeuzelijsten voor gegevensvalidatie in Microsoft Excel 365. (#15138)
+- NVDA kan de items van het pop-upsubmenu op de pagina met zoekresultaten van Thunderbird lezen. (#4708, @thgcode)
+- Het openen van de Python-console van NVDA mislukt niet langer als er een fout optreedt bij het ophalen van momentopnamevariabelen. (#17391, @CyrilleB79)
+- In webbrowsers worden wijzigingen in de tekstselectie in bewerkbare tekstvelden niet langer soms overgeslagen. (#17501, @jcsteh)
+- Humanware Brailliant BI 40X-apparaten met firmwareversie 2.4 werken nu zoals verwacht. (#17518, @bramd)
+- Een fout opgelost bij het lezen van wiskunde in Chromium-browsers (Chrome, Edge). (#17421, @NSoiffer)
+- Wanneer ankerkoppelingen naar hetzelfde object verwijzen als waar de virtuele cursor staat, schuift NVDA nu correct naar de bestemming van de koppeling. (#17669, @nvdaes)
+- Het pictogram van het venster NVDA Markeerder blijft niet langer in de taakbalk staan na het opnieuw starten van Verkenner. (#17696, @hwf1324)
+- In WinUI 3-apps, waaronder Microsoft Copilot en delen van Verkenner in Windows 11, meldt NVDA besturingselementen nu correct bij gebruik van muis- en aanraakinteractie. (#17407, #17771, @josephsl)
+- Enkele zeldzame gevallen opgelost waarin het afspelen van geluiden door NVDA tot onverwachte fouten kon leiden. (#17918, @LeonarddeR)
+- In Geekbench 6.4 kan NVDA het lint en de opties daarin weer lezen. (#17892, @mzanm)
+- In Microsoft Word toont NVDA, wanneer UIA is ingeschakeld, niet langer overbodige markeringen voor het einde van de tabel in braille wanneer de cursor zich in een tabelcel bevindt. (#15828, @LeonarddeR)
+- NVDA houdt nu rekening met de instelling voor het melden van regelnummers in Microsoft SQL Server Management Studio 21. (#18176, @LeonarddeR)
+- In Kladblok van Windows 11 meldt NVDA waarden die in het veld "Regelnummer" van het dialoogvenster "Ga naar regel" worden getypt wanneer "getypte tekens uitspreken" is ingesteld op "alleen in invoervelden". (#18208, @josephsl)
+- Bij het typen in een cel in Microsoft Excel wordt de brailleleesregel nu correct bijgewerkt om de nieuwe inhoud te tonen. (#18391)
+- Een fout opgelost met meerdere wiskundige uitdrukkingen op dezelfde regel in Microsoft Word-documenten: alles na de eerste uitdrukking werd niet uitgesproken of in braille weergegeven. (#18386, @NSoiffer)
+- Bij het melden van de locatie van de invoegpositie in klassieke versies van Kladblok en andere Win32-invoervelden is de tekstpositie nu nauwkeuriger. (#18767, @LeonarddeR)
+- NVDA kan de inhoud van wx Web View-besturingselementen weer lezen. (#17273, @LeonarddeR)
+- De markeerder van de bladermoduscursor verschijnt nu bij resultaten van inhoudsherkenning, zoals bij gebruik van Windows OCR. (#19168, @hwf1324)
+- In het dialoogvenster Invoerhandelingen worden invoerhandelingen met een operator terwijl Num Lock aan staat nu correct weergegeven. (#19214, @CyrilleB79)
+- NVDA speelt niet langer een geluid af voor spelfouten tijdens het typen als de spraakmodus is ingesteld op op aanvraag of uit. (#19323, @CyrilleB79)
+- In Microsoft Word met UIA ingeschakeld, worden paginawijzigingen nu correct aangekondigd bij het navigeren door tabelrijen die meerdere pagina's beslaan. (#19386, @akj)
+- In bladermodus in Firefox wordt de toegankelijke naam van formulierbesturingselementen (zoals selectievakjes en keuzerondjes) nu correct aangekondigd wanneer het besturingselement een ``aria-label`` heeft en een bijbehorend ``<label>``-element dat alleen ``aria-hidden``-inhoud bevat. (#19409, @bramd)
+- Vastlopen van NVDA tijdens het navigeren in JetBrains IDE's opgelost. (#16741, @christopherpross)
+- Wanneer je in webbrowsers in de focusmodus naar een cel in een ARIA-raster gaat, meldt NVDA niet langer zowel de rij- als de kolomkop wanneer alleen de rij of alleen de kolom is gewijzigd. (#17750, @jcsteh)
+- NVDA kondigt nu koppen, alinea's, lijsten en lijstitems aan die zich in meldingen op webpagina's bevinden (``role="alert"``). (#14990, @mehm8128)
+- Probleem opgelost waarbij de UAC-schuifregelaar niet werd voorgelezen wanneer de waarde met de pijltoetsen werd gewijzigd. (#9356, @tareh7z)
+- De focus wordt nu ook uitgesproken bij lijstitems in op Qt gebaseerde toepassingen (zoals Telegram Desktop). (#20255, @rezabakhshilaktasaraei)
+- In Notepad++ blijft NVDA nu de IME-samenstellingstekst in spraak en braille melden tijdens het selecteren of navigeren binnen een Chinese IME-samenstelling. (#14140, #14152, @keyang556)
+- In PowerPoint en andere Office-toepassingen kan NVDA de tekstvelden in het dialoogvenster Hyperlink invoegen nu correct voorlezen en doorlopen. (#17390, @aryanchoudharypro)
+- De instelling voor HID-toetsenbordsimulatie voor ALVA-brailleleesregels wordt nu onthouden na het opnieuw verbinden en het opnieuw starten van NVDA. (#20455, @Cary-rowen)
+- Braille volgt nu de uitgesproken tekst tijdens Alles lezen in de bladermodus wanneer braille is gekoppeld aan de focus. (#3287, @LeonarddeR)
+- Op HumanWare Brailliant-brailleleesregels met C-toetsen verplaatsen de opdrachtoetsen ``c1``, ``c2``, ``c3`` en ``c5`` de brailleleesregel nu respectievelijk naar de vorige regel, terug door de tekst, naar de volgende regel en vooruit door de tekst.
+- NVDA meldt nu aangevinkte ToolStrip-menu-items in Windows Forms-toepassingen op basis van .NET Framework met behulp van UI Automation. (#19335, @Cary-rowen)
+- In Windows Terminal meldt NVDA minder vaak verouderde tekens bij het verplaatsen van de tekstcursor in vertraagde externe sessies, zoals SSH. (#19503, @sheldon-im)
+- Objectbeschrijvingen worden nu gemeld voor ToolStrip-menu-items in Windows Forms-toepassingen op basis van .NET Framework die via UI Automation beschikbaar worden gemaakt. (#20486, @Cary-rowen)
+- NVDA overspoelt het logboek niet langer met foutmeldingen wanneer Windows is vergrendeld en een document in de bladermodus op de achtergrond blijft veranderen, bijvoorbeeld wanneer een video wordt afgespeeld in Mozilla Firefox. (#18861, @bramd)
+- Een probleem opgelost waarbij formules en notities niet in de elementenlijst van Excel werden vermeld wanneer deze werd geopend vanuit een blad met meerdere geselecteerde cellen. (#20806, @CyrilleB79)
+- In bladermodus in Mozilla Firefox kan NVDA nu inhoud lezen waarvan de opmaak ongeldige XML-attribuutnamen bevat. (#7173, @akj)
+- In webbrowsers meldt NVDA nu de labels van omliggende gebieden en groeperingen wanneer u met tab naar een element met de rol application gaat. (#20753)
+- Voorkomt dat dezelfde invoerhandeling dubbel aan hetzelfde script wordt toegevoegd. (#20890, @theshippeys)
+- In Microsoft Word toont NVDA, wanneer UIA is ingeschakeld, niet langer overbodige markeringen voor het begin van de tabel in braille aan het begin van tabelcellen en op de cursorpositie, en wordt de celinhoud vóór de cursor niet langer weggelaten. (#20938, @LeonarddeR)
+- Het dialoogvenster NVDA-instellingen kan nu worden geannuleerd nadat de synthesizer is gewijzigd of de configuratie is teruggezet terwijl het geopend is, en steminstellingen worden niet langer over elkaar heen getekend. (#6469, @akj)
+- In Adobe Acrobat meldt NVDA nu de juiste kolom voor elke cel in tabellen waarin een kop of cel in de laatste kolom meerdere rijen beslaat, zodat tabelnavigatie die cel niet langer overslaat of "rand van tabel" meldt. (#21020, #5140, @raebened)
+- In op Chromium gebaseerde webbrowsers springt de focus niet langer terug naar bladermodus wanneer het contextmenu vanuit bladermodus wordt geopend met de toepassingstoets of ``shift+f10``. (#18670, @nibarAhmed)
+- OneCore-spraak wordt hervat wanneer een audioapparaat beschikbaar komt nadat NVDA zonder audioapparaat is gestart, bijvoorbeeld in een Extern Bureaublad-sessie. (#21212, @helmsaccess)
+- NVDA meldt niet langer "buiten link" bij het navigeren per regel in sommige documenten of invoervelden, zoals in Microsoft Word, Microsoft PowerPoint en LibreOffice. (#21182, @daarshnicsanjeev)
+- NVDA meldt nu het venster dat de focus heeft gekregen na het wisselen van venster met ``alt+tab`` of ``windows+tab``, bijvoorbeeld van Windows Terminal naar Firefox, of na het verbergen of sluiten van een venster.
+- In webbrowsers zoals Google Chrome en Microsoft Edge wordt het nieuw geselecteerde tabblad niet langer tweemaal gemeld bij het wisselen tussen ARIA-tabbladen met de pijltjestoetsen. (#21166, @daarshnicsanjeev)
+-
+
+== Veranderingen voor ontwikkelaars (niet vertaald) ==
+- NVDA ESR identificeert zich bij add-ons en de Add-on Store als NVDA 2023.3.4.
+- Add-ons met binaire modules die voor Python 3.7 zijn gecompileerd, moeten worden bijgewerkt om met Python 3.8 te werken.
+- Updates van onderdelen:
+  - wxPython naar 4.2.2.
+  - comtypes naar 1.4.12.
+  - py2exe naar 0.13.0.2.
+  - typing-extensions naar 4.13.2.
+  - scons naar 4.11.1.
+  - NSIS naar 3.11.
+  - setuptools naar 75.3.4.
+  - robotframework naar 7.5.1.
+  - Configobj naar commit ``8be54629``
+  - IAccessible2 naar commit ``c9ae003`` (#19196)
+  - Sonic naar commit ``b93885d``
+  - WAI-ARIA Authoring Practices Guide naar commit ``84b921a0`` (#19196)
+  - Windows Implementation Libraries (WIL) naar commit ``7cf4193`` (#19196)
+  -
+-
+
 = 2022.4 =
 Deze release bevat verschillende nieuwe toetscommando's, waaronder Alles lezen commando's voor tabellen.
 Er is een sectie "Snelstartgids" toegevoegd aan de gebruikershandleiding.

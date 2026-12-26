@@ -280,6 +280,7 @@ for t2tFile in env.Glob(os.path.join(userDocsDir.path,'*','*.t2t')):
 			userGuideConf,
 			globalConf,
 			changesConf,
+			userDocsDir.File("esr-notices.json"),
 			styles,
 			installedStyle
 		])
@@ -422,6 +423,7 @@ launcher = env.Command(outputDir.File("%s.exe" % outFilePrefix), ["launcher/nvda
 	"$SOURCE"]])
 if certFile:
 	env.AddPostAction(launcher, [signExec])
+env.Depends(launcher, "launcher/messages.nsh")
 env.Alias("launcher", launcher)
 
 clientArchive = env.ZipArchive(outputDir.File("%s_controllerClient.zip" % outFilePrefix), clientDir, relativeTo=clientDir)

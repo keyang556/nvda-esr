@@ -4,6 +4,293 @@ NVDA'daki Yenilikler
 %!includeconf: ../changes.t2tconf
 %!includeconf: ./locale.t2tconf
 
+= 2023.3.5 =
+Bu, Windows 7 Service Pack 1 ve sonrası için bir NVDA ESR sürümüdür. NVDA'nın daha yeni sürümlerinden güvenlik düzeltmeleri, hata düzeltmeleri ve bileşen güncellemeleri içerir.
+Lütfen güvenlik sorunlarını NVDA'nın [güvenlik politikası https://github.com/nvaccess/nvda/blob/master/security.md] uyarınca sorumlu bir şekilde bildirin.
+
+== Güvenlik düzeltmeleri ==
+- Cihaz kilitlendiğinde braille ekranlarda potansiyel olarak hassas bilgilerin gösterilmesi önlendi. ([GHSA-8f8q-2jc3-6rf4 https://github.com/nvaccess/nvda/security/advisories/GHSA-8f8q-2jc3-6rf4])
+- Bilgisayar kapatıldığında veya yeniden başlatıldığında potansiyel olarak hassas bilgilerin braille ekranlarda gösterilmesi engellenir. ([GHSA-qhjv-3xf4-9c66 https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66])
+- NVDA'nın beklenmedik bir şekilde yönetici olarak çalışabileceği bir durum önlendi. [GHSA-cq78-fjp7-3rp5 https://github.com/nvaccess/nvda/security/advisories/ghsa-cq78-fjp7-3rp5]
+- Kurulumun, dizininden istenmeyen DLL'leri yüklemesini önler. ([GHSA-qf5h-qw92-rx2f https://github.com/nvaccess/nvda/security/advisories/GHSA-qf5h-qw92-rx2f])
+- Python 3.8.20 sürümüne güncellendi. ([python-build-standalone https://github.com/astral-sh/python-build-standalone])
+- certifi 2026.11.20 sürümüne güncellendi. ([GHSA-3j65-46c5-4grp https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp])
+- Requests 2.32.4 sürümüne güncellendi. ([GHSA-9hjg-9r4m-mvj7 https://github.com/advisories/GHSA-9hjg-9r4m-mvj7], [GHSA-9wx4-h78v-vm56 https://github.com/advisories/GHSA-9wx4-h78v-vm56])
+-
+
+== Değişiklikler ==
+- NVDA ESR, Windows 8.1 veya sonrasında başlatıldığında devam edilip edilmeyeceğini sorar ve NVDA'nın daha yeni bir sürümünün indirme sayfasını açmayı önerir.
+- Windows 7'de KB2533623 güvenlik güncellemesi veya KB3063858 gibi onun yerini alan daha sonraki bir güncelleme kurulu olmalıdır.
+- Bileşen güncellemeleri:
+  - Liblouis Braille çeviricisi [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0] sürümüne güncellendi. (#21243, @LeonarddeR)
+    - Kırgızca ve Avrupa harfleri içeren Ukraynaca için yeni tablolar eklendi.
+    - Yeni Elfdalca, Samice, Maorice, Yeni Zelanda Birleşik İngilizce Braille ve Haiti Kreolü tabloları, İspanyolca metinler için bir Norveççe tablo ve İsveççe için ek 6 ve 8 noktalı tablo çeşitleri eklendi.
+    - Yeni İtalyanca ve Estonca 6 nokta tabloları eklendi.
+    - Japonca (Rokuten Kanji) Braille, Makedonca kısaltmasız braille ve İngilizce Derece 3 eklendi.
+    -
+  - eSpeak NG [commit ``c6c19ba85`` https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986] sürümüne güncellendi.
+    - Ligurca ve Abhazca desteği eklendi.
+    -
+  - CLDR 48.2 sürümüne güncellendi. (#20234, @OzancanKaratas)
+  -
+-
+
+== Hata düzeltmeleri ==
+- Eklenti mağazası:
+  - Dosya izni hataları nedeniyle Eklenti Mağazası indirme dizini temizlenemediğinde NVDA çökmüyor. (#19202, @christopherpross)
+  - Konfigürasyon profili tetikleyicileri Eklenti Mağazası açıkken de etkinleşecek. (#19583, @bramd)
+  - ``kontrol+tab`` tuşlarına basıldığında, odak düzgün bir şekilde odaklanılan sekmenin başlığına taşınacak. (#14986, @ABuffEr)
+  - Önbellek dosyaları bozuk olduğunda NVDA yeniden başlamayacak. (#16362, @nvdaes)
+  - Herhangi bir eklentiye odaklanıldığında eklentinin durumu değişirse, örn. "indiriliyor" durumundan "indirildi" durumuna geçerse, güncellenen öğe doğru şekilde seslendiriliyor. (#15859, @LeonarddeR)
+  - Eklenti kurulumu tamamlandığında NVDA'yı yeniden başlatma iletişim kutusu, eklenti kurulum iletişim kutularından sonra görüntüleniyor. (#15613, @lukaszgo1)
+  - Uyumsuz bir eklenti yeniden kurulduğunda kendiliğinden devre dışı bırakılmıyor. (#15584, @lukaszgo1)
+  - Devre dışı bırakılmış olan ve uyumsuz olan eklentiler güncellenebiliyor. (#15568, #15029)
+  - Bir eklenti doğru şekilde indirilemediğinde, NVDA bu durumu bildiriyor. (#15796)
+  - Eklenti mağazası açılıp kapatıldığında NVDA bazen yeniden başlayamıyordu. Bu sorun düzeltildi. (#16019, @lukaszgo1)
+  -
+- Windows 11 24H2 başlat menüsünde: (#17951, @jcsteh)
+  - NVDA artık menüye girildikten hemen sonra bazı zamanlarda yanlışlıkla tarama kipine geçmiyor.
+  - Tarama kipinde gezinirken bazı zamanlarda donma yaşanmıyor.
+  - Arama önerileri kararlı şekilde bildiriliyor.
+  -
+- Konuşma:
+  - Bazı SAPI5 sentezleyicileri kullanılırken ilk cümlenin sonunda sürekli okumanın (tümünü okurken) durması sorunu giderildi. (#16691, @gexgd0419)
+  - SAPI5 ve SAPI4 sentezleyici sesleri arasında geçiş yapmak için sentezleyici ayar zinciri kullanıldığında,  hız ve ses seviyesi gibi ses ayarları varsayılana sıfırlanmayacak. (# 17693, #2320, @ gexgd0419)
+  - Bazı SAPI4 seslerinin (örneğin IBM TTS Çince) yüklenememesi sorunu giderildi. (#17726, @gexgd0419)
+  -
+- Ses:
+  - Birden çok ses peş peşe çalındığında NVDA kısa bir süre boyunca donmuyor. (#15311, #15757, @jcsteh)
+  - Ses çıkış cihazı varsayılanın dışında bir cihaz olarak ayarlanırsa, cihaz kullanılamaz duruma gelip sonrasında kullanılabilir duruma geldiğinde, NVDA varsayılan cihazı kullanmak yerine ayarlanan cihaza geri dönecek. (#15759, @jcsteh)
+  - Çıkış cihazının konfigürasyonu değiştiğinde veya başka bir uygulama cihazın özel kullanımını bıraktığında NVDA ses çalmaya devam edecek. (#15758, #15775, @jcsteh)
+  -
+- Braille:
+  - Seika Not alma cihazı kullanılırken, noktalı boşluk ve boşluk hareketleri Giriş Hareketleri iletişim kutusunda doğru şekilde görüntülenecek. (#17047, @school510587)
+  - Çok satırlı braille ekranlar BRLTTY sürücüsünü çökertmeyecek ve bir sürekli ekran gibi işlem görecek. (#15386)
+  - Yararlı metin içeren daha fazla nesne algılanıyor ve metin içeriği braille olarak gösteriliyor. (#15605)
+  - Kısaltmalı braille girdisi yeniden doğru şekilde çalışıyor. (#15773, @aaclause)
+  - Nesne sunucusunun tablo hücrelerinde hareket ettirildiği daha fazla durumda braille güncellenecek. (#15755, @Emil-18)
+  - Albatross braille sürücüsü, Esp32 mikrodenetleyiciyi Albatross braille ekran olarak görmüyor. (#15671)
+  -
+- Braille düzeltmeleri:
+  - Microsoft PowerPoint'te metin imlecini hareket ettirmek için braille ekran imleç yönlendirme tuşlarını kullanmak mümkün. (#9101)
+  - UI otomasyonu olmadan Microsoft Word kullanıldığında, NVDA satır ve sütun başlıklarını ayarlama komutlarıyla tanımlanan tablo başlıklarını braille ile gösterirken gereksiz karakterler göstermiyor. (#7212)
+  - Seika Notetaker sürücüsü boşluk, geri tuşu ve boşluk / geri tuşu ile noktaları doğru şekilde braille olarak gösteriyor. (#16642, @school510587)
+  - İmleç yönlendirmesi bir satırda bir veya birden fazla unicode varyasyon seçicisi veya bozuk karakter içerdiği durumda çok daha güvenilir bir şekilde çalışıyor. (#10960, @mltony, @LeonarddeR)
+  - NVDA otomatik braille bluetooth taraması sırasında yeniden başlatıldığında kararsız davranmıyor. (#16933)
+  -
+- Microsoft Office:
+  - Excel'de, öge listesi iletişim kutusunda (``NVDA+f7``) İngilizce olmayan sistemlerde yorum veya formüllerin listelenememesi sorunu giderildi. (#11366, @CyrilleB79)
+  - Word'de Word'ün yerel tablo dolaşımı komutları ``alt+baş``, ``alt+son``, ``alt+önceki sayfa`` ve ``alt+sonraki sayfa`` kullanıldığında odaklanılan hücre doğru bir şekilde seslendirilecek. (#15805, @CyrilleB79)
+  - PowerPoint iyileştirmeleri:
+    - Metin, emoji gibi geniş karakterler içerdiğinde imleç seslendirmesi bozulmayacak. (#17006 , @LeonarddeR)
+    - Karakter konumu seslendirmesi,  (örneğin ``NVDA+ sil`` tuşlarına basıldığında) doğru biçimde yapılıyor. (#9941, @LeonarddeR)
+    - NVDA slayt gösterisi başladığında ve "Sayfa yüklendiğinde otomatik olarak hepsini okumaya başla  " tarama kipi ayarı devre dışıysa, sayfanın tümünü otomatik olarak okumayacak. (#17488, @LeonarddeR)
+    -
+  -
+- LibreOffice:
+  - Çince için Microsoft Pinyin Giriş Yöntemi kullanıldığında ve önceki sürümü kullanmak için Pinyin uyumluluk seçeneği etkinleştirildiğinde, bir IME açılır penceresi görüntülenirken Writer'da (ve potansiyel olarak diğer uygulamalarda) yazı yazmak hata tetiklemeyecek. (#17198, @ michaelweghorn)
+  - İletişim kutularındaki onay kutularının mevcut durumu (işaretli/işaretli değil) sadece konuşmayla değil, braille olarak da gösterilecek. (#17218, @michaelweghorn)
+  - Başlık seviyeleri LibreOffice 24.2 ve üzeri sürümlerinde de seslendiriliyor. (#15881, @michaelweghorn)
+  -
+- Matematik:
+  - Bazı web öğeleri için matematik okuması düzeltildi.
+  - Zengin dolaşım için Yalnızca MathML içermeyen bir görsel ve alternatif metinle temsil edilen matematik denklemleri, içeriksiz matematik yerine normal grafikler gibi ele alınacak. Kullanıcı bunlara ``g`` tuşuyla atlayabilecek ve alternatif metinde ok tuşlarıyla karakter dolaşımı yapabilecek. (#16007)
+  -
+- Web tarayıcısı düzeltmeleri:
+  - ``Aria -errormessage`` ile  gösterilen hata mesajları Google Chrome ve Mozilla Firefox'ta seslendirilecek. (#8318)
+  - Varsa, NVDA Mozilla Firefox'taki tablolarda  erişilebilir adlar sağlamak için ``aria-labelledby`` özelliğini kullanacaktır. (#5183)
+  - NVDA, Google Chrome ve Mozilla Firefox'taki alt menülere ilk kez girilddiğinde radyo ve onay kutusu menü öğelerini doğru bir şekilde seslendirecek. (#14550)
+  - NVDA'nın tarama kipinde bulma işlevi, sayfa emoji içerdiğinde daha düzgün çalışacak. (# 16317, @LeonarddeR)
+  - Mozilla Firefox'ta, NVDA imleç bir satırın sonundaki ekleme noktasındayken geçerli karakteri, kelimeyi ve satırı doğru bir şekilde seslendirecek. (#3156, @jcsteh)
+  - NVDA, belge kapatıldığında veya Google Chrome'dan çıkıldığında Google Chrome'un çökmesine neden olmayacak. (#16893)
+  -
+- Windows 11 için düzeltmeler:
+  - NVDA, IME arayüzü açıldığında görünür önerileri tekrar seslendirecek. (#14023, @josephsl)
+  - NVDA, donanım klavyesi giriş önerilerini yeniden seslendirecek. (#16283, @josephsl)
+  -
+- IDE'ler:
+  - Android Studio veya IntelliJ Idea'daki belirli kaynak dosyalardaki tüm metinler seçilirken NVDA kilitlenmeyecek. (# 17418, @thgcode)
+  - Visual Studio Code'da NVDA cümle dolaşımı için ``alt+yukarı ok`` ve ``alt+aşağı ok`` hareketlerini ele geçirmeyecek. (#17082, @LeonarddeR)
+  - Visual Studio Code'da belirli bölüm öğeleri düzenlenebilir kontroller olarak doğru şekilde tanınacak. (# 17573, @Cary-rowen)
+  - Not Defteri ve diğer UIA belgelerinde ve Windows 11 'deki Notepad++ belgelerinde, son satır boşsa "braille sonraki satır komutu" imleci son satıra taşıyacak.
+  -
+- Konfigürasyon profilleri:
+  - Braille, ilişkilendirilen bir konfigürasyon profili ile "tümünü oku" etkinleştirildiğinde de çalışacak. (#17163, @LeonarddeR)
+  - Bazı ayarların değeri temel konfigürasyondaki değere eşit olsa bile ayarların etkin yapılandırma profiline özellikle kaydedilmesi sorunu giderildi. (#17157, @ leonarddeR)
+  -
+- Konfigürasyon dosyası bozuksa NVDA yine de çalışacak ancak geçmişte olduğu gibi konfigürasyonu fabrika ayarlarına döndürecek. (#15690, @CyrilleB79)
+- NVDA sesleri mono ses cihazında da çalınabilecek. (#16770, @jcsteh)
+- NVDA eklenti kurulumunda hata oluştuğu durumlarda daha doğru biçimde davranacak. (#16704)
+- Eklenti güncellemeleri beklemedeyken NVDA'nın güncellenmesi eklentilerin kaldırılmasına neden olmuyor. (#16837)
+- Sesli iletişim için Skype, Discord, Signal ve telefon bağlantısı gibi uygulamalar kullanılırken NVDA konuşması ve seslerin ses seviyesi düşmeyecek. (#17349, @jcsteh)
+- Adobe Reader'da matematik özniteliklerinin okunması düzeltildi; bu sorun kötü veya yanlış konuşma ve braille çıktısına neden oluyordu. (#17980)
+- Outlook kişi otomatik tamamlama listelerinde vurgulayıcının çalışmaması sorunu düzeltildi. (#18483, @Nerlant)
+- NVDA başlatıcıdan çalıştırılırken bazı ayarlar yanlışlıkla diske kaydedilmeyecek. (#18171)
+- Outlook Klasik'teki mesaj listesinde gezinirken braille'de yanlış bilgiler görüntülenmiyor. (#18993, @nvdaes)
+- Microsoft Copilot uygulamasında gezinirken, braille ekran odağı takip etmeyi durdurmayacaktır. (#19646, @Emil-18)
+- NVDA, bazı uygulamalardaki, özellikle Java ile yazılmış olanlardaki donmalardan daha hızlı kurtulmaya çalışacak. (#14396, @thgcode)
+- Excel'de görsel vurgulama etkinleştirildiğinde, odaklanan hücre doğru şekilde vurgulanıyor. (#19641, @CyrilleB79)
+- Foxit PDF Editor'da NVDA, önceden olduğu gibi PDF belgelerine göz atabiliyor. (#20440, @cary-rowen)
+- Bir uygulama yanıt vermeyi durdurduğunda NVDA'nın donmasına veya günlüğüne çok sayıda hata kaydetmesine neden olan sorun düzeltildi. NVDA yanıt vermeye devam eder ve uygulama yeniden yanıt vermeye başlayana kadar bu uygulamadan gelen UIA ve MSAA etkinliklerini yok sayar. (#16749, @heath-toby)
+- Öğe sınıfı adını başka bir süreçten anlık olarak almak yerine önbellekteki adı kullanarak UI Otomasyon metin değişikliği etkinliklerindeki gecikme azaltıldı. Böylece seçim kutuları gibi kontrollerin ve Dosya Gezgini'nin yanıt verme hızı artırıldı. (#16749, @heath-toby)
+- Bir uygulama yanıt vermeyi durdurduğunda NVDA'nın daha hızlı toparlanması sağlandı. Özellikle, donmuş bir uygulamadan başka bir uygulamaya geçildiğinde NVDA hemen yanıt vermeye başlar. (#20169, @heath-toby)
+- İnceleme imleciyle kopyalanacak metnin başlangıcı ``NVDA+f9`` ile işaretlendikten sonra Ara veya Git komutuyla başka bir konuma gidildiğinde, ``NVDA+f10`` tuşunun başlangıç işaretinin ayarlanmadığını bildirmesi sorunu düzeltildi. (#13864, @Cary-rowen)
+- Yeni bir girdi hareketi eklenmese bile Girdi Hareketleri iletişim kutusunun erişilebilir kalması sağlandı. (#21058, @theshippeys)
+- Windows 10'da klasik ``alt+tab`` görev değiştiricinin seçili görevin değiştiğini artık bildirmemesi hatası düzeltildi. (#21052, @Cary-rowen)
+- Klasik Microsoft Outlook'ta ve UI Automation etkinken Microsoft Word'de, son satırda aşağı ok tuşuna basıldığında veya Control+End tuşlarına basıldığında artık daha önceki bir satır yerine son satır okunuyor. (#21047, @chojiro)
+- Windows Terminal, Windows Konsolu veya UI Automation aracılığıyla erişilen bir Microsoft Word belgesi her yeniden odaklandığında NVDA'nın giderek daha yavaş yanıt vermesine neden olabilen bir sorun düzeltildi. (#21326, @codeofdusk)
+- Göz atılabilir bir mesaj açılırken pluginler yeniden yüklenirse, NVDA ardından gelen odak hareketlerini de bildirebilecek. (#17323, @CyrilleB79)
+- Java uygulamalarında paragraf fare metni birimi desteği düzeltildi. (#18231, @hwf1324)
+- Dosya Gezgini'nden bir eklenti paketi kurulduktan sonra yeniden başlatılması istendiğinde NVDA artık kararlı şekilde yeniden başlatılıyor. (#17925, @cary-rowen)
+- Konuşma sentezleyicisi eSpeak NG olarak ayarlanmışsa ve NVDA başladığında yüklenemezse, NVDA sessiz kalmak yerine OneCore'a geri dönmeyi deneyecek. (#19603)
+- Mozilla Firefox'ta, düzenlenebilir metin olmayan kontrollerde odak kipindeyken açıklama ayrıntılarının doğru bildirilmemesi sorunu düzeltildi. (#20208, @jcsteh)
+- ``NVDA+k`` komutu, kalın veya italik gibi biçimlendirilmiş metin içeren linklerin hedefini doğru şekilde bildiriyor. (#19428, @Cary-rowen)
+- NVDA, daha fazla Windows 10 ve 11 iletişim kutusunun içeriğini seslendirecek. (#15729, @josephsl)
+- UI otomasyonu kullanırken NVDA Microsoft Edge'de yeni yüklenen sayfayı okuyabilecek. (#15736)
+- Tümünü oku veya metnin harf harf okunduğu komutlar kullanılırken cümleler veya karakterler arasındaki duraklama zamanla azalmayacak. (#15739, @jcsteh)
+- NVDA bazen uzun bir metin okurken donmayacak. (#15752, @jcsteh)
+- NVDA'nın Python konsolu geçmişinin üzerine yazılamayacak. (#15792, @CyrilleB79)
+- UI otomasyonu kullanılırken Microsoft Edge'de NVDA tarama kipinde daha fazla denetimi etkinleştirebilecek. (#14612)
+- Windows Forms uygulamalarında Sistem liste görünümü (``SysListView32``) denetimleri desteği düzeltildi. (#15283, @LeonarddeR)
+- NVDA, Windows Defender Application Guard (WDAG) içerisinde çalışan uygulamalarda odağı yeniden izleyebiliyor. (#15164)
+- NVDA'nın "Başka uygulamaların tuşlarını işle" ayarı etkinken Nudi 6.1 kullanıldığında geri tuşu doğru şekilde çalışıyor. (#15822, @jcsteh)
+- "Fare hareketlerinde koordinatları ses çalarak bildir" seçeneği etkinleştirildiğinde, uygulama uyku kipindeyken ses koordinatlarının oynatılma hatası düzeltildi. (#8059, @hwf1324)
+- Firefox veya Chrome'da ``çıkış`` veya ``alt+yukarı ok`` tuşları kullanılarak seçim kutuları kapatıldığında, NVDA yeniden tarama kipine geri dönecek. (#15653)
+- iTunes seçim kutularında yukarı ve aşağı ok tuşları kullanıldığında NVDA tarama kipine geri dönmeyecek. (#15653)
+- Adobe Reader'da, NVDA PDF'lerdeki formüllerin alternatif metinlerini göz ardı etmiyor. (#12715)
+- NVDA'nın Geekbench'teki şeridi ve seçenekleri okuyamamasına neden olan bir hata düzeltildi. (#16251, @mzanm)
+- Konfigürasyon kaydedildiiğinde tüm profillerin kaydedilememesi gibi nadir bir durum düzeltildi. (#16343, @CyrilleB79)
+- Firefox ve Chromium tabanlı tarayıcılarda, NVDA, düzenlenebilir içeriğin içinde bir sunum listesinde (ul / ol) Enter tuşuna basıldığında odak kipine doğru bir şekilde girecek. (#16325)
+- Thunderbird mesaj listesinde görüntülenecek sütunları seçerken sütun durumu değişikliği doğru bir şekilde bildiriliyor. (#16323)
+- NVDA, Eclipse ve Windows 11 'deki diğer Eclipse tabanlı ortamlardaki otomatik tamamlama önerilerini doğru bir şekilde seslendirecek. (#16416, @thgcode)
+- NVDA, Microsoft Excel'de bir hücrenin metnini düzenlerken seçim değişikliklerini doğru bir şekilde seslendirecek. (#15843)
+- Özellikle terminal uygulamalarında otomatik metin okumanın güvenilirliği artırıldı. (#15850, #16027, @Danstiv)
+- ``-h``/``--help`` komut satırı komutu yeniden doğru biçimde çalışıyor. (#16522, @XLTechie)
+- Java Access Bridge kullanan uygulamalarda, NVDA bir önceki satırı tekrarlamak yerine metnin son boş satırını doğru bir şekilde okuyacak. (#9376, @ dmitrii - drobotov)
+- UI Otomasyonu kullanan uygulamaların metin kutularında ok tuşlarıyla dolaşırken, NVDA bazen yanlış karakteri, kelimeyi vb. seslendirmeyecek. (#16711, @jcsteh)
+- Windows 10/11 hesap makinesinde panodan yapıştırıldığında, NVDA yapıştırılan tam sayıyı doğru bir şekilde seslendirecek. (#16573, @TristanBurchett)
+- Visual Studio Code'da bir nesnenin adı için metin inceleme komutları için destek eklendi. (# 16248, @ Cary - Rowen)
+- Uzak Masaüstü oturumu bağlantısı kesilip yeniden bağlanıldığında konuşma durmayacak. (#16722, @jcsteh)
+- Outlook.com ve yeni Outlook'ta kimden, gizli ve BCC alanlarında ok tuşlarıyla dolaşıldığında NVDA adresleri seslendirecek. (#16856)
+- Mozilla Firefox'ta fare linkin öncesindeki veya sonrasındaki metne taşındığında metin daha doğru bir şekilde okunuyor. (#15990, @jcsteh)
+- NVDA nadiren mesajları pencerede göstermekte başarısız olmuyor. Mesajların pencerede gösterilmesi durumuna ``NVDA+f`` tuşuna iki kez basmak örnek verilebilir. (#16806, @LeonarddeR)
+- Microsoft PowerPoint'te metin seçmek için inceleme imleci seçim komutları kullanılabiliyor. (#17004)
+- NVDA özellikle Microsoft Word ve Microsoft Outlook'ta tarama kipi etkinken herhangi bir ok tuşu uzun süre basılı tutulduğunda yanıtsız kalmıyor. (#17039)
+- VS Code'da büyük dosyalar arasında dolaşırken NVDA eskisi kadar yavaş tepki vermiyor. (#17039)
+- Microsoft Excel 365'te veri doğrulaması açılır listeleriyle etkileşimde bulunulabiliyor. (#15138)
+- NVDA, Thunderbird arama sonuçları sayfasındaki açılır alt menü öğelerini okuyabilecek. (#4708, @thgcode)
+- Anlık görüntü değişkenleri alınırken bir hata oluşması durumunda NVDA Python Konsolunun açılması başarısız olmayacak. (# 17391, @CyrilleB79)
+- Web tarayıcılarda, düzenlenebilir metin kontrollerinde metin seçimindeki değişiklikler bazen bildirilemiyordu. Bu sorun düzeltildi. (#17501, @ jcsteh)
+- 2.4 aygıt yazılımı sürümünü çalıştıran Humanware Brailliant BI 40X aygıtları artık beklendiği gibi çalışıyor. (#17518, @bramd)
+- Chromium tarayıcılarında (Chrome, Edge) matematik okuma hatası düzeltildi. (#17421, @NSoiffer)
+- Anchor linkleri sanal imlecin yerleştirildiği aynı nesneye yönlendirdiğinde , NVDA bağlantı hedefine kaydırma yapamıyordu. Bu sorun düzeltildi. (#17669, @nvdaes)
+- Explorer yeniden başlatıldığında NVDA Vurgulayıcı Penceresi simgesi görev çubuğunda sabit durmuyor. (#17696, @hwf1324)
+- WinUI 3 uygulamalarında (Microsoft Copilot ve Windows 11 Dosya Gezgini dahil), fare ve dokunmatik etkileşim kullanıldığında NVDA kontrolleri bildirmemezlik etmiyor. (#17407, #17771, @josephsl)
+- NVDA'nın ses çalması bazı nadir durumlarda hatalara yol açıyordu, bu giderildi. (#17918, @LeonarddeR)
+- Geekbench 6.4’te, NVDA yeniden şerit ve içindeki seçenekleri okuyabiliyor. (#17892, @mzanm)
+- Microsoft Word’de UIA etkinleştirildiğinde, imleç bir tablo hücresindeyken gereksiz braille sonu işaretleri gösterilmiyor. (#15828, @LeonarddeR)
+- SQL Server Management Studio 21’de NVDA, satır numarası okuma ayarına uyuyor. (#18176, @LeonarddeR)
+- Windows 11 Not Defteri’nde, “Satıra Git” iletişim kutusunda girilen satır numaraları, yazarken karakterleri seslendir ayarı "sadece yazı alanlarında" olarak ayarlandığında doğru şekilde seslendiriliyor. (#18208, @josephsl)
+- Microsoft Excel’de bir hücreye yazı yazıldığında, braille ekran doğru şekilde güncelleniyor. (#18391)
+- Microsoft Word belgelerinde aynı satırda birden fazla matematik ifadesi olduğunda, ilk ifadeden sonrakilerin okunmaması veya braille olarak gösterilmemesi sorunu düzeltildi. (#18386, @NSoiffer)
+- Not defterinin klasik sürümlerinde ve diğer Win32 düzenleme kontrollerinde imleç konumu bildirilirken metin konumu artık daha doğru. (#18767, @LeonarddeR)
+- NVDA wx Web View kontrollerinin içeriğini okumada başarısız olmuyor. (#17273, @LeonarddeR)
+- Gözatma kipi imleç vurgulayıcısı artık Windows OCR kullanımı gibi içerik tanımlama sonuçlarında görünüyor. (#19168, @hwf1324)
+- Girdi Hareketleri iletişim kutusunda, numara kilidi açıkken bir operatör içeren hareketler doğru şekilde görüntülenecektir. (#19214, @CyrilleB79)
+- Konuşma kipi isteğe bağlı veya kapalı olarak ayarlanmışsa, NVDA yazarken yazım hataları için ses çalmayacak. (#19323, @CyrilleB79)
+- Microsoft Word'de UIA etkinken, birden çok sayfaya yayılan tablo satırlarında gezinildiğinde sayfa değişiklikleri doğru şekilde duyurulacak. (#19386, @akj)
+- Firefox tarama kipinde, bir denetim ``aria-label`` özelliğine ve yalnızca ``aria-hidden`` içeriğe sahip ilişkili bir ``<label>`` öğesine sahip olduğunda, form denetimlerinin (onay kutuları ve radyo düğmeleri gibi) erişilebilir adı doğru şekilde duyurulur. (#19409, @bramd)
+- JetBrains IDE'lerinde gezinirken NVDA'nın donması düzeltildi. (#16741, @christopherpross)
+- Web tarayıcılarda odak kipinde bir ARIA ızgara hücresine geçildiğinde, yalnızca satır veya yalnızca sütun değişse bile NVDA'nın hem satır hem de sütun başlığını bildirmesi sorunu düzeltildi. (#17750, @jcsteh)
+- NVDA'nın web sayfası uyarılarının (``role="alert"``) içindeki başlık, paragraf, liste ve liste ögesi türündeki alt ögeleri de seslendirmesi sağlandı. (#14990, @mehm8128)
+- UAC sürgüsünün değeri ok tuşlarıyla değiştirildiğinde okunmaması sorunu düzeltildi. (#9356, @tareh7z)
+- Qt tabanlı uygulamalarda (Telegram Desktop gibi) liste ögelerine odaklanıldığında NVDA'nın sessiz kalması sorunu düzeltildi. (#20255, @rezabakhshilaktasaraei)
+- Notepad++'ta Çince IME kompozisyonunda seçim yaparken veya dolaşırken NVDA artık IME kompozisyon metnini seslendirmeye ve braille ile göstermeye devam ediyor. (#14140, #14152, @keyang556)
+- PowerPoint ve diğer Office uygulamalarında, köprü ekleme iletişim kutusundaki yazı alanlarının NVDA ile doğru şekilde okunması ve bu alanlarda dolaşılması sağlandı. (#17390, @aryanchoudharypro)
+- ALVA braille ekranlar için HID klavye simülasyonu ayarının yeniden bağlantı ve yeniden başlatma sonrasında korunması sağlandı. (#20455, @Cary-rowen)
+- Braille sistem odağını takip edecek şekilde ayarlandığında, tarama kipinde tümünü oku sırasında seslendirilen metni takip etmesi sağlandı. (#3287, @LeonarddeR)
+- C tuşları bulunan HumanWare Brailliant ekranlarda ``c1``, ``c2``, ``c3`` ve ``c5`` komut tuşlarının sırasıyla braille ekranı önceki satıra taşıması, geri kaydırması, sonraki satıra taşıması ve ileri kaydırması sağlandı.
+- NVDA artık .NET Framework Windows Forms uygulamalarındaki ToolStrip menü ögelerinin işaretli olduğunu UI Otomasyon aracılığıyla bildiriyor. (#19335, @Cary-rowen)
+- Windows Terminal'de SSH gibi gecikmeli uzak oturumlarda düzenleme imleci hareket ettirildiğinde NVDA'nın güncelliğini yitirmiş karakterleri bildirme olasılığı azaltıldı. (#19503, @sheldon-im)
+- UI Otomasyon aracılığıyla sunulan .NET Framework Windows Forms ToolStrip menü ögelerinin nesne açıklamaları artık bildiriliyor. (#20486, @Cary-rowen)
+- Windows kilitliyken tarama kipindeki bir belgenin arka planda güncellenmeye devam etmesi durumunda (örneğin Mozilla Firefox'ta bir video oynatılırken) NVDA'nın günlüğüne çok sayıda hata kaydetmesine neden olan sorun düzeltildi. (#18861, @bramd)
+- Birden fazla hücrenin seçili olduğu bir sayfadan açıldığında formüllerin ve notların Excel'in öge listesinde listelenmemesi sorunu düzeltildi. (#20806, @CyrilleB79)
+- Mozilla Firefox'ta tarama kipinde, NVDA geçersiz XML öznitelik adlarına sahip işaretleme içeren içeriği artık okuyabiliyor. (#7173, @akj)
+- Web tarayıcılarında NVDA artık application rolüne sahip bir ögeye sekme tuşuyla gelindiğinde, onu çevreleyen bölge ve gruplandırmaların etiketlerini bildiriyor. (#20753)
+- Aynı komut için yinelenen hareket eklenmesi engellendi. (#20890, @theshippeys)
+- Microsoft Word'de UIA etkinken, NVDA artık tablo hücrelerinin başında ve imleç konumunda gereksiz tablo başlangıç işaretlerini braille olarak göstermiyor ve imleçten önceki hücre içeriğini atlamıyor. (#20938, @LeonarddeR)
+- NVDA ayarları iletişim kutusu açıkken konuşma sentezleyicisi değiştirildikten veya konfigürasyon geri yüklendikten sonra artık iptal edilebiliyor ve ses ayarları üst üste çizilmiyor. (#6469, @akj)
+- Adobe Acrobat'ta NVDA artık son sütundaki bir başlığın veya hücrenin birden fazla satıra yayıldığı tablolarda her hücre için doğru sütunu bildiriyor; böylece tablo dolaşımı artık o hücreyi atlamıyor veya "tablonun kenarı" bilgisini bildirmiyor. (#21020, #5140, @raebened)
+- Chromium tabanlı web tarayıcılarında, tarama kipinde uygulama tuşu veya ``shift+f10`` ile bağlam menüsünü açmak artık odağı tarama kipine geri döndürmüyor. (#18670, @nibarAhmed)
+- NVDA ses aygıtı olmadan başlatıldıktan sonra, örneğin bir Uzak Masaüstü oturumunda, bir ses aygıtı kullanılabilir hâle geldiğinde OneCore konuşması devam ediyor. (#21212, @helmsaccess)
+- NVDA, Microsoft Word, Microsoft PowerPoint ve LibreOffice gibi bazı belgelerde veya düzenleme alanlarında satır satır gezinirken artık "link dışında" bilgisini bildirmiyor. (#21182, @daarshnicsanjeev)
+- NVDA artık ``alt+tab`` veya ``windows+tab`` ile, örneğin Windows Terminal'den Firefox'a geçildiğinde ya da bir pencere gizlendikten veya kapatıldıktan sonra yeni odaklanan pencereyi bildiriyor.
+- Google Chrome ve Microsoft Edge gibi web tarayıcılarında, ok tuşlarıyla ARIA sekmeleri arasında geçiş yapmak artık yeni seçilen sekmenin iki kez bildirilmesine neden olmuyor. (#21166, @daarshnicsanjeev)
+-
+
+== Geliştiriciler için Değişiklikler ==
+- NVDA ESR kendisini eklentilere ve Eklenti Mağazası'na NVDA 2023.3.4 olarak tanıtır.
+- Python 3.7 için derlenmiş ikili modüller içeren eklentilerin Python 3.8 ile çalışması için güncellenmesi gerekir.
+- Bileşen güncellemeleri:
+  - wxPython 4.2.2 sürümüne.
+  - comtypes 1.4.12 sürümüne.
+  - py2exe 0.13.0.2 sürümüne.
+  - typing-extensions 4.13.2 sürümüne.
+  - scons 4.11.1 sürümüne.
+  - NSIS 3.11 sürümüne.
+  - setuptools 75.3.4 sürümüne.
+  - robotframework 7.5.1 sürümüne.
+  - Configobj commit ``8be54629`` sürümüne
+  - IAccessible2 commit ``c9ae003`` sürümüne (#19196)
+  - Sonic commit ``b93885d`` sürümüne
+  - WAI-ARIA Authoring Practices Guide commit ``84b921a0`` sürümüne (#19196)
+  - Windows Implementation Libraries (WIL) commit ``7cf4193`` sürümüne (#19196)
+  -
+-
+
+= 2023.3.4 =
+Bir güvenlik ve yükleyici sorununu düzeltmek için yayınlanan yama sürümüdür.
+Lütfen güvenlik sorunlarını NVDA'nın [güvenlik politikası https://github.com/nvaccess/nvda/blob/master/security.md] uyarınca sorumlu bir şekilde bildirin.
+
+== Güvenlik düzeltmeleri ==
+- Güvenli mod zorla etkinken özgün konfigürasyon yüklenmesi önleniyor.
+([GHSA-727q-h8j2-6p45 https://github.com/nvaccess/nvda/security/advisories/GHSA-727q-h8j2-6p45])
+
+== Hata düzeltmeleri ==
+- NVDA işleminin yanlış şekilde sonlandırılmasına neden olan bir hata düzeltildi. (#16123)
+- Önceki NVDA işlemi doğru şekilde sonlandırılmadığında, NVDA kurulumunun kurtarılamayan bir şekilde başarısız olmasına neden olan bir hata düzeltildi. (#16122)
+-
+
+= 2023.3.3 =
+Bir güvenlik sorununu düzeltmek için yayınlanan yama sürümüdür.
+Lütfen güvenlik sorunlarını NVDA'nın [güvenlik politikası https://github.com/nvaccess/nvda/blob/master/security.md] uyarınca sorumlu bir şekilde bildirin.
+
+== Güvenlik düzeltmeleri ==
+- Oluşturulan içerikten potansiyel olarak yansıyan XSS saldırısının keyfi kod yürütmeye neden olması önlendi.
+([GHSA-xg6w-23rw-39r8 https://github.com/nvaccess/nvda/security/advisories/GHSA-xg6w-23rw-39r8])
+-
+
+= 2023.3.2 =
+Bir güvenlik sorununu düzeltmek için yayınlanan yama sürümüdür.
+2023.3.1 sürümünde yayınlanan güvenlik yaması doğru şekilde çözümlenmemişti.
+Lütfen güvenlik sorunlarını NVDA'nın [güvenlik politikası https://github.com/nvaccess/nvda/blob/master/security.md] uyarınca sorumlu bir şekilde bildirin.
+
+== Güvenlik düzeltmeleri ==
+- 2023.3.1 sürümünde yayınlanan güvenlik yaması doğru şekilde çözümlenmemişti.
+İzinsiz kullanıcılar için potansiyel sistem erişimi ve sistem izinleriyle keyfi kod yürütme önlendi.
+([GHSA-h7pp-6jqw-g3pj https://github.com/nvaccess/nvda/security/advisories/GHSA-h7pp-6jqw-g3pj])
+-
+
+
+= 2023.3.1 =
+Bir güvenlik sorununu düzeltmek için yayınlanan yama sürümüdür.
+Lütfen güvenlik sorunlarını NVDA'nın [güvenlik politikası https://github.com/nvaccess/nvda/blob/master/security.md] uyarınca sorumlu bir şekilde bildirin.
+
+== Güvenlik düzeltmeleri ==
+- İzinsiz kullanıcılar için potansiyel sistem erişimi ve sistem izinleriyle keyfi kod yürütme önlendi.
+([GHSA-h7pp-6jqw-g3pj https://github.com/nvaccess/nvda/security/advisories/GHSA-h7pp-6jqw-g3pj])
+-
+
 = 2023.3 =
 Bu sürümde ses çıkışının performansı, tepki hızı ve kararlılığı geliştirildi.
 NVDA seslerinin ve bip seslerinin ses seviyesini ayarlamak veya ses seviyesinin konuşma ses seviyesine eşitlenmesini sağlamak için seçenekler eklendi.

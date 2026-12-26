@@ -70,8 +70,20 @@ page instfiles
 !insertmacro MUI_LANGUAGE "Norwegian"
 !insertmacro MUI_LANGUAGE "NorwegianNynorsk"
 
+!include "messages.nsh"
+
 section "install"
 SetAutoClose true
+; Python 3.8 uses AddDllDirectory and related functions to load its modules.
+; On Windows 7 these are only available if KB2533623 or an update which replaces it is installed.
+; Without them NVDA would fail to start without any explanation.
+System::Call 'kernel32::GetModuleHandle(t "kernel32.dll") p .r1'
+System::Call 'kernel32::GetProcAddress(p r1, m "AddDllDirectory") p .r1'
+${If} $1 = 0
+	MessageBox MB_OK|MB_ICONSTOP|MB_SETFOREGROUND "$(msg_updateRequired)"
+	SetErrorLevel 2
+	Quit
+${EndIf}
 initPluginsDir
 Banner::show /nounload
 BringToFront

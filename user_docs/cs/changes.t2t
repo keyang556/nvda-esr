@@ -3,6 +3,250 @@ Co je nového v programu NVDA
 
 %!includeconf: ../changes.t2tconf
 
+= 2023.3.5 =
+Toto je verze NVDA ESR pro Windows 7 Service Pack 1 a novější. Obsahuje bezpečnostní opravy, opravy chyb a aktualizace komponent z novějších verzí NVDA.
+Bezpečnostní problémy prosím oznamujte zodpovědně podle [zásad zabezpečení https://github.com/nvaccess/nvda/blob/master/security.md] NVDA.
+
+== Bezpečnostní opravy ==
+- Zabraňuje zobrazení potenciálně citlivých informací na braillských řádcích, když je zařízení zamčeno. ([GHSA-8f8q-2jc3-6rf4 https://github.com/nvaccess/nvda/security/advisories/GHSA-8f8q-2jc3-6rf4])
+- Zabraňuje zobrazení potenciálně citlivých informací na braillských řádcích při vypínání nebo restartování počítače. ([GHSA-qhjv-3xf4-9c66 https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66])
+- Zabraňuje situaci, kdy by se NVDA mohlo neočekávaně spustit s oprávněním správce. [GHSA-cq78-fjp7-3rp5 https://github.com/nvaccess/nvda/security/advisories/ghsa-cq78-fjp7-3rp5]
+- Zabraňuje instalačnímu programu načítat nežádoucí knihovny DLL ze své složky. ([GHSA-qf5h-qw92-rx2f https://github.com/nvaccess/nvda/security/advisories/GHSA-qf5h-qw92-rx2f])
+- Python aktualizováno na verzi 3.8.20. ([python-build-standalone https://github.com/astral-sh/python-build-standalone])
+- certifi bylo aktualizováno na verzi 2026.11.20. ([GHSA-3j65-46c5-4grp https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp])
+- Requests aktualizováno na verzi 2.32.4. ([GHSA-9hjg-9r4m-mvj7 https://github.com/advisories/GHSA-9hjg-9r4m-mvj7], [GHSA-9wx4-h78v-vm56 https://github.com/advisories/GHSA-9wx4-h78v-vm56])
+-
+
+== Změny ==
+- Při spuštění ve Windows 8.1 nebo novějším se NVDA ESR zeptá, zda pokračovat, a nabídne otevření stránky pro stažení novější verze NVDA.
+- Ve Windows 7 musí být nainstalována aktualizace zabezpečení KB2533623 nebo novější aktualizace, která ji nahrazuje, například KB3063858.
+- Aktualizace komponent:
+  - Liblouis aktualizováno na verzi [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
+    - Přidány nové tabulky pro kyrgyzštinu a pro ukrajinštinu s evropskými písmeny.
+    - Přidány nové tabulky pro elfdalštinu, sámštinu, maorštinu, novozélandský sjednocený anglický braill a haitskou kreolštinu, norská tabulka pro španělský text a další švédské šestibodové a osmibodové varianty.
+    - Přidány nové šestibodové tabulky pro italštinu a estonštinu.
+    - Přidáno japonské braillovo písmo (Rokuten Kanji), makedonský plnopis a angličtina stupeň 3.
+    -
+  - eSpeak NG aktualizováno na [commit ``c6c19ba85`` https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986].
+    - Přidána podpora ligurštiny a abcházštiny.
+    -
+  - CLDR aktualizováno na verzi 48.2. (#20234, @OzancanKaratas)
+  -
+-
+
+== Opravy ==
+- Katalog doplňků:
+  - NVDA již nepadá, když nelze vyčistit složku pro stahování Katalogu doplňků kvůli chybám oprávnění k souborům. (#19202, @christopherpross)
+  - Spouštěče konfiguračních profilů se nyní aktivují, i když je otevřen Katalog doplňků. (#19583, @bramd)
+  - Po stisknutí ``ctrl+tab`` se fokus správně přesune na název nové aktuální karty. (#14986, @ABuffEr)
+  - NVDA se již nerestartuje, pokud jsou soubory mezipaměti nesprávné. (#16362, @nvdaes)
+  - Když se změní stav doplňku, který má fokus, např. z „stahování“ na „staženo“, aktualizovaná položka se nyní správně oznámí. (#15859, @LeonarddeR)
+  - Při instalaci doplňků již dialog restartu nepřekrývá výzvy k instalaci. (#15613, @lukaszgo1)
+  - Při přeinstalaci nekompatibilního doplňku již není doplněk násilně zakázán. (#15584, @lukaszgo1)
+  - Zakázané a nekompatibilní doplňky je nyní možné aktualizovat. (#15568, #15029)
+  - NVDA se nyní zotaví a zobrazí chybu v případě, že se doplněk nepodaří správně stáhnout. (#15796)
+  - NVDA již občas neselže při restartu po otevření a zavření Katalogu doplňků. (#16019, @lukaszgo1)
+  -
+- V nabídce Start ve Windows 11 24H2: (#17951, @jcsteh)
+  - NVDA se již občas nesprávně nepřepíná do režimu prohlížení krátce po vstupu do nabídky Start.
+  - NVDA již občas nezamrzá při navigaci v režimu prohlížení.
+  - Návrhy vyhledávání se nyní oznamují spolehlivě.
+  -
+- Řeč:
+  - Opraven problém, kdy se plynulé čtení při použití některých hlasových výstupů SAPI5 zastavilo na konci první věty. (#16691, @gexgd0419)
+  - Parametry hlasu, jako je rychlost a hlasitost, se již neobnovují na výchozí hodnoty při přepínání hlasů pomocí kruhu nastavení hlasového výstupu v hlasových výstupech SAPI5 a SAPI4. (#17693, #2320, @gexgd0419)
+  - Opraven problém, kdy některé hlasy SAPI4 (např. IBM TTS Chinese) nebylo možné načíst. (#17726, @gexgd0419)
+  -
+- Zvuk:
+  - NVDA již krátce nezamrzá, když se rychle za sebou přehraje více zvuků. (#15311, #15757, @jcsteh)
+  - Pokud je výstupní zvukové zařízení nastaveno na jiné než výchozí a toto zařízení se po nedostupnosti znovu zpřístupní, NVDA se nyní přepne zpět na nastavené zařízení, místo aby nadále používalo výchozí. (#15759, @jcsteh)
+  - NVDA nyní obnoví zvuk, pokud se změní konfigurace výstupního zařízení nebo jiná aplikace uvolní výhradní kontrolu nad zařízením. (#15758, #15775, @jcsteh)
+  -
+- Braill:
+  - Při používání Seika Notetaker se příkazy s mezerníkem a mezerníkem s body nyní správně zobrazují v dialogu Klávesové příkazy. (#17047, @school510587)
+  - Víceřádkové braillské řádky již nezpůsobují pád ovladače BRLTTY a jsou považovány za jeden souvislý řádek. (#15386)
+  - Je rozpoznáno více objektů, které obsahují užitečný text, a textový obsah se zobrazuje v braillu. (#15605)
+  - Vstup v braillském zkratkopisu opět funguje správně. (#15773, @aaclause)
+  - Braill se nyní aktualizuje při přesunu navigačního objektu mezi buňkami tabulky ve více situacích. (#15755, @Emil-18)
+  - Ovladač braillského řádku Albatross již nepovažuje mikrokontrolér Esp32 za řádek Albatross. (#15671)
+  -
+- Opravy braillu:
+  - V Microsoft PowerPointu je nyní možné přesouvat textový kurzor směrovacími tlačítky braillského řádku. (#9101)
+  - Při přístupu k Microsoft Wordu bez UI Automation již NVDA nevypisuje nesmyslné znaky v záhlavích tabulek definovaných příkazy pro nastavení záhlaví řádků a sloupců. (#7212)
+  - Ovladač Seika Notetaker nyní správně vytváří braillský vstup pro mezerník, backspace a body v kombinaci s mezerníkem/backspacem. (#16642, @school510587)
+  - Přesouvání kurzoru směrovacími tlačítky je nyní mnohem spolehlivější, když řádek obsahuje jeden nebo více selektorů variant Unicode nebo rozložené znaky. (#10960, @mltony, @LeonarddeR)
+  - NVDA již není nestabilní po restartu během automatického vyhledávání braillských řádků přes Bluetooth. (#16933)
+  -
+- Microsoft Office:
+  - V Excelu již dialog seznamu prvků (``NVDA+f7``) neselhává při výpisu komentářů nebo vzorců na některých neanglických systémech. (#11366, @CyrilleB79)
+  - Ve Wordu se nyní správně oznamuje cílová buňka při použití nativních příkazů Wordu pro navigaci v tabulce ``alt+home``, ``alt+end``, ``alt+pageUp`` a ``alt+pageDown``. (#15805, @CyrilleB79)
+  - Vylepšení v PowerPointu:
+    - Oznamování kurzoru již neselhává, když text obsahuje široké znaky, například emotikony. (#17006 , @LeonarddeR)
+    - Oznamování umístění znaku je nyní přesné (např. po stisknutí ``NVDA+delete``). (#9941, @LeonarddeR)
+    - NVDA již nespouští plynulé čtení při zahájení prezentace, pokud je vypnuto nastavení režimu prohlížení „Automaticky spustit plynulé čtení po načtení stránky“. (#17488, @LeonarddeR)
+    -
+  -
+- LibreOffice:
+  - Při použití metody Microsoft Pinyin pro čínštinu s povolenou možností kompatibility Pinyin pro použití předchozí verze již psaní ve Writeru (a případně dalších aplikacích) během zobrazení okna IME nezpůsobuje chybu. (#17198, @michaelweghorn)
+  - Aktuální stav zaškrtávacích políček (zaškrtnuto/nezaškrtnuto) v dialozích se nyní oznamuje i v braillu, nejen řečí. (#17218, @michaelweghorn)
+  - Oznamování úrovní nadpisů nyní funguje i v LibreOffice 24.2 a novějším. (#15881, @michaelweghorn)
+  -
+- Matematika:
+  - Opraveno čtení matematiky u některých webových prvků.
+  - Matematické rovnice zastoupené pouze obrázkem a alternativním textem bez MathML pro podrobnou navigaci se nyní považují za běžné obrázky, nikoli za matematiku bez obsahu, takže na ně uživatel může přejít klávesou ``g`` a procházet alternativní text šipkami po znacích. (#16007)
+  -
+- Opravy pro webové prohlížeče:
+  - Chybové zprávy odkazované pomocí ``aria-errormessage`` se nyní oznamují v Google Chrome a Mozilla Firefoxu. (#8318)
+  - Je-li k dispozici, NVDA nyní používá ``aria-labelledby`` k určení přístupných názvů tabulek v Mozilla Firefoxu. (#5183)
+  - NVDA správně oznamuje položky nabídky typu přepínač a zaškrtávací políčko při prvním vstupu do podnabídek v Google Chrome a Mozilla Firefoxu. (#14550)
+  - Funkce hledání v režimu prohlížení je nyní přesnější, když stránka obsahuje emotikony. (#16317, @LeonarddeR)
+  - V Mozilla Firefoxu NVDA nyní správně oznamuje aktuální znak, slovo a řádek, když je kurzor v místě vkládání na konci řádku. (#3156, @jcsteh)
+  - Již nedochází k pádu Google Chrome při zavření dokumentu nebo ukončení Chrome. (#16893)
+  -
+- Opravy pro Windows 11:
+  - NVDA opět oznamuje viditelné kandidáty při otevření rozhraní IME. (#14023, @josephsl)
+  - NVDA opět oznamuje návrhy při psaní na hardwarové klávesnici. (#16283, @josephsl)
+  -
+- Vývojová prostředí:
+  - NVDA již nepadá při výběru veškerého textu v některých zdrojových souborech v Android Studiu nebo IntelliJ Idea. (#17418, @thgcode)
+  - Ve Visual Studio Code si NVDA již nepřivlastňuje klávesy ``alt+šipkaNahoru`` a ``alt+šipkaDolů`` pro navigaci po větách. (#17082, @LeonarddeR)
+  - Některé prvky section jsou nyní ve Visual Studio Code správně rozpoznány jako upravitelné prvky. (#17573, @Cary-rowen)
+  - V Poznámkovém bloku a dalších dokumentech UIA a v dokumentech Notepad++ ve Windows 11 přesune „příkaz další řádek braillu“ kurzor na poslední řádek, i když je prázdný.
+  -
+- Konfigurační profily:
+  - Braill již není nefunkční při aktivaci „plynulého čtení“ s přidruženým konfiguračním profilem. (#17163, @LeonarddeR)
+  - Opraven problém, kdy se některá nastavení výslovně ukládala do aktivního konfiguračního profilu, i když se jejich hodnota rovnala hodnotě v základní konfiguraci. (#17157, @leonarddeR)
+  -
+- NVDA se nyní spustí i tehdy, když je konfigurační soubor poškozen, a stejně jako dříve obnoví výchozí konfiguraci. (#15690, @CyrilleB79)
+- Přehrávání zvuků NVDA již neselhává na monofonním zvukovém zařízení. (#16770, @jcsteh)
+- NVDA nyní lépe zvládá selhání instalace doplňků. (#16704)
+- Aktualizace NVDA v době, kdy čekají aktualizace doplňků, již nevede k odebrání doplňku. (#16837)
+- Při používání aplikací jako Skype, Discord, Signal a Propojení s telefonem pro zvukovou komunikaci se již nesnižuje hlasitost řeči a zvuků NVDA. (#17349, @jcsteh)
+- Opraveno čtení matematických atributů v Adobe Reader, které způsobovalo špatný nebo nesprávný výstup řeči a braillu. (#17980)
+- Opraveno nefunkční zvýraznění u seznamů automatického doplňování kontaktů v Outlooku. (#18483, @Nerlant)
+- Některá nastavení se již chybně neukládají na disk při spuštění NVDA ze spouštěče. (#18171)
+- Při procházení seznamu zpráv v klasickém Outlooku se již v braillu nezobrazují nesprávné informace. (#18993, @nvdaes)
+- Braill by již neměl přestat sledovat fokus při pohybu v aplikaci Microsoft Copilot. (#19646, @Emil-18)
+- NVDA se pokusí rychleji zotavit ze zamrznutí v některých aplikacích, zejména v aplikacích napsaných v Javě. (#14396, @thgcode)
+- V Excelu se při zapnutém zvýraznění na obrazovce nyní správně zvýrazňuje buňka s fokusem. (#19641, @CyrilleB79)
+- Ve Foxit PDF Editoru může NVDA opět procházet dokumenty PDF. (#20440, @cary-rowen)
+- Když aplikace přestane odpovídat, NVDA již nezamrzá ani nezahlcuje protokol chybami; nadále reaguje a zahazuje události UIA a MSAA z neodpovídající aplikace, dokud se nezotaví. (#16749, @heath-toby)
+- Snížena prodleva událostí změny textu UI Automation, což zlepšuje odezvu prvků, jako jsou rozbalovací seznamy, a Průzkumníka souborů, díky použití názvu třídy prvku z mezipaměti namísto přímého dotazu mezi procesy. (#16749, @heath-toby)
+- NVDA se rychleji zotaví, když aplikace přestane odpovídat; zejména přepnutí ze zamrzlé aplikace okamžitě obnoví odezvu NVDA. (#20169, @heath-toby)
+- Po označení začátku textu pro kopírování čtecím kurzorem pomocí ``NVDA+f9`` již pohyb pomocí Najít nebo Přejít na nezpůsobí, že ``NVDA+f10`` ohlásí, že není nastavena značka začátku. (#13864, @Cary-rowen)
+- Zajištěno, že dialog Klávesové příkazy zůstane přístupný, i když není přidán nový klávesový příkaz. (#21058, @theshippeys)
+- Opravena chyba, kdy ve Windows 10 klasický přepínač úloh ``alt+tab`` již neoznamoval změnu vybrané úlohy. (#21052, @Cary-rowen)
+- V klasickém Microsoft Outlooku a v Microsoft Wordu se zapnutým UI Automation se při stisknutí šipky dolů na posledním řádku nebo při stisknutí Control+End nyní přečte poslední řádek namísto některého dřívějšího. (#21047, @chojiro)
+- Opraven problém, který mohl postupně zpomalovat odezvu NVDA pokaždé, když Windows Terminal, konzole Windows nebo dokument Microsoft Wordu zpřístupněný přes UI Automation znovu získal fokus. (#21326, @codeofdusk)
+- Pokud jsou moduly znovu načteny, když je otevřena procházitelná zpráva, NVDA již nepřestane oznamovat následné přesuny fokusu. (#17323, @CyrilleB79)
+- Opravena podpora textové jednotky odstavec pro myš v aplikacích Java. (#18231, @hwf1324)
+- NVDA se nyní na vyžádání spolehlivě restartuje po instalaci balíčku doplňku z Průzkumníka souborů. (#17925, @cary-rowen)
+- Pokud je hlasový výstup nastaven na eSpeak NG a při spuštění NVDA se jej nepodaří načíst, NVDA se nyní pokusí použít OneCore, než přejde do stavu bez řeči. (#19603)
+- V Mozilla Firefoxu nyní oznamování podrobností poznámek funguje správně ve formulářovém režimu na prvcích, které nejsou upravitelným textem. (#20208, @jcsteh)
+- Příkaz ``NVDA+k`` nyní správně oznamuje cíl odkazů obsahujících formátovaný text, například tučný nebo kurzívu. (#19428, @Cary-rowen)
+- NVDA oznamuje obsah více dialogů Windows 10 a 11. (#15729, @josephsl)
+- NVDA již neselhává při čtení nově načtené stránky v Microsoft Edge při použití UI Automation. (#15736)
+- Při plynulém čtení nebo použití příkazů, které hláskují text, se pauzy mezi větami nebo znaky již postupem času nezkracují. (#15739, @jcsteh)
+- NVDA již občas nezamrzá při čtení velkého množství textu. (#15752, @jcsteh)
+- Historii konzole Pythonu v NVDA již není možné přepsat. (#15792, @CyrilleB79)
+- Při přístupu k Microsoft Edge pomocí UI Automation dokáže NVDA v režimu prohlížení aktivovat více prvků. (#14612)
+- Opravena podpora prvků System List view (``SysListView32``) v aplikacích Windows Forms. (#15283, @LeonarddeR)
+- NVDA opět dokáže sledovat fokus v aplikacích spuštěných v ochraně Windows Defender Application Guard (WDAG). (#15164)
+- Klávesa backspace nyní funguje správně při použití Nudi 6.1 se zapnutým nastavením NVDA „Zpracovávat klávesy z jiných aplikací“. (#15822, @jcsteh)
+- Opravena chyba, kdy se při zapnutém „Přehrávat zvukové souřadnice při pohybu myši“ přehrávaly zvukové souřadnice i v režimu spánku aplikace. (#8059, @hwf1324)
+- NVDA se opět přepne zpět do režimu prohlížení při zavření rozbalovacích seznamů klávesou ``escape`` nebo ``alt+šipkaNahoru`` ve Firefoxu nebo Chrome. (#15653)
+- Pohyb šipkami nahoru a dolů v rozbalovacích seznamech v iTunes již nevhodně nepřepíná zpět do režimu prohlížení. (#15653)
+- V Adobe Reader již NVDA neignoruje alternativní text nastavený u vzorců v PDF. (#12715)
+- Opravena chyba, kvůli které NVDA nečetlo pás karet a možnosti v aplikaci Geekbench. (#16251, @mzanm)
+- Opraven vzácný případ, kdy se při ukládání konfigurace nemusely uložit všechny profily. (#16343, @CyrilleB79)
+- Ve Firefoxu a prohlížečích založených na Chromiu NVDA správně přejde do formulářového režimu po stisknutí enteru v prezentačním seznamu (ul / ol) uvnitř upravitelného obsahu. (#16325)
+- Změna stavu sloupce se nyní správně oznamuje při výběru sloupců zobrazených v seznamu zpráv Thunderbirdu. (#16323)
+- NVDA správně oznamuje návrhy automatického dokončování v Eclipse a dalších prostředích založených na Eclipse ve Windows 11. (#16416, @thgcode)
+- NVDA správně oznamuje změny výběru při úpravě textu buňky v Microsoft Excelu. (#15843)
+- Zlepšena spolehlivost automatického čtení textu, zejména v terminálových aplikacích. (#15850, #16027, @Danstiv)
+- Přepínač příkazového řádku ``-h``/``--help`` opět funguje správně. (#16522, @XLTechie)
+- V aplikacích používajících Java Access Bridge NVDA nyní správně přečte poslední prázdný řádek textu namísto opakování předchozího řádku. (#9376, @dmitrii-drobotov)
+- Při pohybu kurzorovými klávesami v textových polích aplikací používajících UI Automation již NVDA občas neoznamuje nesprávný znak, slovo atd. (#16711, @jcsteh)
+- Při vkládání do Kalkulačky ve Windows 10/11 NVDA nyní správně oznámí celé vložené číslo. (#16573, @TristanBurchett)
+- Přidána podpora příkazů pro prohlížení textu u názvu objektu ve Visual Studio Code. (#16248, @Cary-Rowen)
+- Řeč již nezůstává tichá po odpojení a opětovném připojení k relaci vzdálené plochy. (#16722, @jcsteh)
+- NVDA oznamuje adresy při pohybu šipkami v polích Komu/Kopie/Skrytá na outlook.com a v novém Outlooku. (#16856)
+- V Mozilla Firefoxu se nyní při přejetí myší nad textem před odkazem nebo za ním text spolehlivě oznamuje. (#15990, @jcsteh)
+- NVDA již občas neselhává při otevírání procházitelných zpráv (například po dvojím stisknutí ``NVDA+f``). (#16806, @LeonarddeR)
+- V Microsoft PowerPointu je nyní možné vybírat text pomocí příkazů pro výběr čtecím kurzorem. (#17004)
+- NVDA již nepřestává reagovat po dlouhém držení šipky v režimu prohlížení, zejména v Microsoft Wordu a Microsoft Outlooku. (#16812)
+- NVDA již není tak pomalé při pohybu šipkami nahoru a dolů ve velkých souborech ve VS Code. (#17039)
+- V Microsoft Excelu 365 je nyní možné pracovat s rozevíracími seznamy ověření dat. (#15138)
+- NVDA dokáže číst položky vyskakovací podnabídky na stránce výsledků hledání v Thunderbirdu. (#4708, @thgcode)
+- Otevření konzole Pythonu v NVDA již neselže, dojde-li k chybě při získávání proměnných snímku. (#17391, @CyrilleB79)
+- Ve webových prohlížečích se již občas nestává, že by změny výběru textu nebyly oznámeny v upravitelných textových polích. (#17501, @jcsteh)
+- Zařízení Humanware Brailliant BI 40X s firmwarem verze 2.4 nyní fungují podle očekávání. (#17518, @bramd)
+- Opravena chyba při čtení matematiky v prohlížečích Chromium (Chrome, Edge). (#17421, @NSoiffer)
+- Když odkazy na kotvy směřují na stejný objekt, na kterém je virtuální kurzor, NVDA již neselhává při posunu na cíl odkazu. (#17669, @nvdaes)
+- Ikona okna Zvýraznění NVDA již po restartu Průzkumníka nezůstává na hlavním panelu. (#17696, @hwf1324)
+- V aplikacích WinUI 3, včetně Microsoft Copilot a částí Průzkumníka souborů ve Windows 11, NVDA již neselhává při oznamování prvků při ovládání myší a dotykem. (#17407, #17771, @josephsl)
+- Opraveny některé vzácné případy, kdy přehrávání zvuků NVDA mohlo vést k neočekávaným chybám. (#17918, @LeonarddeR)
+- V Geekbench 6.4 dokáže NVDA opět číst pás karet a jeho možnosti. (#17892, @mzanm)
+- V Microsoft Wordu při zapnutém UIA již NVDA nezobrazuje v braillu nadbytečné značky konce tabulky, když je kurzor v buňce tabulky. (#15828, @LeonarddeR)
+- NVDA nyní v Microsoft SQL Server Management Studio 21 respektuje své nastavení oznamování čísel řádků. (#18176, @LeonarddeR)
+- V Poznámkovém bloku Windows 11 NVDA oznamuje hodnoty zapsané do pole „Číslo řádku“ v dialogu „Přejít na řádek“, když je „hlásit psané znaky“ nastaveno na „pouze v editačních polích“. (#18208, @josephsl)
+- Při psaní do buňky v Microsoft Excelu se nyní braillský řádek správně aktualizuje, aby zobrazil nový obsah. (#18391)
+- Opravena chyba s více matematickými výrazy na jednom řádku v dokumentech Microsoft Wordu: vše za prvním výrazem nebylo přečteno ani zobrazeno v braillu. (#18386, @NSoiffer)
+- Při oznamování umístění kurzoru v klasických verzích Poznámkového bloku a dalších editačních polích Win32 je nyní pozice v textu přesnější. (#18767, @LeonarddeR)
+- NVDA již neselhává při čtení obsahu prvků wx Web View. (#17273, @LeonarddeR)
+- Zvýraznění kurzoru režimu prohlížení se nyní zobrazuje ve výsledcích rozpoznávání obsahu, například při použití Windows OCR. (#19168, @hwf1324)
+- V dialogu Klávesové příkazy se nyní správně zobrazují příkazy obsahující operátor při zapnutém Num Locku. (#19214, @CyrilleB79)
+- NVDA již nepřehrává zvuk pravopisných chyb při psaní, pokud je režim řeči nastaven na na vyžádání nebo vypnuto. (#19323, @CyrilleB79)
+- V Microsoft Wordu se zapnutým UIA se nyní správně oznamují změny stránky při procházení řádků tabulky, které zasahují přes více stran. (#19386, @akj)
+- V režimu prohlížení ve Firefoxu se nyní správně oznamuje přístupný název formulářových prvků (například zaškrtávacích políček a přepínačů), když má prvek ``aria-label`` a přidružený prvek ``<label>``, který obsahuje pouze obsah ``aria-hidden``. (#19409, @bramd)
+- Opraveno zamrzání NVDA při navigaci v prostředích JetBrains. (#16741, @christopherpross)
+- Při přechodu na buňku mřížky ARIA ve formulářovém režimu ve webových prohlížečích již NVDA neoznamuje záhlaví řádku i sloupce, pokud se změnil jen řádek nebo jen sloupec. (#17750, @jcsteh)
+- NVDA nyní oznamuje podřízené nadpisy, odstavce, seznamy a položky seznamů uvnitř výstrah webových stránek (``role="alert"``). (#14990, @mehm8128)
+- Opraveno nečtení posuvníku Řízení uživatelských účtů při změně hodnot šipkami. (#9356, @tareh7z)
+- Fokus již není tichý na položkách seznamu v aplikacích založených na Qt (například Telegram Desktop). (#20255, @rezabakhshilaktasaraei)
+- V Notepad++ nyní NVDA nadále oznamuje text kompozice IME řečí i braillem při výběru nebo navigaci v čínské kompozici IME. (#14140, #14152, @keyang556)
+- V PowerPointu a dalších aplikacích Office NVDA nyní správně čte a prochází editační pole v dialogu vložení hypertextového odkazu. (#17390, @aryanchoudharypro)
+- Nastavení simulace vstupu klávesnice HID pro braillské řádky ALVA se nyní pamatuje i po opětovném připojení a restartu. (#20455, @Cary-rowen)
+- Braill nyní při plynulém čtení v režimu prohlížení sleduje čtený text, když je braill svázán s fokusem. (#3287, @LeonarddeR)
+- Na řádcích HumanWare Brailliant s klávesami C nyní příkazové klávesy ``c1``, ``c2``, ``c3`` a ``c5`` přesunou braillský řádek na předchozí řádek, posunou jej zpět, přesunou na další řádek a posunou vpřed.
+- NVDA nyní oznamuje zaškrtnuté položky nabídky ToolStrip v aplikacích .NET Framework Windows Forms používajících UI Automation. (#19335, @Cary-rowen)
+- Ve Windows Terminalu je méně pravděpodobné, že NVDA oznámí zastaralé znaky při pohybu kurzoru ve zpožděných vzdálených relacích, jako je SSH. (#19503, @sheldon-im)
+- Popisy objektů se nyní oznamují u položek nabídky ToolStrip v .NET Framework Windows Forms zpřístupněných přes UI Automation. (#20486, @Cary-rowen)
+- NVDA již nezahlcuje protokol chybami, když jsou Windows zamčena a dokument v režimu prohlížení se dál aktualizuje na pozadí, například přehrávané video v Mozilla Firefoxu. (#18861, @bramd)
+- Opraven problém, kdy se vzorce a poznámky nezobrazovaly v seznamu prvků Excelu, pokud byl otevřen z listu s více vybranými buňkami. (#20806, @CyrilleB79)
+- V režimu prohlížení v Mozilla Firefoxu již NVDA neselhává při čtení obsahu, jehož značkování obsahuje neplatné názvy atributů XML. (#7173, @akj)
+- Ve webových prohlížečích NVDA nyní oznamuje popisky nadřazených oblastí a seskupení při přechodu tabulátorem na prvek s rolí application. (#20753)
+- Zabráněno přidání duplicitního klávesového příkazu ke stejnému skriptu. (#20890, @theshippeys)
+- V Microsoft Wordu při zapnutém UIA již NVDA nezobrazuje v braillu nadbytečné značky začátku tabulky na začátku buněk a na pozici kurzoru ani nevynechává obsah buňky před kurzorem. (#20938, @LeonarddeR)
+- Dialog nastavení NVDA je nyní možné zrušit i po změně hlasového výstupu nebo obnovení konfigurace, když je otevřen, a nastavení hlasu se již nevykreslují přes sebe. (#6469, @akj)
+- V Adobe Acrobat NVDA nyní oznamuje správný sloupec každé buňky v tabulkách, kde záhlaví nebo buňka v posledním sloupci zasahuje přes několik řádků, takže navigace v tabulce již tuto buňku nepřeskakuje ani neoznamuje „okraj tabulky“. (#21020, #5140, @raebened)
+- Ve webových prohlížečích založených na Chromiu již otevření kontextové nabídky z režimu prohlížení klávesou aplikací nebo ``shift+f10`` nevrací fokus zpět do režimu prohlížení. (#18670, @nibarAhmed)
+- Řeč OneCore se obnoví, když se zvukové zařízení zpřístupní po spuštění NVDA bez něj, například v relaci vzdálené plochy. (#21212, @helmsaccess)
+- NVDA již neoznamuje „mimo odkaz“ při navigaci po řádcích v některých dokumentech nebo editačních polích, například v Microsoft Wordu, Microsoft PowerPointu a LibreOffice. (#21182, @daarshnicsanjeev)
+- NVDA nyní oznamuje okno, které získalo fokus po přepnutí oken pomocí ``alt+tab`` nebo ``windows+tab``, například z Windows Terminalu do Firefoxu, nebo po skrytí či zavření okna.
+- Ve webových prohlížečích, jako jsou Google Chrome a Microsoft Edge, již přepínání mezi kartami ARIA šipkami nezpůsobuje dvojí oznámení nově vybrané karty. (#21166, @daarshnicsanjeev)
+-
+
+== Změny pro vývojáře ==
+- NVDA ESR se doplňkům a Katalogu doplňků hlásí jako NVDA 2023.3.4.
+- Doplňky obsahující binární moduly zkompilované pro Python 3.7 je nutné aktualizovat, aby fungovaly s Pythonem 3.8.
+- Aktualizace komponent:
+  - wxPython na verzi 4.2.2.
+  - comtypes na verzi 1.4.12.
+  - py2exe na verzi 0.13.0.2.
+  - typing-extensions na verzi 4.13.2.
+  - scons na verzi 4.11.1.
+  - NSIS na verzi 3.11.
+  - setuptools na verzi 75.3.4.
+  - robotframework na verzi 7.5.1.
+  - Configobj na commit ``8be54629``
+  - IAccessible2 na commit ``c9ae003`` (#19196)
+  - Sonic na commit ``b93885d``
+  - WAI-ARIA Authoring Practices Guide na commit ``84b921a0`` (#19196)
+  - Windows Implementation Libraries (WIL) na commit ``7cf4193`` (#19196)
+  -
+-
+
 = 2017.4 =
 Nejvýznamnější funkce této verze jsou mnohá vylepšení podpory webu včetně výchozího prohlížení webových dialogů, zlepšení hlášení názvů skupin prvků v režimu prohlížení, podpora technologií ve Windows 10 jako strážce aplikace Windows Defender a Windows 10 na ARM64, a automatické hlášení pro otáčení obrazovky a stav baterie.
 Tato verze již nepodporuje Windows XP a Vista. Minimálně se nyní vyžaduje Windows 7 s aktualizací Service Pack 1.

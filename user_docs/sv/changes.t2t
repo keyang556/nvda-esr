@@ -3,4 +3,248 @@ Vad är nytt i NVDA
 
 %!includeconf: ../changes.t2tconf
 
+= 2023.3.5 =
+Detta är en utgåva av NVDA ESR för Windows 7 Service Pack 1 och senare. Den innehåller säkerhetsrättningar, felrättningar och komponentuppdateringar från nyare versioner av NVDA.
+Rapportera säkerhetsproblem på ett ansvarsfullt sätt enligt NVDA:s [säkerhetspolicy https://github.com/nvaccess/nvda/blob/master/security.md].
+
+== Säkerhetsfixar ==
+- Förhindrar att potentiellt känslig information visas på punktskriftsdisplayer när enheten är låst. ([GHSA-8f8q-2jc3-6rf4 https://github.com/nvaccess/nvda/security/advisories/GHSA-8f8q-2jc3-6rf4])
+- Förhindrar att potentiellt känslig information visas på punktskriftsdisplayer när datorn stängs av eller startas om. ([GHSA-qhjv-3xf4-9c66 https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66])
+- Förhindrar en situation där NVDA oväntat kan köras som administratör. [GHSA-cq78-fjp7-3rp5 https://github.com/nvaccess/nvda/security/advisories/ghsa-cq78-fjp7-3rp5]
+- Förhindrar att installationsprogrammet laddar oönskade DLL-filer från sin mapp. ([GHSA-qf5h-qw92-rx2f https://github.com/nvaccess/nvda/security/advisories/GHSA-qf5h-qw92-rx2f])
+- Python har uppdaterats till 3.8.20. ([python-build-standalone https://github.com/astral-sh/python-build-standalone])
+- certifi har uppdaterats till 2026.11.20. ([GHSA-3j65-46c5-4grp https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp])
+- Requests har uppdaterats till 2.32.4. ([GHSA-9hjg-9r4m-mvj7 https://github.com/advisories/GHSA-9hjg-9r4m-mvj7], [GHSA-9wx4-h78v-vm56 https://github.com/advisories/GHSA-9wx4-h78v-vm56])
+-
+
+== Ändringar ==
+- När NVDA ESR startas på Windows 8.1 eller senare frågar det om du vill fortsätta och erbjuder att öppna nedladdningssidan för en nyare version av NVDA.
+- På Windows 7 måste säkerhetsuppdateringen KB2533623 eller en senare uppdatering som ersätter den, till exempel KB3063858, vara installerad.
+- Komponentuppdateringar:
+  - Liblouis har uppdaterats till [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
+    - Nya tabeller har lagts till för kirgiziska och för ukrainska med europeiska bokstäver.
+    - Nya tabeller har lagts till för älvdalska, samiska, maori, nyzeeländsk enhetlig engelsk punktskrift och haitisk kreol, en norsk tabell för spansk text samt ytterligare svenska varianter med 6 och 8 punkter.
+    - Nya italienska och estniska 6-punktstabeller har lagts till.
+    - Japansk punktskrift (Rokuten Kanji), makedonsk oförkortad punktskrift och engelska nivå 3 har lagts till.
+    -
+  - eSpeak NG har uppdaterats till [commit ``c6c19ba85`` https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986].
+    - Stöd för liguriska och abchaziska har lagts till.
+    -
+  - CLDR har uppdaterats till 48.2. (#20234, @OzancanKaratas)
+  -
+-
+
+== Felrättningar ==
+- Tilläggsbutiken:
+  - NVDA kraschar inte längre när Tilläggsbutikens nedladdningsmapp inte kan rensas på grund av fel med filbehörigheter. (#19202, @christopherpross)
+  - Utlösare för konfigurationsprofiler aktiveras nu när Tilläggsbutiken är öppen. (#19583, @bramd)
+  - När man trycker ``ctrl+tab`` flyttas fokus korrekt till den nya aktuella flikens titel. (#14986, @ABuffEr)
+  - NVDA startar inte längre om ifall cachefiler inte är korrekta. (#16362, @nvdaes)
+  - När ett tilläggs status ändras medan det har fokus, t.ex. från "laddar ner" till "nedladdat", meddelas nu det uppdaterade objektet korrekt. (#15859, @LeonarddeR)
+  - När tillägg installeras täcks installationsfrågorna inte längre av omstartsdialogrutan. (#15613, @lukaszgo1)
+  - När ett inkompatibelt tillägg installeras om inaktiveras det inte längre tvångsmässigt. (#15584, @lukaszgo1)
+  - Inaktiverade och inkompatibla tillägg kan nu uppdateras. (#15568, #15029)
+  - NVDA återhämtar sig nu och visar ett felmeddelande om ett tillägg inte kan laddas ner korrekt. (#15796)
+  - NVDA misslyckas inte längre ibland med att starta om efter att Tilläggsbutiken öppnats och stängts. (#16019, @lukaszgo1)
+  -
+- I Startmenyn i Windows 11 24H2: (#17951, @jcsteh)
+  - NVDA växlar inte längre ibland felaktigt till läsläge strax efter att Startmenyn öppnats.
+  - NVDA låser sig inte längre ibland vid navigering i läsläge.
+  - Sökförslag rapporteras nu tillförlitligt.
+  -
+- Tal:
+  - Rättade ett problem där kontinuerlig läsning (läs allt) stannade i slutet av första meningen med vissa SAPI5-talsynteser. (#16691, @gexgd0419)
+  - Röstparametrar, såsom hastighet och volym, återställs inte längre till standard när ringen för syntesinställningar används för att byta röst i talsynteserna SAPI5 och SAPI4. (#17693, #2320, @gexgd0419)
+  - Rättade ett problem där vissa SAPI4-röster (t.ex. IBM TTS Chinese) inte kunde laddas. (#17726, @gexgd0419)
+  -
+- Ljud:
+  - NVDA låser sig inte längre kortvarigt när flera ljud spelas upp i snabb följd. (#15311, #15757, @jcsteh)
+  - Om ljudutmatningsenheten är inställd på något annat än standard och enheten blir tillgänglig igen efter att ha varit otillgänglig växlar NVDA nu tillbaka till den inställda enheten i stället för att fortsätta använda standardenheten. (#15759, @jcsteh)
+  - NVDA återupptar nu ljudet om utmatningsenhetens konfiguration ändras eller ett annat program släpper exklusiv kontroll över enheten. (#15758, #15775, @jcsteh)
+  -
+- Punktskrift:
+  - När Seika Notetaker används visas nu gester med mellanslag och mellanslag med punkter korrekt i dialogrutan Inmatningsgester. (#17047, @school510587)
+  - Punktskriftsdisplayer med flera rader kraschar inte längre BRLTTY-drivrutinen och behandlas som en enda sammanhängande display. (#15386)
+  - Fler objekt som innehåller användbar text upptäcks, och textinnehållet visas i punktskrift. (#15605)
+  - Inmatning av förkortad punktskrift fungerar korrekt igen. (#15773, @aaclause)
+  - Punktskriften uppdateras nu i fler situationer när navigationsobjektet flyttas mellan tabellceller. (#15755, @Emil-18)
+  - Albatross-drivrutinen för punktskrift hanterar inte längre en Esp32-mikrokontroller som en Albatross-display. (#15671)
+  -
+- Rättningar för punktskrift:
+  - Det är nu möjligt att använda punktskriftsdisplayens markörhämtare för att flytta textmarkören i Microsoft PowerPoint. (#9101)
+  - När Microsoft Word nås utan UI Automation ger NVDA inte längre skräptecken i tabellrubriker som definierats med kommandona för att ange rad- och kolumnrubriker. (#7212)
+  - Drivrutinen för Seika Notetaker genererar nu korrekt punktskriftsinmatning för mellanslag, backsteg och punkter med mellanslag/backsteg. (#16642, @school510587)
+  - Markörförflyttning med markörhämtare är nu mycket mer tillförlitlig när en rad innehåller en eller flera Unicode-variantväljare eller uppdelade tecken. (#10960, @mltony, @LeonarddeR)
+  - NVDA är inte längre instabilt efter omstart under en automatisk Bluetooth-sökning efter punktskriftsdisplayer. (#16933)
+  -
+- Microsoft Office:
+  - I Excel misslyckas elementlistan (``NVDA+f7``) inte längre med att lista kommentarer eller formler på vissa icke-engelska system. (#11366, @CyrilleB79)
+  - I Word rapporteras nu cellen man hamnar i korrekt när Words egna kommandon för tabellnavigering används: ``alt+home``, ``alt+end``, ``alt+pageUp`` och ``alt+pageDown``. (#15805, @CyrilleB79)
+  - Förbättringar i PowerPoint:
+    - Markörrapporteringen slutar inte längre fungera när text innehåller breda tecken, såsom emojier. (#17006 , @LeonarddeR)
+    - Rapporteringen av teckenposition är nu exakt (t.ex. när man trycker ``NVDA+delete``). (#9941, @LeonarddeR)
+    - NVDA startar inte längre läs allt när ett bildspel startas om läslägesinställningen "Läs allt automatiskt när sidor laddas" är inaktiverad. (#17488, @LeonarddeR)
+    -
+  -
+- LibreOffice:
+  - När Microsoft Pinyin används för kinesiska med kompatibilitetsalternativet för att använda den tidigare versionen utlöser inmatning i Writer (och eventuellt andra program) inte längre ett fel medan ett IME-fönster visas. (#17198, @michaelweghorn)
+  - Kryssrutors aktuella status (markerad/inte markerad) i dialogrutor rapporteras nu även i punktskrift, inte bara med tal. (#17218, @michaelweghorn)
+  - Uppläsning av rubriknivåer fungerar nu även för LibreOffice 24.2 och senare. (#15881, @michaelweghorn)
+  -
+- Matematik:
+  - Matematikläsning har rättats för vissa webbelement.
+  - Matematiska ekvationer som bara representeras av en bild och alternativtext utan MathML för detaljerad navigering behandlas nu som vanliga bilder i stället för matematik utan innehåll, så att användaren kan hoppa till dem med ``g`` och gå genom alternativtexten tecken för tecken med piltangenterna. (#16007)
+  -
+- Rättningar för webbläsare:
+  - Felmeddelanden som refereras med ``aria-errormessage`` rapporteras nu i Google Chrome och Mozilla Firefox. (#8318)
+  - Om det finns använder NVDA nu ``aria-labelledby`` för att ge tabeller tillgängliga namn i Mozilla Firefox. (#5183)
+  - NVDA läser korrekt upp menyalternativ med radioknappar och kryssrutor när man först går in i undermenyer i Google Chrome och Mozilla Firefox. (#14550)
+  - NVDA:s sökfunktion i läsläge är nu mer exakt när sidan innehåller emojier. (#16317, @LeonarddeR)
+  - I Mozilla Firefox rapporterar NVDA nu korrekt aktuellt tecken, ord och rad när markören är vid insättningspunkten i slutet av en rad. (#3156, @jcsteh)
+  - Google Chrome kraschar inte längre när ett dokument stängs eller Chrome avslutas. (#16893)
+  -
+- Rättningar för Windows 11:
+  - NVDA läser återigen upp synliga kandidater när IME-gränssnittet öppnas. (#14023, @josephsl)
+  - NVDA läser återigen upp förslag vid inmatning från maskinvarutangentbord. (#16283, @josephsl)
+  -
+- Utvecklingsmiljöer:
+  - NVDA kraschar inte längre när all text markeras i vissa källfiler i Android Studio eller IntelliJ Idea. (#17418, @thgcode)
+  - I Visual Studio Code tar NVDA inte längre över kortkommandona ``alt+uppåtpil`` och ``alt+nedåtpil`` för meningsnavigering. (#17082, @LeonarddeR)
+  - Vissa section-element känns nu korrekt igen som redigerbara kontroller i Visual Studio Code. (#17573, @Cary-rowen)
+  - I Anteckningar och andra UIA-dokument, samt Notepad++-dokument på Windows 11, flyttar "kommandot nästa rad i punktskrift" markören till sista raden om den är tom.
+  -
+- Konfigurationsprofiler:
+  - Punktskriften slutar inte längre fungera när "läs allt" aktiveras med en associerad konfigurationsprofil. (#17163, @LeonarddeR)
+  - Rättade ett problem där vissa inställningar uttryckligen sparades i den aktiva konfigurationsprofilen även när inställningens värde var lika med värdet i baskonfigurationen. (#17157, @leonarddeR)
+  -
+- NVDA misslyckas inte längre med att starta när konfigurationsfilen är skadad, utan återställer konfigurationen till standard som tidigare. (#15690, @CyrilleB79)
+- Uppspelning av NVDA-ljud misslyckas inte längre på en ljudenhet i mono. (#16770, @jcsteh)
+- NVDA hanterar nu misslyckade installationer av tillägg på ett bättre sätt. (#16704)
+- Att uppdatera NVDA medan tilläggsuppdateringar väntar leder inte längre till att tillägget tas bort. (#16837)
+- När program som Skype, Discord, Signal och Telefonlänk används för ljudkommunikation sänks inte längre volymen för NVDA:s tal och ljud. (#17349, @jcsteh)
+- Rättade läsning av matematikattribut i Adobe Reader, vilket gav dåligt eller felaktigt tal och punktskrift. (#17980)
+- Rättade att markeringen inte fungerade med Outlooks listor för automatisk komplettering av kontakter. (#18483, @Nerlant)
+- Vissa inställningar sparas inte längre felaktigt till disk när NVDA körs från startprogrammet. (#18171)
+- Felaktig information visas inte längre i punktskrift vid navigering i meddelandelistan i klassiska Outlook. (#18993, @nvdaes)
+- Punktskriften ska inte längre sluta följa fokus när man rör sig i programmet Microsoft Copilot. (#19646, @Emil-18)
+- NVDA försöker återhämta sig snabbare från låsningar i vissa program, särskilt de som är skrivna i Java. (#14396, @thgcode)
+- I Excel markeras nu cellen med fokus korrekt när visuell markering är aktiverad. (#19641, @CyrilleB79)
+- I Foxit PDF Editor kan NVDA återigen läsa PDF-dokument i läsläge. (#20440, @cary-rowen)
+- När ett program slutar svara låser sig NVDA inte längre och fyller inte loggen med fel; det förblir responsivt och ignorerar UIA- och MSAA-händelser från programmet tills det återhämtat sig. (#16749, @heath-toby)
+- Minskad fördröjning för UI Automation-händelser vid textändring, vilket förbättrar responsen för kontroller såsom kombinationsrutor och för Utforskaren, genom att använda det cachade elementklassnamnet i stället för en direkt hämtning mellan processer. (#16749, @heath-toby)
+- NVDA återhämtar sig snabbare när ett program slutar svara; i synnerhet blir NVDA omedelbart responsivt igen när man växlar bort från ett program som hängt sig. (#20169, @heath-toby)
+- Efter att ha markerat textens början för kopiering med granskningsmarkören med ``NVDA+f9`` leder förflyttning med Sök eller Gå till inte längre till att ``NVDA+f10`` rapporterar att ingen startmarkör är satt. (#13864, @Cary-rowen)
+- Säkerställer att dialogrutan Inmatningsgester förblir tillgänglig även om ingen ny inmatningsgest läggs till. (#21058, @theshippeys)
+- Rättade ett fel på Windows 10 där den klassiska aktivitetsväxlaren ``alt+tab`` inte längre meddelade att den valda aktiviteten ändrats. (#21052, @Cary-rowen)
+- I klassiska Microsoft Outlook och i Microsoft Word med UI Automation aktiverat läses nu den sista raden i stället för en tidigare rad när man trycker nedåtpil på sista raden eller trycker Control+End. (#21047, @chojiro)
+- Rättade ett problem som kunde göra NVDA gradvis mindre responsivt varje gång Windows Terminal, Windows-konsolen eller ett Microsoft Word-dokument som nås via UI Automation återfick fokus. (#21326, @codeofdusk)
+- Om insticksmodulerna laddas om medan ett bläddringsbart meddelande är öppet misslyckas NVDA inte längre med att rapportera efterföljande fokusförflyttningar. (#17323, @CyrilleB79)
+- Rättade stöd för musens textenhet stycke i Java-program. (#18231, @hwf1324)
+- NVDA startar nu om på ett tillförlitligt sätt på begäran efter installation av ett tilläggspaket från Utforskaren. (#17925, @cary-rowen)
+- Om talsyntesen är inställd på eSpeak NG och den inte kan laddas när NVDA startar försöker NVDA nu använda OneCore innan det övergår till inget tal. (#19603)
+- I Mozilla Firefox fungerar nu rapportering av anteckningsdetaljer korrekt i fokusläge på kontroller som inte är redigerbar text. (#20208, @jcsteh)
+- Kommandot ``NVDA+k`` rapporterar nu korrekt målet för länkar som innehåller formaterad text, såsom fetstil eller kursiv. (#19428, @Cary-rowen)
+- NVDA läser upp dialoginnehåll för fler dialogrutor i Windows 10 och 11. (#15729, @josephsl)
+- NVDA misslyckas inte längre med att läsa en nyligen laddad sida i Microsoft Edge när UI Automation används. (#15736)
+- Vid läs allt eller kommandon som bokstaverar text minskar inte längre pauserna mellan meningar eller tecken gradvis med tiden. (#15739, @jcsteh)
+- NVDA låser sig inte längre ibland när en stor mängd text läses upp. (#15752, @jcsteh)
+- Det är inte längre möjligt att skriva över historiken i NVDA:s Python-konsol. (#15792, @CyrilleB79)
+- När Microsoft Edge nås via UI Automation kan NVDA aktivera fler kontroller i läsläge. (#14612)
+- Rättade stöd för kontroller av typen System List view (``SysListView32``) i Windows Forms-program. (#15283, @LeonarddeR)
+- NVDA kan återigen följa fokus i program som körs i Windows Defender Application Guard (WDAG). (#15164)
+- Backsteg fungerar nu korrekt när Nudi 6.1 används med NVDA-inställningen "Hantera tangenter från andra program" aktiverad. (#15822, @jcsteh)
+- Rättade ett fel där ljudkoordinater spelades upp i viloläge för programmet när "Spela ljudkoordinater när musen flyttas" är aktiverat. (#8059, @hwf1324)
+- NVDA växlar återigen tillbaka till läsläge när kombinationsrutor stängs med ``escape`` eller ``alt+uppåtpil`` i Firefox eller Chrome. (#15653)
+- Uppåt- och nedåtpil i kombinationsrutor i iTunes växlar inte längre felaktigt tillbaka till läsläge. (#15653)
+- I Adobe Reader ignorerar NVDA inte längre alternativ text för formler i PDF-filer. (#12715)
+- Rättade ett fel som gjorde att NVDA inte läste menyfliksområdet och alternativen i Geekbench. (#16251, @mzanm)
+- Rättade ett sällsynt fall där inte alla profiler sparades när konfigurationen sparades. (#16343, @CyrilleB79)
+- I Firefox och Chromium-baserade webbläsare går NVDA korrekt in i fokusläge när man trycker enter i en presentationslista (ul / ol) inuti redigerbart innehåll. (#16325)
+- Ändrad kolumnstatus rapporteras nu korrekt när man väljer vilka kolumner som ska visas i Thunderbirds meddelandelista. (#16323)
+- NVDA läser korrekt upp förslag för automatisk komplettering i Eclipse och andra Eclipse-baserade miljöer på Windows 11. (#16416, @thgcode)
+- NVDA läser korrekt upp markeringsändringar när en cells text redigeras i Microsoft Excel. (#15843)
+- Förbättrad tillförlitlighet för automatisk textuppläsning, särskilt i terminalprogram. (#15850, #16027, @Danstiv)
+- Kommandoradsväxeln ``-h``/``--help`` fungerar korrekt igen. (#16522, @XLTechie)
+- I program som använder Java Access Bridge läser NVDA nu korrekt den sista tomma raden i en text i stället för att upprepa föregående rad. (#9376, @dmitrii-drobotov)
+- Vid navigering med piltangenterna i textrutor i program som använder UI Automation rapporterar NVDA inte längre ibland fel tecken, ord osv. (#16711, @jcsteh)
+- När man klistrar in i Kalkylatorn i Windows 10/11 rapporterar NVDA nu korrekt hela det inklistrade talet. (#16573, @TristanBurchett)
+- Lade till stöd för kommandon för textgranskning av ett objekts namn i Visual Studio Code. (#16248, @Cary-Rowen)
+- Talet är inte längre tyst efter att man kopplat från och återanslutit till en fjärrskrivbordssession. (#16722, @jcsteh)
+- NVDA rapporterar adresser när man går med piltangenterna i fälten Till/Kopia/Hemlig kopia på outlook.com och i nya Outlook. (#16856)
+- I Mozilla Firefox rapporteras nu text tillförlitligt när musen flyttas över text före eller efter en länk. (#15990, @jcsteh)
+- NVDA misslyckas inte längre ibland med att öppna bläddringsbara meddelanden (som när man trycker ``NVDA+f`` två gånger). (#16806, @LeonarddeR)
+- Det är nu möjligt att använda granskningsmarkörens markeringskommandon för att markera text i Microsoft PowerPoint. (#17004)
+- NVDA slutar inte längre svara efter att en piltangent hållits nere länge i läsläge, särskilt i Microsoft Word och Microsoft Outlook. (#16812)
+- NVDA är inte längre lika trögt när man går uppåt och nedåt med piltangenterna i stora filer i VS Code. (#17039)
+- Det är nu möjligt att interagera med listrutor för dataverifiering i Microsoft Excel 365. (#15138)
+- NVDA kan läsa alternativen i popup-undermenyn på Thunderbirds sida med sökresultat. (#4708, @thgcode)
+- Att öppna NVDA:s Python-konsol misslyckas inte längre om ett fel uppstår när ögonblicksbildens variabler hämtas. (#17391, @CyrilleB79)
+- I webbläsare misslyckas NVDA inte längre ibland med att rapportera ändrad textmarkering i redigerbara textkontroller. (#17501, @jcsteh)
+- Humanware Brailliant BI 40X-enheter med firmwareversion 2.4 fungerar nu som förväntat. (#17518, @bramd)
+- Rättade ett fel vid läsning av matematik i Chromium-webbläsare (Chrome, Edge). (#17421, @NSoiffer)
+- När ankarlänkar pekar på samma objekt som den virtuella markören står på misslyckas NVDA inte längre med att rulla till länkens mål. (#17669, @nvdaes)
+- Ikonen för NVDA:s markeringsfönster ligger inte längre kvar i aktivitetsfältet efter att Utforskaren startats om. (#17696, @hwf1324)
+- I WinUI 3-appar, däribland Microsoft Copilot och delar av Utforskaren i Windows 11, misslyckas NVDA inte längre med att läsa upp kontroller vid interaktion med mus och pekskärm. (#17407, #17771, @josephsl)
+- Rättade några sällsynta fall där NVDA:s ljuduppspelning kunde leda till oväntade fel. (#17918, @LeonarddeR)
+- I Geekbench 6.4 kan NVDA återigen läsa menyfliksområdet och dess alternativ. (#17892, @mzanm)
+- I Microsoft Word visar NVDA, när UIA är aktiverat, inte längre överflödiga tabellslutsmarkörer i punktskrift när markören är i en tabellcell. (#15828, @LeonarddeR)
+- NVDA respekterar nu sin inställning för rapportering av radnummer i Microsoft SQL Server Management Studio 21. (#18176, @LeonarddeR)
+- I Anteckningar i Windows 11 läser NVDA upp värden som skrivs i fältet "Radnummer" i dialogrutan "Gå till rad" när "tangenteko tecken" är inställt på "endast i redigeringsfält". (#18208, @josephsl)
+- När man skriver i en cell i Microsoft Excel uppdateras nu punktskriftsdisplayen korrekt för att visa det nya innehållet. (#18391)
+- Rättade ett fel med flera matematiska uttryck på samma rad i Microsoft Word-dokument: allt efter det första uttrycket lästes inte upp och visades inte i punktskrift. (#18386, @NSoiffer)
+- När markörens plats rapporteras i klassiska versioner av Anteckningar och andra Win32-redigeringsfält är textpositionen nu mer exakt. (#18767, @LeonarddeR)
+- NVDA misslyckas inte längre med att läsa innehållet i wx Web View-kontroller. (#17273, @LeonarddeR)
+- Markeringen av läslägesmarkören visas nu i resultat från innehållsigenkänning, till exempel när Windows OCR används. (#19168, @hwf1324)
+- I dialogrutan Inmatningsgester visas nu gester som innehåller en operator medan Num Lock är på korrekt. (#19214, @CyrilleB79)
+- NVDA spelar inte längre upp ett ljud för stavfel under skrivning om talläget är inställt på på begäran eller av. (#19323, @CyrilleB79)
+- I Microsoft Word med UIA aktiverat meddelas nu sidbyten korrekt vid navigering bland tabellrader som sträcker sig över flera sidor. (#19386, @akj)
+- I läsläge i Firefox läses nu det tillgängliga namnet på formulärkontroller (såsom kryssrutor och radioknappar) upp korrekt när kontrollen har ett ``aria-label`` och ett associerat ``<label>``-element som endast innehåller ``aria-hidden``-innehåll. (#19409, @bramd)
+- Rättade att NVDA låste sig vid navigering i JetBrains utvecklingsmiljöer. (#16741, @christopherpross)
+- När man flyttar till en ARIA-rutnätscell i fokusläge i webbläsare rapporterar NVDA inte längre både rad- och kolumnrubriker om bara raden eller bara kolumnen ändrades. (#17750, @jcsteh)
+- NVDA läser nu upp underordnade rubriker, stycken, listor och listobjekt i webbsidors varningar (``role="alert"``). (#14990, @mehm8128)
+- Rättade att UAC-reglaget inte lästes upp när värden ändrades med piltangenterna. (#9356, @tareh7z)
+- Fokus är inte längre tyst på listobjekt i Qt-baserade program (såsom Telegram Desktop). (#20255, @rezabakhshilaktasaraei)
+- I Notepad++ fortsätter NVDA nu att rapportera IME-kompositionstext med tal och punktskrift när man markerar eller navigerar i en kinesisk IME-komposition. (#14140, #14152, @keyang556)
+- I PowerPoint och andra Office-program läser och navigerar NVDA nu korrekt i redigeringsfälten i dialogrutan för att infoga hyperlänk. (#17390, @aryanchoudharypro)
+- Inställningen för simulering av HID-tangentbordsinmatning för ALVA-punktskriftsdisplayer behålls nu vid återanslutning och omstart. (#20455, @Cary-rowen)
+- Punktskriften följer nu den upplästa texten under läs allt i läsläge när punktskriften är knuten till fokus. (#3287, @LeonarddeR)
+- På HumanWare Brailliant-displayer med C-tangenter flyttar kommandotangenterna ``c1``, ``c2``, ``c3`` och ``c5`` nu punktskriftsdisplayen till föregående rad, rullar den bakåt, flyttar den till nästa rad och rullar den framåt.
+- NVDA rapporterar nu markerade ToolStrip-menyalternativ i .NET Framework Windows Forms-program som använder UI Automation. (#19335, @Cary-rowen)
+- I Windows Terminal är det mindre troligt att NVDA rapporterar inaktuella tecken när markören flyttas i fördröjda fjärrsessioner såsom SSH. (#19503, @sheldon-im)
+- Objektbeskrivningar rapporteras nu för ToolStrip-menyalternativ i .NET Framework Windows Forms som exponeras via UI Automation. (#20486, @Cary-rowen)
+- NVDA fyller inte längre loggen med fel när Windows är låst och ett läslägesdokument fortsätter att uppdateras i bakgrunden, såsom en video som spelas upp i Mozilla Firefox. (#18861, @bramd)
+- Rättade ett problem där formler och anteckningar inte listades i Excels elementlista när den öppnades från ett kalkylblad med flera markerade celler. (#20806, @CyrilleB79)
+- I läsläge i Mozilla Firefox misslyckas NVDA inte längre med att läsa innehåll vars märkkod har ogiltiga XML-attributnamn. (#7173, @akj)
+- I webbläsare läser NVDA nu upp etiketterna för omslutande områden och grupperingar när man tabbar till ett element med rollen application. (#20753)
+- Förhindrar att en dubblett av en gest läggs till för samma skript. (#20890, @theshippeys)
+- I Microsoft Word visar NVDA, när UIA är aktiverat, inte längre överflödiga tabellstartsmarkörer i punktskrift i början av tabellceller och vid markörens position, och utelämnar inte cellinnehållet före markören. (#20938, @LeonarddeR)
+- Dialogrutan NVDA-inställningar kan nu avbrytas efter att talsyntesen ändrats eller konfigurationen återställts medan den är öppen, och röstinställningar ritas inte längre ovanpå varandra. (#6469, @akj)
+- I Adobe Acrobat rapporterar NVDA nu rätt kolumn för varje cell i tabeller där en rubrik eller cell i sista kolumnen sträcker sig över flera rader, så att tabellnavigering inte längre hoppar över cellen eller rapporterar "tabellens kant". (#21020, #5140, @raebened)
+- I Chromium-baserade webbläsare kastas fokus inte längre tillbaka till läsläge när snabbmenyn öppnas från läsläge med programtangenten eller ``shift+f10``. (#18670, @nibarAhmed)
+- OneCore-tal återupptas när en ljudenhet blir tillgänglig efter att NVDA startats utan någon, till exempel i en fjärrskrivbordssession. (#21212, @helmsaccess)
+- NVDA läser inte längre upp "lämnar länk" vid navigering rad för rad i vissa dokument eller redigeringsfält, såsom i Microsoft Word, Microsoft PowerPoint och LibreOffice. (#21182, @daarshnicsanjeev)
+- NVDA läser nu upp det fönster som fått fokus efter byte av fönster med ``alt+tab`` eller ``windows+tab``, till exempel från Windows Terminal till Firefox, eller efter att ett fönster dolts eller stängts.
+- I webbläsare såsom Google Chrome och Microsoft Edge leder byte mellan ARIA-flikar med piltangenterna inte längre till att den nyvalda fliken läses upp två gånger. (#21166, @daarshnicsanjeev)
+-
+
+== Ändringar för utvecklare ==
+- NVDA ESR identifierar sig för tillägg och Tilläggsbutiken som NVDA 2023.3.4.
+- Tillägg som innehåller binära moduler kompilerade för Python 3.7 måste uppdateras för att fungera med Python 3.8.
+- Komponentuppdateringar:
+  - wxPython till 4.2.2.
+  - comtypes till 1.4.12.
+  - py2exe till 0.13.0.2.
+  - typing-extensions till 4.13.2.
+  - scons till 4.11.1.
+  - NSIS till 3.11.
+  - setuptools till 75.3.4.
+  - robotframework till 7.5.1.
+  - Configobj till commit ``8be54629``
+  - IAccessible2 till commit ``c9ae003`` (#19196)
+  - Sonic till commit ``b93885d``
+  - WAI-ARIA Authoring Practices Guide till commit ``84b921a0`` (#19196)
+  - Windows Implementation Libraries (WIL) till commit ``7cf4193`` (#19196)
+  -
+-
+
 = 2014.3 =

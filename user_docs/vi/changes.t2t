@@ -3,6 +3,250 @@
 
 %!includeconf: ../changes.t2tconf
 %!includeconf: ./locale.t2tconf
+= 2023.3.5 =
+Đây là bản phát hành NVDA ESR dành cho Windows 7 Service Pack 1 trở lên. Bản này bao gồm các sửa lỗi bảo mật, sửa lỗi và cập nhật thành phần từ các phiên bản NVDA mới hơn.
+Vui lòng báo các vẫn để theo [chính sách bảo mật của NVDA https://github.com/nvaccess/nvda/blob/master/security.md].
+
+== Các bản sửa lỗi bảo mật ==
+- Ngăn việc hiển thị thông tin có thể nhạy cảm trên màn hình nổi khi thiết bị bị khóa. ([GHSA-8f8q-2jc3-6rf4 https://github.com/nvaccess/nvda/security/advisories/GHSA-8f8q-2jc3-6rf4])
+- Thông tin nhạy cảm không còn lưu trên màn hình chữ nổi khi tắt hoặc khởi động lại máy tính. ([GHSA-qhjv-3xf4-9c66 https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66])
+- Ngăn tình huống NVDA có thể bất ngờ chạy với quyền quản trị. [GHSA-cq78-fjp7-3rp5 https://github.com/nvaccess/nvda/security/advisories/ghsa-cq78-fjp7-3rp5]
+- Ngăn trình cài đặt tải các DLL không mong muốn từ thư mục của nó. ([GHSA-qf5h-qw92-rx2f https://github.com/nvaccess/nvda/security/advisories/GHSA-qf5h-qw92-rx2f])
+- Cập nhật Python lên 3.8.20. ([python-build-standalone https://github.com/astral-sh/python-build-standalone])
+- Đã cập nhật certifi lên 2026.11.20. ([GHSA-3j65-46c5-4grp https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp])
+- Cập nhật Requests lên 2.32.4. ([GHSA-9hjg-9r4m-mvj7 https://github.com/advisories/GHSA-9hjg-9r4m-mvj7], [GHSA-9wx4-h78v-vm56 https://github.com/advisories/GHSA-9wx4-h78v-vm56])
+-
+
+== Các thay đổi ==
+- Khi khởi động trên Windows 8.1 trở lên, NVDA ESR sẽ hỏi có tiếp tục hay không và đề nghị mở trang tải về của một phiên bản NVDA mới hơn.
+- Trên Windows 7, phải cài đặt bản cập nhật bảo mật KB2533623 hoặc một bản cập nhật mới hơn thay thế nó, chẳng hạn KB3063858.
+- Cập nhật thành phần:
+  - Cập nhật trình dịch chữ nổi Liblouis lên phiên bản [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
+    - Thêm các bảng mới cho tiếng Kyrgyz và cho tiếng Ukraina với các chữ cái châu Âu.
+    - Thêm các bảng mới cho tiếng Elfdalian, Sami, Maori, chữ nổi tiếng Anh thống nhất New Zealand và Creole Haiti, một bảng Na Uy cho văn bản tiếng Tây Ban Nha, cùng các biến thể 6 và 8 chấm bổ sung cho tiếng Thụy Điển.
+    - Thêm các bảng 6 chấm mới cho tiếng Ý và tiếng Estonia.
+    - Đã thêm chữ nổi tiếng Nhật (Rokuten Kanji), chữ nổi tiếng Macedonia không viết tắt và chữ nổi tiếng Anh cấp 3.
+    -
+  - Đã cập nhật eSpeak NG lên [commit ``c6c19ba85`` https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986].
+    - Thêm hỗ trợ tiếng Liguria và tiếng Abkhaz.
+    -
+  - Đã cập nhật Unicode CLDR lên phiên bản 48.2. (#20234, @OzancanKaratas)
+  -
+-
+
+== Sửa lỗi ==
+- Cửa Hàng Add-on:
+  - NVDA không còn bị lỗi dừng khi không thể dọn dẹp thư mục tải về của Cửa Hàng Add-on do lỗi quyền truy cập tập tin. (#19202, @christopherpross)
+  - Các kích hoạt hồ sơ cấu hình giờ đây hoạt động khi Cửa Hàng Add-on đang mở. (#19583, @bramd)
+  - Khi bấm ``ctrl+tab``, focus di chuyển đến đúng tiêu đề của thẻ mới. (#14986, @ABuffEr)
+  - nếu các tập tin cache không chính xác, NVDA sẽ không còn khởi động lại nữa. (#16362, @nvdaes)
+  - Khi trạng thái của một add-on bị thay đổi trong lúc đang có focus, thay đổi từ "đang tải" thành "đã tải" chẳng hạn, thành phần đã cập nhật giờ đây sẽ được thông báo chính xác. (#15859, @LeonarddeR)
+  - Khi cài các add-on, thông báo xác nhận cài đặt không còn bị chồng chéo với hộp thoại khởi động lại. (#15613, @lukaszgo1)
+  - Khi cài lại một add-on không tương thích, nó không còn bị buộc vô hiệu nữa. (#15584, @lukaszgo1)
+  - Giờ đây, cũng đã có thể cập nhật các add-on đã vô hiệu và không tương thích. (#15568, #15029)
+  - NVDA giờ đây sẽ khôi phục và hiển thị lỗi trong trường hợp một add-on không được tải xuống đúng cách. (#15796)
+  - NVDA không còn bị lỗi khởi động lại liên tục sau khi mở và đóng Cửa Hàng Add-on. (#16019, @lukaszgo1)
+  -
+- Trong Start Menu của Windows 11 24H2: (#17951, @jcsteh)
+  - NVDA không còn thỉnh thoảng chuyển nhầm sang chế độ duyệt ngay sau khi vào Start Menu.
+  - NVDA không còn thỉnh thoảng bị treo khi điều hướng trong chế độ duyệt.
+  - Các gợi ý tìm kiếm giờ đây được thông báo một cách đáng tin cậy.
+  -
+- Tiếng nói:
+  - Sửa lỗi đọc liên tục (đọc tất cả) bị dừng ở cuối câu đầu tiên khi dùng một số bộ đọc SAPI5. (#16691, @gexgd0419)
+  - Các thông số giọng đọc như tốc độ và âm lượng sẽ không còn bị đặt lại về mặc định khi dùng vòng cài đặt bộ đọc để chuyển giữa các giọng đọc trong bộ đọc SAPI5 và SAPI4. (#17693, #2320, @gexgd0419)
+  - Sửa lỗi không thể tải một số giọng đọc SAPI4 (ví dụ: IBM TTS tiếng Trung). (#17726, @gexgd0419)
+  -
+- Âm thanh:
+  - NVDA không còn bị treo trong thời gian ngắn khi nhiều âm thanh được phát liên tiếp. (#15311, #15757, @jcsteh)
+  - Nếu thiết bị đầu ra âm thanh được đặt thành thiết bị khác với mặc định và thiết bị đó sẽ khả dụng trở lại sau khi không khả dụng, NVDA sẽ chuyển về thiết bị đã định cấu hình thay vì tiếp tục sử dụng thiết bị mặc định. (#15759, @jcsteh)
+  - NVDA giờ đây sẽ tiếp tục âm thanh nếu cấu hình của thiết bị đầu ra thay đổi hoặc ứng dụng khác giải phóng quyền kiểm soát độc quyền của thiết bị. (#15758, #15775, @jcsteh)
+  -
+- Chữ nổi:
+  - Khi dùng Seika Notetaker, các thao tác khoảng trắng và khoảng trắng kèm các chấm giờ đây được hiển thị đúng trong hộp thoại Quản lý các thao tác. (#17047, @school510587)
+  - Các màn hình chữ nổi nhiều dòng sẽ không còn bị lỗi trình điều khiển BRLTTY và được coi là một màn hình liên tục. (#15386)
+  - Nhiều đối tượng chứa các văn bản hữu ích đã được nhận dạng, và nội dung văn bản đã hiển thị trong chữ nổi. (#15605)
+  - Đầu vào chữ tắt lại hoạt động bình thường trợ lại. (#15773, @aaclause)
+  - Chữ nổi giờ đây đã cập nhật khi di chuyển đối tượng điều hướng giữa các ô trong bảng trong nhiều tình huống. (#15755, @Emil-18)
+  - Trình điều khiển Albatross không còn quản lí Esp32 microcontroller như một màn hình Albatross. (#15671)
+  -
+- Sửa lỗi chữ nổi:
+  - Giờ đây có thể dùng các phím định tuyến trên màn hình nổi để di chuyển con trỏ văn bản trong Microsoft PowerPoint. (#9101)
+  - Khi truy cập Microsoft Word không dùng UI Automation, NVDA không còn xuất ra các ký tự rác trong tiêu đề bảng được định nghĩa bằng lệnh đặt tiêu đề dòng và cột. (#7212)
+  - Trình điều khiển Seika Notetaker giờ đây tạo đúng thao tác nhập chữ nổi cho các thao tác khoảng trắng, xóa lùi và các chấm kèm khoảng trắng/xóa lùi. (#16642, @school510587)
+  - Việc di chuyển con trỏ bằng phím định tuyến giờ đây đáng tin cậy hơn nhiều khi một dòng chứa một hoặc nhiều ký tự chọn biến thể Unicode hoặc ký tự phân rã. (#10960, @mltony, @LeonarddeR)
+  - NVDA không còn bất ổn sau khi khởi động lại NVDA trong lúc tự động quét màn hình nổi Bluetooth. (#16933)
+  -
+- Microsoft Office:
+  - Trong Excel, hộp thoại danh sách thành phần (``NVDA+f7``) không còn thất bại khi liệt kê chú thích hoặc công thức trên một số hệ thống không phải tiếng Anh. (#11366, @CyrilleB79)
+  - Trong Word, ô đích bây giờ sẽ được báo cáo chính xác khi sử dụng các lệnh gốc của Word để điều hướng trong bảng ``alt+home``, ``alt+end``, ``alt+pageUp`` và ``alt+pageDown``. (#15805, @CyrilleB79)
+  - Các cải tiến trong PowerPoint:
+    - Việc thông báo vị trí con trỏ không còn bị lỗi khi văn bản chứa các ký tự rộng, chẳng hạn emoji. (#17006 , @LeonarddeR)
+    - Việc thông báo vị trí ký tự giờ đây đã chính xác (ví dụ: khi bấm ``NVDA+delete``). (#9941, @LeonarddeR)
+    - NVDA không còn tự đọc tất cả khi bắt đầu trình chiếu nếu cài đặt "Tự đọc tất cả khi tải trang" của chế độ duyệt đã tắt. (#17488, @LeonarddeR)
+    -
+  -
+- LibreOffice:
+  - Khi dùng bộ gõ Microsoft Pinyin cho tiếng Trung và bật tùy chọn tương thích Pinyin để dùng phiên bản trước, việc gõ trong Writer (và có thể cả các ứng dụng khác) khi cửa sổ IME đang hiện không còn gây lỗi. (#17198, @michaelweghorn)
+  - Trạng thái hiện tại (đã chọn/chưa chọn) của các hộp kiểm trong hộp thoại giờ đây cũng được thông báo bằng chữ nổi, không chỉ bằng tiếng nói. (#17218, @michaelweghorn)
+  - Việc thông báo cấp độ tiêu đề giờ đây cũng đã hoạt động với LibreOffice phiên bản 24.2 trở lên. (#15881, @michaelweghorn)
+  -
+- Toán học:
+  - Đã sửa lỗi đọc toán học cho một số phần tử web.
+  - Các phương trình toán học chỉ được thể hiện bằng hình ảnh và văn bản thay thế mà không có MathML để điều hướng chi tiết, giờ đây được xử lý như hình ảnh thông thường thay vì như toán học không có nội dung, cho phép người dùng nhảy đến chúng bằng ``g`` và dùng phím mũi tên để đi qua từng ký tự của văn bản thay thế. (#16007)
+  -
+- Sửa lỗi cho trình duyệt web:
+  - Thông điệp báo lỗi được tham chiếu với ``aria-errormessage`` giờ đây đã được đọc trong Google Chrome và Mozilla Firefox. (#8318)
+  - nếu xuất hiện, NVDA giờ đây sẽ dùng ``aria-labelledby`` để cung cấp tên tiếp cận được cho các bảng trong Mozilla Firefox. (#5183)
+  - NVDA sẽ thông báo chính xác radio và hộp kiểm cho mục trên trình đơn khi  lần đầu vào trình đơn con trong Google Chrome và Mozilla Firefox. (#14550)
+  - Tính năng tìm kiếm ở chế độ duyệt của NVDA giờ đây hoạt động chính xác hơn với một trang có biểu tượng cảm xúc. (#16317, @LeonarddeR)
+  - Trong Mozilla Firefox, NVDA giờ đây thông báo chính xác kí tự, từ và dòng hiện tại khi con trỏ ở tại điểm chèn ở cuối dòng. (#3156, @jcsteh)
+  - Không còn tình trạng làm cho Google Chrome bị lỗi khi đóng một tài liệu hay thoát Chrome. (#16893)
+  -
+- Sửa lỗi cho Windows 11:
+  - NVDA sẽ lại thông báo các thành phần hiển thị khi mở giao diện của IME. (#14023, @josephsl)
+  - NVDA lại một lần nữa thông báo phần cứng cho gợi ý đầu vào bàn phím. (#16283, @josephsl)
+  -
+- Các môi trường phát triển:
+  - NVDA sẽ không còn bị lỗi dừng khi chọn toàn bộ văn bản trong một số tập tin mã nguồn ở Android Studio hoặc IntelliJ Idea. (#17418, @thgcode)
+  - Trong Visual Studio Code, NVDA không còn chiếm các phím ``alt+mũi tên lên`` và ``alt+mũi tên xuống`` để điều hướng theo câu. (#17082, @LeonarddeR)
+  - Một số phần tử section giờ đây được nhận diện đúng là điều khiển có thể chỉnh sửa trong Visual Studio Code. (#17573, @Cary-rowen)
+  - Trong Notepad và các tài liệu UIA khác, và các tài liệu Notepad++ trên Windows 11, nếu dòng cuối trống, "lệnh dòng chữ nổi kế" sẽ di chuyển con trỏ đến dòng cuối.
+  -
+- Hồ sơ cấu hình:
+  - Chữ nổi không còn hoạt động sai khi kích hoạt "đọc tất cả" với một hồ sơ cấu hình liên kết. (#17163, @LeonarddeR)
+  - Sửa lỗi một số cài đặt được lưu tường minh vào hồ sơ cấu hình đang hoạt động ngay cả khi giá trị của cài đặt đó bằng với giá trị trong cấu hình gốc. (#17157, @leonarddeR)
+  -
+- NVDA không còn bị lỗi không khởi động được nữa khi tập tin cấu hình bị hư hỏng,nó sẽ khôi phục cấu hình về mặc định như  đã làm  trước đây. (#15690, @CyrilleB79)
+- Việc phát các âm thanh NVDA không còn bị lỗi trên thiết bị âm thanh mono. (#16770, @jcsteh)
+- NVDA giờ đây quản lý việc cài đặt add-on thất bại tốt hơn. (#16704)
+- Việc cập nhật NVDA khi đang có các cập nhật add-on chờ xử lý không còn làm cho add-on bị gỡ bỏ. (#16837)
+- Khi dùng các ứng dụng như Skype, Discord, Signal và Phone Link để liên lạc bằng âm thanh, âm lượng tiếng nói và âm thanh của NVDA không còn bị giảm. (#17349, @jcsteh)
+- Sửa lỗi các thuộc tính toán học bị đọc trong Adobe Reader, gây ra tiếng nói và chữ nổi kém hoặc sai. (#17980)
+- Sửa lỗi trình làm nổi không hoạt động với danh sách tự hoàn tất liên hệ của Outlook. (#18483, @Nerlant)
+- Một số cấu hình nhất định sẽ không còn bị lưu nhầm vào đĩa khi chạy NVDA từ trình khởi chạy nữa. (#18171)
+- Thông tin sai lệch không còn hiển thị bằng chữ nổi khi di chuyển trong danh sách thư của Outlook Classic. (#18993, @nvdaes)
+- Chữ nổi sẽ không còn ngừng đi theo focus khi di chuyển trong ứng dụng Microsoft Copilot. (#19646, @Emil-18)
+- NVDA sẽ cố gắng khôi phục nhanh hơn khi bị treo trong một số ứng dụng, đặc biệt là các ứng dụng viết bằng Java. (#14396, @thgcode)
+- Trong Excel, khi bật làm nổi trực quan, ô có focus giờ đây được làm nổi đúng. (#19641, @CyrilleB79)
+- Trong Foxit PDF Editor, NVDA lại có thể duyệt các tài liệu PDF. (#20440, @cary-rowen)
+- Khi một ứng dụng ngừng phản hồi, NVDA không còn bị treo hay ghi tràn lỗi vào log; NVDA vẫn phản hồi và bỏ qua các sự kiện UIA và MSAA từ ứng dụng không phản hồi cho đến khi ứng dụng đó khôi phục. (#16749, @heath-toby)
+- Giảm độ trễ của các sự kiện thay đổi văn bản UI Automation, cải thiện độ phản hồi của các điều khiển như hộp xổ và của File Explorer, bằng cách dùng tên lớp phần tử đã lưu đệm thay vì truy vấn trực tiếp giữa các tiến trình. (#16749, @heath-toby)
+- NVDA khôi phục nhanh hơn khi một ứng dụng ngừng phản hồi; đặc biệt, việc chuyển khỏi ứng dụng bị treo sẽ giúp NVDA phản hồi trở lại ngay lập tức. (#20169, @heath-toby)
+- Sau khi đánh dấu điểm bắt đầu của văn bản để sao chép bằng con trỏ duyệt với ``NVDA+f9``, việc di chuyển bằng Tìm kiếm hoặc Đi đến không còn làm ``NVDA+f10`` thông báo chưa đặt điểm bắt đầu. (#13864, @Cary-rowen)
+- Đảm bảo hộp thoại Quản lý các thao tác vẫn truy cập được ngay cả khi không thêm thao tác mới. (#21058, @theshippeys)
+- Sửa lỗi trên Windows 10, trình chuyển đổi tác vụ ``alt+tab`` cổ điển không còn thông báo thay đổi của tác vụ được chọn. (#21052, @Cary-rowen)
+- Trong Microsoft Outlook cổ điển và Microsoft Word có bật UI Automation, việc bấm mũi tên xuống ở dòng cuối hoặc bấm Control+End giờ đây sẽ đọc dòng cuối cùng thay vì một dòng trước đó. (#21047, @chojiro)
+- Sửa lỗi có thể khiến NVDA phản hồi chậm dần mỗi khi Windows Terminal, Windows Console hoặc một tài liệu Microsoft Word được truy cập qua UI Automation có lại focus. (#21326, @codeofdusk)
+- Nếu các plugin được tải lại trong khi một thông điệp có thể duyệt đang mở, NVDA sẽ không còn bỏ sót việc thông báo các lần di chuyển focus sau đó. (#17323, @CyrilleB79)
+- Sửa lỗi hỗ trợ đơn vị văn bản theo đoạn của chuột trong các ứng dụng Java. (#18231, @hwf1324)
+- NVDA giờ đây khởi động lại một cách đáng tin cậy khi được yêu cầu sau khi cài đặt một gói add-on từ File Explorer. (#17925, @cary-rowen)
+- Nếu bộ tổng hợp giọng nói được thiết lập là eSpeak NG và không tải được khi NVDA khởi động, NVDA giờ đây sẽ cố gắng chuyển sang giọng đọc OneCore dự phòng trước khi phải chấp nhận không có tiếng. (#19603)
+- Trong Mozilla Firefox, việc thông báo chi tiết chú thích giờ đây hoạt động đúng ở chế độ focus trên các điều khiển không phải là văn bản có thể chỉnh sửa. (#20208, @jcsteh)
+- Lệnh ``NVDA+k`` giờ đây thông báo đúng đích đến của các liên kết chứa văn bản được định dạng, như in đậm hoặc in nghiêng. (#19428, @Cary-rowen)
+- NVDA sẽ thông báo các nội dung cho nhiều hộp thoại của Windows 10 và 11. (#15729, @josephsl)
+- NVDA sẽ không còn bị lỗi khi đọc trang mới tải trong Microsoft Edge khi dùng UI Automation. (#15736)
+- Khi dùng lệnh đọc tất cả hay các lệnh để đánh vần văn bản, khoảng ngưng giữa các câu hay kí tự không còn bị giảm dần theo thời gian. (#15739, @jcsteh)
+- NVDA không còn tình trạng thỉnh thoảng bị treo khi đọc một lượng văn bản lớn. (#15752, @jcsteh)
+- Không thể ghi đè lịch sử Python console của NVDA. (#15792, @CyrilleB79)
+- Khi truy cập Microsoft Edge bằng UI Automation, NVDA có khả năng kích hoạt nhiều điều khiển trong chế độ duyệt. (#14612)
+- Sửa lỗi hộ trợ cho hệ thống các điều khiển dạng xem danh sách (``SysListView32``) trong các ứng dụng Windows Forms. (#15283, @LeonarddeR)
+- NVDA một lần nữa có thể theo dõi tiêu điểm trong các ứng dụng chạy trong Windows Defender Application Guard (WDAG). (#15164)
+- Phím xóa lùi giờ đây đã hoạt động chính xác khi dùng Nudi 6.1 với tính năng "Quản lý phím từ các ứng dụng khác" của NVDA được bật. (#15822, @jcsteh)
+- Đã sửa lỗi tọa độ âm thanh sẽ được phát trong khi ứng dụng ở chế độ ngủ và bật tùy chọn "Phát tọa độ âm thanh khi chuột di chuyển" được bật. (#8059, @hwf1324)
+- NVDA sẽ lại chuyển về chế độ duyệt khi đóng các hộp xổ với ``escape`` hoặc ``alt+mũi tên lên`` trong Firefox hay Chrome. (#15653)
+- Bấm mũi tên lên / xuống ở các hộp xổ trong iTunes sẽ không còn chuyển qua chế độ duyệt ngoài ý muốn. (#15653)
+- Trong Adobe Reader, NVDA không còn bỏ qua văn bản thay thế đặt trên các công thức trong các tập tin PDF. (#12715)
+- Sửa lỗi làm cho NVDA không đọc được ribbon và các tùy chọn trong Geekbench. (#16251, @mzanm)
+- Sửa lỗi cho trường hợp hiếm gặp khi lưu cấu hình có thể không lưu được tất cả hồ sơ. (#16343, @CyrilleB79)
+- Trong các trình duyệt dựa trên Firefox và Chrome, NVDA sẽ vào chế độ focus một cách chính xác khi bấm enter khi đang đứng tại một danh sách (ul / ol) bên trong nội dung có thể chỉnh sửa. (#16325)
+- Trạng thái thay đổi cột giờ đây được thông báo chính xác khi chọn cột để hiển thị trong danh sách thư của Thunderbird. (#16323)
+- NVDA sẽ thông báo chính xác các gợi ý tự hoàn thành trong Eclipse và các ứng dụng dựa trên môi trường Eclipse trên Windows 11. (#16416, @thgcode)
+- NVDA sẽ thông báo đúng các thay đổi vùng chọn khi chỉnh sửa văn bản của ô trong Microsoft Excel. (#15843)
+- Cải thiện độ tin cậy của việc đọc văn bản tự động, đặc biệt là trong các ứng dụng terminal. (#15850, #16027, @Danstiv)
+- Dòng lệnh chuyển ``-h``/``--help`` lại hoạt động chính xác. (#16522, @XLTechie)
+- Trong các ứng dụng dùng Java Access Bridge, NVDA giờ đây sẽ đọc chính xác dòng trắng cuối cùng của một văn bản thay vì lặp lại dòng trước. (#9376, @dmitrii-drobotov)
+- Khi điều hướng với các phím con trỏ trong các hộp nhập văn bản trong các ứng dụng có dùng UI Automation, NVDA không còn tình trạng thỉnh thoảng thông báo sai kí tự, từ, v...v.... (#16711, @jcsteh)
+- Khi dán vào Calculator của Windows 10/11, NVDA giờ đây sẽ đọc chính xác toàn bộ số đã được dán vào. (#16573, @TristanBurchett)
+- Đã thêm hỗ trợ cho các lệnh duyệt văn bản cho một đối tượng trong Visual Studio Code. (#16248, @Cary-Rowen)
+- Bộ đọc sẽ không còn bị im lặng sau khi ngắt kết nối và kết nối lại một Remote Desktop. (#16722, @jcsteh)
+- NVDA sẽ thông báo các địa chỉ khi di chuyển mũi tên qua các trường To/CC/BCC trong outlook.com / Modern Outlook. (#16856)
+- Trong Mozilla Firefox, việc di chuyển chuột qua văn bản trước hoặc sau một liên kết giờ đây thông báo văn bản một cách đáng tin cậy. (#15990, @jcsteh)
+- NVDA không còn thỉnh thoảng không mở được các thông điệp có thể duyệt (như khi bấm ``NVDA+f`` hai lần). (#16806, @LeonarddeR)
+- Giờ đây có thể dùng các lệnh chọn bằng con trỏ duyệt để chọn văn bản trong Microsoft PowerPoint. (#17004)
+- NVDA không còn mất phản hồi sau khi giữ phím mũi tên trong thời gian dài ở chế độ duyệt, đặc biệt là trong Microsoft Word và Microsoft Outlook. (#16812)
+- NVDA không còn chậm chạp khi bấm mũi tên lên và xuống qua các tập tin lớn trong VS Code. (#17039)
+- Giờ đây có thể tương tác với các danh sách thả xuống xác thực dữ liệu trong Microsoft Excel 365. (#15138)
+- NVDA có thể đọc các mục trong trình đơn con bật lên ở trang kết quả tìm kiếm của Thunderbird. (#4708, @thgcode)
+- Việc mở Bảng điều khiển Python của NVDA sẽ không còn thất bại khi có lỗi xảy ra lúc lấy các biến ảnh chụp trạng thái. (#17391, @CyrilleB79)
+- Trong các trình duyệt web, các thay đổi vùng chọn văn bản không còn thỉnh thoảng bị bỏ sót khi thông báo trong các điều khiển văn bản có thể chỉnh sửa. (#17501, @jcsteh)
+- Các thiết bị Humanware Brailliant BI 40X chạy phiên bản firmware 2.4 giờ đây hoạt động như mong đợi. (#17518, @bramd)
+- Sửa lỗi đọc toán học trong các trình duyệt Chromium (Chrome, Edge). (#17421, @NSoiffer)
+- Khi các liên kết neo trỏ đến cùng đối tượng với vị trí của con trỏ ảo, NVDA không còn thất bại khi cuộn đến đích của liên kết. (#17669, @nvdaes)
+- Biểu tượng cửa sổ Trình Làm Nổi NVDA không còn bị giữ lại trên thanh tác vụ sau khi khởi động lại Explorer. (#17696, @hwf1324)
+- Trong các ứng dụng WinUI 3, bao gồm Microsoft Copilot và một số phần của File Explorer trên Windows 11, NVDA sẽ không còn bỏ sót việc thông báo các điều khiển khi tương tác bằng chuột và cảm ứng. (#17407, #17771, @josephsl)
+- Sửa một số trường hợp hiếm gặp mà việc NVDA phát âm thanh có thể gây ra các lỗi bất ngờ. (#17918, @LeonarddeR)
+- Trong Geekbench 6.4, NVDA lại có thể đọc thanh ribbon và các tùy chọn trong đó. (#17892, @mzanm)
+- Trong Microsoft Word, khi bật UIA, NVDA sẽ không còn hiển thị các dấu kết thúc bảng thừa bằng chữ nổi khi con trỏ ở trong một ô của bảng. (#15828, @LeonarddeR)
+- NVDA giờ đây tuân theo cài đặt thông báo số dòng trong Microsoft SQL Server Management Studio 21. (#18176, @LeonarddeR)
+- Trong Notepad của Windows 11, NVDA sẽ thông báo các giá trị được gõ vào trường "Số dòng" của hộp thoại "Đi đến dòng" khi "đọc ký tự được gõ" được đặt là "chỉ trong các điều khiển nhập liệu". (#18208, @josephsl)
+- Khi gõ vào một ô trong Microsoft Excel, màn hình nổi giờ đây được cập nhật đúng để hiển thị nội dung mới. (#18391)
+- Sửa lỗi có nhiều biểu thức toán học trên cùng một dòng trong tài liệu Microsoft Word: mọi thứ sau biểu thức đầu tiên không được đọc hay hiển thị bằng chữ nổi. (#18386, @NSoiffer)
+- Khi thông báo vị trí của dấu nháy trong các phiên bản Notepad cổ điển và các thành phần điều khiển chỉnh sửa Win32 khác, vị trí văn bản giờ đây đã chính xác hơn. (#18767, @LeonarddeR)
+- NVDA không còn gặp lỗi khi đọc nội dung của các thành phần điều khiển wx Web View nữa. (#17273, @LeonarddeR)
+- Vùng sáng con trỏ trong chế độ duyệt giờ đây sẽ xuất hiện trên kết quả nhận dạng nội dung, chẳng hạn như khi sử dụng tính năng nhận dạng Windows OCR. (#19168, @hwf1324)
+- Trong hộp thoại Quản lý thao tác, các lệnh bao gồm một toán tử khi đang bật Num Lock giờ đây sẽ được hiển thị chính xác. (#19214, @CyrilleB79)
+- NVDA không còn phát âm thanh báo lỗi chính tả khi đang nhập liệu nếu chế độ đọc được thiết lập là theo yêu cầu hoặc tắt. (#19323, @CyrilleB79)
+- Trong Microsoft Word có bật UIA, việc chuyển trang giờ đây được thông báo đúng khi điều hướng các dòng của bảng kéo dài qua nhiều trang. (#19386, @akj)
+- Trong chế độ duyệt của Firefox, tên tiếp cận của các điều khiển biểu mẫu (như hộp kiểm và nút radio) giờ đây được thông báo đúng khi điều khiển có ``aria-label`` và một phần tử ``<label>`` liên kết chỉ chứa nội dung ``aria-hidden``. (#19409, @bramd)
+- Sửa lỗi NVDA bị treo khi điều hướng trong các IDE của JetBrains. (#16741, @christopherpross)
+- Khi di chuyển đến một ô của lưới ARIA ở chế độ focus trong các trình duyệt web, NVDA không còn thông báo cả tiêu đề dòng và cột nếu chỉ dòng hoặc chỉ cột thay đổi. (#17750, @jcsteh)
+- NVDA giờ đây thông báo các phần tử con là tiêu đề, đoạn văn, danh sách và mục danh sách bên trong các cảnh báo của trang web (``role="alert"``). (#14990, @mehm8128)
+- Sửa lỗi thanh trượt UAC không được đọc khi thay đổi giá trị bằng các phím mũi tên. (#9356, @tareh7z)
+- Focus không còn im lặng trên các mục danh sách trong các ứng dụng dựa trên Qt (như Telegram Desktop). (#20255, @rezabakhshilaktasaraei)
+- Trong Notepad++, NVDA giờ đây tiếp tục thông báo văn bản đang soạn của IME bằng tiếng nói và chữ nổi khi chọn hoặc điều hướng bên trong phần đang soạn của IME tiếng Trung. (#14140, #14152, @keyang556)
+- Trong PowerPoint và các ứng dụng Office khác, NVDA giờ đây sẽ đọc và điều hướng đúng các trường nhập liệu trong hộp thoại chèn siêu liên kết. (#17390, @aryanchoudharypro)
+- Cài đặt mô phỏng nhập liệu bàn phím HID cho màn hình nổi ALVA giờ đây được ghi nhớ qua các lần kết nối lại và khởi động lại. (#20455, @Cary-rowen)
+- Chữ nổi giờ đây đi theo văn bản đang được đọc khi đọc tất cả trong chế độ duyệt nếu chữ nổi được gắn với focus. (#3287, @LeonarddeR)
+- Trên các màn hình nổi HumanWare Brailliant có phím C, các phím lệnh ``c1``, ``c2``, ``c3`` và ``c5`` giờ đây lần lượt di chuyển màn hình nổi đến dòng trước, cuộn lùi, di chuyển đến dòng kế và cuộn tới.
+- NVDA giờ đây thông báo các mục trình đơn ToolStrip đã chọn trong các ứng dụng .NET Framework Windows Forms dùng UI Automation. (#19335, @Cary-rowen)
+- Trong Windows Terminal, NVDA ít có khả năng thông báo các ký tự cũ khi di chuyển con trỏ trong các phiên từ xa có độ trễ như SSH. (#19503, @sheldon-im)
+- Mô tả đối tượng giờ đây được thông báo cho các mục trình đơn ToolStrip của .NET Framework Windows Forms được cung cấp qua UI Automation. (#20486, @Cary-rowen)
+- NVDA không còn ghi tràn lỗi vào log khi Windows đang khóa và một tài liệu ở chế độ duyệt tiếp tục cập nhật trong nền, chẳng hạn một video đang phát trong Mozilla Firefox. (#18861, @bramd)
+- Sửa lỗi công thức và ghi chú không được liệt kê trong danh sách thành phần của Excel khi mở từ một trang tính có nhiều ô được chọn. (#20806, @CyrilleB79)
+- Ở chế độ duyệt trong Mozilla Firefox, NVDA không còn thất bại khi đọc nội dung có mã đánh dấu chứa tên thuộc tính XML không hợp lệ. (#7173, @akj)
+- Trong các trình duyệt web, NVDA giờ đây thông báo nhãn của các vùng và nhóm bao quanh khi tab đến một phần tử có vai trò application. (#20753)
+- Ngăn việc thêm thao tác trùng lặp cho cùng một lệnh. (#20890, @theshippeys)
+- Trong Microsoft Word, khi bật UIA, NVDA sẽ không còn hiển thị các dấu bắt đầu bảng thừa bằng chữ nổi ở đầu các ô của bảng và tại vị trí con trỏ, và không còn bỏ sót nội dung ô phía trước con trỏ. (#20938, @LeonarddeR)
+- Hộp thoại cài đặt NVDA giờ đây có thể hủy sau khi thay đổi bộ đọc hoặc khôi phục cấu hình trong lúc đang mở, và các cài đặt giọng đọc không còn bị vẽ chồng lên nhau. (#6469, @akj)
+- Trong Adobe Acrobat, NVDA giờ đây thông báo đúng cột cho từng ô trong các bảng có tiêu đề hoặc ô ở cột cuối kéo dài qua nhiều dòng, nên việc điều hướng bảng không còn bỏ qua ô đó hay thông báo "cạnh của bảng". (#21020, #5140, @raebened)
+- Trong các trình duyệt web nền Chromium, việc mở trình đơn ngữ cảnh từ chế độ duyệt bằng phím ứng dụng hoặc ``shift+f10`` không còn đưa focus trở lại chế độ duyệt. (#18670, @nibarAhmed)
+- Bộ đọc OneCore phát âm trở lại khi có thiết bị âm thanh khả dụng sau khi NVDA khởi động mà không có thiết bị nào, ví dụ như trong một phiên Remote Desktop. (#21212, @helmsaccess)
+- NVDA không còn thông báo "ra khỏi liên kết" khi điều hướng theo dòng trong một số tài liệu hoặc trường nhập liệu, chẳng hạn trong Microsoft Word, Microsoft PowerPoint và LibreOffice. (#21182, @daarshnicsanjeev)
+- NVDA giờ đây thông báo cửa sổ vừa có focus sau khi chuyển cửa sổ bằng ``alt+tab`` hoặc ``windows+tab``, chẳng hạn từ Windows Terminal sang Firefox, hoặc sau khi ẩn hay đóng một cửa sổ.
+- Trong các trình duyệt web như Google Chrome và Microsoft Edge, việc chuyển giữa các thẻ ARIA bằng các phím mũi tên không còn làm cho thẻ vừa chọn bị thông báo hai lần. (#21166, @daarshnicsanjeev)
+-
+
+== Các thay đổi cho nhà phát triển (Phần này không được dịch. Vui lòng xem bằng tiếng Anh) ==
+- NVDA ESR tự nhận dạng với các add-on và Cửa hàng Add-on là NVDA 2023.3.4.
+- Các add-on có chứa mô-đun nhị phân được biên dịch cho Python 3.7 phải được cập nhật để hoạt động với Python 3.8.
+- Cập nhật thành phần:
+  - wxPython lên 4.2.2.
+  - comtypes lên 1.4.12.
+  - py2exe lên 0.13.0.2.
+  - typing-extensions lên 4.13.2.
+  - scons lên 4.11.1.
+  - NSIS lên 3.11.
+  - setuptools lên 75.3.4.
+  - robotframework lên 7.5.1.
+  - Configobj đến commit ``8be54629``
+  - IAccessible2 đến commit ``c9ae003`` (#19196)
+  - Sonic đến commit ``b93885d``
+  - WAI-ARIA Authoring Practices Guide đến commit ``84b921a0`` (#19196)
+  - Windows Implementation Libraries (WIL) đến commit ``7cf4193`` (#19196)
+  -
+-
+
 = 2023.3 =
 Bản phát hành này bao gồm những cải tiến về sự vận hành, khả năng phản hồi và tính ổn định của đầu ra âm thanh.
 Đã thêm các tùy chọn để điều khiển âm lượng âm thanh và tiếng beep của NVDA, hoặc cho phép chúng đi theo âm lượng của giọng đọc mà bạn đang dùng.

@@ -4,6 +4,293 @@ NVDA 更新日志
 %!includeconf: ../changes.t2tconf
 %!includeconf: ./locale.t2tconf
 
+= 2023.3.5 =
+这是适用于 Windows 7 Service Pack 1 及更高版本的 NVDA ESR 发行版。其中包含来自较新版本 NVDA 的安全修复、错误修复和组件更新。
+请遵循 NVDA 的[安全政策 https://github.com/nvaccess/nvda/blob/master/security.md]负责任地披露安全问题。
+
+== 安全修复 ==
+- 防止设备锁定时在点显器上显示潜在的敏感信息。 ([GHSA-8f8q-2jc3-6rf4 https://github.com/nvaccess/nvda/security/advisories/GHSA-8f8q-2jc3-6rf4])
+- 防止在计算机关机或重启时，在盲文点显器上显示可能敏感的信息。([GHSA-qhjv-3xf4-9c66 https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66])
+- 修复了 NVDA 可能意外以管理员身份运行的问题。[GHSA-cq78-fjp7-3rp5 https://github.com/nvaccess/nvda/security/advisories/GHSA-cq78-fjp7-3rp5]
+- 防止安装程序从其目录加载不需要的 DLL 文件。 ([GHSA-qf5h-qw92-rx2f https://github.com/nvaccess/nvda/security/advisories/GHSA-qf5h-qw92-rx2f])
+- 将 Python 更新到 3.8.20。([python-build-standalone https://github.com/astral-sh/python-build-standalone])
+- 将 certifi 更新到 2026.11.20。([GHSA-3j65-46c5-4grp https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp])
+- 将 Requests 更新到 2.32.4。 ([GHSA-9hjg-9r4m-mvj7 https://github.com/advisories/GHSA-9hjg-9r4m-mvj7], [GHSA-9wx4-h78v-vm56 https://github.com/advisories/GHSA-9wx4-h78v-vm56])
+-
+
+== 改进 ==
+- 当 NVDA ESR 在 Windows 8.1 或更高版本上启动时，会询问是否继续，并提供打开较新版本 NVDA 下载页面的选项。
+- 在 Windows 7 上，必须安装安全更新 KB2533623 或取代它的后续更新，例如 KB3063858。
+- 组件更新：
+  - 将 Liblouis 盲文翻译器更新到 [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]。(#21243, @LeonarddeR)
+    - 新增吉尔吉斯语盲文表，以及包含欧洲字母的乌克兰语盲文表。
+    - 新增了埃尔夫达利安语、萨米语、毛利语、新西兰统一英语盲文和海地克里奥尔语盲文表。此外，还新增了用于西班牙语文本的挪威语盲文表，以及更多瑞典语六点和八点盲文表变体。
+    - 新增意大利语和爱沙尼亚语 6 点盲文表。
+    - 新增日语六点汉字盲文、马其顿语非缩写盲文和英语 3 级盲文表。
+    -
+  - 将 eSpeak NG 更新到 [commit ``c6c19ba85`` https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986]。
+    - 新增了对利古里亚语和阿布哈兹语的支持。
+    -
+  - 将 CLDR 更新到版本 48.2。(#20234, @OzancanKaratas)
+  -
+-
+
+== 错误修复 ==
+- 插件商店：
+  - 修复了因文件权限错误无法清理插件商店下载目录，导致 NVDA 崩溃的问题。(#19202, @christopherpross)
+  - 修复了打开插件商店时未激活独立配置的问题。(#19583, @bramd)
+  - 修复了按 ``ctrl+tab`` 时，焦点无法移动到当前选项卡标题的错误。(#14986, @ABuffEr)
+  - 修复了商店缓存文件无效会导致 NVDA 无限重启的错误。(#16362, @nvdaes)
+  - 修复当列表内的插件被聚焦时，其状态发生改变（例如，从“下载中”变为“已下载”），没有及时读出变化信息的错误。(#15859, @LeonarddeR)
+  - 修复了安装插件时，安装提示会被重新启动对话框覆盖的错误。(#15613, @lukaszgo1)
+  - 修复了重新安装不兼容的插件，会被强制禁用的错误。(#15584, @lukaszgo1)
+  - 修复了因不兼容而被禁用的插件无法获取更新的错误。(#15568, #15029)
+  - 修复了插件下载失败 NVDA 未给出提示且无法重新下载的错误。(#15796)
+  - 修复了打开和关闭插件商店后，NVDA 间歇性重启的错误。(#16019, @lukaszgo1)
+  -
+- Windows 11 24H2 开始菜单的改进 (#17951, @jcsteh)：
+  - 修复了进入开始菜单后偶尔错误地切换到浏览模式的问题。
+  - 修复了在浏览模式下导航时偶尔冻结的问题。
+  - 现能可靠地读出搜索建议。
+  -
+- 语音：
+  - 修复了使用部分 SAPI5 语音合成器时，连续阅读（全文朗读）会在首句末尾中断的问题。(#16691, @gexgd0419)
+  - 修复了使用循环切换合成器快捷键切换语音时 SAPI5 和 SAPI4 的语速、音量等语音参数会被重置为默认值的错误。(#17693, #2320, @gexgd0419)
+  - 修复了部分 SAPI4 语音（如 IBM TTS Chinese 即 CHSTTS 语音）无法加载的问题。(#17726, @gexgd0419)
+  -
+- 音频：
+  - 修复了快速连续播放多个声音时，NVDA 会短暂冻结的错误。(#15311, #15757, @jcsteh)
+  - 如果音频输出设备设置为除默认设备之外的其他设备，并且该设备在不可用后恢复，NVDA 现在会切换回设置的设备，而不是继续使用默认设备。(#15759, @jcsteh)
+  - 如果输出设备的设置发生更改或另一个应用程序释放了对该设备的独占控制，NVDA 将恢复音频输出。(#15758, #15775, @jcsteh)
+  -
+- 盲文：
+  - 修复了 Seika Notetaker 的 space 以及 space + 点的手势未能在按键与手势对话框中正确显示的问题。(#17047, @school510587)
+  - 修复了多行盲文点显器会导致 BRLTTY 驱动程序崩溃的错误，并将设备视为一个大型连续盲文点显器。(#15386)
+  - 能够检测到更多包含有用文本的对象，并以盲文呈现其文本内容。(#15605)
+  - 修复了盲文输入被意外破坏的回归错误。(#15773, @aaclause)
+  - 在更多情况下，在表格单元格之间移动导航对象时会更新盲文显示。(#15755, @Emil-18)
+  - 修复了 Albatross 盲文驱动程序将 Esp32 微控制器误识别为 Albatross 点显器的错误。(#15671)
+  -
+- 盲文相关修复：
+  - 支持使用盲文定位键在 Microsoft PowerPoint 中移动文本光标。(#9101)
+  - 修复了在非 UIA 模式下，Microsoft Word 中盲文呈现的表格的行/列标题文本包含冗余字符的错误。(#7212)
+  - 修复了 Seika Notetaker 驱动无法使用 Space/Space+点正确生成空格/空格+点的错误。(#16642, @school510587)
+  - 增强了当文本行内包含一个或多个 Unicode 变体选择符或分解字符时光标定位的稳定性。(#10960, @mltony, @LeonarddeR)
+  - 修复了在自动扫描盲文蓝牙设备过程中重启 NVDA 会导致重启后的 NVDA 不稳定问题。(#16933)
+  -
+- Microsoft Office：
+  - 修复了 Excel 中的元素列表对话框（``NVDA+f7``）在非英文系统中未正确列出批注和公式的错误。(#11366, @CyrilleB79)
+  - 修复了在 Word 中，使用原生 Word 表格导航快捷键 ``alt+home``、``alt+end``、``alt+pageUp``、``alt+pageDown`` 时，不读单元格坐标的错误。(#15805, @CyrilleB79)
+  - PowerPoint 的改进：
+    - 修复了包含宽字符（例如 emoji 字符）时，光标位置不准确的错误。(#17006 , @LeonarddeR)
+    - 读出字符位置更精准（如按 ``NVDA+delete`` 时）。(#9941, @LeonarddeR)
+    - 修复了禁用“页面加载完成后朗读所有内容”选项后，启动幻灯片放映时仍然触发全文朗读的错误。(#17488, @LeonarddeR)
+    -
+  -
+- LibreOffice：
+  - 修复了使用微软拼音输入法并开启旧版兼容模式时，在 Writer 等应用中 IME 窗口显示期间出现错误的问题。(#17198, @michaelweghorn)
+  - 可以用盲文和语音正确呈现对话框中复选框的选中状态。(#17218, @michaelweghorn)
+  - 现在，LibreOffice 24.2 及更高版本也支持了读出标题级别。(#15881, @michaelweghorn)
+  -
+- 数学：
+  - 修复了部分网页数学元素的阅读问题。
+  - 仅有图片替代文本而无 MathML 的公式现视为普通图形，支持用 ``g`` 跳转并逐字浏览替代文本。(#16007)
+  -
+- 浏览器修复：
+  - 修复了在 Google Chrome 和 Mozilla Firefox 中，未读出使用 ``aria-errormessage`` 引用的错误消息的问题。(#8318)
+  - 现在 NVDA 会在 Mozilla Firefox 中使用 ``aria-labelledby`` 来作为表格的可访问名称（如果存在）。(#5183)
+  - 修复了在 Google Chrome 和 Mozilla Firefox 中首次进入子菜单时，NVDA 未正确读出单选按钮和复选框菜单项的问题。(#14550)
+  - 修复了当页面包含表情符号时，NVDA 的浏览模式查找功能不太准确的问题。(#16317, @LeonarddeR)
+  - 修复了在 Mozilla Firefox 中，当光标位于行末插入点时，NVDA 无法准确读出当前字符、单词/行的问题。(#3156, @jcsteh)
+  - 修复了在关闭文档或退出 Chrome 时，可能导致 Google Chrome 崩溃的问题。(#16893)
+  -
+- Windows 11 修复：
+  - 修复了 NVDA 在输入候选界面无法读出可见候选词的错误。(#14023, @josephsl)
+  - 修复了无法朗读硬件键盘输入建议的错误。(#16283, @josephsl)
+  -
+- 集成开发环境：
+  - 修复了 Android Studio/IntelliJ Idea 中特定文件全选会导致 NVDA 崩溃的错误。(#17418, @thgcode)
+  - 修复了在 Visual Studio Code中，NVDA 强制使用 ``Alt+下光标``和 ``Alt+上光标``用于句子导航的问题。(#17082, @LeonarddeR)
+  - Visual Studio Code 中的部分区域能被正确识别为可编辑控件。(#17573, @Cary-rowen)
+  - 在记事本、其他 UIA 文档及 Windows 11 上的 Notepad++ 文档中，若最后一行是空行，“移动点显器到下一行”会将光标移至最后一行。
+  -
+- 配置文件：
+  - 修复了使用关联的配置激活全文朗读，盲文功能会失效的错误。(#17163, @LeonarddeR)
+  - 修复了即使用户未更改某些设置（其值与基础配置中的值保持一致），在保存操作后仍会被保存到当前激活的配置的问题。(#17157, @leonarddeR)
+  -
+- 修复了配置文件被破坏时，NVDA 无法启动的错误，在这种情况下，会和以前一样将配置还原为默认值。(#15690, @CyrilleB79)
+- 修复了在单声道音频设备上 NVDA 声音输出可能出现故障的问题。(#16770, @jcsteh)
+- 改进了插件安装失败时的处理，使 NVDA 的处理更加优雅。(#16704)
+- 修复了在插件处于等待状态时更新 NVDA 导致插件被意外删除的问题。(#16837)
+- 修复了在使用 Skype、Discord、Signal 和 Phone Link 等应用在语音通信时，NVDA 语音和音效音量会自动降低的问题。(#17349, @jcsteh)
+- 修复了 Adobe Reader 中数学属性被读出的问题，此问题曾导致语音和盲文输出效果不佳或错误。(#17980)
+- 修复了高亮功能在 Outlook 联系人自动完成列表中无效的问题。(#18483, @Nerlant)
+- 修复了从安装程序运行 NVDA 时，某些设置被错误保存到磁盘的问题。(#18171)
+- 修复了在经典版 Outlook 中导航邮件列表时盲文显示错误信息的问题。(#18993, @nvdaes)
+- 修复了在 Microsoft Copilot 应用中移动时，盲文停止跟随焦点的问题。(#19646, @Emil-18)
+- 修复了 NVDA 在某些应用（尤其是 Java 编写的应用）中卡死后，无法快速恢复的问题。(#14396, @thgcode)
+- 修复了启用高亮显示时，Excel 的焦点单元格未被高亮的问题。(#19641, @CyrilleB79)
+- 修复了在福昕 PDF 编辑器中 NVDA 无法浏览 PDF 文档的问题。(#20440, @cary-rowen)
+- 修复了应用程序停止响应时，NVDA 冻结或向日志写入大量错误的问题。现在 NVDA 会保持响应，并丢弃该应用程序发来的 UIA 和 MSAA 事件，直到该应用程序恢复响应。(#16749, @heath-toby)
+- NVDA 处理 UIA 文本更改事件时，会直接使用缓存的元素类名，无需实时跨进程获取，从而减少延迟，提高在组合框和文件资源管理器中的响应速度。(#16749, @heath-toby)
+- 修复了应用程序停止响应时 NVDA 恢复缓慢的问题。从挂起的应用程序切换到其他程序后，NVDA 现在会立即恢复响应。(#20169, @heath-toby)
+- 修复了使用 ``NVDA+f9`` 将查看光标当前位置设为开始点后，通过“查找”或“定位”移动光标，再按 ``NVDA+f10`` 时，NVDA 提示“未设置开始点”的问题。(#13864, @Cary-rowen)
+- 确保在未添加新的输入手势时，“按键与手势”对话框仍可正常访问。 (#21058, @theshippeys)
+- 修复了在 Windows 10 上，传统的 ``alt+tab`` 任务切换程序不再朗读所选任务变化的错误。 (#21052, @Cary-rowen)
+- 在经典版 Microsoft Outlook 和启用了 UI Automation 的 Microsoft Word 中，在最后一行按下光标或按 Control+End 时，现在会朗读最后一行而不是较早的某一行。 (#21047, @chojiro)
+- 修复了每当 Windows 终端、Windows 控制台或通过 UI Automation 访问的 Microsoft Word 文档重新获得焦点时，可能导致 NVDA 响应越来越慢的问题。 (#21326, @codeofdusk)
+- 修复了在浏览模式下显示期间重新加载插件导致 NVDA 无法朗读后续焦点移动的问题。(#17323, @CyrilleB79)
+- 修复了 Java 应用程序中段落鼠标文本单元的支持。(#18231, @hwf1324)
+- 修复了从文件资源管理器安装插件后，NVDA 偶尔无法正常重启的问题。(#17925, @cary-rowen)
+- 修复了当语音合成器设置为 eSpeak NG 且在 NVDA 启动时加载失败，NVDA 未尝试回退到 OneCore 而直接无声的问题。(#19603)
+- 修复了在 Mozilla Firefox 的焦点模式下，NVDA 无法正常朗读非可编辑文本控件的详细信息摘要的问题。(#20208, @jcsteh)
+- 修复了 ``NVDA+K`` 命令未正确读出包含格式化文本（如粗体或斜体）的链接目标的问题。(#19428, @Cary-rowen)
+- NVDA 可以朗读更多 Windows 10 和 11 对话框内容。(#15729, @josephsl)
+- 修复了使用 UIA 时，NVDA 无法读取 Microsoft Edge 新加载的页面的错误。(#15736)
+- 修复了使用“全文朗读”或拼写文本的命令时，句子或字符之间的停顿会随着时间推移逐渐缩短的错误。(#15739, @jcsteh)
+- 修复了 NVDA 在朗读大量文本时，会偶尔冻结的错误。(#15752, @jcsteh)
+- 修复了 NVDA 的 Python 控制台历史记录在个别情况下会被覆盖的错误。(#15792, @CyrilleB79)
+- 修复了使用 UIA 访问 Microsoft Edge 时，NVDA 在浏览模式下无法激活个别控件的错误。(#14612)
+- 修复了对 Windows Forms 应用程序中系统列表视图（``SysListView32``）控件的支持。(#15283, @LeonarddeR)
+- 修复了 NVDA 无法获取在 Windows Defender 应用防护（WDAG）中运行的应用程序焦点的错误。(#15164)
+- 修复了启用“从其他应用程序获取键盘控制权”会导致退格键在 Nudi 6.1 中无法正常使用的错误。(#15822, @jcsteh)
+- 修复了在启用“鼠标移动时播放音频坐标”且应用程序处于睡眠模式的情况下仍然播放音频坐标的错误。(#8059, @hwf1324)
+- 修复了在 Firefox 或 Chrome 中使用 ``escape`` 或 ``alt+upArrow`` 关闭组合框后，NVDA 未切换回浏览模式的错误。(#15653)
+- 修复了在 iTunes 中按上下键选择组合框中的选项时会被切换回浏览模式的错误。(#15653)
+- 修复了在 Adobe Reader 中，NVDA 会忽略 PDF 中公式对象的替代文本的错误。(#12715)
+- 修复了 NVDA 无法朗读 Geekbench 中的功能区和选项的错误。(#16251, @mzanm)
+- 修复了保存配置时可能导致无法保存所有配置文件的罕见情况。(#16343, @CyrilleB79)
+- 修复了在 Firefox 和基于 Chromium 的浏览器中，当定位在可编辑内容内的展示列表（ul / ol）中时，按 Enter 无法正确进入焦点模式的错误。(#16325)
+- 修复了在 Thunderbird 消息列表中选择列显示时，无法正确朗读列状态变化的错误。(#16323)
+- 修复了在 Windows 11 中无法正确朗读 Eclipse 和其他基于 Eclipse 的环境中的自动完成建议的问题。(#16416, @thgcode)
+- 修复了在 Microsoft Excel 中编辑单元格文本时，不朗读已选择文本的问题。(#15843)
+- 大幅提高了动态内容朗读功能的稳定性，尤其在命令终端环境下。(#15850, #16027, @Danstiv)
+- 修复了命令行参数 ``-h``/``--help`` 无法使用的问题。(#16522, @XLTechie)
+- 修复了在使用 Java Access Bridge 的应用程序中，NVDA 在最后一行会重复朗读前一行内容的问题。(#9376, @dmitrii-drobotov)
+- 修复了使用 UIA 的应用程序中，在文本框中使用光标键导航时，NVDA 有时未正确朗读当前字符/单词的错误。(#16711, @jcsteh)
+- 修复了在 Windows 10/11 计算器中粘贴内容时，NVDA 未正确读出粘贴的完整数字的问题。(#16573, @TristanBurchett)
+- 修复了在 Visual Studio Code 中，对象名称不支持使用文本查看命令的问题。(#16248, @Cary-Rowen)
+- 修复了在断开连接后再次连接到远程桌面会话，NVDA 语音无声的错误。(#16722, @jcsteh)
+- 修复了在 outlook.com / Modern Outlook 中，在 To/CC/BCC 字段之间导航时，NVDA 无法读出地址的错误。(#16856)
+- 在 Mozilla Firefox 中，修复了将鼠标移到链接之前或之后的文本可能无法读出鼠标下文本的错误。(#15990, @jcsteh)
+- 修复了 NVDA 偶发无法打开可浏览消息（例如按 ``NVDA+f`` 两次）的问题。(#16806, @LeonarddeR)
+- 支持在 Microsoft PowerPoint 中使用文本查看光标的文本选择命令选择文本。(#17004)
+- 修复了在浏览模式下长时间按住箭头键，NVDA 无响应的问题，尤其在 Microsoft Word 和 Microsoft Outlook 中。(#16812)
+- 修复了在 VS Code 中按上/下光标浏览大文件时，NVDA 反应迟缓的问题。(#17039)
+- 修复了不朗读 Microsoft Excel 365 中的数据验证下拉列表的问题。(#15138)
+- 修复了在 Thunderbird 搜索结果页面中，NVDA 无法读取其弹出子菜单项的问题。(#4708, @thgcode)
+- 修复了因检索快照变量时发生错误，导致打开 NVDA Python 控制台失败的问题。(#17391, @CyrilleB79)
+- 修复了 web 浏览器中可编辑文本控件的文本选择更改有时无法被读出的错误。(#17501, @jcsteh)
+- 运行固件版本 2.4 的 Humanware Brailliant BI 40X 设备现在可以按预期工作。(#17518, @bramd)
+- 修复了 Chromium 内核浏览器（如 Chrome、Edge）中阅读数学的错误。(#17421, @NSoiffer)
+- 修复了当锚点链接指向虚拟光标当前所在的对象时，NVDA 无法滚动到链接目标的问题。(#17669, @nvdaes)
+- 修复了重启文件资源管理器（Explorer）后，NVDA 高亮窗口图标仍固定在任务栏的问题。(#17696, @hwf1324)
+- 修复了在 WinUI 3 的应用（如 Microsoft Copilot 和 Windows 11 文件资源管理器的部分组件）中，使用鼠标和触摸交互时，NVDA 无法读出控件信息的问题。(#17407, #17771, @josephsl)
+- 修复了 NVDA 播放音效时可能引发意外错误的罕见情况。(#17918, @LeonarddeR)
+- 修复了无法朗读 Geekbench 6.4 的功能区和内部选项的问题。(#17892, @mzanm)
+- 修复了在 Microsoft Word 中启用 UIA 后，当光标位于表格单元格内时，盲文会显示冗余表格结束标记的错误。(#15828, @LeonarddeR)
+- 修复了在 Microsoft SQL Server Management Studio 21 中无法正确朗读行号的问题。(#18176, @LeonarddeR)
+- 修复了在 Windows 11 记事本中，当读出输入的字符设置为仅在编辑控件中时，NVDA 无法读出转到行对话框行号字段中输入值的错误。(#18208, @josephsl)
+- 修复了在 Microsoft Excel 的单元格中输入内容时，盲文点显器无法正确更新以显示新内容的问题。(#18391)
+- 修复了 Microsoft Word 文档中同一行存在多个数学表达式时，第一个表达式之后的内容无法朗读或以盲文呈现的错误。(#18386, @NSoiffer)
+- 修复了在经典版记事本和其他 Win32 编辑控件中读出光标位置时，文本位置不准确的问题。(#18767, @LeonarddeR)
+- 修复了 NVDA 无法读取 wx Web View 控件内容的问题。(#17273, @LeonarddeR)
+- 修复了浏览模式的高亮显示框未落在内容识别结果上的问题，例如在使用 Windows OCR 时。(#19168, @hwf1324)
+- 修复了在按键与手势对话框中，包含 Num Lock 开启时符号按键的手势无法正确显示的问题。(#19214, @CyrilleB79)
+- 修复了当语音模式设置为手动朗读或不朗读时，NVDA 在输入时仍为拼写错误播放提示音的问题。(#19323, @CyrilleB79)
+- 修复了在启用 UIA 的 Microsoft Word 中，导航跨多页表格行时未正确朗读页面变化的问题。(#19386, @akj)
+- 修复了在 Firefox 浏览模式下，当表单控件（如复选框和单选按钮）具有 ``aria-label`` 且关联的 ``<label>`` 元素仅包含 ``aria-hidden`` 内容时，其可访问名称未被正确朗读的问题。(#19409, @bramd)
+- 修复了在 JetBrains IDE 中导航时 NVDA 卡死的问题。(#16741, @christopherpross)
+- 修复了在浏览器的焦点模式下移动到 ARIA 网格单元格时，即使只有行或只有列发生变化，NVDA 也会同时朗读行标题和列标题的问题。(#17750, @jcsteh)
+- 修复了 NVDA 无法读出网页警告（``role="alert"``）内部的标题、段落、列表和列表项子元素的问题。(#14990, @mehm8128)
+- 修复了用光标键调整 UAC 滑块时，NVDA 不朗读新值的问题。(#9356, @tareh7z)
+- 修复了在基于 Qt 的应用程序（如 Telegram Desktop）中，焦点移到列表项时 NVDA 不朗读的问题。(#20255, @rezabakhshilaktasaraei)
+- 修复了在 Notepad++ 中选择或浏览中文输入法的上屏字串时，NVDA 无法通过语音和盲文提示字串内容的问题。(#14140, #14152, @keyang556)
+- 修复了在 PowerPoint 和其他 Office 程序中，NVDA 无法正确朗读和导航“插入超链接”对话框中编辑字段的问题。(#17390, @aryanchoudharypro)
+- 修复了 ALVA 点显器的 HID 键盘输入模拟设置在重新连接点显器或重启 NVDA 后无法保留的问题。(#20455, @Cary-rowen)
+- 修复了在浏览模式下当盲文显示跟随到焦点时，全文朗读过程中盲文无法跟随朗读文本的问题。(#3287, @LeonarddeR)
+- 修复了在带有 C 键的 HumanWare Brailliant 点显器上，``c1``、``c2``、``c3`` 和 ``c5`` 命令键无法分别执行移至上一行、向后滚动、移至下一行和向前滚动操作的问题。
+- 修复了使用 UIA 时，NVDA 无法读出 .NET Framework Windows Forms 应用程序中 ToolStrip 菜单项的“已选中”状态的问题。(#19335, @Cary-rowen)
+- 缓解了在 Windows 终端的远程会话（如 SSH）中移动光标时，NVDA 因光标位置更新延迟而朗读旧字符的问题。(#19503, @sheldon-im)
+- 修复了使用 UIA 时，NVDA 无法读出 .NET Framework Windows Forms 应用程序中 ToolStrip 菜单项的对象描述的问题。(#20486, @Cary-rowen)
+- 修复了 Windows 锁定后，浏览模式文档仍在后台持续更新（例如在 Mozilla Firefox 中播放视频）时，NVDA 向日志写入大量错误的问题。(#18861, @bramd)
+- 修复了在选中多个单元格的工作表中打开 Excel 元素列表时，未列出公式和注释的问题。 (#20806, @CyrilleB79)
+- 在 Mozilla Firefox 的浏览模式下，NVDA 不再无法读取标记中包含无效 XML 属性名称的内容。 (#7173, @akj)
+- 在 Web 浏览器中，使用 tab 键移动到具有 application 角色的元素时，NVDA 现在会朗读其所在区域和分组的标签。 (#20753)
+- 防止为同一脚本添加重复的手势。 (#20890, @theshippeys)
+- 在 Microsoft Word 中启用 UIA 时，NVDA 不再在表格单元格开头和光标位置以盲文显示多余的表格开始标记，也不再遗漏光标之前的单元格内容。 (#20938, @LeonarddeR)
+- 在 NVDA 设置对话框打开时更改合成器或还原配置后，现在可以取消该对话框，并且语音设置不再相互重叠显示。 (#6469, @akj)
+- 在 Adobe Acrobat 中，如果最后一列的表头或单元格跨越多行，NVDA 现在会为表格中的每个单元格朗读正确的列，因此表格导航不再跳过该单元格或朗读“表格边缘”。 (#21020, #5140, @raebened)
+- 在基于 Chromium 的 Web 浏览器中，在浏览模式下使用应用程序键或 ``shift+f10`` 打开上下文菜单时，焦点不再跳回浏览模式。 (#18670, @nibarAhmed)
+- 如果 NVDA 启动时没有音频设备（例如在远程桌面会话中），当音频设备变为可用后，OneCore 语音会恢复朗读。 (#21212, @helmsaccess)
+- 在某些文档或编辑框（例如 Microsoft Word、Microsoft PowerPoint 和 LibreOffice）中按行浏览时，NVDA 不再朗读“离开链接”。 (#21182, @daarshnicsanjeev)
+- 使用 ``alt+tab`` 或 ``windows+tab`` 切换窗口后（例如从 Windows 终端切换到 Firefox），或在隐藏、关闭窗口后，NVDA 现在会朗读新获得焦点的窗口。
+- 在 Google Chrome 和 Microsoft Edge 等 Web 浏览器中，使用光标键切换 ARIA 选项卡时，不再将新选中的选项卡朗读两次。 (#21166, @daarshnicsanjeev)
+-
+
+== 开发者需要了解的变化 ==
+- 对插件和插件商店而言，NVDA ESR 会将自身标识为 NVDA 2023.3.4。
+- 包含为 Python 3.7 编译的二进制模块的插件必须更新才能在 Python 3.8 下使用。
+- 组件更新：
+  - 将 wxPython 更新到 4.2.2。
+  - 将 comtypes 更新到 1.4.12。
+  - 将 py2exe 更新到 0.13.0.2。
+  - 将 typing-extensions 更新到 4.13.2。
+  - 将 scons 更新到 4.11.1。
+  - 将 NSIS 更新到 3.11。
+  - 将 setuptools 更新到 75.3.4。
+  - 将 robotframework 更新到 7.5.1。
+  - 将 Configobj 更新到 commit ``8be54629``。
+  - 将 IAccessible2 更新到 commit ``c9ae003``。(#19196)
+  - 将 Sonic 更新到 commit ``b93885d``。
+  - 将 WAI-ARIA Authoring Practices Guide 更新到 commit ``84b921a0``。(#19196)
+  - 将 Windows Implementation Libraries (WIL) 更新到 commit ``7cf4193``。(#19196)
+  -
+-
+
+= 2023.3.4 =
+这是一个修复安全问题和安装程序问题的补丁版本。
+请遵循 NVDA 的[安全政策 https://github.com/nvaccess/nvda/blob/master/security.md]负责任地披露安全问题。
+
+== 安全修复 ==
+- 修复了在强制安全模式时加载自定义配置的问题。
+([GHSA-727q-h8j2-6p45 https://github.com/nvaccess/nvda/security/advisories/GHSA-727q-h8j2-6p45])
+
+== 错误修复 ==
+- 修复了导致 NVDA 进程无法正常退出的错误。(#16123)
+- 修复了如果之前的 NVDA 进程无法正常退出，NVDA 安装可能会失败甚至无法恢复的错误。(#16122)
+-
+
+= 2023.3.3 =
+这是一个修复安全问题的补丁版本。
+请遵循 NVDA 的[安全政策 https://github.com/nvaccess/nvda/blob/master/security.md]负责任地披露安全问题。
+
+== 安全修复 ==
+- 修复了精心设计的恶意内容可能导致反射式 XSS 攻击并执行任意代码的问题。
+([GHSA-xg6w-23rw-39r8 https://github.com/nvaccess/nvda/security/advisories/GHSA-xg6w-23rw-39r8])
+-
+
+= 2023.3.2 =
+这是一个修复安全问题的补丁版本。
+2023.3.1 中的安全补丁未正确解决问题。
+请遵循 NVDA 的[安全政策 https://github.com/nvaccess/nvda/blob/master/security.md]负责任地披露安全问题。
+
+== 安全修复 ==
+- 2023.3.1 中的安全补丁未正确解决问题。
+修复了未经身份验证的用户可能存在的系统访问和任意代码执行权限的问题。
+([GHSA-h7pp-6jqw-g3pj https://github.com/nvaccess/nvda/security/advisories/GHSA-h7pp-6jqw-g3pj])
+-
+
+
+= 2023.3.1 =
+这是一个修复安全问题的补丁版本。
+请遵循 NVDA 的[安全政策 https://github.com/nvaccess/nvda/blob/master/security.md]负责任地披露安全问题。
+
+== 安全修复 ==
+- 修复了未经身份验证的用户可能存在的系统访问和任意代码执行权限的问题。
+([GHSA-h7pp-6jqw-g3pj https://github.com/nvaccess/nvda/security/advisories/GHSA-h7pp-6jqw-g3pj])
+-
+
 = 2023.3 =
 此版本对音频输出的性能、响应能力和稳定性进行了改进。
 新增了用于调节 NVDA 音效音量，或者使其跟随语音音量的选项。

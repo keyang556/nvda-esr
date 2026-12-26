@@ -12,9 +12,57 @@
 #http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 ###
 
+import html
+import json
+import os
+import re
+
+
+def _inlineToHtml(text: str) -> str:
+	"""Convert a line of a notice, in which links are the only supported markup."""
+	return re.sub(
+		r"\[([^\]]+)\]\((\S+?)\)",
+		r'<A HREF="\2" target="_blank">\1</A>',
+		html.escape(text, quote=False)
+	)
+
+
+def _getEsrNotice(noticesPath: str, lang: str) -> str:
+	"""Get the localized description of NVDA ESR as HTML."""
+	with open(noticesPath, encoding="utf-8") as noticesFile:
+		notices = json.load(noticesFile)
+	heading, body = notices.get(lang, notices["en"])
+	output = [f'<H2 id="AboutNVDAESR">{_inlineToHtml(heading)}</H2>']
+	for block in body.split("\n\n"):
+		subHeading = re.match(r"^### (.*?) \{#(\w+)\}$", block)
+		if subHeading:
+			output.append(f'<H3 id="{subHeading[2]}">{_inlineToHtml(subHeading[1])}</H3>')
+		else:
+			output.append(f"<P>\n{_inlineToHtml(block)}\n</P>")
+	return "\n".join(output)
+
+
+def _addEsrNotice(htmlPath: str) -> None:
+	"""Insert the localized description of NVDA ESR after the title of a document in user_docs."""
+	langDir = os.path.dirname(os.path.abspath(htmlPath))
+	noticesPath = os.path.join(os.path.dirname(langDir), "esr-notices.json")
+	if not os.path.isfile(noticesPath):
+		# Not a document for users, such as the developer guide.
+		return
+	notice = _getEsrNotice(noticesPath, os.path.basename(langDir))
+	with open(htmlPath, encoding="utf-8", newline="") as htmlFile:
+		content = htmlFile.read()
+	content, count = re.subn(r"</CENTER>", lambda m: f"{m[0]}\n{notice}", content, count=1, flags=re.IGNORECASE)
+	if not count:
+		raise RuntimeError(f"No title in {htmlPath}")
+	with open(htmlPath, "w", encoding="utf-8", newline="") as htmlFile:
+		htmlFile.write(content)
+
+
 def txt2tags_actionFunc(target,source,env):
 	import txt2tags
 	txt2tags.exec_command_line([str(source[0])])
+	_addEsrNotice(str(target[0]))
 
 def exists(env):
 	try:

@@ -275,6 +275,6 @@ freeze(
 			) + (
 				"__pycache__",
 		))
-		+ getRecursiveDataFiles('documentation', '../user_docs', excludes=('*.t2t', '*.t2tconf', '*/developerGuide.*'))
+		+ getRecursiveDataFiles('documentation', '../user_docs', excludes=('*.t2t', '*.t2tconf', '*/developerGuide.*', '*/esr-notices.json'))
 	),
 )

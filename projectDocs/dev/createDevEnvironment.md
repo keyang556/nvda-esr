@@ -34,27 +34,30 @@ The NVDA source depends on several other packages to run correctly.
 ### Installed Dependencies
 The following dependencies need to be installed on your system:
 
-* [Python](https://www.python.org/), version 3.7, 32 bit
-	* Use latest minor version if possible.
-* Microsoft Visual Studio 2019 or 2022:
-	* To replicate the production build environment, use the [version of Visual Studio 2019 that AppVeyor is using](https://www.appveyor.com/docs/windows-images-software/#visual-studio-2019). 
-		* When you do not use the Visual Studio IDE itself, you can download the [build tools](https://aka.ms/vs/16/release/vs_BuildTools.exe)
-		* When you are intending to use the Visual Studio IDE (not required for NVDA development), you can download [the community version](https://aka.ms/vs/16/release/vs_Community.exe), which is also used by appveyor
+* [uv](https://docs.astral.sh/uv/), which is used as package and project manager
+* [Python](https://www.python.org/), version 3.8.20, 32 bit
+	* This is the last version which supports Windows 7.
+	* Python.org doesn't publish an installer for this version, so uv installs a build from [python-build-standalone](https://github.com/astral-sh/python-build-standalone) automatically.
+* Microsoft Visual Studio 2022:
+	* To replicate the production build environment, use the [version of Visual Studio 2022 that GitHub Actions is using](https://github.com/actions/runner-images/blob/main/images/windows/Windows2022-Readme.md).
+		* When you do not use the Visual Studio IDE itself, you can download the [build tools](https://aka.ms/vs/17/release/vs_BuildTools.exe)
+		* When you are intending to use the Visual Studio IDE (not required for NVDA development), you can download [the community version](https://aka.ms/vs/17/release/vs_Community.exe)
 		* The Professional and Enterprise versions are also supported
 		* Preview versions are *not* supported
-	* When installing Visual Studio 2019, you need to enable the following:
+	* When installing Visual Studio, you need to enable the following:
 		* In the list on the Workloads tab
 			* in the Windows grouping:
 				* Desktop development with C++
 			* Then in the Installation details tree view, under Desktop for C++, Optional, ensure the following are selected:
-				* MSVC v142 - VS 2019 C++ x64/x86 build tools
-				* Windows 11 SDK (10.0.22000.0)
-				* C++ ATL for v142 build tools (x86 & x64)
+				* MSVC v143 - VS 2022 C++ x64/x86 build tools
+				* Windows 11 SDK (10.0.22000.0) or later
+				* C++ ATL for v143 build tools (x86 & x64)
 				* C++ Clang tools for Windows
 		* On the Individual components tab, ensure the following items are selected:
-			* MSVC v142 - VS 2019 C++ ARM64 build tools
-			* C++ ATL for v142 build tools (ARM64)
-	* If installing Visual Studio 2022: choose all the same above components as for 2019, but V143 variants, rather than V142. 
+			* MSVC v143 - VS 2022 C++ ARM64 build tools
+			* C++ ATL for v143 build tools (ARM64)
+* Windows 10 SDK (10.0.19041.0)
+	* The Universal C Runtime distributed with NVDA is copied from this SDK if it is installed, because the runtime in later SDKs isn't tested on Windows 7.
 
 ### Git Submodules
 Some of the dependencies are contained in Git submodules.
@@ -64,18 +67,18 @@ If you aren't sure, run `git submodule update` after every git pull, merge or ch
 
 For reference, the following run time dependencies are included in Git submodules:
 
-* [eSpeak NG](https://github.com/espeak-ng/espeak-ng), version 1.52-dev commit `ed9a7bcf`
-* [Sonic](https://github.com/waywardgeek/sonic), commit 1d705135
-* [IAccessible2](https://wiki.linuxfoundation.org/accessibility/iaccessible2/start), commit cbc1f29631780
-* [liblouis](http://www.liblouis.io/), version 3.26.0
-* [Unicode Common Locale Data Repository (CLDR)](http://cldr.unicode.org/), version 42.0
+* [eSpeak NG](https://github.com/espeak-ng/espeak-ng), commit `c6c19ba85`
+* [Sonic](https://github.com/waywardgeek/sonic), commit b93885d
+* [IAccessible2](https://wiki.linuxfoundation.org/accessibility/iaccessible2/start), commit c9ae003
+* [liblouis](http://www.liblouis.io/), version 3.40.0
+* [Unicode Common Locale Data Repository (CLDR)](http://cldr.unicode.org/), version 48.2
 * NVDA images and sounds
 * [Adobe Acrobat accessibility interface, version XI](https://download.macromedia.com/pub/developer/acrobat/AcrobatAccess.zip)
-* [Microsoft Detours](https://github.com/microsoft/Detours), commit 45a76a3
+* [Microsoft Detours](https://github.com/microsoft/Detours), commit 9764ceb
 * brlapi Python bindings, version 0.8 or later, distributed with [BRLTTY for Windows](https://brltty.app/download.html), version 6.1
 * lilli.dll, version 2.1.0.0
 * [Python interface to FTDI driver/chip](http://fluidmotion.dyndns.org/zenphoto/index.php?p=news&title=Python-interface-to-FTDI-driver-chip)
-* [Nullsoft Install System](https://nsis.sourceforge.io), version 3.08
+* [Nullsoft Install System](https://nsis.sourceforge.io), version 3.11
 * Java Access Bridge 32 bit, from Zulu Community OpenJDK build 13.0.1+10Zulu (13.28.11)
 * [Microsoft UI Automation Remote Operations Library, forked from @microsoft by @michaeldcurran](https://www.github.com/michaeldcurran/microsoft-ui-uiautomation/)
 	* Commit 224b22f3bf9e
@@ -83,7 +86,6 @@ For reference, the following run time dependencies are included in Git submodule
 
 Additionally, the following build time dependencies are included in the miscDeps git submodule: 
 
-* [txt2tags](https://txt2tags.org/), version 2.5
 * xgettext and msgfmt from [GNU gettext](https://sourceforge.net/projects/cppcms/files/boost_locale/gettext_for_windows/)
 
 The following dependencies aren't needed by most people, and are not included in Git submodules:
@@ -95,5 +97,7 @@ The following dependencies aren't needed by most people, and are not included in
 	git clone https://github.com/nvaccess/vscode-nvda.git .vscode
 	```
 
+[txt2tags](https://txt2tags.org/), version 2.5, is included in this repository in `include/txt2tags`.
+
 ### Python dependencies
-NVDA and its build system also depend on an extensive list of Python packages. They are all listed with their specific versions in the requirements.txt file in the root of this repository. However, the build system takes care of fetching these itself when needed. These packages will be installed into an isolated Python virtual environment within this repository, and will not affect your system-wide set of packages.
+NVDA and its build system also depend on an extensive list of Python packages. They are all listed with their specific versions in the `pyproject.toml` file in the root of this repository. However, the build system takes care of fetching these itself when needed. These packages will be installed into an isolated Python virtual environment within this repository, and will not affect your system-wide set of packages.

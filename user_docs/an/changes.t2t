@@ -3,6 +3,250 @@ Qué bi ha de Nuevo en o NVDA
 
 %!includeconf: ../changes.t2tconf
 
+= 2023.3.5 =
+Ista ye una versión de NVDA ESR pa Windows 7 Service Pack 1 y posteriors. Incluye correccions de seguranza, correccions d'errors y actualizacions de components de versions mas nuevas de NVDA.
+Per favor, informe d'os problemas de seguranza de traza responsable seguindo a [politica de seguranza https://github.com/nvaccess/nvda/blob/master/security.md] de NVDA.
+
+== Correccions de seguranza ==
+- Priva que s'amuestre información potencialment sensible en las linias braille quan lo dispositivo ye bloqueyau. ([GHSA-8f8q-2jc3-6rf4 https://github.com/nvaccess/nvda/security/advisories/GHSA-8f8q-2jc3-6rf4])
+- Priva que s'amuestre información potencialment sensible en las linias braille quan l'ordinador s'amorta u se reinicia. ([GHSA-qhjv-3xf4-9c66 https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66])
+- Priva una situación en que NVDA podría executar-se inasperadament como administrador. [GHSA-cq78-fjp7-3rp5 https://github.com/nvaccess/nvda/security/advisories/ghsa-cq78-fjp7-3rp5]
+- Priva que l'instalador cargue DLLs no deseyadas dende la suya carpeta. ([GHSA-qf5h-qw92-rx2f https://github.com/nvaccess/nvda/security/advisories/GHSA-qf5h-qw92-rx2f])
+- S'ha esviellau Python ta 3.8.20. ([python-build-standalone https://github.com/astral-sh/python-build-standalone])
+- Actualizau certifi a 2026.11.20. ([GHSA-3j65-46c5-4grp https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp])
+- S'ha esviellau Requests ta 2.32.4. ([GHSA-9hjg-9r4m-mvj7 https://github.com/advisories/GHSA-9hjg-9r4m-mvj7], [GHSA-9wx4-h78v-vm56 https://github.com/advisories/GHSA-9wx4-h78v-vm56])
+-
+
+== Cambeos ==
+- Quan NVDA ESR s'inicia en Windows 8.1 u posterior, pregunta si se quiere continar y ofrex ubrir la pachina de descarga d'una versión mas nueva de NVDA.
+- En Windows 7, ha d'estar instalada l'actualización de seguranza KB2533623 u una actualización posterior que la reemplace, como KB3063858.
+- Esviellamientos de components:
+  - S'ha esviellau Liblouis ta [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
+    - Adhibidas tablas nuevas pa lo kirguiz y pa l'ucrainés con letras europeas.
+    - Adhibidas tablas nuevas pa l'elfdaliano, sami, maorí, braille anglés unificau de Nueva Zelanda y criollo haitiano, una tabla noruega pa texto espanyol, y variants suecas adicionals de 6 y 8 puntos.
+    - Adhibidas tablas nuevas de 6 puntos pa l'italiano y l'estonio.
+    - Adhibius lo braille chaponés (Rokuten Kanji), lo braille macedonio no contraito y l'anglés grau 3.
+    -
+  - S'ha esviellau eSpeak NG ta [commit ``c6c19ba85`` https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986].
+    - Adhibiu suporte pa lo ligur y l'abkhazo.
+    -
+  - S'ha esviellau CLDR ta 48.2. (#20234, @OzancanKaratas)
+  -
+-
+
+== Corrección d'errors ==
+- Botiga de complementos:
+  - NVDA ya no falla quan la carpeta de descargas d'a Botiga de complementos no se puede limpiar per errors de permisos de fichers. (#19202, @christopherpross)
+  - Los disparadors d'os perfils de configuración agora s'activan quan la Botiga de complementos ye ubierta. (#19583, @bramd)
+  - En pretar ``ctrl+tab``, lo foco se mueve correctament ta lo títol d'a nueva pestanya actual. (#14986, @ABuffEr)
+  - Si los fichers de caché no son correctos, NVDA ya no se reiniciará. (#16362, @nvdaes)
+  - Quan l'estau d'un complemento cambia mientras tien lo foco, p. eix. de "descargando" a "descargau", l'elemento actualizau agora s'anuncia correctament. (#15859, @LeonarddeR)
+  - En instalar complementos, los avisos d'instalación ya no quedan tapaus per lo dialogo de reinicio. (#15613, @lukaszgo1)
+  - En reinstalar un complemento incompatible, ya no se desactiva a la fuerza. (#15584, @lukaszgo1)
+  - Los complementos desactivaus y incompatibles agora se pueden actualizar. (#15568, #15029)
+  - NVDA agora se recupera y amuestra una error quan un complemento no se descarga correctament. (#15796)
+  - NVDA ya no falla de quan en quan en reiniciar-se dimpués d'ubrir y zarrar la Botiga de complementos. (#16019, @lukaszgo1)
+  -
+- En lo menú Inicio de Windows 11 24H2: (#17951, @jcsteh)
+  - NVDA ya no cambia a vegadas incorrectament ta lo modo de navegación poco dimpués de dentrar en lo menú Inicio.
+  - NVDA ya no se bloqueya a vegadas en navegar en modo de navegación.
+  - Las sucherencias de busca agora s'anuncian de traza fiable.
+  -
+- Voz:
+  - S'ha correchiu un problema per lo qual la lectura contina (charrar-lo tot) s'aturaba a la fin d'a primera frase con qualques sintetizadors SAPI5. (#16691, @gexgd0419)
+  - Los parametros d'a voz, como la velocidat y lo volumen, ya no se restablen a los valors per defecto en usar l'aniello d'opcions d'o sintetizador pa cambiar de voz en los sintetizadors SAPI5 y SAPI4. (#17693, #2320, @gexgd0419)
+  - S'ha correchiu un problema per lo qual qualques voces SAPI4 (p. eix. IBM TTS Chinese) no se podeban cargar. (#17726, @gexgd0419)
+  -
+- Audio:
+  - NVDA ya no se bloqueya brevement quan se reproducen quantos sons en sucesión rapida. (#15311, #15757, @jcsteh)
+  - Si lo dispositivo de salida d'audio no ye lo per defecto y ixe dispositivo torna a estar disponible, NVDA agora tornará ta lo dispositivo configurau en cuenta de continar usando lo per defecto. (#15759, @jcsteh)
+  - NVDA agora reprende l'audio si cambia la configuración d'o dispositivo de salida u si unatra aplicación libera lo control exclusivo d'o dispositivo. (#15758, #15775, @jcsteh)
+  -
+- Braille:
+  - En utilizar lo Seika Notetaker, los cenyos d'espacio y d'espacio con puntos agora s'amuestran correctament en lo dialogo Cenyos de dentrada. (#17047, @school510587)
+  - Las linias braille de quantas filas ya no fan que falle lo controlador BRLTTY y se tractan como una sola linia continua. (#15386)
+  - Se detectan mas obchectos que contienen texto util, y lo conteniu de texto s'amuestra en braille. (#15605)
+  - La dentrada en braille contraito torna a funcionar correctament. (#15773, @aaclause)
+  - Lo braille agora s'actualiza en mover lo navegador d'obchectos entre celdas de tabla en mas situacions. (#15755, @Emil-18)
+  - Lo controlador braille Albatross ya no tracta un microcontrolador Esp32 como una linia Albatross. (#15671)
+  -
+- Correccions de braille:
+  - Agora ye posible usar los sensors d'a linia braille pa mover lo cursor de texto en Microsoft PowerPoint. (#9101)
+  - En acceder a Microsoft Word sin UI Automation, NVDA ya no amuestra caracters sin sentiu en los encabezaus de tabla definius con las ordens d'encabezau de ringlera y columna. (#7212)
+  - Lo controlador Seika Notetaker agora chenera correctament la dentrada braille pa l'espacio, lo retroceso y los puntos con cenyos d'espacio/retroceso. (#16642, @school510587)
+  - Lo desplazamiento d'o cursor con los sensors ye agora muito mas fiable quan una linia contiene uno u mas selectors de variación Unicode u caracters descomposaus. (#10960, @mltony, @LeonarddeR)
+  - NVDA ya no ye inestable dimpués de reiniciar-lo mientras un escaneyo Bluetooth automatico de linias braille. (#16933)
+  -
+- Microsoft Office:
+  - En Excel, lo dialogo d'a lista d'elementos (``NVDA+f7``) ya no falla en listar comentarios u formulas en qualques sistemas que no son en anglés. (#11366, @CyrilleB79)
+  - En Word, la celda de destinación agora s'anuncia correctament en usar las ordens nativas de Word pa la navegación per tablas ``alt+inicio``, ``alt+fin``, ``alt+retroPach`` y ``alt+avPach``. (#15805, @CyrilleB79)
+  - Milloras en PowerPoint:
+    - L'anuncio d'o cursor ya no falla quan lo texto contiene caracters amplos, como emojis. (#17006 , @LeonarddeR)
+    - L'anuncio d'a posición d'o caracter agora ye preciso (p. eix. en pretar ``NVDA+suprimir``). (#9941, @LeonarddeR)
+    - NVDA ya no encomienza a charrar-lo tot en iniciar una presentación si la opción d'o modo de navegación "Charrar-lo tot automaticament en cargar a pachina" ye desactivada. (#17488, @LeonarddeR)
+    -
+  -
+- LibreOffice:
+  - En usar lo metodo de dentrada Microsoft Pinyin pa chinés con la opción de compatibilidat Pinyin pa usar la versión anterior, escribir en Writer (y posiblement atras aplicacions) mientras s'amuestra una finestra IME ya no provoca una error. (#17198, @michaelweghorn)
+  - L'estau actual (marcau/sin marcar) d'as caixetas de verificación en los dialogos agora s'anuncia tamién en braille, no solament con la voz. (#17218, @michaelweghorn)
+  - L'anuncio d'os livels d'encabezau agora tamién funciona en LibreOffice 24.2 y posteriors. (#15881, @michaelweghorn)
+  -
+- Matematicas:
+  - S'ha correchiu la lectura de matematicas en qualques elementos web.
+  - Las equacions matematicas representadas solament per una imachen y texto alternativo sin MathML pa una navegación detallada agora se tractan como imachens normals, y no como matematicas sin conteniu, permitindo a l'usuario ir-ie con ``g`` y recorrer lo texto alternativo caracter per caracter con las flechas. (#16007)
+  -
+- Correccions pa navegadors web:
+  - Los mensaches d'error referenciaus con ``aria-errormessage`` agora s'anuncian en Google Chrome y Mozilla Firefox. (#8318)
+  - Si ye present, NVDA agora usará ``aria-labelledby`` pa dar nombres accesibles a las tablas en Mozilla Firefox. (#5183)
+  - NVDA anunciará correctament los elementos de menú de tipo botón d'opción y caixeta de verificación en dentrar per primera vegada en submenús en Google Chrome y Mozilla Firefox. (#14550)
+  - La función de busca d'o modo de navegación de NVDA ye agora mas precisa quan la pachina contiene emojis. (#16317, @LeonarddeR)
+  - En Mozilla Firefox, NVDA agora anuncia correctament lo caracter, la parola y la linia actuals quan lo cursor ye en lo punto d'inserción a la fin d'una linia. (#3156, @jcsteh)
+  - Google Chrome ya no falla en zarrar un documento u en salir de Chrome. (#16893)
+  -
+- Correccions pa Windows 11:
+  - NVDA tornará a anunciar los candidatos visibles en ubrir la interficie IME. (#14023, @josephsl)
+  - NVDA tornará a anunciar las sucherencias de dentrada d'o teclau fisico. (#16283, @josephsl)
+  -
+- Entornos de desembolique:
+  - NVDA ya no falla en seleccionar tot lo texto en ciertos fichers fuent en Android Studio u IntelliJ Idea. (#17418, @thgcode)
+  - En Visual Studio Code, NVDA ya no captura los cenyos ``alt+flecha alto`` y ``alt+flecha abaixo`` pa la navegación per frases. (#17082, @LeonarddeR)
+  - Ciertos elementos section agora se reconoixen correctament como controls editables en Visual Studio Code. (#17573, @Cary-rowen)
+  - En lo Bloc de notas y atros documentos UIA, y en documentos de Notepad++ en Windows 11, si la zaguera linia ye vueda, la "orden de linia braille siguient" moverá lo cursor ta la zaguera linia.
+  -
+- Perfils de configuración:
+  - Lo braille ya no deixa de funcionar en activar "charrar-lo tot" con un perfil de configuración asociau. (#17163, @LeonarddeR)
+  - S'ha correchiu un problema per lo qual ciertas opcions s'alzaban explicitament en lo perfil de configuración activo encara que la suya valura fuese igual a la d'a configuración base. (#17157, @leonarddeR)
+  -
+- NVDA ya no deixa d'enchegar-se quan lo fichero de configuración ye corrompiu, sino que restaura la configuración per defecto como feba antes. (#15690, @CyrilleB79)
+- La reproducción d'os sons de NVDA ya no falla en un dispositivo d'audio mono. (#16770, @jcsteh)
+- NVDA agora chestiona millor las fallas en la instalación de complementos. (#16704)
+- Actualizar NVDA mientras i hai actualizacions de complementos pendients ya no fa que s'elimine lo complemento. (#16837)
+- En utilizar aplicacions como Skype, Discord, Signal y Phone Link pa comunicación d'audio, lo volumen d'a voz y los sons de NVDA ya no disminuye. (#17349, @jcsteh)
+- S'ha correchiu la lectura d'atributos matematicos en Adobe Reader, que produciba una voz y un braille deficients u incorrectos. (#17980)
+- S'ha correchiu que lo resaltau visual no funcionase con las listas d'autocompletau de contactos d'Outlook. (#18483, @Nerlant)
+- Ciertas opcions ya no s'alzan per error en lo disco en executar NVDA dende lo lanzador. (#18171)
+- Ya no s'amuestra información incorrecta en braille en navegar per la lista de mensaches d'Outlook clasico. (#18993, @nvdaes)
+- Lo braille ya no habría de deixar de seguir lo foco en mover-se per l'aplicación Microsoft Copilot. (#19646, @Emil-18)
+- NVDA mirará de recuperar-se mas a escape d'os bloqueyos en qualques aplicacions, especialment en las escritas en Java. (#14396, @thgcode)
+- En Excel, quan lo resaltau visual ye activau, la celda con lo foco agora se resalta correctament. (#19641, @CyrilleB79)
+- En Foxit PDF Editor, NVDA puede tornar a navegar per documentos PDF. (#20440, @cary-rowen)
+- Quan una aplicación deixa de responder, NVDA ya no se bloqueya ni plena lo rechistro d'errors; contina respondendo y descarta los eventos UIA y MSAA de l'aplicación que no responde dica que se recupera. (#16749, @heath-toby)
+- S'ha reduciu lo retardo en los eventos de cambio de texto d'UI Automation, millorando la respuesta de controls como los quadros combinaus y de l'Explorador de fichers, en usar lo nombre de clase de l'elemento alzau en caché en cuenta d'una consulta directa entre procesos. (#16749, @heath-toby)
+- NVDA se recupera mas a escape quan una aplicación deixa de responder; en particular, cambiar a unatra finestra dende una aplicación bloqueyada fa que NVDA torne a responder immediatament. (#20169, @heath-toby)
+- Dimpués de marcar lo prencipio d'o texto pa copiar con lo cursor de revisión con ``NVDA+f9``, mover-se con Mirar u Ir ta ya no fa que ``NVDA+f10`` anuncie que no i hai garra marca d'inicio. (#13864, @Cary-rowen)
+- S'asegura que lo dialogo Cenyos de dentrada contina estando accesible encara que no s'anyada un cenyo nuevo. (#21058, @theshippeys)
+- S'ha correchiu una error per la qual en Windows 10 lo selector clasico de quefers ``alt+tab`` ya no anunciaba lo cambio d'o quefer seleccionau. (#21052, @Cary-rowen)
+- En Microsoft Outlook clasico y en Microsoft Word con UI Automation activau, en pretar flecha abaixo en la zaguera linia u en pretar Control+Fin agora se leye la linia final en cuenta d'una linia anterior. (#21047, @chojiro)
+- S'ha correchiu un problema que podeba fer que NVDA respondese cada vegada mas lentament cada vez que Windows Terminal, la consola de Windows u un documento de Microsoft Word accediu a traviés d'UI Automation recuperaba lo foco. (#21326, @codeofdusk)
+- Si los complementos se recargan mientras un mensache navegable ye ubierto, NVDA ya no deixa d'anunciar los movimientos posteriors d'o foco. (#17323, @CyrilleB79)
+- S'ha correchiu lo suporte pa la unidat de texto paragrafo d'o churi en aplicacions Java. (#18231, @hwf1324)
+- NVDA agora se reinicia de traza fiable quan se le demanda dimpués d'instalar un paquete de complemento dende l'Explorador de fichers. (#17925, @cary-rowen)
+- Si lo sintetizador de voz ye configurau como eSpeak NG y no se puede cargar en iniciar NVDA, NVDA agora mirará de fer servir OneCore antes de quedar-se sin voz. (#19603)
+- En Mozilla Firefox, l'anuncio d'os detalles d'as anotacions agora funciona correctament en modo de foco en controls que no son texto editable. (#20208, @jcsteh)
+- La orden ``NVDA+k`` agora anuncia correctament la destinación d'os vinclos que contienen texto con formato, como negreta u cursiva. (#19428, @Cary-rowen)
+- NVDA anunciará lo conteniu de mas dialogos de Windows 10 y 11. (#15729, @josephsl)
+- NVDA ya no deixa de leyer una pachina acabada de cargar en Microsoft Edge en utilizar UI Automation. (#15736)
+- En usar charrar-lo tot u ordens que delletreyan texto, las pausas entre frases u caracters ya no disminuyen gradualment con lo tiempo. (#15739, @jcsteh)
+- NVDA ya no se bloqueya a vegadas en charrar una gran cantidat de texto. (#15752, @jcsteh)
+- Ya no ye posible sobrescribir l'historial d'a consola de Python de NVDA. (#15792, @CyrilleB79)
+- En acceder a Microsoft Edge con UI Automation, NVDA puede activar mas controls en modo de navegación. (#14612)
+- S'ha correchiu lo suporte pa los controls System List view (``SysListView32``) en aplicacions Windows Forms. (#15283, @LeonarddeR)
+- NVDA torna a poder seguir lo foco en aplicacions que s'executan dentro de Windows Defender Application Guard (WDAG). (#15164)
+- Lo retroceso agora funciona correctament en usar Nudi 6.1 con la opción de NVDA "Chestionar teclas d'atras aplicacions" activada. (#15822, @jcsteh)
+- S'ha correchiu una error per la qual se reproduciban las coordenadas d'audio mientras l'aplicación yera en modo de suenyo con "Reproducir coordenadas d'audio en mover lo churi" activau. (#8059, @hwf1324)
+- NVDA tornará a cambiar ta lo modo de navegación en zarrar quadros combinaus con ``escape`` u ``alt+flecha alto`` en Firefox u Chrome. (#15653)
+- Las flechas alto y abaixo en los quadros combinaus d'iTunes ya no tornan indebidament ta lo modo de navegación. (#15653)
+- En Adobe Reader, NVDA ya no ignora lo texto alternativo d'as formulas en los PDF. (#12715)
+- S'ha correchiu una error que feba que NVDA no leyese la cinta y las opcions de Geekbench. (#16251, @mzanm)
+- S'ha correchiu un caso raro en que en alzar la configuración podeban no alzar-se totz los perfils. (#16343, @CyrilleB79)
+- En Firefox y navegadors basaus en Chromium, NVDA dentrará correctament en modo de foco en pretar intro dentro d'una lista de presentación (ul / ol) en conteniu editable. (#16325)
+- Lo cambio d'estau d'a columna agora s'anuncia correctament en seleccionar las columnas a amostrar en la lista de mensaches de Thunderbird. (#16323)
+- NVDA anunciará correctament las sucherencias d'autocompletau en Eclipse y atros entornos basaus en Eclipse en Windows 11. (#16416, @thgcode)
+- NVDA anunciará correctament los cambios de selección en editar lo texto d'una celda en Microsoft Excel. (#15843)
+- S'ha millorau la fiabilidat d'a lectura automatica de texto, especialment en aplicacions de terminal. (#15850, #16027, @Danstiv)
+- Lo parametro d'a linia d'ordens ``-h``/``--help`` torna a funcionar correctament. (#16522, @XLTechie)
+- En aplicacions que usan Java Access Bridge, NVDA agora leyerá correctament la zaguera linia en blanco d'un texto en cuenta de repetir la linia anterior. (#9376, @dmitrii-drobotov)
+- En navegar con las flechas per quadros de texto en aplicacions que usan UI Automation, NVDA ya no anuncia a vegadas lo caracter, la parola, etc. incorrectos. (#16711, @jcsteh)
+- En apegar en la Calculadora de Windows 10/11, NVDA agora anuncia correctament lo numero completo apegau. (#16573, @TristanBurchett)
+- S'ha anyadiu suporte pa las ordens de revisión de texto en lo nombre d'un obchecto en Visual Studio Code. (#16248, @Cary-Rowen)
+- La voz ya no se queda en silencio dimpués de desconnectar y tornar a connectar una sesión d'Escritorio remoto. (#16722, @jcsteh)
+- NVDA anunciará las adrezas en mover-se con las flechas per los campos Pa/CC/CCO en outlook.com y en lo nuevo Outlook. (#16856)
+- En Mozilla Firefox, en pasar lo churi per dencima d'o texto antes u dimpués d'un vinclo agora s'anuncia lo texto de traza fiable. (#15990, @jcsteh)
+- NVDA ya no falla de quan en quan en ubrir mensaches navegables (como en pretar ``NVDA+f`` dos vegadas). (#16806, @LeonarddeR)
+- Agora ye posible usar las ordens de selección d'o cursor de revisión pa seleccionar texto en Microsoft PowerPoint. (#17004)
+- NVDA ya no deixa de responder dimpués de mantener pretada una flecha muito tiempo en modo de navegación, especialment en Microsoft Word y Microsoft Outlook. (#16812)
+- NVDA ya no ye tan lento en mover-se con las flechas alto y abaixo per fichers grans en VS Code. (#17039)
+- Agora ye posible interactuar con las listas desplegables de validación de datos en Microsoft Excel 365. (#15138)
+- NVDA puede leyer los elementos d'o submenú emerchent en la pachina de resultaus de busca de Thunderbird. (#4708, @thgcode)
+- Ubrir la consola de Python de NVDA ya no falla si i hai una error en obtener las variables d'a captura. (#17391, @CyrilleB79)
+- En los navegadors web, los cambios en la selección de texto ya no deixan d'anunciar-se a vegadas en controls de texto editables. (#17501, @jcsteh)
+- Los dispositivos Humanware Brailliant BI 40X con la versión de firmware 2.4 agora funcionan como s'asperaba. (#17518, @bramd)
+- S'ha correchiu una error en leyer matematicas en navegadors Chromium (Chrome, Edge). (#17421, @NSoiffer)
+- Quan los vinclos d'ancora apuntan ta lo mesmo obchecto en que ye lo cursor virtual, NVDA ya no falla en desplazar-se ta la destinación d'o vinclo. (#17669, @nvdaes)
+- L'icono d'a finestra d'o resaltau visual de NVDA ya no queda fixo en la barra de quefers dimpués de reiniciar l'Explorador. (#17696, @hwf1324)
+- En aplicacions WinUI 3, incluindo Microsoft Copilot y partes de l'Explorador de fichers de Windows 11, NVDA ya no deixa d'anunciar controls en interactuar con lo churi y lo tacto. (#17407, #17771, @josephsl)
+- S'han correchiu qualques casos raros en que la reproducción de sons de NVDA podeba producir errors inasperadas. (#17918, @LeonarddeR)
+- En Geekbench 6.4, NVDA puede tornar a leyer la cinta y las suyas opcions. (#17892, @mzanm)
+- En Microsoft Word, quan UIA ye activau, NVDA ya no amuestra en braille marcadors redundants de fin de tabla quan lo cursor ye en una celda de tabla. (#15828, @LeonarddeR)
+- NVDA agora respecta la suya opción d'anuncio de numeros de linia en Microsoft SQL Server Management Studio 21. (#18176, @LeonarddeR)
+- En lo Bloc de notas de Windows 11, NVDA anunciará las valuras escritas en lo campo "Numero de linia" d'o dialogo "Ir ta linia" quan "charrar los caracters en escribir-los" ye configurau como "solament en controls d'edición". (#18208, @josephsl)
+- En escribir en una celda en Microsoft Excel, la linia braille agora s'actualiza correctament pa amostrar lo nuevo conteniu. (#18391)
+- S'ha correchiu una error con quantas expresions matematicas en la mesma linia en documentos de Microsoft Word: tot lo que i heba dimpués d'a primera expresión no se charraba ni s'amostraba en braille. (#18386, @NSoiffer)
+- En anunciar la posición d'o cursor en las versions clasicas d'o Bloc de notas y atros controls d'edición Win32, la posición d'o texto agora ye mas precisa. (#18767, @LeonarddeR)
+- NVDA ya no deixa de leyer lo conteniu d'os controls wx Web View. (#17273, @LeonarddeR)
+- Lo resaltau d'o cursor d'o modo de navegación agora aparixe en los resultaus d'o reconoiximiento de conteniu, como en usar Windows OCR. (#19168, @hwf1324)
+- En lo dialogo Cenyos de dentrada, los cenyos que incluyen un operador con lo Bloq Num activau agora s'amuestran correctament. (#19214, @CyrilleB79)
+- NVDA ya no reproduce un son pa las errors d'ortografía en escribir si lo modo de voz ye en baixo demanda u desactivau. (#19323, @CyrilleB79)
+- En Microsoft Word con UIA activau, los cambios de pachina agora s'anuncian correctament en navegar per ringleras de tabla que ocupan quantas pachinas. (#19386, @akj)
+- En lo modo de navegación de Firefox, lo nombre accesible d'os controls de formulario (como caixetas de verificación y botons d'opción) agora s'anuncia correctament quan lo control tien un ``aria-label`` y un elemento ``<label>`` asociau que solament contiene conteniu ``aria-hidden``. (#19409, @bramd)
+- S'ha correchiu lo bloqueyo de NVDA en navegar per los entornos de desembolique de JetBrains. (#16741, @christopherpross)
+- En mover-se ta una celda d'una quadricula ARIA en modo de foco en navegadors web, NVDA ya no anuncia los encabezaus de ringlera y de columna de vez si solament ha cambiau la ringlera u la columna. (#17750, @jcsteh)
+- NVDA agora anuncia los encabezaus, paragrafos, listas y elementos de lista dentro d'as alertas d'as pachinas web (``role="alert"``). (#14990, @mehm8128)
+- S'ha correchiu que no se leyese lo control eslizant d'UAC en cambiar las valuras con las flechas. (#9356, @tareh7z)
+- Lo foco ya no ye silencioso en los elementos de lista d'aplicacions basadas en Qt (como Telegram Desktop). (#20255, @rezabakhshilaktasaraei)
+- En Notepad++, NVDA agora contina anunciando lo texto de composición IME con voz y braille en seleccionar u navegar dentro d'a composición IME chinesa. (#14140, #14152, @keyang556)
+- En PowerPoint y atras aplicacions d'Office, NVDA agora leyerá y navegará correctament per los campos d'edición d'o dialogo d'insertar hipervinclo. (#17390, @aryanchoudharypro)
+- La opción de simulación de dentrada de teclau HID pa las linias braille ALVA agora se recuerda entre reconnexions y reinicios. (#20455, @Cary-rowen)
+- Lo braille agora sigue lo texto charrau en charrar-lo tot en modo de navegación quan lo braille ye vinculau a lo foco. (#3287, @LeonarddeR)
+- En las linias HumanWare Brailliant con teclas C, las teclas d'orden ``c1``, ``c2``, ``c3`` y ``c5`` agora mueven la linia braille ta la linia anterior, la desplazan enta zaga, la mueven ta la linia siguient y la desplazan enta debant.
+- NVDA agora anuncia los elementos de menú ToolStrip marcaus en aplicacions .NET Framework Windows Forms que usan UI Automation. (#19335, @Cary-rowen)
+- En Windows Terminal, ye menos probable que NVDA anuncie caracters obsoletos en mover lo cursor en sesions remotas con retardo como SSH. (#19503, @sheldon-im)
+- Las descripcions d'os obchectos agora s'anuncian en los elementos de menú ToolStrip de .NET Framework Windows Forms exposaus per UI Automation. (#20486, @Cary-rowen)
+- NVDA ya no plena lo rechistro d'errors mientras Windows ye bloqueyau y un documento en modo de navegación contina actualizando-se en segundo plan, como un vidio reproducindo-se en Mozilla Firefox. (#18861, @bramd)
+- S'ha correchiu un problema per lo qual las formulas y las notas no apareixeban en la lista d'elementos d'Excel quan s'ubriba dende una fuella con quantas celdas seleccionadas. (#20806, @CyrilleB79)
+- En lo modo de navegación de Mozilla Firefox, NVDA ya no deixa de leyer conteniu con marcas que tienen nombres d'atributos XML no validos. (#7173, @akj)
+- En los navegadors web, NVDA agora anuncia las etiquetas d'as rechions y agrupacions que rodian un elemento con lo rol application en tabular ta ell. (#20753)
+- S'ha privau l'adición d'un cenyo duplicau pa lo mesmo script. (#20890, @theshippeys)
+- En Microsoft Word, quan UIA ye activau, NVDA ya no amuestra en braille marcadors redundants d'inicio de tabla a lo prencipio d'as celdas y en la posición d'o cursor, ni omite lo conteniu d'a celda antes d'o cursor. (#20938, @LeonarddeR)
+- Lo dialogo d'opcions de NVDA agora se puede cancelar dimpués de cambiar lo sintetizador u restaurar la configuración mientras ye ubierto, y las opcions de voz ya no se dibuixan una dencima d'atra. (#6469, @akj)
+- En Adobe Acrobat, NVDA agora anuncia la columna correcta de cada celda en tablas an que un encabezau u una celda d'a zaguera columna ocupa quantas ringleras, de traza que la navegación per la tabla ya no blinca ixa celda ni anuncia "canto d'a tabla". (#21020, #5140, @raebened)
+- En navegadors web basaus en Chromium, ubrir lo menú contextual dende lo modo de navegación con la tecla d'aplicacions u ``shift+f10`` ya no torna lo foco ta lo modo de navegación. (#18670, @nibarAhmed)
+- La voz d'OneCore se reprende quan un dispositivo d'audio ye disponible dimpués que NVDA s'haiga iniciau sin garra, per eixemplo en una sesión d'Escritorio remoto. (#21212, @helmsaccess)
+- NVDA ya no anuncia "difuera de vinclo" en navegar per linias en qualques documentos u campos d'edición, como en Microsoft Word, Microsoft PowerPoint y LibreOffice. (#21182, @daarshnicsanjeev)
+- NVDA agora anuncia la finestra que ha recibiu lo foco dimpués de cambiar de finestra con ``alt+tab`` u ``windows+tab``, como de Windows Terminal ta Firefox, u dimpués d'amagar u zarrar una finestra.
+- En navegadors web como Google Chrome y Microsoft Edge, cambiar entre pestanyas ARIA con las flechas ya no fa que la nueva pestanya seleccionada s'anuncie dos vegadas. (#21166, @daarshnicsanjeev)
+-
+
+== Cambeos pa los Desembolicadors ==
+- NVDA ESR s'identifica debant d'os complementos y d'a Botiga de complementos como NVDA 2023.3.4.
+- Los complementos que incluyen modulos binarios compilaus pa Python 3.7 s'han d'actualizar pa funcionar con Python 3.8.
+- Esviellamientos de components:
+  - wxPython ta 4.2.2.
+  - comtypes ta 1.4.12.
+  - py2exe ta 0.13.0.2.
+  - typing-extensions ta 4.13.2.
+  - scons ta 4.11.1.
+  - NSIS ta 3.11.
+  - setuptools ta 75.3.4.
+  - robotframework ta 7.5.1.
+  - Configobj ta commit ``8be54629``
+  - IAccessible2 ta commit ``c9ae003`` (#19196)
+  - Sonic ta commit ``b93885d``
+  - WAI-ARIA Authoring Practices Guide ta commit ``84b921a0`` (#19196)
+  - Windows Implementation Libraries (WIL) ta commit ``7cf4193`` (#19196)
+  -
+-
+
 = 2021.3 =
 Ista versión introduz lo suporte pa la nueva especificación braille HID.
 Ixa especificación pretende estandarizar lo suporte d'as linias braille sin a necesidat de controladors individuals.

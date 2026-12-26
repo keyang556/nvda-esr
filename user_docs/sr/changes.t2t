@@ -9,6 +9,293 @@
 Da biste pročitali promene koje su bitne za programere, molimo pogledajte [Englesku verziju ovog dokumenta ../en/changes.html].
 
 
+= 2023.3.5 =
+Ovo je izdanje programa NVDA ESR za Windows 7 Service Pack 1 i novije verzije. Uključuje bezbednosne ispravke, ispravljene greške i ažuriranja komponenti iz novijih verzija programa NVDA.
+Molimo odgovorno prijavite bezbednosne probleme praćenjem NVDA [politike bezbednosti https://github.com/nvaccess/nvda/blob/master/security.md].
+
+== Bezbednosne ispravke ==
+- Sprečeno prikazivanje potencijalno osetljivih informacija na brajevim redovima kada je uređaj zaključan. ([GHSA-8f8q-2jc3-6rf4 https://github.com/nvaccess/nvda/security/advisories/GHSA-8f8q-2jc3-6rf4])
+- Sprečeno prikazivanje potencijalno osetljivih informacija na brajevim redovima kada se računar isključi ili ponovo pokrene. ([GHSA-qhjv-3xf4-9c66 https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66])
+- Sprečava situaciju u kojoj se NVDA neočekivano može pokrenuti kao administrator. [GHSA-cq78-fjp7-3rp5 https://github.com/nvaccess/nvda/security/advisories/ghsa-cq78-fjp7-3rp5]
+- Sprečava učitavanje neželjenih DLL datoteka instalacije iz njenog direktorijuma. ([GHSA-qf5h-qw92-rx2f https://github.com/nvaccess/nvda/security/advisories/GHSA-qf5h-qw92-rx2f])
+- Ažuriran Python na 3.8.20. ([python-build-standalone https://github.com/astral-sh/python-build-standalone])
+- certifi je ažuriran na verziju 2026.11.20. ([GHSA-3j65-46c5-4grp https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp])
+- Ažuriran Requests na 2.32.4. ([GHSA-9hjg-9r4m-mvj7 https://github.com/advisories/GHSA-9hjg-9r4m-mvj7], [GHSA-9wx4-h78v-vm56 https://github.com/advisories/GHSA-9wx4-h78v-vm56])
+-
+
+== Promene ==
+- Kada se NVDA ESR pokrene na Windowsu 8.1 ili novijem, pita da li želite da nastavite i nudi otvaranje stranice za preuzimanje novije verzije programa NVDA.
+- Na Windowsu 7 mora biti instalirana bezbednosna ispravka KB2533623 ili kasnija ispravka koja je zamenjuje, kao što je KB3063858.
+- Ažurirane komponente:
+  - Ažuriran Liblouis brajev prevodilac na [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
+    - Dodate su nove tabele za kirgiski i za ukrajinski sa evropskim slovima.
+    - Dodate nove tabele za elfdalski, Sami, Maori, novozelandsko unificirano englesko brajevo pismo, haićanski kreolski, norveška tabela za čitanje španskog teksta i dodatne švedske šestotačkaste i osmotačkaste varijante.
+    - Dodate nove italijanske i estonske šestotačkaste brajeve tabele.
+    - Dodat japanski (Rokuten Kanji) brajev kod, makedonski standardni brajev unos i engleski stepen 3.
+    -
+  - Ažuriran eSpeak NG na [commit ``c6c19ba85`` https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986].
+    - Dodata podrška za ligurski i Abhazki.
+    -
+  - Ažuriran CLDR na verziju 48.2. (#20234, @OzancanKaratas)
+  -
+-
+
+== Ispravljene greške ==
+- Prodavnica dodataka:
+  - NVDA se više ne ruši kada direktorijum preuzimanja prodavnice dodataka ne može da se očisti zbog grešaka sa dozvolama za datoteke. (#19202, @christopherpross)
+  - Aktivatori profila podešavanja sada rade kada se otvori prodavnica dodataka. (#19583, @bramd)
+  - Kada pritisnete ``ctrl+tab``, fokus se ispravno prebacuje na novi naziv trenutne kartice. (#14986, @ABuffEr)
+  - Ako datoteke keša nisu ispravne, NVDA se neće neprekidno restartovati. (#16362, @nvdaes)
+  - Kada se status dodatka promeni dok je fokusiran, na primer promena iz "Preuzimanje" u "Preuzeto", ažurirana stavka se sada ispravno izgovara. (#15859, @LeonarddeR)
+  - Kada se instaliraju dodaci zahtevi za instalaciju više neće biti preklopljeni dijalogom za ponovno pokretanje. (#15613, @lukaszgo1)
+  - Kada se ponovo instalira nekompatibilan dodatak on više neće biti prisilno onemogućen. (#15584, @lukaszgo1)
+  - Onemogućeni i nekompatibilni dodaci se sada mogu ažurirati. (#15568, #15029)
+  - NVDA se sada oporavlja i prikazuje grešku u slučaju u kojem se dodatak ne preuzme ispravno. (#15796)
+  - NVDA više neće imati povremenih problema da se ponovo pokrene nakon što se prodavnica dodataka otvori i zatvori. (#16019, @lukaszgo1)
+  -
+- U start meniju Windowsa 11 24H2: (#17951, @jcsteh)
+  - NVDA se više neće ponekad prebacivati u režim pretraživanja odmah nakon što se uđe u start meni.
+  - NVDA se više neće ponekad zamrzavati kada se krećete u režimu pretraživanja.
+  - Predlozi pretrage se sada pouzdano prijavljuju.
+  -
+- Govor:
+  - Ispravljena greška koja je izazivala da neprekidno čitanje  prestane na kraju prve rečenice kada se koriste neki SAPI5 sintetizatori. (#16691, @gexgd0419)
+  - Glasovna podešavanja, kao što su brzina i jačina se više neće vraćati na podrazumevana kada koristite krug govornih podešavanja da menjate glasove SAPI5 i SAPI4 sintetizatora. (#17693, #2320, @gexgd0419)
+  - Ispravljena greška zbog koje neki SAPI4 glasovi (na primer kineski IBM TTS) nisu mogli da se učitaju. (#17726, @gexgd0419)
+  -
+- Zvuk:
+  - NVDA se više ne zamrzava kratkotrajno kada se više zvukova reprodukuje jedan nakon drugog u kratkom vremenskom periodu. (#15311, #15757, @jcsteh)
+  - Ako se izlazni uređaj za reprodukciju zvukova podesi na neki uređaj koji nije podrazumevani i taj uređaj ponovo postane dostupan nakon što je bio nedostupan, NVDA će se sada vratiti na podešeni uređaj umesto da nastavi da koristi podrazumevani uređaj. (#15759, @jcsteh)
+  - NVDA sada nastavlja da reprodukuje zvukove ako se podešavanje izlaznog uređaja promeni ili neka druga aplikacija oslobodi uređaj od ekskluzivne kontrole uređaja. (#15758, #15775, @jcsteh)
+  -
+- Brajevi redovi:
+  - Kada se koristi Seika beležnica, prečice koje sadrže razmak ili razmak sa tačkicama se sada ispravno prikazuju u dijalogu ulaznih komandi. (#17047, @school510587)
+  - Brajevi redovi sa više redova više neće rušiti BRLTTY drajver i tretiraju se kao jedan neprekidan brajev red. (#15386)
+  - Više objekata koji sadrže koristan tekst se prepoznaje, a tekstualni sadržaj se prikazuje na brajevom redu. (#15605)
+  - Skraćeni brajev unos ponovo ispravno radi. (#15773, @aaclause)
+  - Brajev red će se sada ažurirati kada se navigacioni objekat pomera između ćelija tabele u većem broju slučajeva (#15755, @Emil-18)
+  - Albatross brajev drajver više ne obrađuje Esp32 mikrokontroler kao Albatross brajev red. (#15671)
+  -
+- Ispravljene greške za brajeve redove:
+  - Sada je moguće koristiti tastere za pomeranje brajevog reda da biste pomerali kursor teksta u Microsoft PowerPointu. (#9101)
+  - Kada pristupate Microsoft Wordu bez UI Automation, NVDA više ne prikazuje besmislene znakove u zaglavljima tabele koji su definisani komandama za postavljanje zaglavlja kolona i redova. (#7212)
+  - Seika Notetaker drajver sada uspešno generiše brajev unos za komande koje uključuju razmak, backspace i tačke sa razmakom ili tasterom backspace. (#16642, @school510587)
+  - Pomeranje kursora je sada dosta pouzdanije kada red sadrži jedan ili više izbora unikodne varijacije ili razloženih znakova. (#10960, @mltony, @LeonarddeR)
+  - NVDA više nije nestabilan nakon što se ponovo pokrene tokom automatskog Bluetooth skeniranja brajevih redova. (#16933)
+  -
+- Microsoft Office:
+  - U Excelu, dijalog liste elemenata (``NVDA+f7``) sada ispravno prikazuje komentare i formule na nekim sistemima koji nisu na engleskom. (#11366, @CyrilleB79)
+  - U Wordu, ćelija na koju stanete će se sada ispravno prijavljivati kada koristite ugrađene Word komande za navigaciju po tabeli ``alt+home``, ``alt+end``, ``alt+pageUp`` i ``alt+pageDown``. (#15805, @CyrilleB79)
+  - Poboljšanja u PowerPointu:
+    - Prijavljivanje kursora više neće biti nepouzdano kada tekst sadrži složene znakove, kao što su emodžiji. (#17006 , @LeonarddeR)
+    - Prijavljivanje lokacije znaka je sada precizno (na primer kada se pritisne ``NVDA+delete``. (#9941, @LeonarddeR)
+    - NVDA više ne započinje neprekidno čitanje kada započnete slajdšou a podešavanje režima pretraživanja "Automatsko neprekidno čitanje kada se stranica učita" je onemogućeno. (#17488, @LeonarddeR)
+    -
+  -
+- LibreOffice:
+  - Kada se koristi Microsoft Pinyin način unosa za kineski i omogući Pinyin opcija kompatibilnosti za korišćenje prethodne verzije, pisanje u Writeru (potencijalno i u drugim aplikacijama) dok je IME iskačući prozor prikazan više ne izaziva grešku. (#17198, @michaelweghorn)
+  - Trenutno stanje izbornih polja (označeno/nije označeno) u dialozima se sada takođe prikazuje na brajevom redu, a ne samo izgovara. (#17218, @michaelweghorn)
+  - Izgovor nivoa naslova sada takođe radi za LibreOffice verzije 24.2 i novije. (#15881, @michaelweghorn)
+  -
+- Matematički sadržaj:
+  - Čitanje matematičkog sadržaja je ispravljeno za neke Web elemente.
+  - Matematičke jednačine koje su predstavljene slikom i alternativnim tekstom bez MathML-a za obogaćenu navigaciju se sada tretiraju kao standardne slike, umesto matematičkog sadržaja bez sadržaja, što dozvoljava korisniku da skoči do njih slovima ``g`` i da može da se strelicama kreće kroz alternativan tekst znak po znak. (#16007)
+  -
+- Ispravke za Web pretraživače:
+  - Poruke greške označene uz ``aria-errormessage`` se sada prijavljuju u pretraživačima Google Chrome i Mozilla Firefox. (#8318)
+  - Ako postoji, NVDA će sada koristiti ``aria-labelledby`` da bi pružio pristupačna imena za tabele u pretraživaču Mozilla Firefox. (#5183)
+  - NVDA će ispravno izgovarati radio i izborna polja kao stavke menija kada se prvi put uđe u podmenije u pretraživačima Google Chrome i Mozilla Firefox. (#14550)
+  - NVDA pretraga u režimu pretraživanja je sada preciznija kada stranica sadrži emodžije. (#16317, @LeonarddeR)
+  - U programu Mozilla Firefox, NVDA sada ispravno prijavljuje trenutni znak, reč i red kada je kursor na kraju reda. (#3156, @jcsteh)
+  - NVDA više ne izaziva da se Google Chrome ruši kada se zatvori dokument ili izađe iz programa Chrome. (#16893)
+  -
+- Windows 11 ispravke:
+  - NVDA će ponovo izgovarati vidljive kandidate kada se otvori Windows 11 IME interfejs. (#14023, @josephsl)
+  - NVDA će ponovo izgovarati predloge za unos sa hardverske tastature. (#16283, @josephsl)
+  -
+- Programi za uređivanje koda:
+  - NVDA se više neće srušiti kada se izabere ceo tekst u određenim datotekama izvornog koda u programima Android Studio ili IntelliJ Idea. (#17418, @thgcode)
+  - U programu Visual Studio Code, NVDA više ne preuzima prečice ``alt+strelicaGore`` i ``alt+strelicaDole`` za kretanje po rečenicama. (#17082, @LeonarddeR)
+  - Određeni elementi odeljka se sada ispravno prepoznaju kao polja za uređivanje u programu Visual Studio Code. (#17573, @Cary-rowen)
+  - U programu Notepad i drugim UIA dokumentima, kao i Notepad++ dokumentima na Windowsu 11, ako je poslednji red prazan, komanda za pomeranje brajevog reda na sledeći red će pomeriti kursor na poslednji red.
+  -
+- Profili podešavanja:
+  - Brajevi redovi ispravno rade kada se aktivira neprekidno čitanje profilom podešavanja. (#17163, @LeonarddeR)
+  - Ispravljena greška zbog koje su se određena podešavanja čuvala u aktivnom profilu podešavanja čak i kada je vrednost tih podešavanja jednaka vrednosti standardnih podešavanja. (#17157, @leonarddeR)
+  -
+- NVDA više neće imati problema da se pokrene kada je datoteka sa podešavanjima oštećena, ali vratiće podešavanja na podrazumevana što je i ranije bio slučaj. (#15690, @CyrilleB79)
+- Reprodukovanje NVDA zvukova više neće biti neuspešno na mono audio uređaju. (#16770, @jcsteh)
+- NVDA sada bolje obrađuje greške prilikom instalacije dodataka. (#16704)
+- Ažuriranje programa NVDA dok se čeka na ažuriranje nekog dodatka više neće izazvati da se taj dodatak ukloni. (#16837)
+- Kada se koriste aplikacije kao što su Skype, Discord, Signal i Phone Link za audio komunikaciju, jačina NVDA govora i zvukova se više neće smanjiti. (#17349, @jcsteh)
+- Ispravljeno čitanje matematičkih atributa u Adobe Readeru, ovo je izazivalo loš ili pogrešan izgovor i prikaz na brajevom redu. (#17980)
+- Ispravljeno obeleživanje koje nije radilo sa Outlook listom automatskog dopunjavanja kontakata. (#18483, @Nerlant)
+- Određena podešavanja se više neće pogrešno čuvati na disk kada se NVDA pokrene iz svog pokretača. (#18171)
+- Neispravne informacije se više ne prikazuju kada se krećete po listi poruka u programu Outlook Classic. (#18993, @nvdaes)
+- Brajevi redovi više ne bi trebali da prestanu da prate fokus kada se krećete po Microsoft Kopilot aplikaciji. (#19646, @Emil-18)
+- NVDA će pokušati da se oporavi brže nakon zamrzavanja nekih aplikacija, posebno onih koje su napisane u Javi. (#14396, @thgcode)
+- U Excelu, kada se omogući vizuelno označavanje, fokusirana ćelija će sada ispravno biti označena. (#19641, @CyrilleB79)
+- U Foxit PDF uređivaču, NVDA ponovo može da istražuje PDF dokumente. (#20440, @cary-rowen)
+- Kada aplikacija prestane da reaguje, NVDA se više ne zamrzava ili pretrpava dnevnik greškama; ostaje stabilan a odbacuje UIA i MSAA događaje aplikacije koja ne reaguje dok se ne oporavi. (#16749, @heath-toby)
+- Smanjeno kašnjenje sa UI Automation događajima promene teksta, što poboljšava odziv kontrola kao što su izborni okviri i Istraživač datoteka, tako što se koristi keširano ime elementa klase umesto preuzimanja putem procesa u realnom vremenu. (#16749, @heath-toby)
+- NVDA se brže oporavlja kada aplikacija prestane da reaguje; konkretno, prelazak sa aplikacije koja je zamrznuta odmah vraća NVDA u stabilno stanje. (#20169, @heath-toby)
+- Nakon što se početak teksta za kopiranje preglednim kursorom označi komandom ``NVDA+f9``, pomeranje pretraživanjem ili prelaskom na neku poziciju više ne izaziva da ``NVDA+f10`` prijavi da početni marker nije postavljen. (#13864, @Cary-rowen)
+- Obezbeđeno da je dijalog Ulazne komande i dalje pristupačan čak i ako se nova ulazna komanda ne doda. (#21058, @theshippeys)
+- Ispravljena greška zbog koje na Windowsu 10 klasični ``alt+tab`` prebacivač zadataka više nije izgovarao promenu izabranog zadatka. (#21052, @Cary-rowen)
+- U klasičnom Microsoft Outlooku i u Microsoft Wordu sa omogućenim UI Automation, pritisak strelice dole na poslednjem redu ili pritisak Control+End sada čita poslednji red umesto nekog ranijeg reda. (#21047, @chojiro)
+- Ispravljen problem zbog kojeg je NVDA mogao postajati sve sporiji svaki put kada bi Windows Terminal, Windows konzola ili Microsoft Word dokument kojem se pristupa putem UI Automation ponovo dobio fokus. (#21326, @codeofdusk)
+- Ako se dodaci ponovo učitaju dok je otvorena poruka koja se može istražiti, NVDA će ponovo prijavljivati naredne promene fokusa. (#17323, @CyrilleB79)
+- Ispravljena podrška za jedinicu pasusa miša u Java aplikacijama. (#18231, @hwf1324)
+- NVDA se sada pouzdano ponovo pokreće kada to zahtevate nakon instalacije paketa dodatka iz Istraživača datoteka. (#17925, @cary-rowen)
+- Ako je sintetizator govora podešen na eSpeak NG i on se ne učita kada se NVDA pokrene, NVDA će pokušati da se vrati na OneCore pre nego što pređe u režim bez govora. (#19603)
+- U Mozili Firefox, prijavljivanje detalja napomena sada ispravno radi u režimu fokusiranja sa kontrolama koje nisu izmenjiv tekst. (#20208, @jcsteh)
+- Komanda ``NVDA+k`` sada ispravno prijavljuje odredišta linkova koji sadrže formatiran tekst, poput iskošenog ili podebljanog. (#19428, @Cary-rowen)
+- NVDA će izgovarati sadržaj dijaloga u većem broju dijaloga na Windowsu 10 i 11. (#15729, @josephsl)
+- NVDA više neće imati problema sa čitanjem novo učitane stranice u programu Microsoft edge kada se koristi UI Automation. (#15736)
+- Kada se koristi neprekidno čitanje ili komande koje sriču tekst, pauze između rečenica ili znakova se više neće postepeno smanjivati kako vreme protiče. (#15739, @jcsteh)
+- NVDA se više neće ponekad rušiti kada izgovara veliku količinu teksta. (#15752, @jcsteh)
+- Više nije moguće da zamenite istoriju NVDA Python konzole. (#15792, @CyrilleB79)
+- Kada pristupate programu Microsoft Edge uz UI Automation, NVDA može da aktivira više kontrola u režimu pretraživanja. (#14612)
+- Popravljena podrška za kontrole sistemskog prikazivanja liste (``SysListView32``) u Windows Forms aplikacijama. (#15283, @LeonarddeR)
+- NVDA ponovo može da prati fokus u aplikacijama koje su pokrenute iz Windows Defender zaštitnika aplikacija (Windows defender application guard WDAG). (#15164)
+- Taster Backspace sada ispravno radi kada koristite Nudi 6.1 uz omogućeno NVDA podešavanje  "Kontroliši tastere iz drugih aplikacija". (#15822, @jcsteh)
+- Ispravljena greška koja je izazivala da se zvučni koordinati reprodukuju dok je aplikacija u režimu spavanja kada je omogućeno podešavanje "Reprodukuj zvučne koordinate kada se miš pomera". (#8059, @hwf1324)
+- NVDA će se ponovo vratiti u režim pretraživanja kada zatvorite izborne okvire tasterom ``escape`` ili prečicom ``alt+strelicaGore`` u programima Firefox ili Chrome. (#15653)
+- Kretanje strelicama gore ili dole u izbornim okvirima u programu iTunes se više neće bespotrebno vraćati u režim pretraživanja. (#15653)
+- U Adobe Readeru, NVDA više ne ignoriše alternativni tekst koji je podešen za formule u PDF datotekama. (#12715)
+- Ispravljena greška koja je izazvala da NVDA ne može da pročita traku menija i opcije u programu Geekbench. (#16251, @mzanm)
+- Ispravljena retka situacija u kojoj čuvanje podešavanja ne uspe da sačuva sve profile. (#16343, @CyrilleB79)
+- U Firefoxu i pretraživačima zasnovanim na Chromiumu, NVDA će ispravno ući u režim fokusiranja kada se pritisne enter u prezentacionoj listi (ul / ol) u sadržaju koji se može uređivati. (#16325)
+- Promena stanja kolona se ispravno prijavljuje kada se biraju kolone za prikazivanje u listi poruka programa Thunderbird. (#16323)
+- NVDA će ispravno izgovarati predloge automatskog dopunjavanja u programu Eclipse i drugim Eclipse zasnovanim okruženjima na Windowsu 11. (#16416, @thgcode)
+- NVDA će ispravno izgovarati promene izbora kada se uređuje tekst ćelije u Microsoft Excelu. (#15843)
+- Poboljšana pouzdanost automatskog čitanja teksta, posebno u terminal aplikacijama. (#15850, #16027, @Danstiv)
+- Opcija komandne linije ``-h``/``--help`` ponovo ispravno radi. (#16522, @XLTechie)
+- U aplikacijama koje koriste Java Access Bridge, NVDA će sada ispravno pročitati poslednji prazan red teksta umesto da ponovi prethodni red. (#9376, @dmitrii-drobotov)
+- Kada se krećete kursorskim tasterima po tekstualnim poljima u aplikacijama koje koriste UI Automation, NVDA više neće ponekad prijavljivati pogrešan znak, reč, i tako dalje. (#16711, @jcsteh)
+- Kada nalepite tekst u Windows 10/11 Kalkulator, NVDA sada ispravno prijavljuje celi broj koji je nalepljen. (#16573, @TristanBurchett)
+- Dodata podrška za komande pregleda teksta za ime objekta u programu Visual Studio Code. (#16248, @Cary-Rowen)
+- Govor se više ne gubi nakon što prekinete vezu ili se ponovo povežete na sesiju sa udaljenim računarom. (#16722, @jcsteh)
+- NVDA će prijaviti adrese kada se strelicama krećete kroz polja za upisivanje primaoca/CC/BCC na sajtu outlook.com  ili u modernoj Outlook aplikaciji. (#16856)
+- U Mozilli Firefox, pomeranje miša po tekstu pre ili posle linka sada pouzdano prijavljuje tekst. (#15990, @jcsteh)
+- NVDA više neće ponekad imati problema sa otvaranjem poruke koja se može istražiti (kao što je pritiskanje ``NVDA+f`` dva puta). (#16806, @LeonarddeR)
+- Sada je moguće koristiti komande izbora preglednim kursorom da biste izabrali tekst u Microsoft PowerPointu. (#17004)
+- NVDA više neće prestajati da se odaziva nakon što se drži strelica dole tokom dužeg perioda u režimu pretraživanja, posebno u Microsoft Wordu i Microsoft Outlooku. (#16812)
+- NVDA više nije toliko spor kada se strelicama gore i dole krećete kroz velike datoteke u programu VS Code. (#17039)
+- Sada je moguće vršiti interakciju sa padajućim listama provere podataka u Microsoft Excelu 365. (#15138)
+- NVDA može da čita stavke iskačućeg podmenija na Thunderbird stranici rezultata pretrage. (#4708, @thgcode)
+- Otvaranje NVDA Python konzole više neće biti neuspešno ako dođe do greške pri pribavljanju varijabli. (#17391, @CyrilleB79)
+- U Web pretraživačima, promene izbora teksta više neće ponekad prestati da se prijavljuju u tekstualnim kontrolama koje se mogu uređivati. (#17501, @jcsteh)
+- Humanware Brailliant BI 40X uređaji sa verzijom softvera 2.4 sada rade ispravno. (#17518, @bramd)
+- Ispravljena greška sa čitanjem matematičkog sadržaja sa Chromium pretraživačima (Chrome, Edge). (#17421, @NSoiffer)
+- Kada linkovi dovode do istog objekta na kom se virtuelni kursor već nalazi, NVDA će se ispravno prebaciti na odredište linka. (#17669, @nvdaes)
+- Ikona prozora NVDA obeleživača više ne ostaje fiksna na programskoj traci ako se istraživač ponovo pokrene. (#17696, @hwf1324)
+- U WinUI 3 aplikacijama uključujući Microsoft Copilot i delove Windows 11 istraživača datoteka, NVDA će izgovarati kontrole kada se koristi miš ili ekran osetljiv na dodir. (#17407, #17771, @josephsl)
+- Ispravljeni neki retki slučajevi u kojima reprodukovanje NVDA zvukova može izazvati neočekivane greške. (#17918, @LeonarddeR)
+- U programu Geekbench 6.4, NVDA ponovo može da čita traku menija i opcije u njoj. (#17892, @mzanm)
+- U programu Microsoft Word, kada je UIA omogućen, NVDA više neće prikazivati suvišne oznake za kraj tabele na brajevom redu kada je kursor u ćeliji tabele. (#15828, @LeonarddeR)
+- NVDA sada primenjuje svoje podešavanje za prijavljivanje broja reda u programu Microsoft SQL Server Management Studio 21. (#18176, @LeonarddeR)
+- U Windows 11 Beležnici, NVDA će izgovarati vrednosti koje se upisuju u polje "Broj reda" dijaloga "Skoči na red" kada je podešavanje "Izgovor upisanih znakova" podešeno na "Samo u poljima za uređivanje". (#18208, @josephsl)
+- Kada pišete u ćeliji u Microsoft Excelu, brajev red se sada ispravno ažurira kako bi prikazao nov sadržaj. (#18391)
+- Ispravljena greška sa više matematičkih izraza u istom redu Microsoft Word dokumenata: Sve nakon prvog izraza nije bilo izgovoreno ili prikazivano na brajevom redu. (#18386, @NSoiffer)
+- Kada se prijavljuje lokacija kursora u klasičnoj verziji Beležnice i drugim Win32 kontrolama za uređivanje, pozicija teksta je sada preciznija. (#18767, @LeonarddeR)
+- NVDA više neće imati problema u čitanju sadržaja kontrola wx Web prikaza. (#17273, @LeonarddeR)
+- Obeleživač kursora režima pretraživanja se sada pojavljuje u rezultatima prepoznavanja sadržaja, na primer kada se koristi Windows optičko prepoznavanje znakova. (#19168, @hwf1324)
+- U dijalogu ulaznih komandi, komande koje uključuju znak za matematičku operaciju dok je Num Lock uključen će se sada ispravno prikazivati. (#19214, @CyrilleB79)
+- NVDA više ne reprodukuje zvuk za pravopisne greške dok pišete ako je režim govora na zahtev ili isključen. (#19323, @CyrilleB79)
+- U Microsoft Wordu uz omogućen UIA, promene stranica se sada ispravno izgovaraju kada se krećete kroz redove tabela koje obuhvataju više stranica. (#19386, @akj)
+- U Firefox režimu pretraživanja, pristupačno ime kontrola za uređivanje (kao što su izborna polja i radio dugmad) se sada ispravno izgovara kada kontrola ima ``aria-label`` i pridruženi ``<label>`` element koji sadrži samo ``aria-hidden`` sadržaj. (#19409, @bramd)
+- Ispravljeno zamrzavanje programa NVDA kada se krećete kroz JetBrains IDE-ove. (#16741, @christopherpross)
+- Kada se pomerate u ćeliji ARIA mreže u režimu fokusiranja web pretraživača, NVDA više ne prijavljuje zaglavlje i reda i kolone čak i kada se samo red ili samo kolona promeni. (#17750, @jcsteh)
+- NVDA sada izgovara naslov, pasus, listu i stavku liste u upozorenjima na web stranicama (``role="alert"``). (#14990, @mehm8128)
+- Ispravljeno čitanje klizača kontrole korisničkog naloga koji se nije čitao kada se vrednosti menjaju strelicama. (#9356, @tareh7z)
+- Fokus se ispravno prijavljuje u stavkama liste aplikacija zasnovanih na Qt-u (kao što je Telegram Desktop). (#20255, @rezabakhshilaktasaraei)
+- U Notepadu++, NVDA sada nastavlja da izgovara i prikazuje tekst IME sastava na brajevom redu kada birate ili se krećete po kineskom IME sastavu. (#14140, #14152, @keyang556)
+- U PowerPointu i drugim ofis aplikacijama, NVDA će sada ispravno čitati i kretati se po poljima za uređivanje u dijalogu za ubacivanje linka. (#17390, @aryanchoudharypro)
+- Podešavanje HID simulacije unosa putem tastature za ALVA brajeve redove se sada pamti nakon ponovnog povezivanja ili pokretanja. (#20455, @Cary-rowen)
+- Brajevi redovi sada prate tekst koji se izgovara tokom neprekidnog čitanja u režimu pretraživanja kada je brajev red vezan za fokus. (#3287, @LeonarddeR)
+- Na HumanWare Brailliant redovima sa C tasterima, ``c1``, ``c2``, ``c3`` i ``c5`` komandni tasteri sada pomeraju brajev red u prethodni red, vraćaju ga nazad, pomeraju ga u naredni red i pomeraju ga napred.
+- NVDA sada prijavljuje označene stavke menija alatnih traka u .NET Framework Windows Forms aplikacijama koje koriste UI Automation. (#19335, @Cary-rowen)
+- U Windows Terminalu, manja je verovatnoća da će NVDA prijaviti zastarele znakove kada se kursor pomera u odloženim daljinskim vezama kao što je SSH. (#19503, @sheldon-im)
+- Opisi objekata se sada prijavljuju u .NET Framework Windows Forms stavkama menija alatnih traka koji su prikazani kroz UI Automation. (#20486, @Cary-rowen)
+- NVDA više ne pretrpava svoj dnevnik greškama dok je Windows zaključan a dokument režima pretraživanja nastavlja da se ažurira u pozadini, kao što je video koji se reprodukuje u Mozili Firefox. (#18861, @bramd)
+- Ispravljen problem zbog kojeg formule i beleške nisu bile navedene na listi elemenata u Excelu kada je otvorena iz lista sa više izabranih ćelija. (#20806, @CyrilleB79)
+- U režimu pretraživanja u Mozilla Firefoxu, NVDA više ne odbija da pročita sadržaj čije oznake imaju neispravna imena XML atributa. (#7173, @akj)
+- U Web pretraživačima, NVDA sada izgovara oznake područja i grupa koje okružuju element sa ulogom application kada se na njega pređe tasterom tab. (#20753)
+- Sprečeno dodavanje duplirane komande za istu skriptu. (#20890, @theshippeys)
+- U Microsoft Wordu, kada je UIA omogućen, NVDA više neće na brajevom redu prikazivati suvišne oznake početka tabele na početku ćelija i na poziciji kursora, niti izostavljati sadržaj ćelije pre kursora. (#20938, @LeonarddeR)
+- Dijalog podešavanja programa NVDA sada se može otkazati nakon promene sintetizatora ili vraćanja konfiguracije dok je otvoren, i podešavanja glasa se više ne iscrtavaju jedna preko drugih. (#6469, @akj)
+- U Adobe Acrobatu, NVDA sada prijavljuje ispravnu kolonu za svaku ćeliju u tabelama gde se zaglavlje ili ćelija u poslednjoj koloni prostire kroz nekoliko redova, pa kretanje kroz tabelu više ne preskače tu ćeliju niti prijavljuje „ivica tabele“. (#21020, #5140, @raebened)
+- U Web pretraživačima zasnovanim na Chromiumu, otvaranje kontekstnog menija iz režima pretraživanja aplikacionim tasterom ili tasterima ``šift+f10`` više ne vraća fokus u režim pretraživanja. (#18670, @nibarAhmed)
+- OneCore govor se nastavlja kada audio uređaj postane dostupan nakon što je NVDA pokrenut bez njega, na primer u sesiji udaljene radne površine. (#21212, @helmsaccess)
+- NVDA više ne izgovara „van linka“ pri kretanju po redovima u nekim dokumentima ili poljima za uređivanje, na primer u programima Microsoft Word, Microsoft PowerPoint i LibreOffice. (#21182, @daarshnicsanjeev)
+- NVDA sada izgovara prozor koji je dobio fokus nakon prebacivanja prozora tasterima ``alt+tab`` ili ``windows+tab``, na primer sa Windows Terminala na Firefox, ili nakon skrivanja ili zatvaranja prozora.
+- U Web pretraživačima kao što su Google Chrome i Microsoft Edge, prebacivanje između ARIA kartica strelicama više ne izaziva dvostruko izgovaranje novoizabrane kartice. (#21166, @daarshnicsanjeev)
+-
+
+== Promene za programere (engleski) ==
+- NVDA ESR se dodacima i Prodavnici dodataka predstavlja kao NVDA 2023.3.4.
+- Dodaci koji sadrže binarne module kompajlirane za Python 3.7 moraju se ažurirati kako bi radili sa Pythonom 3.8.
+- Ažurirane komponente:
+  - wxPython na 4.2.2.
+  - comtypes na 1.4.12.
+  - py2exe na 0.13.0.2.
+  - typing-extensions na 4.13.2.
+  - scons na 4.11.1.
+  - NSIS na 3.11.
+  - setuptools na 75.3.4.
+  - robotframework na 7.5.1.
+  - Configobj na commit ``8be54629``
+  - IAccessible2 na commit ``c9ae003`` (#19196)
+  - Sonic na commit ``b93885d``
+  - WAI-ARIA Authoring Practices Guide na commit ``84b921a0`` (#19196)
+  - Windows Implementation Libraries (WIL) na commit ``7cf4193`` (#19196)
+  -
+-
+
+= 2023.3.4 =
+Ovo je manje ažuriranje za ispravku bezbednosnog problema i problema sa instalacijom.
+Molimo odgovorno prijavite bezbednosne probleme praćenjem NVDA [politike bezbednosti https://github.com/nvaccess/nvda/blob/master/security.md].
+
+== Bezbednosne ispravke ==
+- Sprečava učitavanje prilagođene konfiguracije kada je prisiljen bezbedni režim.
+([GHSA-727q-h8j2-6p45 https://github.com/nvaccess/nvda/security/advisories/GHSA-727q-h8j2-6p45])
+
+== Ispravljene greške ==
+- Ispravljena greška koja je izazvala da NVDA proces ne izađe ispravno. (#16123)
+- Ispravljena greška koja je izazvala da ako prethodni NVDA proces nije uspeo da se ispravno zatvori, NVDA instalacija je mogla da bude neuspešna bez oporavka. (#16122)
+-
+
+= 2023.3.3 =
+Ovo je manje ažuriranje za ispravljanje bezbednosnog problema.
+Molimo odgovorno prijavite bezbednosne probleme praćenjem NVDA [politike bezbednosti https://github.com/nvaccess/nvda/blob/master/security.md].
+
+== Bezbednosne ispravke ==
+- Sprečavanje da mogući reflektovani XSS napad iz  prilagođenog sadržaja izazove izvršavanje koda.
+([GHSA-xg6w-23rw-39r8 https://github.com/nvaccess/nvda/security/advisories/GHSA-xg6w-23rw-39r8])
+-
+
+= 2023.3.2 =
+Ovo je manje ažuriranje za ispravljanje bezbednosnog problema.
+Bezbednosna ispravka u verziji 2023.3.1 nije ispravno rešila problem.
+Molimo odgovorno prijavite bezbednosne probleme praćenjem NVDA [politike bezbednosti https://github.com/nvaccess/nvda/blob/master/security.md].
+
+== Bezbednosne ispravke ==
+- Bezbednosna ispravka u verziji 2023.3.1 nije ispravno rešila problem.
+Sprečava mogući pristup sistemu i izvršavanje koda sa sistemskim privilegijama za korisnike koji nisu autorizovani.
+([GHSA-h7pp-6jqw-g3pj https://github.com/nvaccess/nvda/security/advisories/GHSA-h7pp-6jqw-g3pj])
+-
+
+
+= 2023.3.1 =
+Ovo je manje ažuriranje za ispravljanje bezbednosnog problema.
+Molimo odgovorno prijavite bezbednosne probleme praćenjem NVDA [politike bezbednosti https://github.com/nvaccess/nvda/blob/master/security.md].
+
+== Bezbednosne ispravke ==
+- Sprečava mogući pristup sistemu i izvršavanje koda sa sistemskim privilegijama za korisnike koji nisu autorizovani.
+([GHSA-h7pp-6jqw-g3pj https://github.com/nvaccess/nvda/security/advisories/GHSA-h7pp-6jqw-g3pj])
+-
+
 = 2023.3 =
 Ova verzija uključuje poboljšanja u performansama, odzivu i stabilnosti zvukova.
 Dodate su opcije za kontrolisanje jačine NVDA zvukova i pištanja, ili da ove jačine prate jačinu glasa kojeg koristite.

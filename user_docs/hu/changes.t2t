@@ -3,6 +3,250 @@
 
 %!includeconf: ../changes.t2tconf
 
+= 2023.3.5 =
+Ez az NVDA ESR Windows 7 Service Pack 1 és újabb rendszerekhez készült kiadása. Az NVDA újabb verzióiból származó biztonsági javításokat, hibajavításokat és összetevő-frissítéseket tartalmaz.
+Kérjük, a biztonsági hibákat felelősségteljesen, az NVDA [biztonsági irányelvét https://github.com/nvaccess/nvda/blob/master/security.md] követve jelentse be.
+
+== Biztonsági javítások ==
+- Megakadályozza a potenciálisan érzékeny információk braille kijelzőn való megjelenítését, amikor az eszköz zárolva van. ([GHSA-8f8q-2jc3-6rf4 https://github.com/nvaccess/nvda/security/advisories/GHSA-8f8q-2jc3-6rf4])
+- Leállításkor vagy újraindításkor nem maradnak érzékeny adatok a Braille-kijelzőn. ([GHSA-qhjv-3xf4-9c66 https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66])
+- Megakadályozták, hogy az NVDA váratlanul rendszergazdai jogosultsággal fusson. [GHSA-cq78-fjp7-3rp5 https://github.com/nvaccess/nvda/security/advisories/ghsa-cq78-fjp7-3rp5]
+- Megakadályozza, hogy a telepítő nem kívánt DLL-eket töltsön be a könyvtárából. ([GHSA-qf5h-qw92-rx2f https://github.com/nvaccess/nvda/security/advisories/GHSA-qf5h-qw92-rx2f])
+- A Python frissült a 3.8.20 verzióra. ([python-build-standalone https://github.com/astral-sh/python-build-standalone])
+- A certifi a 2026.11.20-as verzióra frissült. ([GHSA-3j65-46c5-4grp https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp])
+- A Requests frissült a 2.32.4 verzióra. ([GHSA-9hjg-9r4m-mvj7 https://github.com/advisories/GHSA-9hjg-9r4m-mvj7], [GHSA-9wx4-h78v-vm56 https://github.com/advisories/GHSA-9wx4-h78v-vm56])
+-
+
+== Változások ==
+- Amikor az NVDA ESR Windows 8.1 vagy újabb rendszeren indul el, megkérdezi, hogy folytatja-e, és felajánlja az NVDA újabb verziójának letöltési oldalának megnyitását.
+- Windows 7 rendszeren telepítve kell lennie a KB2533623 biztonsági frissítésnek vagy egy azt felváltó későbbi frissítésnek, például a KB3063858-nak.
+- Komponensfrissítések:
+  - A Liblouis Braille fordító frissült a [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0] verzióra. (#21243, @LeonarddeR)
+    - Új kirgiz tábla, valamint európai betűket is tartalmazó ukrán tábla.
+    - Új elfdali, számi, maori, új-zélandi egységesített angol és haiti kreol táblák, egy norvég tábla spanyol szövegekhez, valamint további 6 és 8 pontos svéd változatok.
+    - Új olasz és észt 6 pontos táblák.
+    - Új Braille táblák: Japán (Rokuten Kanji), Macedón (rövidítés nélküli) és Angol (rövidítési fokozat 3).
+    -
+  - Az eSpeak NG frissült az alábbi verzióra: [commit ``c6c19ba85`` https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986].
+    - Ligur és abház nyelv támogatása.
+    -
+  - A CLDR frissült a 48.2 verzióra. (#20234, @OzancanKaratas)
+  -
+-
+
+== Hibajavítások ==
+- Bővítménykezelő:
+  - Az NVDA már nem omlik össze, ha a Bővítménykezelő letöltési könyvtára fájljogosultsági hibák miatt nem takarítható ki. (#19202, @christopherpross)
+  - A konfigurációsprofil-triggerek mostantól akkor is aktiválódnak, amikor a Bővítménykezelő nyitva van. (#19583, @bramd)
+  - 'ctrl+tab' lenyomásakor a fókusz most már az újonnan aktívvá vált lapfülre kerül, függetlenül attól, hogy melyik vezérlő volt az aktív elem korábban. (#14986, @ABuffEr)
+  - Ha a cache fájlok nem megfelelőek az NVDA már nem indul újra. (#16362, @nvdaes)
+  - Ha a bővítmények listáján egy fókuszban lévő bővítmény állapota megváltozik, pl elkészül a letöltés, akkor az NVDA már bejelenti az új állapotot. (#15859, @LeonarddeR)
+  - Bővítmények telepítése során az újraindításra figyelmeztető párbeszédablak már nem takarja el a telepítés állapotjelzőit. (#15613, @lukaszgo1)
+  - Egy nem kompatibilis bővítmény újbóli telepítése után a bővítmény már nem lesz automatikusan letiltva. (#15584, @lukaszgo1)
+  - Most már lehet frissíteni a letiltott és nem kompatibilis bővítményeket. (#15568, #15029)
+  - Az NVDA visszaszerzi a fókuszt és hibaüzenetet ad, amikor egy bővítmény letöltése nem sikerült. (#15796)
+  - Az NVDA az elvárásoknak megfelelően indul újra,amikor megnyitjuk és bezárjuk a Bővítménykezelőt. (#16019, @lukaszgo1)
+  -
+- A Windows 11 24H2 Start menüjében: (#17951, @jcsteh)
+  - Az NVDA már nem vált időnként tévesen böngészőmódra röviddel a Start menübe lépés után.
+  - Az NVDA már nem fagy le időnként böngészőmódban való navigáláskor.
+  - A keresési javaslatok mostantól megbízhatóan bejelentésre kerülnek.
+  -
+- Beszéd:
+  - Javítva egy hiba, amely miatt a folyamatos olvasás (felolvasás) az első mondat végén megállt egyes SAPI5 szintetizátorok használatakor. (#16691, @gexgd0419)
+  - A hangparaméterek — például a sebesség és a hangerő — már nem állnak vissza az alapértékre, amikor a szintetizátor-beállítások gyűrűjével vált a hangok között a SAPI5 és SAPI4 szintetizátorban. (#17693, #2320, @gexgd0419)
+  - Javítva egy hiba, amely miatt egyes SAPI4 hangok (pl. IBM TTS kínai) nem tölthetők be. (#17726, @gexgd0419)
+  -
+- Hang:
+  - Az NVDA már nem fagy le olyan esetekben, amikor többféle hangot kell lejátszania gyors egymásutánban. (#15311, #15757, @jcsteh)
+  - Ha a kimeneti hangeszközt az alapértelmezettől elltérő  eszközre állítjuk, az NVDA már képes visszatérni az általunk beállított eszközhöz azután is, hogy az átmenetileg nem volt elérhető. Korábban ilyen esetekben az NVDA az alapértelmezett eszközt használta. (#15759, @jcsteh)
+  - Az NVDA hangja most már magától visszatér olyankor is, amikor a kimeneti hangeszköz beállítása megváltozik, és olyankor is, amikor egy másik alkalmazás úgymond elengedi a kizárólagos módban használt hangeszközt. (#15758, #15775, @jcsteh)
+  -
+- Braille:
+  - A Seika Notetaker használatakor a szóköz és a szóköz + pontok mozdulatok mostantól helyesen jelennek meg a Beviteli parancsok párbeszédablakban. (#17047, @school510587)
+  - A többsoros braille kijelzők már nem okoznak hibát a BRLTTY driver működésében, az NVDA már úgy kezeli őket, mintha egyetlen hosszú soruk lenne. (#15386)
+  - Az NVDA a korábbinál több hasznos szöveget tartalmazó elemet képes azonosítani, ezeknek a szöveges tartalma már Brailleben is megjeleníthető. (#15605)
+  - A rövidírásos braille bevitel ismét megfelelően működik. (#15773, @aaclause)
+  - A Braille most már jobban követi a navigátorkurzor mozgását bizonyos táblázatokban. (#15755, @Emil-18)
+  - Az Albatross braille driver már nem kezeli az Esp32 microcontroller eszközt Albatross kijelzőként. (#15671)
+  -
+- Braille javítások:
+  - Mostantól a braille kijelző routing gombjaival mozgatható a szövegkurzor a Microsoft PowerPointban. (#9101)
+  - A Microsoft Word UI Automation nélküli elérésekor az NVDA a továbbiakban nem ad ki szemetes karaktereket a sor- és oszlopfejléc-beállító parancsokkal definiált táblázatfejlécekben. (#7212)
+  - A Seika Notetaker illesztőprogram mostantól helyesen állítja elő a braille bevitelt a szóköz, a backspace és a pontok + szóköz/backspace mozdulatokhoz. (#16642, @school510587)
+  - A kurzormozgatás (routing) mostantól sokkal megbízhatóbb, ha egy sor egy vagy több Unicode variációválasztót vagy felbontott karaktert tartalmaz. (#10960, @mltony, @LeonarddeR)
+  - Az NVDA már nem válik instabillá, ha egy automatikus braille Bluetooth-keresés közben újraindítják. (#16933)
+  -
+- Microsoft Office:
+  - Excelben az elemlista párbeszédablak (``NVDA+f7``) mostantól nem hibázik a megjegyzések vagy képletek listázásakor egyes nem angol rendszereken. (#11366, @CyrilleB79)
+  - Word: Az NVDA már helyesen jelenti be a célcellát, amikor egy táblázatban a hagyományos Wordös navigációs parancsokkal navigálunk. (``alt+home``, ``alt+end``, ``alt+pageUp`` és ``alt+pageDown``). (#15805, @CyrilleB79)
+  - Fejlesztések a PowerPointban:
+    - A kurzor bejelentése már nem hibásodik meg, ha a szöveg széles karaktereket, például emojit tartalmaz. (#17006, @LeonarddeR)
+    - A karakter helyének bejelentése mostantól pontos (pl. az ``NVDA+delete`` lenyomásakor). (#9941, @LeonarddeR)
+    - Az NVDA már nem indít folyamatos felolvasást egy diavetítés indításakor, ha a „Automatikus felolvasás oldalbetöltéskor” böngészőmód-beállítás ki van kapcsolva. (#17488, @LeonarddeR)
+    -
+  -
+- LibreOffice:
+  - A kínaihoz használt Microsoft Pinyin beviteli módszer használatakor, ha a korábbi verzió használatához a Pinyin kompatibilitási beállítás be van kapcsolva, a Writerben (és potenciálisan más alkalmazásokban) való gépelés IME-előugró ablak megjelenése közben már nem okoz hibát. (#17198, @michaelweghorn)
+  - A párbeszédablakokban lévő jelölőnégyzetek aktuális állapota (bejelölve/nincs bejelölve) mostantól nemcsak beszédben, hanem braille-ben is bejelentésre kerül. (#17218, @michaelweghorn)
+  - 24.2 és újabb verziók esetén az NVDA már jelzi a címsorok szintjét is. (#15881, @michaelweghorn)
+  -
+- Matematika:
+  - Javítva a matematikai tartalom olvasása egyes webes elemeknél.
+  - A csak képpel és alternatív szöveggel ábrázolt, gazdag navigációhoz MathML nélküli matematikai képletek mostantól normál képként kezelődnek, nem pedig tartalom nélküli matematikaként, így a felhasználó a ``g``-vel rájuk ugorhat, és karakterenként átléphet az alternatív szövegen. (#16007)
+  -
+- Böngésző javítások:
+  - Az "aria-errormessage" tulajdonsággal megjelölt hibaüzeneteket az NVDA már bemondja Google Chrome és Mozilla Firefox esetén is. (#8318)
+  - Mozilla firefox: amennyiben rendelkezésre áll, az NVDA már az "aria-labelledby" tulajdonságot használja a táblázatok akadálymentes elnevezésének meghatározására. (#5183)
+  - Az NVDA már helyesen jelenti be a választógombokat és jelölőnégyzeteket tartalmazó menüelemeket, amikor először nyitunk meg egy almenüt a Google Chrome és Mozilla Firefox böngészőkben. (#14550)
+  - Az NVDA böngészőmódjának keresője most már  hatékonyabban működik az olyan lapokon is,amik emodzsikat tartalmaznak. (#16317, @LeonarddeR)
+  - Mozilla Firefoxban az NVDA már helyesen jelenti be az aktuális karaktert, szót vagy sort amennyiben a kurzor a sor végén található beszúrási ponton van. (#3156, @jcsteh)
+  - Már nem okozza a Chrome összeomlását egy dokumentum vagy magának a böngészőnek a bezárása. (#16893)
+  -
+- Windows 11 javítások:
+  - Az NVDA már bemondja a megjelenő lehetőségeket a beviteli mód kiválasztására szolgáló panelen. (#14023, @josephsl)
+  - Az NVDA ismét bejelenti a hardveres billentyűzethez a beviteli javaslatokat. (#16283, @josephsl)
+  -
+- Fejlesztőkörnyezetek (IDE-k):
+  - Az NVDA már nem omlik össze, amikor kijelöli az összes szöveget bizonyos forrásfájlokban az Android Studióban vagy az IntelliJ Ideában. (#17418, @thgcode)
+  - A Visual Studio Code-ban az NVDA már nem foglalja le az ``alt+felfelé nyíl`` és ``alt+lefelé nyíl`` mozdulatokat a mondatnavigációhoz. (#17082, @LeonarddeR)
+  - Bizonyos szakasz-elemek mostantól helyesen ismerhetők fel szerkeszthető vezérlőként a Visual Studio Code-ban. (#17573, @Cary-rowen)
+  - A Jegyzettömbben és más UIA-dokumentumokban, valamint a Notepad++ dokumentumokban Windows 11-en, ha az utolsó sor üres, a „braille következő sor parancs” a kurzort az utolsó sorra mozgatja.
+  -
+- Konfigurációs profilok:
+  - A braille már nem működésképtelen, amikor a „felolvasást” egy hozzárendelt konfigurációs profillal aktiválja. (#17163, @LeonarddeR)
+  - Javítva egy hiba, amely miatt bizonyos beállítások kifejezetten az aktív konfigurációs profilba mentődtek, még akkor is, ha az adott beállítás értéke megegyezett az alapkonfiguráció értékével. (#17157, @leonarddeR)
+  -
+- Az NVDA mostantól akkor is elindul, ha hibás a konfigurációs fájl. Ilyenkor az alapértelmezett beállításokat tölti be, mintha csak aktiváltuk volna a "Gyári beállítások visszaállítása opciót. (#15690, @CyrilleB79)
+- Az NVDA hangjelzéseinek lejátszása már nem ütközik problémába mono hangeszközök esetén. (#16770, @jcsteh)
+- Az NVDA már sokkal jobban kezeli a bővítmények telepítése során esetlegesen fellépő hibákat. (#16704)
+- Az NVDA frissítése, miközben bővítményfrissítések vannak függőben, már nem eredményezi a bővítmény eltávolítását. (#16837)
+- Amikor olyan alkalmazásokat használ a hangkommunikációhoz, mint a Skype, a Discord, a Signal és a Phone Link, az NVDA beszédének és hangjainak hangereje már nem csökken. (#17349, @jcsteh)
+- Javítva a matematikai attribútumok felolvasása az Adobe Readerben, ami gyenge vagy hibás beszédet és braille-t eredményezett. (#17980)
+- A kiemelő most már működik az Outlook partnerekhez kötődő automatikus kiegészítésű listákon. (#18483, @Nerlant)
+- Bizonyos beállítások már nem kerülnek tévesen lemezre mentésre, amikor az NVDA-t a launcherből futtatjuk. (#18171)
+- Az Outlook Classic üzenetlistájának böngészése során már nem jelennek meg hibás információk braille-írással. (#18993, @nvdaes)
+- A braille már nem szűnik meg követni a fókuszt a Microsoft Copilot alkalmazásban való navigálás közben. (#19646, @Emil-18)
+- Az NVDA egyes alkalmazások lefagyásából — különösen a Java nyelven íródottakéból — mostantól gyorsabban próbál helyreállni. (#14396, @thgcode)
+- Excelben, bekapcsolt fókuszkiemelés mellett, mostantól helyesen emelődik ki a fókuszban lévő cella. (#19641, @CyrilleB79)
+- A Foxit PDF Editorban az NVDA ismét képes böngészni a PDF-dokumentumokat. (#20440, @cary-rowen)
+- Ha egy alkalmazás nem válaszol, az NVDA már nem fagy le, és nem árasztja el hibákkal a naplót; továbbra is reagál, és figyelmen kívül hagyja a nem válaszoló alkalmazás UIA- és MSAA-eseményeit, amíg az helyre nem áll. (#16749, @heath-toby)
+- Csökkent az UI Automation szövegváltozási események késleltetése, ami javítja az olyan vezérlőelemek, mint a kombinált listamezők, valamint a Fájlkezelő válaszkészségét, mivel a gyorsítótárazott elemosztálynevet használja az élő, folyamatok közötti lekérdezés helyett. (#16749, @heath-toby)
+- Az NVDA gyorsabban helyreáll, ha egy alkalmazás nem válaszol; különösen a lefagyott alkalmazásból való átváltáskor az NVDA azonnal újra reagál. (#20169, @heath-toby)
+- Miután az ``NVDA+f9`` billentyűparanccsal megjelölte a szöveg kezdetét az áttekintő kurzorral történő másoláshoz, a Keresés vagy az Ugrás funkcióval való mozgás már nem okozza, hogy az ``NVDA+f10`` hiányzó kezdőjelölőt jelezzen. (#13864, @Cary-rowen)
+- A Beviteli parancsok párbeszédpanel akkor is hozzáférhető marad, ha nem adnak hozzá új beviteli parancsot. (#21058, @theshippeys)
+- Javítva egy hiba, amely miatt Windows 10 rendszeren a klasszikus ``alt+tab`` feladatváltó már nem mondta be a kiválasztott feladat változását. (#21052, @Cary-rowen)
+- A klasszikus Microsoft Outlookban és a Microsoft Wordben bekapcsolt UI Automation mellett az utolsó sorban a lefelé nyíl vagy a Control+End megnyomása már az utolsó sort olvassa fel egy korábbi sor helyett. (#21047, @chojiro)
+- Javítva egy hiba, amely miatt az NVDA egyre lassabban reagálhatott minden alkalommal, amikor a Windows Terminal, a Windows konzol vagy egy UI Automation használatával elért Microsoft Word-dokumentum újra fókuszba került. (#21326, @codeofdusk)
+- Ha a beépülők újratöltődnek, miközben egy böngészhető üzenet nyitva van, az NVDA a továbbiakban nem hibázik a későbbi fókuszváltások bejelentésekor. (#17323, @CyrilleB79)
+- Javult a Java alkalmazásokban a bekezdés szövegegység kezelése az egérmutató követése során. (#18231, @hwf1324)
+- Az NVDA már megbízhatóan újraindul, ha ezt kérik egy bővítménycsomag Fájlkezelőből történő telepítése után. (#17925, @cary-rowen)
+- Ha az NVDA indítása során a beállított eSpeak NG beszédszintetizátor valamilyen okból nem tud betöltődni, akkor az NVDA előbb az alapértelmezett onecore hangot kísérli meg használni mielőtt még csendes üzemmódra váltana. (#19603)
+- A Mozilla Firefoxban a megjegyzések részleteinek bemondása már megfelelően működik fókusz módban a nem szerkeszthető szövegű vezérlőelemeken. (#20208, @jcsteh)
+- Az ``NVDA+k`` parancs mostantól helyesen jelenti be a formázott szöveget — például félkövért vagy dőltet — tartalmazó hivatkozások célját. (#19428, @Cary-rowen)
+- Windows 10 és 11: Az NVDA a korábbinál több párbeszédablak tartalmát képes kezelni. (#15729, @josephsl)
+- Microsoft Edge UI Automation használatával: Az NVDA már bejelenti az újonnan betöltődő oldalakat. (#15736)
+- Folyamatos felolvasásnál és betűzős parancsok használatakor a mondatok és karakterek közti szünetek hossza már nem rövidül az idő függvényében. (#15739, @jcsteh)
+- Az NVDA már nem fagy le nagymennyiségű szöveg felolvasása közben. (#15752, @jcsteh)
+- Mostantól már nem lehet felülírni az NVDA Python konzolának előzményeit. (#15792, @CyrilleB79)
+- Microsoft Edge UI Automation használatával: Böngészőmódban az NVDA a korábbinál több vezérlőt képes kezelni. (#14612)
+- Javították a támogatást a Rendszer listanézet vezérlőkhöz ("SysListView32") a Windows Űrlap alkalmazásokban. (#15283, @LeonarddeR)
+- Az NVDA már tudja követni a fókuszt a Windows Defender Application Guard (WDAG) azaz az alkalmazásőr keretein belül futtatott alkalmazásoknál. (#15164)
+- A Backspace gomb most már megfelelően működik a Nudi 6.1 programban,amennyiben az NVDA Billentyűzet beállításai között engedélyezve van az "Alkalmazások billentyűleütéseinek kezelése" opció. (#15822, @jcsteh)
+- Javítottak egy hibát,ami azt okozta, hogy az NVDA alvó módban is lejátszotta az egérmutató képernyőn elfoglalt helyzetét leképző visszajelző hangokat, amikor az NVDA Egér beállításai között "Az egérmutató mozgásának jelzése hanggal" opció be volt kapcsolva. (#8059, @hwf1324)
+- Az NVDA ismét visszavált böngészőmódra, amikor a kombinált listamezőket ``escape``-pel vagy ``alt+felfelé nyíl``-lal zárja be Firefoxban vagy Chrome-ban. (#15653)
+- Az iTunes kombinált listamezőiben a nyílbillentyűkkel való fel-le mozgás már nem vált vissza indokolatlanul böngészőmódra. (#15653)
+- Adobe Reader: az NVDA már nem hagyja figyelmen kívül a pdf dokumentumokban a képletekhez megadott alternatív leíró szövegeket. (#12715)
+- Geekbench: Javítottak egy hibát,ami azt okozta, hogy az NVDA nem tudta kezelni a szalagmenüt és az opciókat. (#16251, @mzanm)
+- Javítottak egy ritkán előforduló hibát,ami azt okozta, hogy a konfiguráció mentésekor az NVDA nem mentett minden profilt megfelelően. (#16343, @CyrilleB79)
+- Firefox és Chromium-alapú böngészők: Az NVDA fókuszmódra vált, amikor egy szerkeszthető mezőben lista bukkan fel. (#16325)
+- Thunderbird: az oszlopok állapotának változását már megfelelően jelenti be az NVDA, amikor az üzenetlistánál beállítjuk a megjelenítendő oszlopokat. (#16323)
+- Az NVDA már bejelenti az automatikus kiegészítési javaslatokat az Eclipse alkalmazásban és más Eclipse-alapú környezetekben windows 11 alatt. (#16416, @thgcode)
+- Microsoft Excel: Az NVDA már helyesen jelenti be a kijelölés változásait egy cella szövegének szerkesztése közben. (#15843)
+- Javult az automatikusan változó szövegek kezelése főleg különbőző terminál programokban. (#15850, #16027, @Danstiv)
+- A '-h'/'--help' parancssori kapcsolók ismét megfelelően működnek. (#16522, @XLTechie)
+- Java Access Bridge-t használó alkalmazások esetén az NVDA már helyesen jelenti be egy szöveg utolsó üres sorát, és már nem mondja be ilyenkor az előző sort. (#9376, @dmitrii-drobotov)
+- Ha a kurzormozgató billentyűkkel navigálunk UI automationt használó alkalmazások szövegmezőiben, az NVDA már nem mond be helytelen karaktert vagy szót. (#16711, @jcsteh)
+- Windows 10/11 Számológép: Számok beillesztése esetén az NVDA már helyesen jelenti be a teljes beillesztett számot. (#16573, @TristanBurchett)
+- Visual Studio Code: Támogatás objektumok nevének szövegáttekintő parancsokkal való eléréséhez. (#16248, @Cary-Rowen)
+- A beszéd már nem némul el ha csatlakozunk vagy éppen bontjuk a kapcsolatot egy távoli asztalkapcsolati folyamatban. (#16722, @jcsteh)
+- Az NVDA már bejelenti a címeket amikor a Címzett, másolatot kap és a titkos másolatot kap címkéjű mezőkön navigálunk az Outlook webes felületén vagy a Modern Outlook alkalmazásban. (#16856)
+- A Mozilla Firefoxban az egér mozgatása egy hivatkozás előtti vagy utáni szöveg fölé mostantól megbízhatóan bejelenti a szöveget. (#15990, @jcsteh)
+- Az NVDA már nem hibázik alkalmanként a böngészhető üzenetek megnyitásakor (például az ``NVDA+f`` kétszeri lenyomásakor). (#16806, @LeonarddeR)
+- Mostantól az áttekintőkurzoros kijelölő parancsokkal szöveget jelölhet ki a Microsoft PowerPointban. (#17004)
+- Az NVDA már nem válik válaszképtelenné egy nyílbillentyű hosszan tartó lenyomva tartása után böngészőmódban, különösen a Microsoft Wordben és a Microsoft Outlookban. (#16812)
+- Az NVDA már nem olyan lomha, amikor nyílbillentyűkkel fel-le mozog nagy fájlokban a VS Code-ban. (#17039)
+- Mostantól lehetséges az adatérvényesítési legördülő listákkal való interakció a Microsoft Excel 365-ben. (#15138)
+- Az NVDA fel tudja olvasni az előugró almenü elemeit a Thunderbird keresési eredmények oldalán. (#4708, @thgcode)
+- Az NVDA Python konzol megnyitása a továbbiakban nem hiúsul meg, ha hiba lép fel a pillanatkép-változók lekérése közben. (#17391, @CyrilleB79)
+- A webböngészőkben a szövegkijelölés változásai már nem maradnak el időnként a bejelentésből a szerkeszthető szövegmezőkben. (#17501, @jcsteh)
+- A 2.4-es firmware-t futtató Humanware Brailliant BI 40X eszközök mostantól az elvárt módon működnek. (#17518, @bramd)
+- Javítva egy hiba a matematikai tartalom olvasásában a Chromium-alapú böngészőkben (Chrome, Edge). (#17421, @NSoiffer)
+- Amikor a horgony-hivatkozások ugyanarra az objektumra mutatnak, ahol a virtuális kurzor van, az NVDA a továbbiakban nem hibázik a hivatkozás céljához való görgetéskor. (#17669, @nvdaes)
+- Az NVDA kiemelő ablak ikonja már nem marad rögzítve a tálcán az Explorer újraindítása után. (#17696, @hwf1324)
+- A WinUI 3-alapú alkalmazásokban — beleértve a Microsoft Copilotot és a Windows 11 Fájlkezelő egyes részeit — az NVDA már nem hibázik a vezérlők bejelentésekor egeres és érintéses interakció esetén. (#17407, #17771, @josephsl)
+- Javítva néhány ritka eset, amikor az NVDA hanglejátszása váratlan hibákat okozhatott. (#17918, @LeonarddeR)
+- A Geekbench 6.4-ben az NVDA ismét fel tudja olvasni a menüszalagot és a benne lévő beállításokat. (#17892, @mzanm)
+- A Microsoft Wordben, ha az UIA be van kapcsolva, az NVDA már nem jelenít meg fölösleges táblázatvég-jelölőket braille-ben, amikor a kurzor egy táblázatcellában van. (#15828, @LeonarddeR)
+- Az NVDA mostantól figyelembe veszi a sorszám-bejelentési beállítását a Microsoft SQL Server Management Studio 21-ben. (#18176, @LeonarddeR)
+- A Windows 11 Jegyzettömbben az NVDA bejelenti az „Ugrás sorra” párbeszédablak „Sorszám” mezőjébe beírt értékeket, ha a „beírt karakterek kimondása” beállítás „csak szerkesztőmezőkben” értékre van állítva. (#18208, @josephsl)
+- Amikor egy cellába gépel a Microsoft Excelben, a braille kijelző mostantól helyesen frissül, hogy az új tartalmat mutassa. (#18391)
+- Microsoft Word: Javult az olyan esetek kezelése,amikor egy sorban több matematikai tartalom is megtalálható. Korábban az NVDA csak az elsőt kezelte. (#18386, @NSoiffer)
+- A klasszikus Notepad verziókban és más Win32 szerkesztőkben a kurzor helyének jelölésekor a szöveg pozíciója mostantól pontosabb. (#18767, @LeonarddeR)
+- Az NVDA már képes a wx Web View vezérlők tartalmának olvasására. (#17273, @LeonarddeR)
+- A böngészőmód kiemelője már megjelenik a felismertetett szövegen, pl. ha windows OCR-t használunk. (#19168, @hwf1324)
+- Az NVDA beviteli parancsai között, ha egy parancshoz a Num Lock bekapcsolt állapotát jelző operátor tartozik,akkor az már megfelelően jelenik meg. (#19214, @CyrilleB79)
+- Csendes vagy On-demand üzemmódban az NVDA már nem jelzi a helyesírási hibákat írás közben. (#19323, @CyrilleB79)
+- A Microsoft Wordben, engedélyezett UIA mellett, mostantól helyesen kerül bejelentésre az oldalváltás, amikor több oldalon átívelő táblázatsorok között navigál. (#19386, @akj)
+- Firefox böngészőmódban az űrlapvezérlők (például jelölőnégyzetek és választógombok) akadálymentes neve mostantól helyesen kerül bejelentésre, ha a vezérlőnek van ``aria-label`` attribútuma és egy hozzá tartozó ``<label>`` eleme, amely csak ``aria-hidden`` tartalmat tartalmaz. (#19409, @bramd)
+- Javítva az NVDA lefagyása a JetBrains fejlesztőkörnyezetekben való navigáláskor. (#16741, @christopherpross)
+- Amikor böngészőkben fókusz módban egy ARIA-rács cellájára lép, az NVDA már nem mondja be a sor- és az oszlopfejlécet is, ha csak a sor vagy csak az oszlop változott. (#17750, @jcsteh)
+- Az NVDA már bemondja a weboldalak riasztásain belüli címsor-, bekezdés-, lista- és listaelem-gyermekeket (``role="alert"``). (#14990, @mehm8128)
+- Javítva az UAC-csúszka, amelyet nem olvasott fel, amikor az értékét nyílbillentyűkkel módosították. (#9356, @tareh7z)
+- A fókusz már nem néma a Qt-alapú alkalmazások (például a Telegram Desktop) listaelemein. (#20255, @rezabakhshilaktasaraei)
+- A Notepad++ programban az NVDA már folyamatosan bemondja és Braille-ben is megjeleníti az IME-összeállítás szövegét, miközben a kínai IME-összeállításon belül kijelöl vagy navigál. (#14140, #14152, @keyang556)
+- A PowerPointban és más Office-alkalmazásokban az NVDA már helyesen olvassa fel és navigálja a hivatkozás beszúrása párbeszédpanel szerkesztőmezőit. (#17390, @aryanchoudharypro)
+- Az ALVA Braille-kijelzők HID billentyűzetbevitel-szimulációs beállítása már megmarad az újracsatlakozások és újraindítások között. (#20455, @Cary-rowen)
+- A Braille mostantól követi a kimondott szöveget a folyamatos felolvasás során böngésző módban, ha a Braille a fókuszhoz van kötve. (#3287, @LeonarddeR)
+- A C-billentyűkkel rendelkező HumanWare Brailliant kijelzőkön a ``c1``, ``c2``, ``c3`` és ``c5`` parancsbillentyűk mostantól az előző sorra léptetik a Braille-kijelzőt, visszagörgetik, a következő sorra léptetik, illetve előregörgetik.
+- Az NVDA már bemondja a bejelölt ToolStrip menüelemeket az UI Automationt használó .NET Framework Windows Forms alkalmazásokban. (#19335, @Cary-rowen)
+- A Windows Terminalban az NVDA kisebb valószínűséggel mond be elavult karaktereket, amikor a kurzort késleltetett távoli munkamenetekben, például SSH-n mozgatja. (#19503, @sheldon-im)
+- Az NVDA már bemondja az UI Automation által közzétett .NET Framework Windows Forms ToolStrip menüelemek objektumleírásait. (#20486, @Cary-rowen)
+- Az NVDA már nem árasztja el hibákkal a naplót, amikor a Windows zárolva van, és egy böngésző módú dokumentum a háttérben tovább frissül, például egy lejátszás alatt álló videó a Mozilla Firefoxban. (#18861, @bramd)
+- Javítva egy hiba, amely miatt a képletek és a jegyzetek nem szerepeltek az Excel elemlistájában, ha azt több kijelölt cellát tartalmazó munkalapról nyitották meg. (#20806, @CyrilleB79)
+- A Mozilla Firefox böngésző módjában az NVDA már be tudja olvasni az érvénytelen XML-attribútumneveket tartalmazó jelölőkódú tartalmat. (#7173, @akj)
+- A böngészőkben az NVDA már bemondja a befoglaló régiók és csoportok címkéit, amikor a tabulátorral egy application szerepkörű elemre lép. (#20753)
+- Nem lehet többé ugyanahhoz a parancsfájlhoz ismételten hozzáadni ugyanazt a parancsot. (#20890, @theshippeys)
+- A Microsoft Wordben bekapcsolt UIA mellett az NVDA már nem jelenít meg Braille-ben felesleges táblázatkezdő jelölőket a táblázatcellák elején és a kurzor pozíciójánál, és nem hagyja ki a kurzor előtti cellatartalmat. (#20938, @LeonarddeR)
+- Az NVDA beállítások párbeszédpanel már megszakítható azután is, hogy megnyitott állapotában megváltoztatták a beszédszintetizátort vagy visszaállították a konfigurációt, és a hangbeállítások már nem rajzolódnak egymásra. (#6469, @akj)
+- Az Adobe Acrobatban az NVDA már a helyes oszlopot mondja be minden cellánál az olyan táblázatokban, ahol az utolsó oszlop egy fejléce vagy cellája több sorra terjed ki, így a táblázatos navigáció már nem hagyja ki az adott cellát, és nem jelzi a „táblázat széle” üzenetet. (#21020, #5140, @raebened)
+- A Chromium-alapú böngészőkben a helyi menü böngésző módból az alkalmazás billentyűvel vagy a ``shift+f10`` billentyűparanccsal történő megnyitása már nem dobja vissza a fókuszt böngésző módba. (#18670, @nibarAhmed)
+- A OneCore beszéd folytatódik, amikor egy hangeszköz elérhetővé válik, miután az NVDA hangeszköz nélkül indult el, például egy távoli asztali munkamenetben. (#21212, @helmsaccess)
+- Az NVDA már nem mondja be, hogy „linken kívül”, amikor soronként navigál bizonyos dokumentumokban vagy szerkesztőmezőkben, például a Microsoft Wordben, a Microsoft PowerPointban és a LibreOffice-ban. (#21182, @daarshnicsanjeev)
+- Az NVDA már bemondja az újonnan fókuszba került ablakot, miután az ``alt+tab`` vagy a ``windows+tab`` billentyűparanccsal ablakot vált, például a Windows Terminalról a Firefoxra, illetve egy ablak elrejtése vagy bezárása után.
+- Az olyan böngészőkben, mint a Google Chrome és a Microsoft Edge, az ARIA-lapok közötti váltás a nyílbillentyűkkel már nem okozza az újonnan kiválasztott lap kétszeri bemondását. (#21166, @daarshnicsanjeev)
+-
+
+== Változások fejlesztőknek ==
+- Az NVDA ESR a bővítmények és a Bővítménykezelő (Add-on Store) felé NVDA 2023.3.4 verzióként azonosítja magát.
+- A Python 3.7-hez fordított bináris modulokat tartalmazó bővítményeket frissíteni kell, hogy működjenek a Python 3.8-cal.
+- Frissített komponensek:
+  - wxPython a 4.2.2 verzióra.
+  - comtypes az 1.4.12 verzióra.
+  - py2exe a 0.13.0.2 verzióra.
+  - typing-extensions a 4.13.2 verzióra.
+  - scons a 4.11.1 verzióra.
+  - NSIS a 3.11 verzióra.
+  - setuptools a 75.3.4 verzióra.
+  - robotframework a 7.5.1 verzióra.
+  - Configobj a ``8be54629`` commitra
+  - IAccessible2 a ``c9ae003`` commitra (#19196)
+  - Sonic a ``b93885d`` commitra
+  - WAI-ARIA Authoring Practices Guide a ``84b921a0`` commitra (#19196)
+  - Windows Implementation Libraries (WIL) a ``7cf4193`` commitra (#19196)
+  -
+-
+
 = 2023.2 =
 
 == Újdonságok ==

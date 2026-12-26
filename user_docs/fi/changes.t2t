@@ -4,6 +4,293 @@
 %!includeconf: ../changes.t2tconf
 %!includeconf: ./locale.t2tconf
 
+= 2023.3.5 =
+Tämä on NVDA ESR:n julkaisu Windows 7 Service Pack 1:lle ja uudemmille. Se sisältää tietoturvakorjauksia, bugikorjauksia ja komponenttipäivityksiä NVDA:n uudemmista versioista.
+Ilmoitathan tietoturvaongelmista vastuullisesti NVDA:n [tietoturvakäytännön https://github.com/nvaccess/nvda/blob/master/security.md] mukaisesti.
+
+== Korjatut tietoturvaongelmat ==
+- Estää mahdollisesti arkaluontoisten tietojen näyttämisen pistenäytöllä laitteen ollessa lukittuna. ([GHSA-8f8q-2jc3-6rf4 https://github.com/nvaccess/nvda/security/advisories/GHSA-8f8q-2jc3-6rf4])
+- Mahdollisesti arkaluonteisten tietojen näyttäminen pistenäytöllä estetään, kun tietokone sammutetaan tai käynnistetään uudelleen. ([GHSA-qhjv-3xf4-9c66 https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66])
+- Estää tilanteen, jossa NVDA saattaa yllättäen käynnistyä järjestelmänvalvojan oikeuksin. [GHSA-cq78-fjp7-3rp5 https://github.com/nvaccess/nvda/security/advisories/ghsa-cq78-fjp7-3rp5]
+- Estää asennusohjelmaa lataamasta ei-toivottuja DLL-tiedostoja hakemistostaan. ([GHSA-qf5h-qw92-rx2f https://github.com/nvaccess/nvda/security/advisories/GHSA-qf5h-qw92-rx2f])
+- Päivitetty Python versioksi 3.8.20. ([python-build-standalone https://github.com/astral-sh/python-build-standalone])
+- Päivitetty certifi-kirjasto versioon 2026.11.20. ([GHSA-3j65-46c5-4grp https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp])
+- Päivitetty Requests versioksi 2.32.4. ([GHSA-9hjg-9r4m-mvj7 https://github.com/advisories/GHSA-9hjg-9r4m-mvj7], [GHSA-9wx4-h78v-vm56 https://github.com/advisories/GHSA-9wx4-h78v-vm56])
+-
+
+== Muutokset ==
+- Kun NVDA ESR käynnistetään Windows 8.1:ssä tai uudemmassa, se kysyy, jatketaanko, ja tarjoutuu avaamaan NVDA:n uudemman version lataussivun.
+- Windows 7:ssä on oltava asennettuna tietoturvapäivitys KB2533623 tai sen korvaava myöhempi päivitys, kuten KB3063858.
+- Päivitetyt osat:
+  - Liblouis-pistekirjoituskääntäjä päivitetty versioon [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
+    - Lisätty uusi kirgiisiläinen ja eurooppalaisia kirjaimia käyttävä ukrainalainen pistetaulukko.
+    - Lisätty uudet älvdalenin, saamen, maorin, Uuden-Seelannin yhdenmukaistetun englannin ja haitinkreolin pistetaulukot, espanjankielisen tekstin norjalainen taulukko sekä ruotsalaiset 6- ja 8-pisteiset lisämuunnelmat.
+    - Lisätty uudet italian ja viron 6 pisteen pistetaulukot.
+    - Lisätty japanin (Rokuten-kanji), makedonian lyhentämättömän pistekirjoituksen ja englannin tason 3 pistetaulukot.
+    -
+  - eSpeak NG on päivitetty [versioon ``c6c19ba85`` https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986].
+    - Lisätty tuki liguurin ja abhaasin kielille.
+    -
+  - CLDR on päivitetty versioon 48.2. (#20234, @OzancanKaratas)
+  -
+-
+
+== Korjatut virheet ==
+- Lisäosakauppa:
+  - NVDA ei enää kaadu, kun lisäosakaupan lataushakemistoa ei voida tyhjentää tiedostojen käyttöoikeusvirheiden vuoksi. (#19202, @christopherpross)
+  - Asetusprofiilien käynnistimet aktivoituvat, kun lisäosakauppa on avoinna. (#19583, @bramd)
+  - Kohdistus siirtyy asianmukaisesti uuteen senhetkiseen välilehden otsikkoon painettaessa ``Ctrl+Sarkain``. (#14986, @ABuffEr)
+  - NVDA ei käynnisty enää uudelleen, jos välimuistitiedostot ovat virheellisiä. (#16362, @nvdaes)
+  - Päivitetty kohde puhutaan nyt oikein, kun lisäosan tila muuttuu sen ollessa aktiivisena, esim. tilasta "ladataan" tilaksi "ladattu". (#15859, @LeonarddeR)
+  - Uudelleenkäynnistysvalintaikkuna ei enää peitä Asennusilmoituksia lisäosia asennettaessa. (#15613, @lukaszgo1)
+  - Yhteensopimatonta lisäosaa ei enää poisteta väkisin käytöstä uudelleenasennettaessa. (#15584, @lukaszgo1)
+  - Käytöstä poistetut ja yhteensopimattomat lisäosat voidaan nyt päivittää. (#15568, #15029)
+  - NVDA palautuu nyt normaaliksi ja näyttää virheilmoituksen, jos lisäosan lataus epäonnistuu. (#15796)
+  - NVDA:n uudelleenkäynnistys ei enää satunnaisesti epäonnistu, kun lisäosakauppa on avattu ja suljettu. (#16019, @lukaszgo1)
+  -
+- Windows 11 24H2:n Käynnistä-valikossa: (#17951, @jcsteh)
+  - NVDA ei enää vaihda ajoittain virheellisesti selaustilaan heti Käynnistä-valikkoa avattaessa.
+  - NVDA ei enää jumiudu ajoittain selaustilassa liikuttaessa.
+  - Hakuehdotukset ilmoitetaan nyt luotettavasti.
+  -
+- Puhe:
+  - Korjattu ongelma, jonka vuoksi jatkuva luku pysähtyi ensimmäisen lauseen lopussa joitakin SAPI 5 -syntetisaattoreita käytettäessä. (#16691, @gexgd0419)
+  - Ääniparametrien, kuten nopeuden ja voimakkuuden, oletusarvoja ei enää palauteta vaihdettaessa SAPI 5- ja SAPI 4 -syntetisaattoreiden ääniä syntetisaattorin asetusrengasta käyttäen. (#17693, #2320, @gexgd0419)
+  - Korjattu ongelma, jonka vuoksi joitakin SAPI 4 -ääniä (esim. kiinankielistä IBM TTS:ää) ei voitu ladata. (#17726, @gexgd0419)
+  -
+- Ääni:
+  - NVDA ei enää jäädy hetkeksi, kun useita ääniä toistetaan nopeasti peräkkäin. (#15311, #15757, @jcsteh)
+  - Jos äänen ulostulolaitteeksi on määritetty jokin muu kuin oletuslaite ja kyseinen laite on taas käytettävissä sen oltua aiemmin poissa käytöstä, NVDA vaihtaa nyt takaisin määritettyyn laitteeseen sen sijaan, että jatkaisi oletuslaitteen käyttöä. (#15759, @jcsteh)
+  - NVDA jatkaa nyt äänentoistoa, jos ulostulolaite muuttuu tai toinen sovellus vapauttaa laitteen yksinomaisesta hallinnasta. (#15758, #15775, @jcsteh)
+  -
+- Pistekirjoitus:
+  - Seika Notetakerin Väli- ja Väli+pisteet-näppäinkomennot näytetään nyt oikein Näppäinkomentojen valintaikkunassa. (#17047, @school510587)
+  - Moniriviset pistenäytöt eivät enää kaada BRLTTY-ajuria, ja niitä käsitellään yhtenä jatkuvana näyttönä. (#15386)
+  - Nyt havaitaan enemmän hyödyllistä tekstiä sisältäviä objekteja, ja tekstisisältö näytetään pistekirjoituksella. (#15605)
+  - Lyhennepistekirjoituksen syöttö toimii taas asianmukaisesti. (#15773, @aaclause)
+  - Pistenäyttöä päivitetään nyt useammissa tilanteissa siirrettäessä navigointiobjektia taulukon solujen välillä. (#15755, @Emil-18)
+  - Albatross-pistenäyttöajuri ei enää käsittele ESP32-mikro-ohjainta Albatross-näyttönä. (#15671)
+  -
+- Pistekirjoitus:
+  - Pistenäytön kosketuskohdistinnäppäimiä on nyt mahdollista käyttää tekstikohdistimen siirtämiseen Microsoft PowerPointissa. (#9101)
+  - Kun Microsoft Wordia käytetään ilman UI Automation -rajapintaa, NVDA ei enää näytä ylimääräisiä merkkejä aseta rivi- ja sarakeotsikot -komennoilla määritellyissä taulukko-otsikoissa. (#7212)
+  - Seika Notetakerin ajuri tuottaa nyt asianmukaisesti pistesyötteen väli- ja askelpalautin-näppäimille sekä pisteet+väli/askelpalautin-komennoille. (#16642, @school510587)
+  - Kohdistimen siirtäminen toimii nyt huomattavasti luotettavammin rivin sisältäessä yhden tai useamman Unicode-variaatiovalitsimen tai hajautetun merkin. (#10960, @mltony, @LeonarddeR)
+  - NVDA ei enää muutu epävakaaksi, kun se käynnistetään uudelleen automaattisen pistenäyttöjen Bluetooth-skannauksen aikana. (#16933)
+  -
+- Microsoft Office:
+  - Kommenttien tai kaavojen näyttäminen ei enää epäonnistu elementtilistassa (``NVDA+F7``) joissain ei-englanninkielisissä järjestelmissä. (#11366, @CyrilleB79)
+  - Solu, johon siirrytään, ilmoitetaan nyt oikein Wordissa käytettäessä Wordin sisäisiä taulukkonavigointikomentoja, kuten ``Alt+Home``, ``Alt+End``, ``Alt+Page up`` ja ``Alt+Page down``. (#15805, @CyrilleB79)
+  - Parannuksia PowerPointiin:
+    - Kohdistimen ilmoittaminen ei enää häiriinny, kun tekstissä on leveitä merkkejä, kuten emojeja. (#17006 , @LeonarddeR)
+    - NVDA ilmoittaa nyt merkin sijainnin tarkasti (esimerkiksi painettaessa ``NVDA+Delete``). (#9941, @LeonarddeR)
+    - NVDA ei enää aloita jatkuvaa lukemista diaesityksen käynnistyessä, jos selaustilan asetus "Lue sivu automaattisesti sen latauduttua" on poistettu käytöstä. (#17488, @LeonarddeR)
+    -
+  -
+- LibreOffice:
+  - Kun käytetään kiinalaista Microsoft Pinyin -syöttömenetelmää ja otetaan käyttöön sen yhteensopivuusasetus edellisen version käyttämiseksi, Writerissa (ja mahdollisesti muissa sovelluksissa) kirjoittaminen ei enää aiheuta virhettä IME-ponnahdusikkunan ollessa näkyvissä. (#17198, @michaelweghorn)
+  - Valintaruutujen nykyinen tila (valittu/ei valittu) ilmoitetaan nyt myös pistenäytöllä. (#17218, @michaelweghorn)
+  - Otsikkotasojen puhuminen toimii nyt myös LibreOffice 24.2:ssa ja sitä uudemmissa versioissa. (#15881, @michaelweghorn)
+  -
+- Matemaattinen sisältö:
+  - Matemaattisen sisällön lukeminen on nyt korjattu tietyissä verkkosivun elementeissä.
+  - Matemaattiset yhtälöt, jotka on esitetty vain kuvana ja alt-tekstinä ilman MathML:ää monipuolista navigointia varten, käsitellään nyt tavallisina kuvina eikä matemaattisina elementteinä, joissa ei ole sisältöä, mikä mahdollistaa niihin siirtymisen ``G``:llä ja alt-tekstin selaamisen merkeittäin. (#16007)
+  -
+- Verkkoselaimet:
+  - ``aria-errormessage``-viitteellä varustetut virheilmoitukset puhutaan nyt Google Chromessa ja Mozilla Firefoxissa. (#8318)
+  - Mikäli saatavilla, NVDA käyttää Mozilla Firefoxissa ``aria-labelledby``-attribuuttia taulukoiden saavutettavien nimien ilmaisemiseen. (#5183)
+  - NVDA puhuu oikein valintaruutu- ja valintapainikevalikon kohteet siirryttäessä ensimmäistä kertaa alivalikkoihin Google Chromessa ja Mozilla Firefoxissa. (#14550)
+  - NVDA:n selaustilan hakutoiminto on nyt tarkempi, kun sivu sisältää emojeita. (#16317, @LeonarddeR)
+  - NVDA puhuu nyt oikein nykyisen merkin, sanan ja rivin Mozilla Firefoxissa, kun kohdistin on rivin lopussa. (#3156, @jcsteh)
+  - Google Chrome ei enää kaadu sen ikkunoita tai NVDA:ta suljettaessa. (#16893)
+  -
+- Windows 11:
+  - NVDA puhuu taas näkyvät ehdokkaat IME-käyttöliittymää avattaessa. (#14023, @josephsl)
+  - NVDA puhuu jälleen fyysisen näppäimistösyötteen ehdotukset. (#16283, @josephsl)
+  -
+- Integroidut kehitysympäristöt:
+  - NVDA ei enää kaadu valittaessa kaikki tiettyjen lähdekooditiedostojen sisältämä teksti Android Studiossa tai IntelliJ Ideassa. (#17418, @thgcode)
+  - NVDA ei enää kaappaa Visual Studio Codessa ``Alt+Ylänuoli``- ja ``Alt+Alanuoli``-näppäinkomentoja lausenavigointiin. (#17082, @LeonarddeR)
+  - Tietyt osioelementit tunnistetaan nyt oikein muokattaviksi ohjausobjekteiksi Visual Studio Codessa. (#17573, @Cary-rowen)
+  - Windows 11:ssä pistenäytön "Siirrä seuraavalle riville" -komento siirtää Muistiossa, muissa UIA:ta hyödyntävissä asiakirjoissa sekä Notepad++:ssa kohdistimen viimeiselle riville myös silloin, kun se on tyhjä.
+  -
+- Asetusprofiilit:
+  - Pistekirjoitus ei enää lakkaa näkymästä, kun jatkuva luku aktivoidaan siihen liitetyn määritysprofiilin kautta. (#17163, @LeonarddeR)
+  - Korjattu ongelma, jonka vuoksi tietyt asetukset tallentuivat käytössä olevaan asetusprofiiliin myös silloin, kun niiden arvo oli sama kuin perusasetuksissa. (#17157, @leonarddeR)
+  -
+- NVDA:n käynnistys ei enää epäonnistu, kun asetustiedosto on vioittunut, vaan palauttaa oletusasetukset kuten aiemmin. (#15690, @CyrilleB79)
+- NVDA-äänien toisto ei enää epäonnistu monoäänilaitteella. (#16770, @jcsteh)
+- NVDA käsittelee nyt lisäosien asennusvirheet sulavammin. (#16704)
+- NVDA:n päivittämisestä, kun lisäosapäivityksiä on odottamassa, ei enää ole seurauksena lisäosan poistaminen. (#16837)
+- NVDA:n puhe ja äänet eivät enää vaimene, kun esim. Skypeä, Discordia, Signalia tai Puhelinlinkkiä käytetään äänikeskusteluihin. (#17349, @jcsteh)
+- Matemaattisten attribuuttien virheellinen lukeminen korjattu Adobe Readerissa. Ongelma vaikutti puheeseen ja pistekirjoitukseen. (#17980)
+- Korjattu korostajan toimimattomuus Outlookin yhteystietojen automaattisen täydennyksen luettelon kanssa. (#18483, @Nerlant)
+- Tiettyjä asetuksia ei enää virheellisesti tallenneta levylle, kun NVDA on käynnistetty asennusohjelmansa kautta. (#18171)
+- Pistekirjoituksella ei enää näytetä virheellistä tietoa liikuttaessa Outlook Classicin viestiluettelossa. (#18993, @nvdaes)
+- Pistenäyttö ei lakkaa enää seuraamasta kohdistusta Microsoft Copilot -sovelluksessa liikuttaessa. (#19646, @Emil-18)
+- NVDA yrittää palautua nopeammin jumiutumisista erityisesti joissakin Java-sovelluksissa. (#14396, @thgcode)
+- Kohdistettuna oleva solu korostetaan nyt oikein Excelissä visuaalisen korostuksen ollessa käytössä. (#19641, @CyrilleB79)
+- PDF-asiakirjojen lukeminen on taas mahdollista Foxit PDF Editorissa. (#20440, @cary-rowen)
+- Kun sovellus lakkaa vastaamasta, NVDA pysyy nyt toimintakykyisenä sen sijaan, että jumiutuisi tai täyttäisi lokin virheillä. Reagoimattoman sovelluksen UIA- ja MSAA-tapahtumat jätetään käsittelemättä siihen asti, että sovelluksen tila palautuu normaaliksi. (#16749, @heath-toby)
+- UI Automation -rajapinnan tekstinmuutostapahtumien viivettä on vähennetty käyttämällä elementtiluokan välimuistiin tallennettua nimeä prosessien välisen reaaliaikaisen haun sijasta. Tämä parantaa esimerkiksi yhdistelmäruutujen ja Resurssienhallinnan reagointinopeutta. (#16749, @heath-toby)
+- NVDA palautuu nyt nopeammin tilanteista, joissa sovellus lakkaa vastaamasta. Erityisesti jumiutuneesta sovelluksesta pois siirryttäessä NVDA alkaa jälleen reagoida välittömästi. (#20169, @heath-toby)
+- Kun tarkastelukohdistimella kopioitavan tekstin alku on merkitty näppäinkomennolla ``NVDA+F9``, Etsi- tai Siirry-toiminnolla liikkuminen ei enää estä ``NVDA+F10``-näppäinkomentoa havaitsemasta merkittyä alkukohtaa. (#13864, @Cary-rowen)
+- Varmistetaan, että Näppäinkomennot-valintaikkuna pysyy käytettävissä, vaikka uutta syötekomentoa ei lisättäisi. (#21058, @theshippeys)
+- Korjattu ohjelmavirhe, jonka vuoksi NVDA ei enää ilmoittanut sovelluksen vaihtumisesta Windows 10:n perinteisessä ``Alt+Sarkain``-näppäinyhdistelmällä käytettävässä tehtävänvaihtajassa. (#21052, @Cary-rowen)
+- Perinteisessä Microsoft Outlookissa ja Microsoft Wordissa UI Automationin ollessa käytössä nuolen alas painaminen viimeisellä rivillä tai Control+End-näppäinyhdistelmän painaminen lukee nyt viimeisen rivin aiemman rivin sijaan. (#21047, @chojiro)
+- Korjattu ongelma, joka saattoi tehdä NVDA:sta asteittain hitaammin reagoivan aina, kun Windows Terminal, Windows-konsoli tai UI Automationin kautta käytettävä Microsoft Word -asiakirja sai uudelleen kohdistuksen. (#21326, @codeofdusk)
+- Jos liitännäiset ladataan uudelleen selattavan ilmoituksen ollessa avoinna, NVDA ei enää jätä ilmoittamatta seuraavista kohdistuksen siirroista. (#17323, @CyrilleB79)
+- Korjattu Java-sovellusten hiiren käyttöä koskeva kappale-tekstiyksikön tuki. (#18231, @hwf1324)
+- Kun lisäosapaketti on asennettu Resurssienhallinnasta, NVDA käynnistyy nyt luotettavasti uudelleen sitä pyydettäessä. (#17925, @cary-rowen)
+- Jos puhesyntetisaattorina on eSpeak NG, eikä se lataudu NVDA:n käynnistyessä, varavaihtoehtona yritetään nyt käyttää OneCorea ennen kuin puhetilaksi määritetään "Ei puhetta". (#19603)
+- Merkintätietojen ilmoittaminen toimii nyt Mozilla Firefoxissa oikein lomaketilassa sellaisissa ohjausobjekteissa, jotka eivät ole muokattavaa tekstiä. (#20208, @jcsteh)
+- Komento ``NVDA+K`` ilmoittaa nyt oikein muotoiltua tekstiä (esim. lihavointi tai kursivointi) sisältävien linkkien kohteen. (#19428, @Cary-rowen)
+- NVDA puhuu sisällön useammissa Windows 10:n ja 11:n valintaikkunoissa. (#15729, @josephsl)
+- Äskettäin ladatun sivun lukeminen ei enää epäonnistu Microsoft Edgessä UI Automation -rajapintaa käytettäessä. (#15736)
+- Kun käytetään "jatkuva luku" -toimintoa tai tekstiä tavaavia komentoja, lauseiden tai merkkien väliset tauot eivät enää vähene asteittain ajan myötä. (#15739, @jcsteh)
+- NVDA ei enää toisinaan jäädy puhuttaessa suurta tekstimäärää. (#15752, @jcsteh)
+- NVDA:n Python-konsolin historiaa ei voi enää ylikirjoittaa. (#15792, @CyrilleB79)
+- Kun Microsoft Edgeä käytetään UI Automation -rajapinnan avulla, NVDA pystyy aktivoimaan selaustilassa useampia ohjausobjekteja. (#14612)
+- Korjattu järjestelmän luettelonäkymäohjausobjektien (``SysListView32``) tuki Windows Forms -sovelluksissa. (#15283, @LeonarddeR)
+- NVDA pystyy taas seuraamaan kohdistusta sovelluksissa, jotka toimivat Windows Defender Application Guard (WDAG) -ympäristössä. (#15164)
+- Askelpalautin toimii nyt oikein käytettäessä Nudi 6.1:tä NVDA:n "Käsittele muiden sovellusten näppäinpainallukset" -asetuksen ollessa käytössä. (#15822, @jcsteh)
+- Korjattu ohjelmavirhe, joka aiheutti sen, että äänikoordinaatit ilmaistiin sovelluksen ollessa lepotilassa ja "Ilmaise hiiren koordinaatit merkkiäänillä" -asetuksen ollessa käytössä. (#8059, @hwf1324)
+- NVDA siirtyy taas takaisin selaustilaan Firefoxissa ja Chromessa, kun yhdistelmäruudut suljetaan painamalla ``Esc`` tai ``Alt+Nuoli ylös``. (#15653)
+- iTunesissa ei enää virheellisesti siirrytä takaisin selaustilaan liikuttaessa yhdistelmäruuduissa nuolinäppäimillä ylös ja alas. (#15653)
+- NVDA ei enää ohita Adobe Readerissa kaavoihin lisättyä vaihtoehtoista tekstiä PDF:issä. (#12715)
+- Korjattu ohjelmavirhe, joka aiheutti sen, ettei NVDA lukenut Geekbenchin valintanauhaa ja asetuksia. (#16251, @mzanm)
+- Korjattu harvinainen tilanne, jossa asetusten tallentaminen ei saattanut tallentaa kaikkia profiileja. (#16343, @CyrilleB79)
+- NVDA siirtyy Firefoxissa ja Chromium-pohjaisissa selaimissa asianmukaisesti vuorovaikutustilaan painettaessa Enteriä oltaessa esitysmuotoisen luettelon kohdalla (ul / ol) muokattavassa sisällössä. (#16325)
+- Sarakkeen tilanmuutos puhutaan automaattisesti valittaessa näytettäviä sarakkeita Thunderbirdin viestiluettelossa. (#16323)
+- NVDA puhuu oikein automaattisen täydennyksen ehdotukset Eclipsessä ja muissa Eclipse-pohjaisissa ympäristöissä Windows 11:ssä. (#16416, @thgcode)
+- NVDA ilmaisee oikein valinnan muutokset Microsoft Excelissä solun tekstiä muokattaessa. (#15843)
+- Paranneltu automaattisen tekstin lukemisen luotettavuutta erityisesti päätesovelluksissa. (#15850, #16027, @Danstiv)
+- Komentorivivalitsin ``-h``/``--help`` toimii taas oikein. (#16522, @XLTechie)
+- NVDA lukee nyt oikein Java Access Bridgeä käyttävissä sovelluksissa tekstin viimeisen tyhjän rivin sen sijaan, että toistaisi edellisen rivin. (#9376, @dmitrii-drobotov)
+- NVDA ei enää toisinaan puhu väärää merkkiä, sanaa jne., kun UI Automation -rajapintaa käyttävien sovellusten tekstikentissä liikutaan nuolinäppäimillä. (#16711, @jcsteh)
+- Kun tekstiä liitetään Windows 10:n/11:n laskimeen, NVDA puhuu nyt oikein koko liitetyn numeron. (#16573, @TristanBurchett)
+- Lisätty Visual Studio Codeen tuki objektin nimen lukemiselle tekstintarkastelukomennoilla. (#16248, @Cary-Rowen)
+- Puhe ei enää ole hiljaa, kun yhteys etätyöpöytäistuntoon katkaistaan ja muodostetaan uudelleen. (#16722, @jcsteh)
+- NVDA puhuu osoitteet siirryttäessä nuolinäppäimillä Outlook.comin/uuden Outlookin Vastaanottaja/Kopio/Piilokopio-kentissä. (#16856)
+- Hiiren siirtäminen Mozilla Firefoxissa ennen linkkiä tai sen jälkeen olevan tekstin päälle ilmoittaa nyt luotettavasti kyseisen tekstin. (#15990, @jcsteh)
+- Selaustilaikkunoiden avaaminen ei enää satunnaisesti epäonnistu (esim. painettaessa kahdesti ``NVDA+F``). (#16806, @LeonarddeR)
+- Tarkastelukohdistimen valitsemiskomentoja on nyt mahdollista käyttää tekstin valitsemiseen Microsoft PowerPointissa. (#17004)
+- NVDA ei enää lakkaa vastaamasta erityisesti Microsoft Wordissa ja Outlookissa, kun nuolinäppäintä pidetään kauan alhaalla selaustilassa. (#16812)
+- NVDA ei ole enää yhtä hidas, kun VS Code -editorissa siirrytään nuolilla ylös ja alas suurissa tiedostoissa. (#17039)
+- Nyt on mahdollista olla vuorovaikutuksessa tietojen kelpoisuuden tarkistavien pudotusvalikkojen kanssa Microsoft Excel 365:ssä. (#15138)
+- NVDA pystyy nyt lukemaan ponnahdusalavalikon kohteet Thunderbirdin hakutulossivulla. (#4708, @thgcode)
+- NVDA:n Python-konsolin avaaminen ei enää epäonnistu, jos tilannevedosmuuttujien hakemisen aikana tapahtuu virhe. (#17391, @CyrilleB79)
+- Muokattavien tekstikenttien valitun tekstin muutokset eivät enää jää toisinaan ilmoittamatta verkkoselaimissa. (#17501, @jcsteh)
+- Humanware Brailliant BI 40X -pistenäytöt, joissa on laiteohjelmiston versio 2.4, toimivat nyt odotetusti. (#17518, @bramd)
+- Korjattu ohjelmavirhe, joka ilmeni luettaessa matemaattisia kaavoja Chromium-pohjaisissa selaimissa (Chrome, Edge jne.). (#17421, @NSoiffer)
+- Kun ankkurilinkit osoittavat samaan kohteeseen, jossa virtuaalikohdistin on, NVDA vierittää nyt asianmukaisesti linkin osoittamaan kohteeseen. (#17669, @nvdaes)
+- NVDA:n korostusikkunan (NVDA Highlighter) kuvake ei enää jää näkyviin tehtäväpalkkiin, kun Resurssienhallinta käynnistetään uudelleen. (#17696, @hwf1324)
+- NVDA ei enää jätä ilmoittamatta ohjausobjekteja hiirtä ja kosketuseleitä käytettäessä WinUI 3 -sovelluksissa, kuten Microsoft Copilotissa ja Windows 11:n Resurssienhallinnan tietyissä osissa. (#17407, #17771, @josephsl)
+- NVDA:n äänien toisto ei enää aiheuta odottamattomia virheitä harvinaisissa tilanteissa. (#17918, @LeonarddeR)
+- NVDA lukee taas valintanauhan ja sen sisältämät asetukset Geekbench 6.4:ssä. (#17892, @mzanm)
+- Kun UIA on käytössä Microsoft Wordissa, NVDA ei enää näytä pistenäytöllä turhia taulukon loppumerkkejä kohdistimen ollessa taulukon solussa. (#15828, @LeonarddeR)
+- NVDA noudattaa nyt rivinumeroiden ilmoittamista koskevaa asetustaan Microsoft SQL Server Management Studio 21:ssä. (#18176, @LeonarddeR)
+- NVDA ilmoittaa Windows 11:n Muistiossa ”Rivin numero” -kenttään kirjoitetut arvot ”Siirry riville” -valintaikkunassa, kun ”Puhu kirjoitetut merkit” -asetuksena on ”Vain muokkauskentissä”. (#18208, @josephsl)
+- Kun Microsoft Excelissä kirjoitetaan soluun, pistenäyttö päivittyy nyt asianmukaisesti näyttämään uutta sisältöä. (#18391)
+- Korjattu ohjelmavirhe, joka aiheutti sen, että Word-asiakirjan samalla rivillä olevista useista matemaattisista lausekkeista vain ensimmäinen puhuttiin tai näytettiin pistekirjoituksella. (#18386, @NSoiffer)
+- Tekstin sijainti on nyt tarkempi, kun kohdistimen paikka ilmoitetaan Muistion perinteisessä versiossa ja muissa Win32-muokkauskentissä. (#18767, @LeonarddeR)
+- NVDA lukee nyt wx Web View -ohjausobjektien sisällön. (#17273, @LeonarddeR)
+- Selaustilakohdistimen korostus näkyy nyt sisällöntunnistuksen tuloksissa esim. Windowsin tekstintunnistusta käytettäessä. (#19168, @hwf1324)
+- Näppäinkomennot, jotka sisältävät operaattorin Num Lockin ollessa käytössä, näytetään nyt oikein Näppäinkomennot-valintaikkunassa. (#19214, @CyrilleB79)
+- NVDA ei enää ilmaise kirjoitusvirheitä kirjoitettaessa merkkiäänellä, jos puhetilana on "pyydettäessä" tai "ei puhetta". (#19323, @CyrilleB79)
+- Kun UIA on käytössä, sivunvaihdot ilmoitetaan nyt oikein Microsoft Wordissa useita sivuja käsittävillä taulukon riveillä liikuttaessa. (#19386, @akj)
+- Lomakeohjausobjektien (kuten valintaruutujen ja valintapainikkeiden) saavutettava nimi ilmoitetaan nyt oikein selaustilassa Firefoxissa, kun ohjausobjektilla on ``aria-label``-attribuutti ja siihen liittyvä ``<label>``-elementti, jossa on vain ``aria-hidden``-sisältöä. (#19409, @bramd)
+- Korjattu NVDA:n jumiutuminen JetBrainsin IDE-ympäristöissä navigoitaessa. (#16741, @christopherpross)
+- Kun verkkoselaimen lomaketilassa siirrytään ARIA-ruudukon soluun, rivi- ja sarakeotsikkoa ei enää ilmoiteta tilanteessa, jossa vain rivi tai sarake on muuttunut. (#17750, @jcsteh)
+- NVDA ilmoittaa nyt verkkosivujen ilmoitusalueilla (``role="alert"``) olevat otsikot, kappaleet, luettelot ja luettelokohteet. (#14990, @mehm8128)
+- Korjattu ongelma, jonka vuoksi käyttäjätilien valvonnan liukusäätimen arvoa ei luettu, kun sitä muutettiin nuolinäppäimillä. (#9356, @tareh7z)
+- Kohdistus ilmoitetaan nyt Qt-pohjaisten sovellusten, kuten Telegram Desktopin, luettelokohteissa. (#20255, @rezabakhshilaktasaraei)
+- NVDA puhuu edelleen IME-syöttömenetelmällä syötetyn tekstin ja näyttää sen pistenäytöllä Notepad++:ssa, kun kiinankielistä tekstiä valitaan tai siinä liikutaan. (#14140, #14152, @keyang556)
+- Hyperlinkin lisäämisen valintaikkunan muokkauskentät luetaan nyt oikein ja niissä voidaan liikkua asianmukaisesti PowerPointissa ja muissa Office-sovelluksissa. (#17390, @aryanchoudharypro)
+- ALVA-pistenäyttöjen HID-näppäimistösyötteen simulointiasetus säilyy nyt uudelleenyhdistämisten ja uudelleenkäynnistysten välillä. (#20455, @Cary-rowen)
+- Kun pistenäyttö on määritetty seuraamaan kohdistusta, se seuraa nyt puhuttua tekstiä selaustilassa jatkuvaa lukua käytettäessä. (#3287, @LeonarddeR)
+- C-näppäimillä varustetuissa HumanWare Brailliant -näytöissä komentonäppäimet ``c1``, ``c2``, ``c3`` ja ``c5`` siirtävät nyt pistenäytön edelliselle riville, vierittävät taaksepäin, siirtävät seuraavalle riville ja vierittävät eteenpäin.
+- Valitut ToolStrip-valikkokohteet ilmoitetaan nyt .NET Frameworkin Windows Forms -sovelluksissa UI Automation -rajapintaa käytettäessä. (#19335, @Cary-rowen)
+- Vanhentuneita merkkejä ilmoitetaan nyt aiempaa harvemmin Windowsin Päätteessä, kun  kohdistinta siirretään viipeellisissä etäistunnoissa, kuten SSH-ssa. (#19503, @sheldon-im)
+- Objektien kuvaukset ilmoitetaan nyt .NET Frameworkin Windows Forms -sovellusten ToolStrip-valikkokohteille, jotka tuodaan esiin UI Automation -rajapinnan kautta. (#20486, @Cary-rowen)
+- NVDA ei enää täytä lokia virheillä, kun Windows on lukittuna ja selaustilan asiakirjaa päivitetään jatkuvasti taustalla, kuten esim. Mozilla Firefoxissa videota toistettaessa. (#18861, @bramd)
+- Korjattu ongelma, jonka vuoksi Excelin elementtilistassa ei näytetty kaavoja eikä muistiinpanoja, kun luettelo avattiin usean solun ollessa valittuna. (#20806, @CyrilleB79)
+- Korjattu ongelma, jonka vuoksi NVDA ei pystynyt lukemaan Mozilla Firefoxissa selaustilassa sisältöä, jonka merkkauskielessä oli virheellisiä XML-attribuuttien nimiä. (#7173, @akj)
+- Kun verkkoselaimissa siirrytään sarkaimella elementtiin, jolla on sovellusrooli, NVDA ilmoittaa nyt sitä ympäröivien alueiden ja ryhmien nimet. (#20753)
+- Estetty päällekkäisten syötekomentojen lisääminen samalle skriptille. (#20890, @theshippeys)
+- Korjattu ongelma, jonka vuoksi NVDA näytti Microsoft Wordissa pistenäytöllä tarpeettomia taulukon alkumerkkejä ja jätti kohdistinta edeltävän solun sisällön näyttämättä, kun UI Automation -rajapinta oli käytössä. (#20938, @LeonarddeR)
+- NVDA:n asetusvalintaikkuna voidaan nyt sulkea Peruuta-painikkeella, vaikka puhesyntetisaattoria olisi vaihdettu tai asetukset palautettu valintaikkunan ollessa avoinna. Lisäksi puheäänen asetukset eivät enää näy päällekkäin. (#6469, @akj)
+- NVDA ilmoittaa nyt Adobe Acrobatissa taulukon solujen sarakkeet oikein myös silloin, kun viimeisen sarakkeen otsikko- tai muu solu kattaa useita rivejä. Tämän ansiosta kyseistä solua ei enää ohiteta taulukossa liikuttaessa eikä NVDA ilmoita virheellisesti taulukon reunasta. (#21020, #5140, @raebened)
+- Chromium-pohjaisissa verkkoselaimissa pikavalikon avaaminen selaustilasta sovellusnäppäimellä tai ``shift+f10``:llä ei enää palauta kohdistusta selaustilaan. (#18670, @nibarAhmed)
+- OneCore-puhe jatkuu, kun äänilaite tulee saataville sen jälkeen, kun NVDA on käynnistetty ilman sellaista, esimerkiksi etätyöpöytäistunnossa. (#21212, @helmsaccess)
+- NVDA ei enää ilmoita "ulkona linkistä" riveittäin liikuttaessa joissakin asiakirjoissa tai muokkauskentissä, kuten Microsoft Wordissa, Microsoft PowerPointissa ja LibreOfficessa. (#21182, @daarshnicsanjeev)
+- NVDA ilmoittaa nyt uuden kohdistetun ikkunan, kun ikkunaa vaihdetaan ``alt+tab``:lla tai ``windows+tab``:lla, esim. Windows Terminalista Firefoxiin, tai kun ikkuna piilotetaan tai suljetaan.
+- Verkkoselaimissa, kuten Google Chromessa ja Microsoft Edgessä, ARIA-välilehtien välillä siirtyminen nuolinäppäimillä ei enää aiheuta uuden valitun välilehden ilmoittamista kahdesti. (#21166, @daarshnicsanjeev)
+-
+
+== Kehittäjiä koskevat muutokset (englanniksi) ==
+- NVDA ESR ilmoittaa itsensä lisäosille ja Lisäosakaupalle versiona NVDA 2023.3.4.
+- Lisäosat, jotka sisältävät Python 3.7:lle käännettyjä binäärimoduuleja, on päivitettävä, jotta ne toimivat Python 3.8:n kanssa.
+- Päivitetyt osat:
+  - wxPython versioon 4.2.2.
+  - comtypes versioon 1.4.12.
+  - py2exe versioon 0.13.0.2.
+  - typing-extensions versioon 4.13.2.
+  - scons versioon 4.11.1.
+  - NSIS versioon 3.11.
+  - setuptools versioon 75.3.4.
+  - robotframework versioon 7.5.1.
+  - Configobj commitiin ``8be54629``
+  - IAccessible2 commitiin ``c9ae003`` (#19196)
+  - Sonic commitiin ``b93885d``
+  - WAI-ARIA Authoring Practices Guide commitiin ``84b921a0`` (#19196)
+  - Windows Implementation Libraries (WIL) commitiin ``7cf4193`` (#19196)
+  -
+-
+
+= 2023.3.4 =
+Tämä versio korjaa tietoturva- ja asennusohjelmassa ilmenneen ongelman.
+Ilmoitathan tietoturvaongelmista vastuullisesti NVDA:n [tietoturvakäytännön https://github.com/nvaccess/nvda/blob/master/security.md] mukaisesti.
+
+== Tietoturvakorjaukset ==
+- Estetty mukautettujen asetusten lataaminen suojatun tilan ollessa pakotettuna käyttöön.
+([GHSA-727q-h8j2-6p45 https://github.com/nvaccess/nvda/security/advisories/GHSA-727q-h8j2-6p45])
+
+== Korjatut virheet ==
+- Korjattu ongelma, joka aiheutti sen, ettei NVDA-prosessi sulkeutunut oikein. (#16123)
+- Korjattu virhe, joka aiheutti sen, että jos aiempi NVDA-prosessi ei sulkeutunut oikein, NVDA:n asennus saattoi epäonnistua ja joutua palautumattomaan tilaan. (#16122)
+-
+
+= 2023.3.3 =
+Tämä on korjausversio tietoturvaongelman korjaamiseksi.
+Ilmoitathan tietoturvaongelmista vastuullisesti NVDA:n [tietoturvakäytännön https://github.com/nvaccess/nvda/blob/master/security.md] mukaisesti.
+
+== Tietoturvakorjaukset ==
+- Estää mahdollista muokatusta sisällöstä heijastunutta XSS-hyökkäystä aiheuttamasta mielivaltaista koodin suorittamista.
+([GHSA-xg6w-23rw-39r8 https://github.com/nvaccess/nvda/security/advisories/GHSA-xg6w-23rw-39r8])
+-
+
+= 2023.3.2 =
+Tämä on korjausversio tietoturvaongelman korjaamiseksi.
+Version 2023.3.1 tietoturvaongelmaa ei korjattu asianmukaisesti.
+Ilmoitathan tietoturvaongelmista vastuullisesti NVDA:n [tietoturvakäytännön https://github.com/nvaccess/nvda/blob/master/security.md] mukaisesti.
+
+== Tietoturvakorjaukset ==
+- Version 2023.3.1 tietoturvaongelmaa ei korjattu asianmukaisesti.
+Estää tunnistamattomia käyttäjiä  pääsemästä järjestelmään ja suorittamasta mielivaltaista koodia järjestelmätason  oikeuksin.
+([GHSA-h7pp-6jqw-g3pj https://github.com/nvaccess/nvda/security/advisories/GHSA-h7pp-6jqw-g3pj])
+-
+
+
+= 2023.3.1 =
+Tämä on korjausversio tietoturvaongelman korjaamiseksi.
+Ilmoitathan tietoturvaongelmista vastuullisesti NVDA:n [tietoturvakäytännön https://github.com/nvaccess/nvda/blob/master/security.md] mukaisesti.
+
+== Tietoturvakorjaukset ==
+- Estää tunnistamattomia käyttäjiä  pääsemästä järjestelmään ja suorittamasta mielivaltaista koodia järjestelmätason  oikeuksin.
+([GHSA-h7pp-6jqw-g3pj https://github.com/nvaccess/nvda/security/advisories/GHSA-h7pp-6jqw-g3pj])
+-
+
 = 2023.3 =
 Tämä versio sisältää suoritus- ja reagointikyvyn sekä äänentoiston vakauden parannuksia.
 Lisätty asetukset NVDA-äänien ja piippausten voimakkuuden säätämiseen tai käytettävän puheäänen voimakkuuteen mukautumiseen.
