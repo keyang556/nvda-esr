@@ -69,7 +69,7 @@ def setDPIAwareness() -> None:
 		# Windows 8 / Server 2012 - `shcore` library exists,
 		# but `SetProcessDpiAwareness` is not present yet.
 		log.debug("Cannot set PROCESS_PER_MONITOR_DPI_AWARE - SetProcessDpiAwareness missing")
-	except WindowsError as e:
+	except OSError as e:
 		# `ctypes` raises `WindowsError` for missing DLL's.
 		# On Windows 7 `shcore` library is not present.
 		# Inspect error code and either ignore the exception falling back to the legacy method

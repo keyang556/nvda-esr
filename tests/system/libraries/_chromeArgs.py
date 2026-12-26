@@ -34,5 +34,5 @@ def getChromeArgs() -> str:
 
 
 if __name__ == '__main__':
-	# See usage in appveyor/scripts/tests/beforeTests.ps1
+	# See usage in ci/scripts/tests/systemTests.ps1
 	print(getChromeArgs())

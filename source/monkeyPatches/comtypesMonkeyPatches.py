@@ -10,7 +10,6 @@ import ctypes
 import _ctypes
 from ctypes import cast, c_void_p
 from _ctypes import _Pointer
-import importlib
 import sys
 import exceptions
 import RPCConstants
@@ -136,7 +135,7 @@ def replace_cpb_del() -> None:
 	# Work around an issue with comtypes where __del__ seems to be called twice on COM pointers.
 	# This causes Release() to be called more than it should,
 	# which is very nasty and will eventually cause us to access pointers which have been freed.
-	from comtypes import _compointer_base
+	from comtypes._post_coinit.unknwn import _compointer_base
 	_compointer_base._oldCpbDel = _compointer_base.__del__
 	_compointer_base.__del__ = newCpbDel
 	del _compointer_base
@@ -187,19 +186,6 @@ def replace_check_version() -> None:
 	comtypes._check_version = _check_version
 
 
-def new_my_import(fullname):
-	import comtypes.client._generate
-	importlib.invalidate_caches()
-	return comtypes.client._generate._my_import_orig(fullname)
-
-
-def replace_my_import() -> None:
-	# Monkeypatch comtypes to clear the importlib cache when importing a new module
-	import comtypes.client._generate
-	comtypes.client._generate._my_import_orig = comtypes.client._generate._my_import
-	comtypes.client._generate._my_import = new_my_import
-
-
 def vt_R8_to_c_double() -> None:
 	# Correctly map VT_R8 to c_double.
 	# comtypes generates the _vartype_to_ctype dictionary from swapping the keys and values in _ctype_to_vartype.
@@ -233,6 +219,5 @@ def applyMonkeyPatches() -> None:
 	replace_VARIAN_value_fget()
 	replace_idispatch_getTypeInfo()
 	replace_check_version()
-	replace_my_import()
 	vt_R8_to_c_double()
 	appendComInterfacesToGenSearchPath()

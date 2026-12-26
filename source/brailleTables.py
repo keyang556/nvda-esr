@@ -2,7 +2,7 @@
 # A part of NonVisual Desktop Access (NVDA)
 # This file is covered by the GNU General Public License.
 # See the file COPYING for more details.
-# Copyright (C) 2008-2022 NV Access Limited, Joseph Lee, Babbage B.V.
+# Copyright (C) 2008-2026 NV Access Limited, Joseph Lee, Babbage B.V.
 
 """Manages information about available braille translation tables.
 """
@@ -79,12 +79,14 @@ RENAMED_TABLES = {
 	"gr-gr-g1.utb": "el.ctb",
 	"he.ctb": "he-IL-comp8.utb",
 	"hr.ctb": "hr-comp8.utb",
+	"lt.ctb": "lt-8dot.utb",
 	"mn-MN.utb": "mn-MN-g1.utb",
 	"nl-BE-g0.utb": "nl-NL-g0.utb",
 	"nl-NL-g1.ctb": "nl-NL-g0.utb",
 	"no-no.ctb": "no-no-8dot.utb",
 	"no-no-comp8.ctb": "no-no-8dot.utb",
-	"ru-compbrl.ctb": "ru.ctb",
+	"ru-compbrl.ctb": "ru-comp6.utb",
+	"ru.ctb": "ru-comp8.utb",
 	"ru-ru-g1.utb": "ru-litbrl-detailed.utb",
 	"Se-Se-g1.utb": "sv-g0.utb",
 	"sk-sk-g1.utb": "sk-g1.ctb",
@@ -102,6 +104,12 @@ addTable("afr-za-g1.ctb", _("Afrikaans grade 1"))
 addTable("afr-za-g2.ctb", _("Afrikaans grade 2"), contracted=True)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
+addTable("akk.utb", _("Akkadian (US) grade 1"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("akk-borger.utb", _("Akkadian (Borger) grade 1"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
 addTable("ar-ar-comp8.utb", _("Arabic 8 dot computer braille"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
@@ -109,21 +117,36 @@ addTable("ar-ar-g1.utb", _("Arabic grade 1"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("ar-ar-g2.ctb", _("Arabic grade 2"), contracted=True)
-# Translators: The name of a braille table displayed in the
-# braille settings dialog.
-addTable("as-in-g1.utb", _("Assamese grade 1"))
+addTable(
+	"as-in-g1.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Assamese grade 1"),
+	# #20671: Although Assamese Braille is not contracted, later cells can change
+	# earlier output, so NVDA must use its "contracted" input buffering mode.
+	contracted=True,
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("ba.utb", _("Bashkir grade 1"), input=False)
-# Translators: The name of a braille table displayed in the
-# braille settings dialog.
-addTable("be-in-g1.utb", _("Bengali grade 1"))
+addTable(
+	"be-in-g1.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Bengali grade 1"),
+	# #20671: Although Bengali Braille is not contracted, later cells can change
+	# earlier output, so NVDA must use its "contracted" input buffering mode.
+	contracted=True,
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("bel-comp.utb", _("Belarusian computer braille"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-addTable("bel.utb", _("Belarusian literary braille"), input=False)
+addTable("bel.utb", _("Belarusian literary braille"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("bel-detailed.utb", _("Belarusian literary braille (detailed)"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("bg.ctb", _("Bulgarian 8 dot computer braille"))
@@ -139,6 +162,15 @@ addTable("ckb-g1.ctb", _("Central Kurdish grade 1"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("cop-eg-comp8.utb", _("Coptic 8 dot computer braille"), input=False)
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("cop.utb", _("Coptic grade 1"), input=False)
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("cuneiform-transliterated.utb", _("Cuneiform (transliterated) grade 1"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("cuneiform-transliterated-compact.utb", _("Cuneiform (transliterated, compact diacritics) grade 1"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("cy-cy-g1.utb", _("Welsh grade 1"))
@@ -224,7 +256,16 @@ addTable("en-gb-g1.utb", _("English (U.K.) grade 1"))
 addTable("en-GB-g2.ctb", _("English (U.K.) grade 2"), contracted=True)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
+addTable("en-g3.ctb", _("English grade 3"), contracted=True, input=False)
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
 addTable("en-nabcc.utb", _("English North American Braille Computer Code"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("en-nz-g1.utb", _("English (New Zealand) grade 1"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("en-nz-g2.ctb", _("English (New Zealand) grade 2"), contracted=True)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("en-ueb-g1.ctb", _("Unified English Braille Code grade 1"))
@@ -246,15 +287,24 @@ addTable("en-us-g2.ctb", _("English (U.S.) grade 2"), contracted=True)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("eo-g1.ctb", _("Esperanto grade 1"))
-# Translators: The name of a braille table displayed in the
-# braille settings dialog.
-addTable("Es-Es-G0.utb", _("Spanish 8 dot computer braille"))
+addTable(
+	"Es-Es-G0.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Spanish 8 dot computer braille"),
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("es-g1.ctb", _("Spanish grade 1"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("es-g2.ctb", _("Spanish grade 2"), contracted=True)
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("es-no.utb", _("Spanish (Norway)"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("et-6dot.utb", _("Estonian 6 dot"), input=False)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("et-g0.utb", _("Estonian grade 0"))
@@ -270,15 +320,24 @@ addTable("fa-ir-g1.utb", _("Persian grade 1"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("fi.utb", _("Finnish 6 dot"))
+addTable(
+	"fi-fi-8dot.ctb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Finnish 8 dot computer braille"),
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-addTable("fi-fi-8dot.ctb", _("Finnish 8 dot computer braille"))
+addTable("fil-g2.ctb", _("Filipino grade 2"), contracted=True)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("fr-bfu-comp6.utb", _("French (unified) 6 dot computer braille"))
-# Translators: The name of a braille table displayed in the
-# braille settings dialog.
-addTable("fr-bfu-comp8.utb", _("French (unified) 8 dot computer braille"))
+addTable(
+	"fr-bfu-comp8.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("French (unified) 8 dot computer braille"),
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("fr-bfu-g2.ctb", _("French (unified) grade 2"), contracted=True)
@@ -288,27 +347,63 @@ addTable("ga-g1.utb", _("Irish grade 1"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("ga-g2.ctb", _("Irish grade 2"), contracted=True)
+addTable(
+	"gu-in-g1.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Gujarati grade 1"),
+	# #20671: Although Gujarati Braille is not contracted, later cells can change
+	# earlier output, so NVDA must use its "contracted" input buffering mode.
+	contracted=True,
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-addTable("gu-in-g1.utb", _("Gujarati grade 1"))
+addTable("grc-international-en.utb", _("Greek international braille (2-cell accented letters)"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-addTable("grc-international-en.utb", _("Greek international braille"))
+addTable("grc-international-en-composed.utb", _("Greek international braille (single-cell accented letters)"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("grc-international-es.utb", _("Spanish for Greek text"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("hbo.utb", _("Hebrew (Biblical) IHBC"), contracted=True)
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("hbo-cantillated.utb", _("Hebrew (Biblical) full cantillation"), contracted=True)
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("hbo-slim.utb", _("Hebrew (Biblical) Slim"), contracted=True)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("he-IL.utb", _("Israeli grade 1"))
-# Translators: The name of a braille table displayed in the
-# braille settings dialog.
-addTable("he-IL-comp8.utb", _("Hebrew computer braille"))
-# Translators: The name of a braille table displayed in the
-# braille settings dialog.
-addTable("hi-in-g1.utb", _("Hindi grade 1"))
-# Translators: The name of a braille table displayed in the
-# braille settings dialog.
-addTable("hr-comp8.utb", _("Croatian 8 dot computer braille"))
+addTable(
+	"he-IL-comp8.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Hebrew computer braille"),
+)
+addTable(
+	"hi-in-g1.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Hindi grade 1"),
+	# #20671: Although Hindi Braille is not contracted, later cells can change
+	# earlier output, so NVDA must use its "contracted" input buffering mode.
+	contracted=True,
+)
+addTable(
+	"hr-comp8.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Croatian 8 dot computer braille"),
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("hr-g1.ctb", _("Croatian grade 1"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("ht-g1.utb", _("Haitian Creole Braille"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("hu-hu-comp8.ctb", _("Hungarian 8 dot computer braille"))
@@ -323,16 +418,39 @@ addTable("hu-hu-g2.ctb", _("Hungarian grade 2"), contracted=True)
 addTable("is.ctb", _("Icelandic 8 dot computer braille"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-addTable("it-it-comp6.utb", _("Italian 6 dot computer braille"))
+addTable("IPA.utb", _("International Phonetic Alphabet"), input=False)
+addTable(
+	"it-it-comp6.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Italian 6 dot"),
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("it-it-comp8.utb", _("Italian 8 dot computer braille"))
-# Translators: The name of a braille table displayed in the
-# braille settings dialog.
-addTable("ja-kantenji.utb", _("Japanese (Kantenji) literary braille"), input=False)
-# Translators: The name of a braille table displayed in the
-# braille settings dialog.
-addTable("ka-in-g1.utb", _("Kannada grade 1"))
+
+addTable(
+	"ja-kantenji.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Japanese (Kantenji) literary braille"),
+	input=False,
+)
+addTable(
+	"ja-rokutenkanji.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Japanese (Rokuten Kanji) Braille"),
+)
+addTable(
+	"ka-in-g1.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Kannada grade 1"),
+	# #20671: Although Kannada Braille is not contracted, later cells can change
+	# earlier output, so NVDA must use its "contracted" input buffering mode.
+	contracted=True,
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("ka.utb", _("Georgian literary braille"))
@@ -357,15 +475,27 @@ addTable("ko-g1.ctb", _("Korean grade 1"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("ko-g2.ctb", _("Korean grade 2"), contracted=True)
+addTable(
+	"ks-in-g1.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Kashmiri grade 1"),
+	# #20671: Although Kashmiri Braille is not contracted, later cells can change
+	# earlier output, so NVDA must use its "contracted" input buffering mode.
+	contracted=True,
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-addTable("ks-in-g1.utb", _("Kashmiri grade 1"))
+addTable("ky-g1.utb", _("Kyrgyz braille"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("lo-g1.utb", _("Lao Grade 1"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("lg-ug-g1.utb", _("Luganda literary braille"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-addTable("lt.ctb", _("Lithuanian 8 dot"))
+addTable("lt-8dot.utb", _("Lithuanian 8 dot"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("lt-6dot.utb", _("Lithuanian 6 dot"))
@@ -374,10 +504,28 @@ addTable("lt-6dot.utb", _("Lithuanian 6 dot"))
 addTable("Lv-Lv-g1.utb", _("Latvian grade 1"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-addTable("ml-in-g1.utb", _("Malayalam grade 1"))
+addTable("mao-nz-g1.ctb", _("Māori Braille"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-addTable("mn-in-g1.utb", _("Manipuri grade 1"))
+addTable("mk-g1.utb", _("Macedonian grade 1"))
+addTable(
+	"ml-in-g1.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Malayalam grade 1"),
+	# #20671: Although Malayalam Braille is not contracted, later cells can change
+	# earlier output, so NVDA must use its "contracted" input buffering mode.
+	contracted=True,
+)
+addTable(
+	"mn-in-g1.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Manipuri grade 1"),
+	# #20671: Although Manipuri Braille is not contracted, later cells can change
+	# earlier output, so NVDA must use its "contracted" input buffering mode.
+	contracted=True,
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("ms-my-g2.ctb", _("Malay grade 2"), contracted=True)
@@ -387,9 +535,15 @@ addTable("mn-MN-g1.utb", _("Mongolian grade 1"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("mn-MN-g2.ctb", _("Mongolian grade 2"), contracted=True)
-# Translators: The name of a braille table displayed in the
-# braille settings dialog.
-addTable("mr-in-g1.utb", _("Marathi grade 1"))
+addTable(
+	"mr-in-g1.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Marathi grade 1"),
+	# #20671: Although Marathi Braille is not contracted, later cells can change
+	# earlier output, so NVDA must use its "contracted" input buffering mode.
+	contracted=True,
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("my-g1.utb", _("Burmese grade 1"))
@@ -417,9 +571,15 @@ addTable("No-No-g2.ctb", _("Norwegian grade 2"), contracted=True)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("No-No-g3.ctb", _("Norwegian grade 3"), contracted=True)
-# Translators: The name of a braille table displayed in the
-# braille settings dialog.
-addTable("np-in-g1.utb", _("Nepali grade 1"))
+addTable(
+	"np-in-g1.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Nepali grade 1"),
+	# #20671: Although Nepali Braille is not contracted, later cells can change
+	# earlier output, so NVDA must use its "contracted" input buffering mode.
+	contracted=True,
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("nso-za-g1.utb", _("Sepedi grade 1"))
@@ -429,15 +589,33 @@ addTable("nso-za-g2.ctb", _("Sepedi grade 2"), contracted=True)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("ny-mw.utb", _("Chichewa (Malawi) literary braille"))
+addTable(
+	"or-in-g1.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Oriya grade 1"),
+	# #20671: Although Oriya Braille is not contracted, later cells can change
+	# earlier output, so NVDA must use its "contracted" input buffering mode.
+	contracted=True,
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-addTable("or-in-g1.utb", _("Oriya grade 1"))
+addTable("ovd-6g0.utb", _("Elfdalian 6 dot"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-addTable("pl-pl-comp8.ctb", _("Polish 8 dot computer braille"))
+addTable("ovd-8g0.utb", _("Elfdalian 8 dot"))
+addTable(
+	"pl-pl-comp8.ctb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Polish 8 dot computer braille"),
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("Pl-Pl-g1.utb", _("Polish literary braille"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("pt-comp6.utb", _("Portuguese 6 dot computer braille"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("pt-pt-comp8.ctb", _("Portuguese 8 dot computer braille"))
@@ -447,15 +625,27 @@ addTable("Pt-Pt-g1.utb", _("Portuguese grade 1"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("Pt-Pt-g2.ctb", _("Portuguese grade 2"), contracted=True)
+addTable(
+	"pu-in-g1.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Punjabi grade 1"),
+	# #20671: Although Punjabi Braille is not contracted, later cells can change
+	# earlier output, so NVDA must use its "contracted" input buffering mode.
+	contracted=True,
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-addTable("pu-in-g1.utb", _("Punjabi grade 1"))
+addTable("ro-g0.utb", _("Romanian 6 dot"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("ro.ctb", _("Romanian"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-addTable("ru.ctb", _("Russian computer braille"))
+addTable("ru-comp6.utb", _("Russian 6 dot computer braille"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("ru-comp8.utb", _("Russian 8 dot computer braille"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("ru-litbrl.ctb", _("Russian literary braille"))
@@ -468,9 +658,15 @@ addTable("ru-ru-g1.ctb", _("Russian contracted braille"), contracted=True, input
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("rw-rw-g1.utb", _("Kinyarwanda literary braille"))
-# Translators: The name of a braille table displayed in the
-# braille settings dialog.
-addTable("sa-in-g1.utb", _("Sanskrit grade 1"))
+addTable(
+	"sa-in-g1.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Sanskrit grade 1"),
+	# #20671: Although Sanskrit Braille is not contracted, later cells can change
+	# earlier output, so NVDA must use its "contracted" input buffering mode.
+	contracted=True,
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("sah.utb", _("Yakut grade 1"), input=False)
@@ -488,6 +684,12 @@ addTable("sl-si-comp8.ctb", _("Slovenian 8 dot computer braille"))
 addTable("sl-si-g1.utb", _("Slovenian grade 1"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
+addTable("smi-6g0.utb", _("Sami 6 dot"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("smi-8g0.utb", _("Sami 8 dot"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
 addTable("sot-za-g1.ctb", _("Sesotho grade 1"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
@@ -495,16 +697,82 @@ addTable("sot-za-g2.ctb", _("Sesotho grade 2"), contracted=True)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("sr-g1.ctb", _("Serbian grade 1"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("sr-Cyrl.ctb", _("Serbian Cyrillic grade 1"))
 
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-addTable("sv-g0.utb", _("Swedish uncontracted braille"), input=False)
+addTable("sv-g0.utb", _("Swedish uncontracted braille"))
+addTable(
+	"sv-6g0d.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Swedish uncontracted braille (detailed)"),
+)
+addTable(
+	"sv-6g0p.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Swedish uncontracted braille (phonetics)"),
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-addTable("sv-g1.ctb", _("Swedish partially contracted braille"), input=False)
+addTable("sv-g1.ctb", _("Swedish partially contracted braille"), contracted=True)
+addTable(
+	"sv-6g1d.ctb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Swedish partially contracted braille (detailed)"),
+	contracted=True,
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-addTable("sv-g2.ctb", _("Swedish contracted braille"), contracted=True, input=False)
+addTable("sv-g2.ctb", _("Swedish contracted braille"), contracted=True)
+addTable(
+	"sv-6g2d.ctb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Swedish contracted braille (detailed)"),
+	contracted=True,
+)
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("sv-8g0n.utb", _("Swedish 8 dot uncontracted braille"))
+addTable(
+	"sv-8g0d.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Swedish 8 dot uncontracted braille (detailed)"),
+)
+addTable(
+	"sv-8g1n.ctb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Swedish 8 dot partially contracted braille"),
+	contracted=True,
+)
+addTable(
+	"sv-8g1d.ctb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Swedish 8 dot partially contracted braille (detailed)"),
+	contracted=True,
+)
+addTable(
+	"sv-8g2n.ctb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Swedish 8 dot contracted braille"),
+	contracted=True,
+)
+addTable(
+	"sv-8g2d.ctb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Swedish 8 dot contracted braille (detailed)"),
+	contracted=True,
+)
 
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
@@ -524,6 +792,9 @@ addTable("sw-ke-g1-5.ctb", _("Swahili (Kenya) grade 1.5"), contracted=True)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("sw-ke-g2.ctb", _("Swahili (Kenya) Grade 2"), contracted=True)
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("syc.utb", _("Syriac grade 1"))
 
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
@@ -531,12 +802,36 @@ addTable("ta-ta-g1.ctb", _("Tamil grade 1"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("tt.utb", _("Tatar grade 1"), input=False)
+addTable(
+	"te-in-g1.utb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	_("Telugu grade 1"),
+	# #20671: Although Telugu Braille is not contracted, later cells can change
+	# earlier output, so NVDA must use its "contracted" input buffering mode.
+	contracted=True,
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-addTable("te-in-g1.utb", _("Telugu grade 1"))
+addTable("th-comp8-backward.utb", _("Thai 8 dot computer braille"), output=False)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-addTable("tr.ctb", _("Turkish grade 1"))
+addTable("th-g0.utb", _("Thai grade 0"), input=False)
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("th-g1.utb", _("Thai grade 1"), input=False, contracted=True)
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("th-g2.ctb", _("Thai grade 2"), input=False, contracted=True)
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("tr.ctb", _("Turkish 8 dot computer braille"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("tr-g1.ctb", _("Turkish grade 1"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("tr-g2.ctb", _("Turkish grade 2"), contracted=True)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("tsn-za-g1.ctb", _("Setswana grade 1"))
@@ -545,7 +840,16 @@ addTable("tsn-za-g1.ctb", _("Setswana grade 1"))
 addTable("tsn-za-g2.ctb", _("Setswana grade 2"), contracted=True)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
+addTable("uga.utb", _("Ugaritic grade 1"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
 addTable("uk.utb", _("Ukrainian grade 1"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("uk-detailed.utb", _("Ukrainian literary braille (detailed)"))
+# Translators: The name of a braille table displayed in the
+# braille settings dialog.
+addTable("uk-eu.utb", _("Ukrainian braille with European letters"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("uk-comp.utb", _("Ukrainian computer braille"))
@@ -585,19 +889,29 @@ addTable("xh-za-g1.utb", _("Xhosa grade 1"))
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 addTable("xh-za-g2.ctb", _("Xhosa grade 2"), contracted=True)
-
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
-# This should be translated to '中文中国汉语通用盲文' in Mandarin.
-addTable("zhcn-cbs.ctb", _("Chinese common braille (simplified Chinese characters)"), input=False)
+addTable("yi.utb", _("Yiddish grade 1"))
+addTable(
+	"zhcn-cbs.ctb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	# This should be translated to '中文中国汉语通用盲文' in Mandarin.
+	_("Chinese common braille (simplified Chinese characters)"),
+	input=False,
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 # This should be translated to '中文中国汉语现行盲文（无声调）' in Mandarin.
 addTable("zh-chn.ctb", _("Chinese (China, Mandarin) Current Braille System (no tones)"))
-# Translators: The name of a braille table displayed in the
-# braille settings dialog.
-# This should be translated to '中文中国汉语现行盲文' in Mandarin.
-addTable("zhcn-g1.ctb", _("Chinese (China, Mandarin) Current Braille System"))
+
+addTable(
+	"zhcn-g1.ctb",
+	# Translators: The name of a braille table displayed in the
+	# braille settings dialog.
+	# This should be translated to '中文中国汉语现行盲文' in Mandarin.
+	_("Chinese (China, Mandarin) Current Braille System"),
+)
 # Translators: The name of a braille table displayed in the
 # braille settings dialog.
 # This should be translated to '中文中国汉语双拼盲文' in Mandarin.

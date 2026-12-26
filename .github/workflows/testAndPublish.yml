@@ -1,0 +1,360 @@
+name: CI/CD
+
+on:
+  push:
+    branches:
+      - 'legacy-**'
+      - 'try-**'
+    tags:
+      - 'release-2023.3**'
+
+  pull_request:
+    branches:
+      - 'legacy-**'
+
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  START_BUILD_NUMBER: ${{ vars.BUILD_NUMBER_OFFSET || 0 }}
+  pullRequestNumber: ${{ github.event_name == 'pull_request' && github.event.number || 0 }}
+  scons_publisher: ${{ vars.PUBLISHER_NAME || github.repository_owner }}
+  # Don't send telemetry to Microsoft when using MSVC tooling, avoiding an unnecessary PowerShell script invocation.
+  VSCMD_SKIP_SENDTELEMETRY: 1
+  # Cache details about available MSVC tooling for subsequent SCons invocations to the provided file.
+  SCONS_CACHE_MSVC_CONFIG: ".scons_msvc_cache.json"
+  # Python 3.8 is the last version which supports Windows 7.
+  # python.org does not provide installers for 3.8.20, so uv installs it from python-build-standalone.
+  UV_PYTHON: cpython-3.8.20-windows-x86-none
+
+jobs:
+  buildNVDA:
+    name: Build NVDA
+    runs-on: windows-2022
+    steps:
+    - name: Checkout NVDA
+      uses: actions/checkout@v4
+      with:
+        submodules: true
+    - name: Install the latest version of uv
+      uses: astral-sh/setup-uv@v6
+    - name: Install Python
+      run: uv python install ${{ env.UV_PYTHON }}
+    - name: Set version variables
+      run: ci/scripts/setBuildVersionVars.ps1
+    - name: Set scons args
+      run: ci/scripts/setSconsArgs.ps1
+    - name: Set cache key for SCons MSVC Cache
+      shell: bash
+      run: echo "SCONS_CACHE_KEY=${RUNNER_OS}-${ImageVersion}" >> $GITHUB_ENV
+    # On Github Actions, it can take more than two minutes for SCons to collect information about MSVC tooling, majorly impacting build performance.
+    # This information is static for the current Github Actions runner image.
+    # Therefore, cache this information with a key scoped to the current image version, ensuring that subsequent workflow runs will be much faster.
+    - name: SCons MSVC Cache
+      uses: actions/cache@v4
+      with:
+        path: ${{ env.SCONS_CACHE_MSVC_CONFIG }}
+        key: ${{ env.SCONS_CACHE_KEY }}
+    - name: Prepare source code
+      shell: cmd
+      run: scons source %sconsArgs% %sconsCores%
+    - name: Prepare for tests
+      run: ci/scripts/tests/beforeTests.ps1
+    - name: Cache scons build
+      uses: actions/cache/save@v4
+      with:
+        path: ${{ github.workspace }}
+        key: ${{ github.ref }}-${{ github.run_id }}
+
+  checkPot:
+    name: Check translator comments
+    runs-on: windows-2022
+    needs: buildNVDA
+    steps:
+    - name: Checkout cached build
+      uses: actions/cache/restore@v4
+      with:
+        path: ${{ github.workspace }}
+        key: ${{ github.ref }}-${{ github.run_id }}
+        fail-on-cache-miss: true
+    - name: Install the latest version of uv
+      uses: astral-sh/setup-uv@v6
+    - name: Install Python
+      run: uv python install ${{ env.UV_PYTHON }}
+    - name: Check comments for translators
+      run: ci/scripts/tests/translationCheck.ps1
+    - name: Upload artifact
+      if: ${{ success() || failure() }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: makePot results
+        path: output/*.pot
+
+  unitTests:
+    name: Run unit tests
+    runs-on: windows-2025
+    needs: buildNVDA
+    steps:
+    - name: Checkout cached build
+      uses: actions/cache/restore@v4
+      with:
+        path: ${{ github.workspace }}
+        key: ${{ github.ref }}-${{ github.run_id }}
+        fail-on-cache-miss: true
+    - name: Install the latest version of uv
+      uses: astral-sh/setup-uv@v6
+    - name: Install Python
+      run: uv python install ${{ env.UV_PYTHON }}
+    - name: Run unit tests
+      run: ci/scripts/tests/unitTests.ps1
+    - name: Upload artifact
+      if: ${{ failure() }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: Unit tests results
+        path: testOutput/unit/unitTests.xml
+
+  createLauncher:
+    name: Create launcher
+    runs-on: windows-2022
+    needs: buildNVDA
+    outputs:
+      launcherSha256: ${{ steps.addJobSummary.outputs.SHA256 }}
+    steps:
+    - name: Checkout cached build
+      uses: actions/cache/restore@v4
+      with:
+        path: ${{ github.workspace }}
+        key: ${{ github.ref }}-${{ github.run_id }}
+        fail-on-cache-miss: true
+    - name: Install the latest version of uv
+      uses: astral-sh/setup-uv@v6
+    - name: Install Python
+      run: uv python install ${{ env.UV_PYTHON }}
+    - name: Set version variables
+      run: ci/scripts/setBuildVersionVars.ps1
+    - name: Set scons args
+      run: ci/scripts/setSconsArgs.ps1
+    - name: Build scons docs targets
+      shell: cmd
+      run: scons %sconsDocsOutTargets% %sconsArgs% %sconsCores%
+    - name: Create launcher and controller client
+      shell: cmd
+      run: scons %sconsLauncherOutTargets% %sconsArgs% %sconsCores%
+    - name: Check compatibility with Windows 7
+      run: uv run python ci/scripts/tests/checkWin7Compat.py dist
+    - name: Upload launcher
+      id: uploadLauncher
+      uses: actions/upload-artifact@v4
+      with:
+        name: NVDA launcher
+        path: |
+          output/nvda*.exe
+          output/nvda*controllerClient.zip
+    - name: Upload documentation artifacts
+      uses: actions/upload-artifact@v4
+      id: uploadBuildArtifacts
+      with:
+        name: Documentation files
+        path: |
+          output/*.html
+          output/*.css
+    - name: Add job summary
+      id: addJobSummary
+      shell: bash
+      run: |
+        NVDA_EXE_NAME=$(ls output/nvda*.exe | head -n 1)
+        SHA256=$(sha256sum "$NVDA_EXE_NAME" | cut -d ' ' -f 1)
+        echo SHA256=$SHA256 >> $GITHUB_OUTPUT
+        echo "* [Download the NVDA launcher](${{ steps.uploadLauncher.outputs.artifact-url }})" >> $GITHUB_STEP_SUMMARY
+        echo "    * SHA256 of launcher exe file: \`$SHA256\`" >> $GITHUB_STEP_SUMMARY
+        echo "* [Download the documentation](${{ steps.uploadBuildArtifacts.outputs.artifact-url }})" >> $GITHUB_STEP_SUMMARY
+
+  systemTests:
+    name: Run system tests
+    runs-on: windows-2025
+    needs: createLauncher
+    strategy:
+      fail-fast: false
+      matrix:
+        testSuite: [chrome, installer, startupShutdown, symbols]
+    steps:
+    - name: Checkout cached build
+      uses: actions/cache/restore@v4
+      with:
+        path: ${{ github.workspace }}
+        key: ${{ github.ref }}-${{ github.run_id }}
+        fail-on-cache-miss: true
+    - name: Install the latest version of uv
+      uses: astral-sh/setup-uv@v6
+    - name: Install Python
+      run: uv python install ${{ env.UV_PYTHON }}
+    - name: Get NVDA launcher
+      id: getLauncher
+      uses: actions/download-artifact@v4
+      with:
+        name: NVDA launcher
+        path: output
+    - name: Install NVDA
+      run: ci/scripts/installNVDA.ps1
+      env:
+        nvdaLauncherDir: ${{ steps.getLauncher.outputs.download-path }}
+    - name: Run system tests
+      run: ci/scripts/tests/systemTests.ps1
+      env:
+        nvdaLauncherDir: ${{ steps.getLauncher.outputs.download-path }}
+        INCLUDE_SYSTEM_TEST_TAGS: ${{ matrix.testSuite }}
+    - name: Upload system tests results
+      if: ${{ failure() }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: "System tests results (${{ matrix.testSuite }})"
+        path: |
+          testOutput/system
+          testOutput/install
+          !testOutput/install/nvda_install_temp.log
+
+  createSymbols:
+    name: Create symbols
+    runs-on: windows-2025
+    needs: buildNVDA
+    steps:
+    - name: Checkout cached build
+      uses: actions/cache/restore@v4
+      with:
+        path: ${{ github.workspace }}
+        key: ${{ github.ref }}-${{ github.run_id }}
+        fail-on-cache-miss: true
+    - name: Install Windows SDK
+      # Installs symstore.exe to expected location.
+      run: choco install -y windows-sdk-10.1
+    - name: Create build symbols
+      env:
+        symStore: C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\symstore.exe
+      run: |
+        New-Item -ItemType Directory -Force -Path output
+        ci/scripts/buildSymbolStore.ps1
+    - name: Upload symbols artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: Symbols
+        path: output/symbols.zip
+
+  allTestsPass:
+    # Is a no-op action, which allows to check a single job for all rulesets.
+    name: Check if all tests pass
+    runs-on: ubuntu-latest
+    needs: [buildNVDA, checkPot, unitTests, createLauncher, systemTests, createSymbols]
+    steps:
+    - name: Check if all tests pass
+      run: echo "All tests passed successfully."
+
+  cleanupCache:
+    name: Cleanup cache
+    permissions:
+      actions: write
+    needs: allTestsPass
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cleanup cache
+        shell: bash
+        run: gh cache delete ${{ github.ref }}-${{ github.run_id }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+
+  release:
+    name: Release NVDA
+    permissions:
+      contents: write
+      discussions: write
+    runs-on: ubuntu-latest
+    needs: [createLauncher, allTestsPass]
+    if: startsWith(github.ref, 'refs/tags/release-')
+    concurrency:
+      group: release
+      cancel-in-progress: true
+    environment:
+      name: production
+    steps:
+    - name: Get release name
+      id: getReleaseNotes
+      shell: bash
+      run: echo RELEASE_NAME=${GITHUB_REF_NAME#release-} >> $GITHUB_OUTPUT
+    - name: Get NVDA launcher
+      uses: actions/download-artifact@v4
+      with:
+        name: NVDA launcher
+        path: output
+    - name: VirusTotal Scan
+      id: virusTotal
+      # A VirusTotal outage must not block publishing the release.
+      continue-on-error: true
+      uses: crazy-max/ghaction-virustotal@v4
+      with:
+        vt_api_key: ${{ secrets.VT_API_KEY }}
+        files: output/nvda*.exe
+    - name: Get normalized VT url
+      id: getVTUrl
+      shell: bash
+      run: |
+        vtUrl=$(echo ${{ steps.virusTotal.outputs.analysis }} | sed -E 's/([^=]*)=([^,]*).*/\2/')
+        echo VT_URL=$vtUrl >> $GITHUB_OUTPUT
+    - name: Create release notes
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        VT_URL: ${{ steps.getVTUrl.outputs.VT_URL }}
+      run: |
+        # If the release was already created by hand, keep the notes written there.
+        # Everything from the marker onwards is generated, and is replaced when the workflow is run again.
+        MARKER="<!-- Generated by CI -->"
+        gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json body --jq .body 2>/dev/null \
+          | tr -d '\r' | sed "/^$MARKER\$/,\$d" > /tmp/releaseNotes.md || true
+        echo "$MARKER" >> /tmp/releaseNotes.md
+        echo "* For Windows 7 Service Pack 1, Windows 8 and later versions of Windows" >> /tmp/releaseNotes.md
+        echo "* [What's new](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/user_docs/en/changes.t2t)" >> /tmp/releaseNotes.md
+        if [ -n "$VT_URL" ]; then
+          echo "* [VirusTotal scan results]($VT_URL)" >> /tmp/releaseNotes.md
+        fi
+        echo "* SHA256 sum: \`${{ needs.createLauncher.outputs.launcherSha256 }}\`" >> /tmp/releaseNotes.md
+    - name: Publish release
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        IS_PRERELEASE: ${{ contains(github.ref_name, 'rc') || contains(github.ref_name, 'beta') }}
+      run: |
+        # Creating a release on the GitHub website also creates the tag which triggers this workflow,
+        # so the release may already exist. In that case, update it instead.
+        if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+          ACTION=edit
+        else
+          ACTION=create
+        fi
+        # Releases for Windows 7 must never replace the latest release of the main ESR version.
+        gh release $ACTION "$GITHUB_REF_NAME" \
+          --repo "$GITHUB_REPOSITORY" \
+          --draft=false \
+          --prerelease=$IS_PRERELEASE \
+          --latest=false \
+          --title "${{ steps.getReleaseNotes.outputs.RELEASE_NAME }}" \
+          --notes-file /tmp/releaseNotes.md \
+          --verify-tag \
+          --discussion-category Announcements
+    - name: Upload exe to release assets
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        NVDA_EXE_NAME=$(ls output/nvda*.exe | head -n 1)
+        gh release upload ${{ github.ref_name }} \
+            --repo ${{ github.repository }} \
+            --clobber \
+            $NVDA_EXE_NAME#Installer

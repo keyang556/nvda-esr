@@ -46,3 +46,5 @@ source/locale/*/cldr.dic
 .vs
 .venv
 nvdaHelper/docs/
+
+.scons_msvc_cache.json

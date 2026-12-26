@@ -320,7 +320,7 @@ class AutoUpdateChecker(UpdateChecker):
 			secsSinceLast = max(time.time() - state["lastCheck"], 0)
 			# The maximum time till the next check is CHECK_INTERVAL.
 			secsTillNext = CHECK_INTERVAL - int(min(secsSinceLast, CHECK_INTERVAL))
-		self._checkTimer.Start(secsTillNext * 1000, True)
+		self._checkTimer.Start(int(secsTillNext * 1000), True)
 
 	def terminate(self):
 		self._checkTimer.Stop()

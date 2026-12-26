@@ -15,6 +15,10 @@ TOP_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 # Directories containing Python modules included in git submodules.
 PYTHON_DIRS = (
 	os.path.join(TOP_DIR, "miscDeps", "python"),
+	# BrlAPI for Python 3.8, which miscDeps does not provide.
+	os.path.join(TOP_DIR, "include", "brlapi"),
+	# txt2tags, which miscDeps no longer provides.
+	os.path.join(TOP_DIR, "include", "txt2tags"),
 )
 
 #Check for existance of each Python dir
@@ -25,3 +29,7 @@ for path in PYTHON_DIRS:
 # sys.path[0] will always be the current dir, which should take precedence.
 # Insert our include paths after that.
 sys.path[1:1] = PYTHON_DIRS
+
+# Since Python 3.8, the DLLs which extension modules depend on are not searched for in sys.path.
+for path in PYTHON_DIRS:
+	os.add_dll_directory(path)

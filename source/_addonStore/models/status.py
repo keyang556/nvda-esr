@@ -3,6 +3,8 @@
 # This file is covered by the GNU General Public License.
 # See the file COPYING for more details.
 
+from __future__ import annotations
+
 import enum
 import os
 from pathlib import Path
@@ -10,11 +12,9 @@ from typing import (
 	Dict,
 	Optional,
 	OrderedDict,
+	Protocol,
 	Set,
 	TYPE_CHECKING,
-)
-from typing_extensions import (
-	Protocol,
 )
 
 import globalVars

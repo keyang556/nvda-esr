@@ -11,7 +11,6 @@ import platform
 import multiprocessing
 
 # Ensure we are inside the Python virtual environment.
-nvdaVenv = os.getenv("NVDA_VENV")
 virtualEnv = os.getenv("VIRTUAL_ENV")
 if not virtualEnv or not os.path.isdir(virtualEnv): 
 	print(
@@ -19,12 +18,10 @@ if not virtualEnv or not os.path.isdir(virtualEnv):
 		"SCons must be executed using scons.bat in the root of this repository."
 	)
 	sys.exit(1)
-if nvdaVenv != virtualEnv:
-	print("Warning: SCons launched within a custom Python virtual environment.")
 
 # Variables for storing required version of Python, and the version which is used to run this script.
-requiredPythonMajor ="3"
-requiredPythonMinor = "7"
+requiredPythonMajor = "3"
+requiredPythonMinor = "8"
 requiredPythonArchitecture = "32bit"
 installedPythonMajor = str(sys.version_info.major)
 installedPythonMinor = str(sys.version_info.minor)
@@ -120,7 +117,8 @@ env = Environment(variables=vars,HOST_ARCH='x86',tools=[
 	"t2t"
 	,keyCommandsDocTool,
 	"doxygen",
-	"recursiveInstall"
+	"recursiveInstall",
+	"m4",
 ])
 
 # speed up subsequent runs by checking timestamps of targets and dependencies, and only using md5 if timestamps differ.
@@ -308,16 +306,12 @@ def NVDADistGenerator(target, source, env, for_signature):
 	# which scons treats as an error code.	
 	and None]
 
-	buildCmd = ["cd", source[0].path, "&&",
-		sys.executable]
+	buildCmd = ["cd", source[0].path, "&&", sys.executable]
 	if release:
 		buildCmd.append("-O")
 	# Issue errors about str(bytes_instance), str(bytearray_instance)
 	buildCmd.append("-bb")
-	buildCmd.extend(("setup.py", "-vv", "build", "--build-base", buildDir.abspath,
-		"py2exe", "--dist-dir", target[0].abspath))
-	if release:
-		buildCmd.append("-O1")
+	buildCmd.append("setup.py")
 	if env.get("uiAccess"):
 		buildCmd.append("--enable-uiAccess")
 
@@ -329,6 +323,9 @@ def NVDADistGenerator(target, source, env, for_signature):
 		with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r'SOFTWARE\Microsoft\Microsoft SDKs\Windows\v10.0', 0,winreg.KEY_READ|winreg.KEY_WOW64_32KEY) as SDKKey:
 			sdk_installationFolder = winreg.QueryValueEx(SDKKey, 'InstallationFolder')[0]
 			sdk_productVersion = winreg.QueryValueEx(SDKKey, 'ProductVersion')[0]
+		# Prefer the last Windows 10 SDK, as the Universal CRT in the SDKs for Windows 11 is not tested on Windows 7.
+		if os.path.isdir(os.path.join(sdk_installationFolder, "Redist", "10.0.19041.0", "ucrt", "DLLs", "x86")):
+			sdk_productVersion = "10.0.19041"
 	except WindowsError:
 		raise RuntimeError("Windows 10 SDK not found")
 	# The Universal CRT should be in an SDK version-specific directory
