@@ -48,12 +48,14 @@ The following dependencies need to be installed on your system:
 
 #### Python
 
-[Python](https://www.python.org/), version 3.11.9, 32 bit.
+[Python](https://www.python.org/), version 3.11.18, 32 bit.
+Python.org no longer publishes installers for Python 3.11, so uv installs a build from [python-build-standalone](https://github.com/astral-sh/python-build-standalone) automatically.
 Install the python version listed in [.python-versions](../../.python-versions)
 
 #### uv
 
 [uv](https://docs.astral.sh/uv/) is used as package and project manager.
+Version 0.13.9 or later is required.
 
 #### Microsoft Visual Studio
 
@@ -84,11 +86,11 @@ If you aren't sure, run `git submodule update` after every git pull, merge or ch
 
 #### Run time dependencies
 
-* [eSpeak NG](https://github.com/espeak-ng/espeak-ng), commit `3b8ef3d310f380e9ab4c6b19bf8367d8f99ac285`
-* [Sonic](https://github.com/waywardgeek/sonic), commit `8694c596378c24e340c09ff2cd47c065494233f1`
-* [IAccessible2](https://wiki.linuxfoundation.org/accessibility/iaccessible2/start), commit `3d8c7f0b833453f761ded6b12d8be431507bfe0b`
-* [liblouis](http://www.liblouis.io/), version 3.34.0
-* [Unicode Common Locale Data Repository (CLDR)](http://cldr.unicode.org/), version 47.0
+* [eSpeak NG](https://github.com/nvaccess/espeak-ng), commit `c6c19ba855410c788a0afbd9b517b9ae66f19986`
+* [Sonic](https://github.com/waywardgeek/sonic), commit `b93885dcb70aae50c6f76b0fe4e0868f029a077e`
+* [IAccessible2](https://wiki.linuxfoundation.org/accessibility/iaccessible2/start), commit `c9ae003d9c85eb707716928de97e055f5b77189c`
+* [liblouis](http://www.liblouis.io/), version 3.40.0
+* [Unicode Common Locale Data Repository (CLDR)](http://cldr.unicode.org/), version 48.2
 * NVDA images and sounds
 * [Adobe Acrobat accessibility interface, version XI](https://download.macromedia.com/pub/developer/acrobat/AcrobatAccess.zip)
 * [Microsoft Detours](https://github.com/microsoft/Detours), commit `9764cebcb1a75940e68fa83d6730ffaf0f669401`
@@ -98,7 +100,7 @@ If you aren't sure, run `git submodule update` after every git pull, merge or ch
 * [Nullsoft Install System](https://nsis.sourceforge.io), version 3.11
 * [Java Access Bridge 32 bit, from Zulu Community OpenJDK build 17.0.9+8Zulu (17.46.19)](https://github.com/nvaccess/javaAccessBridge32-bin)
   * We are in the process of switching to: Java Access Bridge 64 bit, from Zulu Community OpenJDK build 17.0.16+8Zulu (17.60.17)
-* [Windows Implementation Libraries (WIL)](https://github.com/microsoft/wil/)
+* [Windows Implementation Libraries (WIL)](https://github.com/microsoft/wil/), commit `7cf41936c5b4ab79daf0d9437211380dc69fa958`
 * [NVDA DiffMatchPatch](https://github.com/codeofdusk/nvda_dmp)
 
 #### Build time dependencies

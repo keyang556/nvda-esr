@@ -10028,6 +10028,24 @@ msgstr "Súlúis, grád 1"
 msgid "Zulu grade 2"
 msgstr "Braille Gaelach Giorraithe"
 
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "English grade 3"
+msgstr "Béarla Grád 3"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Japanese (Rokuten Kanji) Braille"
+msgstr "Braille Siopáinis Rokuten Kanji) "
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Macedonian grade 1"
+msgstr "Macadóinis Grád 1 "
+
 #. Translators: The title of the NVDA Braille Viewer tool window.
 #: brailleViewer\brailleViewerGui.py:257
 msgid "NVDA Braille Viewer"

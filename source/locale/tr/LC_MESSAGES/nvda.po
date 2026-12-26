@@ -9946,6 +9946,150 @@ msgstr "Zuluca derece1"
 msgid "Zulu grade 2"
 msgstr "Zuluca derece2"
 
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "English grade 3"
+msgstr "İngilizce derece3"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "English (New Zealand) grade 1"
+msgstr "İngilizce (Yeni Zelanda) derece 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "English (New Zealand) grade 2"
+msgstr "İngilizce (Yeni Zelanda) derece 2"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Spanish (Norway)"
+msgstr "İspanyolca (Norveç)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Estonian 6 dot"
+msgstr "Estonca 6 nokta"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Haitian Creole Braille"
+msgstr "Haiti Kreolü braille"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Italian 6 dot"
+msgstr "İtalyanca 6 nokta"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Japanese (Rokuten Kanji) Braille"
+msgstr "Japonca (Rokuten Kanji) Braille"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Māori Braille"
+msgstr "Maori braille"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Macedonian grade 1"
+msgstr "Makedonca derece1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Elfdalian 6 dot"
+msgstr "Elfdalian 6 nokta"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Elfdalian 8 dot"
+msgstr "Elfdalian 8 nokta"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Sami 6 dot"
+msgstr "Sami 6 nokta"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Sami 8 dot"
+msgstr "Sami 8 nokta"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Swedish uncontracted braille (detailed)"
+msgstr "İsveççe kısaltmasız braille (ayrıntılı)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Swedish uncontracted braille (phonetics)"
+msgstr "İsveççe kısaltmasız braille (fonetik)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Swedish partially contracted braille (detailed)"
+msgstr "İsveççe kısmen kısaltmalı braille (ayrıntılı)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Swedish contracted braille (detailed)"
+msgstr "İsveççe kısaltmalı braille (ayrıntılı)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Swedish 8 dot uncontracted braille"
+msgstr "İsveççe 8 nokta kısaltmasız braille"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Swedish 8 dot uncontracted braille (detailed)"
+msgstr "İsveççe 8 nokta kısaltmasız braille (ayrıntılı)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Swedish 8 dot partially contracted braille"
+msgstr "İsveççe 8 nokta kısmen kısaltmalı braille"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Swedish 8 dot partially contracted braille (detailed)"
+msgstr "İsveççe 8 nokta kısmen kısaltmalı braille (ayrıntılı)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Swedish 8 dot contracted braille"
+msgstr "İsveççe 8 nokta kısaltmalı braille"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+#: brailleTables\__tables.py
+msgid "Swedish 8 dot contracted braille (detailed)"
+msgstr "İsveççe 8 nokta kısaltmalı braille (ayrıntılı)"
+
 #. Translators: The title of the NVDA Braille Viewer tool window.
 #: brailleViewer\brailleViewerGui.py:257
 msgid "NVDA Braille Viewer"

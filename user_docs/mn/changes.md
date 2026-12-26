@@ -1,13 +1,69 @@
 # ﻿NVDA программын шинэлэг онцлогууд
 
 
+## 2025.4
+
+Liblouis, Unicode CLDR болон eSpeak NG-г шинэчилсэн.
+
+### Аюулгүй байдлын засварууд
+
+Аюулгүй байдлын асуудлыг NVDA-ийн [аюулгүй байдлын бодлогын](https://github.com/nvaccess/nvda/blob/master/security.md) дагуу хариуцлагатайгаар мэдээлнэ үү.
+
+* Python-г 3.11.18 хувилбар болгон шинэчилсэн. ([python-build-standalone](https://github.com/astral-sh/python-build-standalone))
+* cryptography-г 48.0.1 хувилбар болгон шинэчилсэн. ([GHSA-537c-gmf6-5ccf](https://github.com/advisories/GHSA-537c-gmf6-5ccf), [GHSA-m959-cc7f-wv43](https://github.com/advisories/GHSA-m959-cc7f-wv43), [GHSA-r6ph-v2qm-q3c2](https://github.com/advisories/GHSA-r6ph-v2qm-q3c2))
+* Requests-г 2.34.2 хувилбар болгон шинэчилсэн. ([GHSA-9hjg-9r4m-mvj7](https://github.com/advisories/GHSA-9hjg-9r4m-mvj7), [GHSA-gc5v-m9x4-r6x2](https://github.com/advisories/GHSA-gc5v-m9x4-r6x2))
+* urllib3-г 2.8.1 хувилбар болгон шинэчилсэн. ([GHSA-2xpw-w6gg-jr37](https://github.com/advisories/GHSA-2xpw-w6gg-jr37), [GHSA-38jv-5279-wg99](https://github.com/advisories/GHSA-38jv-5279-wg99), [GHSA-8988-9cw3-xx77](https://github.com/advisories/GHSA-8988-9cw3-xx77), [GHSA-gm62-xv2j-4w53](https://github.com/advisories/GHSA-gm62-xv2j-4w53), [GHSA-qccp-gfcp-xxvc](https://github.com/advisories/GHSA-qccp-gfcp-xxvc), [GHSA-vxq7-64xx-v4gw](https://github.com/advisories/GHSA-vxq7-64xx-v4gw))
+* idna-г 3.22 хувилбар болгон шинэчилсэн. ([GHSA-65pc-fj4g-8rjx](https://github.com/advisories/GHSA-65pc-fj4g-8rjx))
+* lxml-г 6.1.3 хувилбар болгон шинэчилсэн. ([GHSA-vfmq-68hx-4jfw](https://github.com/advisories/GHSA-vfmq-68hx-4jfw))
+* PyMdown Extensions-г 11.0.1 хувилбар болгон шинэчилсэн. ([GHSA-62q4-447f-wv8h](https://github.com/advisories/GHSA-62q4-447f-wv8h), [GHSA-9xwg-3r6f-jcx2](https://github.com/advisories/GHSA-9xwg-3r6f-jcx2), [GHSA-gm37-52c6-37mw](https://github.com/advisories/GHSA-gm37-52c6-37mw))
+
+### Өөрчлөлтүүд
+
+* Бүрэлдэхүүн хэсгийн шинэчлэлт:
+  * Liblouis-г [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0) хувилбар болгон шинэчилсэн. (#21243, @LeonarddeR)
+    * Киргиз хэл болон европ үсэгтэй украин хэлний шинэ хүснэгтүүд нэмсэн.
+    * Эльфдал, сами, маори, Шинэ Зеландын нэгдсэн англи брайл, гаитийн креол хэлний шинэ хүснэгт, испани бичвэрт зориулсан норвег хүснэгт болон швед хэлний нэмэлт 6 ба 8 цэгт хувилбаруудыг нэмсэн.
+    * Итали болон эстони хэлний 6 цэгт шинэ хүснэгтүүд нэмсэн.
+    * Япон (Rokuten Kanji) брайл, македон товчлолгүй брайл болон англи хэлний 3-р түвшнийг нэмсэн.
+  * eSpeak NG-г [commit `c6c19ba85`](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986) болгож шинэчилсэн.
+    * Лигури болон абхаз хэлний дэмжлэг нэмсэн.
+  * CLDR-г 48.2 хувилбар болгон шинэчилсэн. (#20234, @OzancanKaratas)
+
+### Хөгжүүлэгчдэд зориулсан өөрчлөлтүүд
+
+NVDA-ийн API-г хуучирсанд тооцох, хасах үйл явцын талаарх мэдээллийг [хөгжүүлэгчийн гарын авлагаас](https://download.nvaccess.org/documentation/developerGuide.html#API) үзнэ үү.
+
+* Бүрэлдэхүүн хэсгийн шинэчлэлт:
+  * wxPython-г 4.2.5 болгож.
+  * comtypes-г 1.4.16 болгож. (#20707)
+  * py2exe-г 0.14.2.0 болгож. (#20707, #20260, @LeonarddeR)
+  * certifi-г 2026.11.20 болгож.
+  * url-normalize-г 3.0.1 болгож.
+  * pycaw-г 20260927 болгож.
+  * nh3-г 0.3.7 болгож.
+  * typing-extensions-г 4.16.0 болгож.
+  * markdown-г 3.11.2 болгож.
+  * crowdin-api-client-г 1.30.0 болгож.
+  * scons-г 4.11.1 болгож.
+  * setuptools-г 84.2.1 болгож.
+  * robotframework-г 7.5 болгож.
+  * unittest-xml-reporting-г 4.0.0 болгож. (#20707)
+  * uv-г 0.13.9 болгож.
+  * pre-commit-г 4.7.0 болгож.
+  * LicenseCheck-г 2025.1 болгож (#18728, @bramd)
+  * Configobj-г commit `9c8a0a80` болгож (#19196)
+  * IAccessible2-г commit `c9ae003` болгож (#19196)
+  * Sonic-г commit `b93885d` болгож
+  * WAI-ARIA Authoring Practices Guide-г commit `84b921a0` болгож (#19196)
+  * Windows Implementation Libraries (WIL)-г commit `7cf4193` болгож (#19196)
+
 ## 2025.3.4
 
 Энэ хувилбар аюулгүй байдлын алдаануудыг зассан.
 
 ### Аюулгүй байдлын засварууд
 
-[Аюулгүй байдлын бодлого](https://github.com/nvaccess/nvda/blob/master/security.md)
+Аюулгүй байдлын асуудлыг NVDA-ийн [аюулгүй байдлын бодлогын](https://github.com/nvaccess/nvda/blob/master/security.md) дагуу хариуцлагатайгаар мэдээлнэ үү.
 
 * Алсын хандалтын түлхүүр задрах алдааг зассан. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
 * certifi-г 2026.10.23 хувилбар болгон шинэчилсэн. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))

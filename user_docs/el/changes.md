@@ -1,13 +1,69 @@
 # Τι νέο υπάρχει στο nvda
 
 
+## 2025.4
+
+Τα Liblouis, Unicode CLDR και eSpeak NG ενημερώθηκαν.
+
+### Διορθώσεις ασφαλείας
+
+Παρακαλούμε να αναφέρετε υπεύθυνα τα προβλήματα ασφαλείας, ακολουθώντας την [πολιτική ασφαλείας](https://github.com/nvaccess/nvda/blob/master/security.md) του NVDA.
+
+* Το Python ενημερώθηκε στην έκδοση 3.11.18. ([python-build-standalone](https://github.com/astral-sh/python-build-standalone))
+* Το cryptography ενημερώθηκε στην έκδοση 48.0.1. ([GHSA-537c-gmf6-5ccf](https://github.com/advisories/GHSA-537c-gmf6-5ccf), [GHSA-m959-cc7f-wv43](https://github.com/advisories/GHSA-m959-cc7f-wv43), [GHSA-r6ph-v2qm-q3c2](https://github.com/advisories/GHSA-r6ph-v2qm-q3c2))
+* Το Requests ενημερώθηκε στην έκδοση 2.34.2. ([GHSA-9hjg-9r4m-mvj7](https://github.com/advisories/GHSA-9hjg-9r4m-mvj7), [GHSA-gc5v-m9x4-r6x2](https://github.com/advisories/GHSA-gc5v-m9x4-r6x2))
+* Το urllib3 ενημερώθηκε στην έκδοση 2.8.1. ([GHSA-2xpw-w6gg-jr37](https://github.com/advisories/GHSA-2xpw-w6gg-jr37), [GHSA-38jv-5279-wg99](https://github.com/advisories/GHSA-38jv-5279-wg99), [GHSA-8988-9cw3-xx77](https://github.com/advisories/GHSA-8988-9cw3-xx77), [GHSA-gm62-xv2j-4w53](https://github.com/advisories/GHSA-gm62-xv2j-4w53), [GHSA-qccp-gfcp-xxvc](https://github.com/advisories/GHSA-qccp-gfcp-xxvc), [GHSA-vxq7-64xx-v4gw](https://github.com/advisories/GHSA-vxq7-64xx-v4gw))
+* Το idna ενημερώθηκε στην έκδοση 3.22. ([GHSA-65pc-fj4g-8rjx](https://github.com/advisories/GHSA-65pc-fj4g-8rjx))
+* Το lxml ενημερώθηκε στην έκδοση 6.1.3. ([GHSA-vfmq-68hx-4jfw](https://github.com/advisories/GHSA-vfmq-68hx-4jfw))
+* Το PyMdown Extensions ενημερώθηκε στην έκδοση 11.0.1. ([GHSA-62q4-447f-wv8h](https://github.com/advisories/GHSA-62q4-447f-wv8h), [GHSA-9xwg-3r6f-jcx2](https://github.com/advisories/GHSA-9xwg-3r6f-jcx2), [GHSA-gm37-52c6-37mw](https://github.com/advisories/GHSA-gm37-52c6-37mw))
+
+### Αλλαγές
+
+* Ενημερώσεις στοιχείων:
+  * Το Liblouis ενημερώθηκε στην έκδοση [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0). (#21243, @LeonarddeR)
+    * Προστέθηκαν νέοι πίνακες για τα Κιργιζικά και για τα Ουκρανικά με ευρωπαϊκά γράμματα.
+    * Προστέθηκαν νέοι πίνακες για Ελφνταλικά, Σάμι, Μαορί, Ενοποιημένο Αγγλικό Braille Νέας Ζηλανδίας και Κρεολικά Αϊτής, ένας νορβηγικός πίνακας για ισπανικό κείμενο, καθώς και πρόσθετες σουηδικές παραλλαγές 6 και 8 κουκκίδων.
+    * Προστέθηκαν νέοι πίνακες 6 κουκκίδων για Ιταλικά και Εσθονικά.
+    * Προστέθηκαν Ιαπωνικά (Rokuten Kanji) Braille, Μακεδονικά Braille χωρίς συντμήσεις και Αγγλικά βαθμού 3.
+  * Το eSpeak NG ενημερώθηκε στο [commit `c6c19ba85`](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).
+    * Προστέθηκε υποστήριξη για Λιγουριανά και Αμπχαζικά.
+  * Το CLDR ενημερώθηκε στην έκδοση 48.2. (#20234, @OzancanKaratas)
+
+### Αλλαγές Για Κατασκευαστές
+
+Ανατρέξτε στον [οδηγό κατασκευαστών](https://download.nvaccess.org/documentation/developerGuide.html#API) για πληροφορίες σχετικά με τη διαδικασία απόσυρσης και κατάργησης του API του NVDA.
+
+* Ενημερώσεις στοιχείων:
+  * wxPython στην έκδοση 4.2.5.
+  * comtypes στην έκδοση 1.4.16. (#20707)
+  * py2exe στην έκδοση 0.14.2.0. (#20707, #20260, @LeonarddeR)
+  * certifi στην έκδοση 2026.11.20.
+  * url-normalize στην έκδοση 3.0.1.
+  * pycaw στην έκδοση 20260927.
+  * nh3 στην έκδοση 0.3.7.
+  * typing-extensions στην έκδοση 4.16.0.
+  * markdown στην έκδοση 3.11.2.
+  * crowdin-api-client στην έκδοση 1.30.0.
+  * scons στην έκδοση 4.11.1.
+  * setuptools στην έκδοση 84.2.1.
+  * robotframework στην έκδοση 7.5.
+  * unittest-xml-reporting στην έκδοση 4.0.0. (#20707)
+  * uv στην έκδοση 0.13.9.
+  * pre-commit στην έκδοση 4.7.0.
+  * LicenseCheck στην έκδοση 2025.1 (#18728, @bramd)
+  * Configobj στο commit `9c8a0a80` (#19196)
+  * IAccessible2 στο commit `c9ae003` (#19196)
+  * Sonic στο commit `b93885d`
+  * WAI-ARIA Authoring Practices Guide στο commit `84b921a0` (#19196)
+  * Windows Implementation Libraries (WIL) στο commit `7cf4193` (#19196)
+
 ## 2025.3.4
 
 Αυτή η έκδοση διορθώνει προβλήματα ασφαλείας.
 
 ### Διορθώσεις ασφαλείας
 
-[Πολιτική ασφαλείας](https://github.com/nvaccess/nvda/blob/master/security.md)
+Παρακαλούμε να αναφέρετε υπεύθυνα τα προβλήματα ασφαλείας, ακολουθώντας την [πολιτική ασφαλείας](https://github.com/nvaccess/nvda/blob/master/security.md) του NVDA.
 
 * Διορθώθηκε η διαρροή του κλειδιού απομακρυσμένης πρόσβασης. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
 * Το certifi ενημερώθηκε στην έκδοση 2026.10.23. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))

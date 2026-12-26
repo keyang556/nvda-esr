@@ -4,6 +4,62 @@
     <skeleton>
 # $(ID:4bf3ec03-2d43-474a-aef0-92b334e594ed)
 
+## $(ID:4890f392-835b-5018-b237-38f84d39aaa3)
+
+$(ID:4135bcd8-bba3-5598-a441-608983f29c21)
+
+### $(ID:0b6f90af-7c1b-5204-b2bf-ffae9d3ca2eb)
+
+$(ID:aa764179-8394-5a8f-9c0d-697a40c188ac)
+
+* $(ID:761cd235-b540-565a-af85-f72544f6339e)
+* $(ID:58de422c-ee1b-57da-a27d-1446ee65f551)
+* $(ID:5edb867c-ec4f-5282-84f7-1a945e60cc62)
+* $(ID:9026d44a-5c89-582b-880a-257746e91002)
+* $(ID:4595b403-a562-5542-b89d-17f9be7161cd)
+* $(ID:a8dc5d70-323d-5864-b9b3-cb3cd5b69740)
+* $(ID:0d62faf3-abae-5d7c-857b-fca7c067de32)
+
+### $(ID:9adcb405-487e-5a38-8384-0c22bc7d3890)
+
+* $(ID:6118b0d2-b895-5cd0-8fac-e2eab48156b7)
+  * $(ID:b289b13e-90be-5557-b612-3f781eb8ea25)
+    * $(ID:d1927c3d-4e41-58c3-ace2-0acf7f37f279)
+    * $(ID:f1d63e0b-02b1-5687-8a38-d26f89101a90)
+    * $(ID:94cf276f-03f7-5070-a1cd-2ee80077256c)
+    * $(ID:021172ae-8ac2-5435-9fc3-db22f44f7f8f)
+  * $(ID:a9e055d5-65b6-5808-9543-5c335edf4e86)
+    * $(ID:f0199f8b-d37a-5e82-b81e-8366f2fa3b0d)
+  * $(ID:2118017a-6309-5f79-9066-2f93d73a0a98)
+
+### $(ID:2b910ce7-c3da-5f04-8828-f7116a19c1ac)
+
+$(ID:bc2ca6c9-9c09-5201-82ef-1da965dfd0ea)
+
+* $(ID:194e98ad-f976-5cf4-b533-d4172ca14d66)
+  * $(ID:a1c5a625-03b8-57ce-8589-6af1b7afb18b)
+  * $(ID:62c34630-10a4-5fe7-9036-1ad28c05b85f)
+  * $(ID:fe8844a2-ed08-5573-b2c0-6699f2438521)
+  * $(ID:b2f74543-ef01-574d-bb87-3d9723e41c59)
+  * $(ID:3730e718-0ac8-52bd-83e7-85dd3de8ca6c)
+  * $(ID:01a7ed7a-a9d2-5a55-b672-4e52fa1b2d9a)
+  * $(ID:fc926a14-bf1a-5e26-83cf-72481f4d3689)
+  * $(ID:391ad765-b3b6-54c0-af25-ed47176951fa)
+  * $(ID:0f06d5cc-aa2a-51b8-b2c2-4ddb985b44e9)
+  * $(ID:eadc8735-f75b-518e-abfa-96325aadbd5c)
+  * $(ID:9d901f2d-46ae-506a-a58d-85826cdc429d)
+  * $(ID:493d28af-b8a1-5e6b-8be2-4855bafacddc)
+  * $(ID:4a49ffe8-167a-5467-a5d1-095b98e28890)
+  * $(ID:9f72d909-0186-5d6b-8f93-484720e05049)
+  * $(ID:286ea653-0e68-5ca7-b905-a541e1944aa9)
+  * $(ID:c1386272-fa7e-5c68-be4d-06cbcf87bcde)
+  * $(ID:16508402-400a-595a-a875-16a35d69c37a)
+  * $(ID:a2719ca5-9535-5311-b135-696de786b75f)
+  * $(ID:3c875025-f150-55b4-978b-aa32852a6ad8)
+  * $(ID:d7a9a8d4-0c59-554b-acd0-135aab1f966c)
+  * $(ID:85962f0f-75ad-5aaa-944a-c06ea2c84731)
+  * $(ID:ca832a3d-0861-50c2-bd3e-10dae71c28ed)
+
 ## $(ID:9906587c-879c-50d9-bbb9-b9f9caf57c6c)
 
 $(ID:0200b203-5b19-5569-b8f0-8cfdef315c92)
@@ -5617,6 +5673,463 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
         <target>Šta je novo u NVDA</target>
       </segment>
     </unit>
+    <unit id="4890f392-835b-5018-b237-38f84d39aaa3">
+      <notes>
+        <note appliesTo="source">line: 4</note>
+        <note appliesTo="source">prefix: ## </note>
+      </notes>
+      <segment state="translated">
+        <source>2025.4</source>
+        <target>2025.4</target>
+      </segment>
+    </unit>
+    <unit id="4135bcd8-bba3-5598-a441-608983f29c21">
+      <notes>
+        <note appliesTo="source">line: 6</note>
+      </notes>
+      <segment state="translated">
+        <source>Liblouis, Unicode CLDR and eSpeak NG have been updated.</source>
+        <target>Liblouis, Unicode CLDR i eSpeak NG su ažurirani.</target>
+      </segment>
+    </unit>
+    <unit id="0b6f90af-7c1b-5204-b2bf-ffae9d3ca2eb">
+      <notes>
+        <note appliesTo="source">line: 8</note>
+        <note appliesTo="source">prefix: ### </note>
+      </notes>
+      <segment state="translated">
+        <source>Security fixes</source>
+        <target>Sigurnosne ispravke</target>
+      </segment>
+    </unit>
+    <unit id="aa764179-8394-5a8f-9c0d-697a40c188ac">
+      <notes>
+        <note appliesTo="source">line: 10</note>
+      </notes>
+      <segment state="translated">
+        <source>Please responsibly disclose security issues following NVDA's [security policy](https://github.com/nvaccess/nvda/blob/master/security.md).</source>
+        <target>Molimo vas da odgovorno prijavite sigurnosne propuste prema NVDA-ovoj [sigurnosnoj politici](https://github.com/nvaccess/nvda/blob/master/security.md).</target>
+      </segment>
+    </unit>
+    <unit id="761cd235-b540-565a-af85-f72544f6339e">
+      <notes>
+        <note appliesTo="source">line: 12</note>
+        <note appliesTo="source">prefix: * </note>
+      </notes>
+      <segment state="translated">
+        <source>Updated Python to 3.11.18. ([python-build-standalone](https://github.com/astral-sh/python-build-standalone))</source>
+        <target>Ažuriran Python na 3.11.18. ([python-build-standalone](https://github.com/astral-sh/python-build-standalone))</target>
+      </segment>
+    </unit>
+    <unit id="58de422c-ee1b-57da-a27d-1446ee65f551">
+      <notes>
+        <note appliesTo="source">line: 13</note>
+        <note appliesTo="source">prefix: * </note>
+      </notes>
+      <segment state="translated">
+        <source>Updated cryptography to 48.0.1. ([GHSA-537c-gmf6-5ccf](https://github.com/advisories/GHSA-537c-gmf6-5ccf), [GHSA-m959-cc7f-wv43](https://github.com/advisories/GHSA-m959-cc7f-wv43), [GHSA-r6ph-v2qm-q3c2](https://github.com/advisories/GHSA-r6ph-v2qm-q3c2))</source>
+        <target>Ažuriran cryptography na 48.0.1. ([GHSA-537c-gmf6-5ccf](https://github.com/advisories/GHSA-537c-gmf6-5ccf), [GHSA-m959-cc7f-wv43](https://github.com/advisories/GHSA-m959-cc7f-wv43), [GHSA-r6ph-v2qm-q3c2](https://github.com/advisories/GHSA-r6ph-v2qm-q3c2))</target>
+      </segment>
+    </unit>
+    <unit id="5edb867c-ec4f-5282-84f7-1a945e60cc62">
+      <notes>
+        <note appliesTo="source">line: 14</note>
+        <note appliesTo="source">prefix: * </note>
+      </notes>
+      <segment state="translated">
+        <source>Updated Requests to 2.34.2. ([GHSA-9hjg-9r4m-mvj7](https://github.com/advisories/GHSA-9hjg-9r4m-mvj7), [GHSA-gc5v-m9x4-r6x2](https://github.com/advisories/GHSA-gc5v-m9x4-r6x2))</source>
+        <target>Ažuriran Requests na 2.34.2. ([GHSA-9hjg-9r4m-mvj7](https://github.com/advisories/GHSA-9hjg-9r4m-mvj7), [GHSA-gc5v-m9x4-r6x2](https://github.com/advisories/GHSA-gc5v-m9x4-r6x2))</target>
+      </segment>
+    </unit>
+    <unit id="9026d44a-5c89-582b-880a-257746e91002">
+      <notes>
+        <note appliesTo="source">line: 15</note>
+        <note appliesTo="source">prefix: * </note>
+      </notes>
+      <segment state="translated">
+        <source>Updated urllib3 to 2.8.1. ([GHSA-2xpw-w6gg-jr37](https://github.com/advisories/GHSA-2xpw-w6gg-jr37), [GHSA-38jv-5279-wg99](https://github.com/advisories/GHSA-38jv-5279-wg99), [GHSA-8988-9cw3-xx77](https://github.com/advisories/GHSA-8988-9cw3-xx77), [GHSA-gm62-xv2j-4w53](https://github.com/advisories/GHSA-gm62-xv2j-4w53), [GHSA-qccp-gfcp-xxvc](https://github.com/advisories/GHSA-qccp-gfcp-xxvc), [GHSA-vxq7-64xx-v4gw](https://github.com/advisories/GHSA-vxq7-64xx-v4gw))</source>
+        <target>Ažuriran urllib3 na 2.8.1. ([GHSA-2xpw-w6gg-jr37](https://github.com/advisories/GHSA-2xpw-w6gg-jr37), [GHSA-38jv-5279-wg99](https://github.com/advisories/GHSA-38jv-5279-wg99), [GHSA-8988-9cw3-xx77](https://github.com/advisories/GHSA-8988-9cw3-xx77), [GHSA-gm62-xv2j-4w53](https://github.com/advisories/GHSA-gm62-xv2j-4w53), [GHSA-qccp-gfcp-xxvc](https://github.com/advisories/GHSA-qccp-gfcp-xxvc), [GHSA-vxq7-64xx-v4gw](https://github.com/advisories/GHSA-vxq7-64xx-v4gw))</target>
+      </segment>
+    </unit>
+    <unit id="4595b403-a562-5542-b89d-17f9be7161cd">
+      <notes>
+        <note appliesTo="source">line: 16</note>
+        <note appliesTo="source">prefix: * </note>
+      </notes>
+      <segment state="translated">
+        <source>Updated idna to 3.22. ([GHSA-65pc-fj4g-8rjx](https://github.com/advisories/GHSA-65pc-fj4g-8rjx))</source>
+        <target>Ažuriran idna na 3.22. ([GHSA-65pc-fj4g-8rjx](https://github.com/advisories/GHSA-65pc-fj4g-8rjx))</target>
+      </segment>
+    </unit>
+    <unit id="a8dc5d70-323d-5864-b9b3-cb3cd5b69740">
+      <notes>
+        <note appliesTo="source">line: 17</note>
+        <note appliesTo="source">prefix: * </note>
+      </notes>
+      <segment state="translated">
+        <source>Updated lxml to 6.1.3. ([GHSA-vfmq-68hx-4jfw](https://github.com/advisories/GHSA-vfmq-68hx-4jfw))</source>
+        <target>Ažuriran lxml na 6.1.3. ([GHSA-vfmq-68hx-4jfw](https://github.com/advisories/GHSA-vfmq-68hx-4jfw))</target>
+      </segment>
+    </unit>
+    <unit id="0d62faf3-abae-5d7c-857b-fca7c067de32">
+      <notes>
+        <note appliesTo="source">line: 18</note>
+        <note appliesTo="source">prefix: * </note>
+      </notes>
+      <segment state="translated">
+        <source>Updated PyMdown Extensions to 11.0.1. ([GHSA-62q4-447f-wv8h](https://github.com/advisories/GHSA-62q4-447f-wv8h), [GHSA-9xwg-3r6f-jcx2](https://github.com/advisories/GHSA-9xwg-3r6f-jcx2), [GHSA-gm37-52c6-37mw](https://github.com/advisories/GHSA-gm37-52c6-37mw))</source>
+        <target>Ažuriran PyMdown Extensions na 11.0.1. ([GHSA-62q4-447f-wv8h](https://github.com/advisories/GHSA-62q4-447f-wv8h), [GHSA-9xwg-3r6f-jcx2](https://github.com/advisories/GHSA-9xwg-3r6f-jcx2), [GHSA-gm37-52c6-37mw](https://github.com/advisories/GHSA-gm37-52c6-37mw))</target>
+      </segment>
+    </unit>
+    <unit id="9adcb405-487e-5a38-8384-0c22bc7d3890">
+      <notes>
+        <note appliesTo="source">line: 20</note>
+        <note appliesTo="source">prefix: ### </note>
+      </notes>
+      <segment state="translated">
+        <source>Changes</source>
+        <target>Promjene</target>
+      </segment>
+    </unit>
+    <unit id="6118b0d2-b895-5cd0-8fac-e2eab48156b7">
+      <notes>
+        <note appliesTo="source">line: 22</note>
+        <note appliesTo="source">prefix: * </note>
+      </notes>
+      <segment state="translated">
+        <source>Component updates:</source>
+        <target>Ažuriranja komponenti:</target>
+      </segment>
+    </unit>
+    <unit id="b289b13e-90be-5557-b612-3f781eb8ea25">
+      <notes>
+        <note appliesTo="source">line: 23</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>Updated Liblouis Braille translator to [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0). (#21243, @LeonarddeR)</source>
+        <target>Liblouis prevoditelj brajice je ažuriran na [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0). (#21243, @LeonarddeR)</target>
+      </segment>
+    </unit>
+    <unit id="d1927c3d-4e41-58c3-ace2-0acf7f37f279">
+      <notes>
+        <note appliesTo="source">line: 24</note>
+        <note appliesTo="source">prefix:     * </note>
+      </notes>
+      <segment state="translated">
+        <source>Added new tables for Kyrgyz and for Ukrainian with European letters.</source>
+        <target>Dodane su nove tabele za kirgiski i za ukrajinski sa evropskim slovima.</target>
+      </segment>
+    </unit>
+    <unit id="f1d63e0b-02b1-5687-8a38-d26f89101a90">
+      <notes>
+        <note appliesTo="source">line: 25</note>
+        <note appliesTo="source">prefix:     * </note>
+      </notes>
+      <segment state="translated">
+        <source>Added new Elfdalian, Sami, Maori, New Zealand Unified English Braille, Haitian Creole tables, a Norwegian table for Spanish text, and additional Swedish 6 and 8 dot variants.</source>
+        <target>Dodane su nove tabele za elfdalski, sami, maorski, novozelandski ujednačeni engleski brajev kod i haićanski kreolski, norveška tabela za španski tekst, te dodatne švedske varijante sa 6 i 8 tačaka.</target>
+      </segment>
+    </unit>
+    <unit id="94cf276f-03f7-5070-a1cd-2ee80077256c">
+      <notes>
+        <note appliesTo="source">line: 26</note>
+        <note appliesTo="source">prefix:     * </note>
+      </notes>
+      <segment state="translated">
+        <source>Added new Italian and Estonian 6 dot tables.</source>
+        <target>Dodane su nove estonska i italijanska šestotačkasta brajeva tabela.</target>
+      </segment>
+    </unit>
+    <unit id="021172ae-8ac2-5435-9fc3-db22f44f7f8f">
+      <notes>
+        <note appliesTo="source">line: 27</note>
+        <note appliesTo="source">prefix:     * </note>
+      </notes>
+      <segment state="translated">
+        <source>Added Japanese (Rokuten Kanji) Braille, Macedonian uncontracted braille and English Grade 3.</source>
+        <target>Dodane su japanska (Rokuten Kanji), makedonska brajica i engleski stepen 3.</target>
+      </segment>
+    </unit>
+    <unit id="a9e055d5-65b6-5808-9543-5c335edf4e86">
+      <notes>
+        <note appliesTo="source">line: 28</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>Updated eSpeak NG to [commit `c6c19ba85`](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).</source>
+        <target>eSpeak NG je ažuriran na [commit `c6c19ba85`](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).</target>
+      </segment>
+    </unit>
+    <unit id="f0199f8b-d37a-5e82-b81e-8366f2fa3b0d">
+      <notes>
+        <note appliesTo="source">line: 29</note>
+        <note appliesTo="source">prefix:     * </note>
+      </notes>
+      <segment state="translated">
+        <source>Added Ligurian and Abkhaz support.</source>
+        <target>Dodana podrška za ligurski i abhaski.</target>
+      </segment>
+    </unit>
+    <unit id="2118017a-6309-5f79-9066-2f93d73a0a98">
+      <notes>
+        <note appliesTo="source">line: 30</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>Updated CLDR to version 48.2. (#20234, @OzancanKaratas)</source>
+        <target>CLDR je ažuriran na verziju 48.2. (#20234, @OzancanKaratas)</target>
+      </segment>
+    </unit>
+    <unit id="2b910ce7-c3da-5f04-8828-f7116a19c1ac">
+      <notes>
+        <note appliesTo="source">line: 32</note>
+        <note appliesTo="source">prefix: ### </note>
+      </notes>
+      <segment state="translated">
+        <source>Changes for Developers</source>
+        <target>Promjene za programere</target>
+      </segment>
+    </unit>
+    <unit id="bc2ca6c9-9c09-5201-82ef-1da965dfd0ea">
+      <notes>
+        <note appliesTo="source">line: 34</note>
+      </notes>
+      <segment state="translated">
+        <source>Please refer to [the developer guide](https://download.nvaccess.org/documentation/developerGuide.html#API) for information on NVDA's API deprecation and removal process.</source>
+        <target>Pogledajte [vodič za programere](https://download.nvaccess.org/documentation/developerGuide.html#API) za informacije o procesu zastarijevanja i uklanjanja API-ja programa NVDA.</target>
+      </segment>
+    </unit>
+    <unit id="194e98ad-f976-5cf4-b533-d4172ca14d66">
+      <notes>
+        <note appliesTo="source">line: 36</note>
+        <note appliesTo="source">prefix: * </note>
+      </notes>
+      <segment state="translated">
+        <source>Updated components:</source>
+        <target>Ažuriranja komponenti:</target>
+      </segment>
+    </unit>
+    <unit id="a1c5a625-03b8-57ce-8589-6af1b7afb18b">
+      <notes>
+        <note appliesTo="source">line: 37</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>wxPython to 4.2.5.</source>
+        <target>wxPython na 4.2.5.</target>
+      </segment>
+    </unit>
+    <unit id="62c34630-10a4-5fe7-9036-1ad28c05b85f">
+      <notes>
+        <note appliesTo="source">line: 38</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>comtypes to 1.4.16. (#20707)</source>
+        <target>comtypes na 1.4.16. (#20707)</target>
+      </segment>
+    </unit>
+    <unit id="fe8844a2-ed08-5573-b2c0-6699f2438521">
+      <notes>
+        <note appliesTo="source">line: 39</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>py2exe to 0.14.2.0. (#20707, #20260, @LeonarddeR)</source>
+        <target>py2exe na 0.14.2.0. (#20707, #20260, @LeonarddeR)</target>
+      </segment>
+    </unit>
+    <unit id="b2f74543-ef01-574d-bb87-3d9723e41c59">
+      <notes>
+        <note appliesTo="source">line: 40</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>certifi to 2026.11.20.</source>
+        <target>certifi na 2026.11.20.</target>
+      </segment>
+    </unit>
+    <unit id="3730e718-0ac8-52bd-83e7-85dd3de8ca6c">
+      <notes>
+        <note appliesTo="source">line: 41</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>url-normalize to 3.0.1.</source>
+        <target>url-normalize na 3.0.1.</target>
+      </segment>
+    </unit>
+    <unit id="01a7ed7a-a9d2-5a55-b672-4e52fa1b2d9a">
+      <notes>
+        <note appliesTo="source">line: 42</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>pycaw to 20260927.</source>
+        <target>pycaw na 20260927.</target>
+      </segment>
+    </unit>
+    <unit id="fc926a14-bf1a-5e26-83cf-72481f4d3689">
+      <notes>
+        <note appliesTo="source">line: 43</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>nh3 to 0.3.7.</source>
+        <target>nh3 na 0.3.7.</target>
+      </segment>
+    </unit>
+    <unit id="391ad765-b3b6-54c0-af25-ed47176951fa">
+      <notes>
+        <note appliesTo="source">line: 44</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>typing-extensions to 4.16.0.</source>
+        <target>typing-extensions na 4.16.0.</target>
+      </segment>
+    </unit>
+    <unit id="0f06d5cc-aa2a-51b8-b2c2-4ddb985b44e9">
+      <notes>
+        <note appliesTo="source">line: 45</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>markdown to 3.11.2.</source>
+        <target>markdown na 3.11.2.</target>
+      </segment>
+    </unit>
+    <unit id="eadc8735-f75b-518e-abfa-96325aadbd5c">
+      <notes>
+        <note appliesTo="source">line: 46</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>crowdin-api-client to 1.30.0.</source>
+        <target>crowdin-api-client na 1.30.0.</target>
+      </segment>
+    </unit>
+    <unit id="9d901f2d-46ae-506a-a58d-85826cdc429d">
+      <notes>
+        <note appliesTo="source">line: 47</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>scons to 4.11.1.</source>
+        <target>scons na 4.11.1.</target>
+      </segment>
+    </unit>
+    <unit id="493d28af-b8a1-5e6b-8be2-4855bafacddc">
+      <notes>
+        <note appliesTo="source">line: 48</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>setuptools to 84.2.1.</source>
+        <target>setuptools na 84.2.1.</target>
+      </segment>
+    </unit>
+    <unit id="4a49ffe8-167a-5467-a5d1-095b98e28890">
+      <notes>
+        <note appliesTo="source">line: 49</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>robotframework to 7.5.</source>
+        <target>robotframework na 7.5.</target>
+      </segment>
+    </unit>
+    <unit id="9f72d909-0186-5d6b-8f93-484720e05049">
+      <notes>
+        <note appliesTo="source">line: 50</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>unittest-xml-reporting to 4.0.0. (#20707)</source>
+        <target>unittest-xml-reporting na 4.0.0. (#20707)</target>
+      </segment>
+    </unit>
+    <unit id="286ea653-0e68-5ca7-b905-a541e1944aa9">
+      <notes>
+        <note appliesTo="source">line: 51</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>uv to 0.13.9.</source>
+        <target>uv na 0.13.9.</target>
+      </segment>
+    </unit>
+    <unit id="c1386272-fa7e-5c68-be4d-06cbcf87bcde">
+      <notes>
+        <note appliesTo="source">line: 52</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>pre-commit to 4.7.0.</source>
+        <target>pre-commit na 4.7.0.</target>
+      </segment>
+    </unit>
+    <unit id="16508402-400a-595a-a875-16a35d69c37a">
+      <notes>
+        <note appliesTo="source">line: 53</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>LicenseCheck to 2025.1 (#18728, @bramd)</source>
+        <target>LicenseCheck na 2025.1 (#18728, @bramd)</target>
+      </segment>
+    </unit>
+    <unit id="a2719ca5-9535-5311-b135-696de786b75f">
+      <notes>
+        <note appliesTo="source">line: 54</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>Configobj to commit `9c8a0a80` (#19196)</source>
+        <target>Configobj na commit `9c8a0a80` (#19196)</target>
+      </segment>
+    </unit>
+    <unit id="3c875025-f150-55b4-978b-aa32852a6ad8">
+      <notes>
+        <note appliesTo="source">line: 55</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>IAccessible2 to commit `c9ae003` (#19196)</source>
+        <target>IAccessible2 na commit `c9ae003` (#19196)</target>
+      </segment>
+    </unit>
+    <unit id="d7a9a8d4-0c59-554b-acd0-135aab1f966c">
+      <notes>
+        <note appliesTo="source">line: 56</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>Sonic to commit `b93885d`</source>
+        <target>Sonic na commit `b93885d`</target>
+      </segment>
+    </unit>
+    <unit id="85962f0f-75ad-5aaa-944a-c06ea2c84731">
+      <notes>
+        <note appliesTo="source">line: 57</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>WAI-ARIA Authoring Practices Guide to commit `84b921a0` (#19196)</source>
+        <target>WAI-ARIA Authoring Practices Guide na commit `84b921a0` (#19196)</target>
+      </segment>
+    </unit>
+    <unit id="ca832a3d-0861-50c2-bd3e-10dae71c28ed">
+      <notes>
+        <note appliesTo="source">line: 58</note>
+        <note appliesTo="source">prefix:   * </note>
+      </notes>
+      <segment state="translated">
+        <source>Windows Implementation Libraries (WIL) to commit `7cf4193` (#19196)</source>
+        <target>Windows Implementation Libraries (WIL) na commit `7cf4193` (#19196)</target>
+      </segment>
+    </unit>
     <unit id="9906587c-879c-50d9-bbb9-b9f9caf57c6c">
       <notes>
         <note appliesTo="source">line: 4</note>
@@ -5643,7 +6156,7 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
       </notes>
       <segment state="translated">
         <source>Security fixes</source>
-        <target>Sigurnosni ispravci</target>
+        <target>Sigurnosne ispravke</target>
       </segment>
     </unit>
     <unit id="047b8236-8e4d-565b-be66-677163bde9e7">
@@ -5652,7 +6165,7 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
       </notes>
       <segment state="translated">
         <source>Please responsibly disclose security issues following NVDA's [security policy](https://github.com/nvaccess/nvda/blob/master/security.md).</source>
-        <target>[Sigurnosna politika](https://github.com/nvaccess/nvda/blob/master/security.md)</target>
+        <target>Molimo vas da odgovorno prijavite sigurnosne propuste prema NVDA-ovoj [sigurnosnoj politici](https://github.com/nvaccess/nvda/blob/master/security.md).</target>
       </segment>
     </unit>
     <unit id="0120cad2-9814-5732-934a-6553d6127685">
@@ -5681,7 +6194,7 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
         <note appliesTo="source">prefix: * </note>
       </notes>
       <segment state="translated">
-        <source>Prevented denial of service caused by oversized Remote Access messages. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)</source>
+        <source>Prevent DOS when Remote Access is running. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)</source>
         <target>Prevelike poruke više ne mogu blokirati uslugu udaljenog pristupa. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)</target>
       </segment>
     </unit>
@@ -5692,7 +6205,7 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
       </notes>
       <segment state="translated">
         <source>Prevents showing potentially sensitive information on braille displays when the computer is shut down or restarted. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))</source>
-        <target>Osjetljivi podaci više ne ostaju na brajičnom retku pri isključivanju ili ponovnom pokretanju računala. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))</target>
+        <target>NVDA od sada sprječava prikazivanje potencijalno osjetljivih informacija na brajevom zaslonu prilikom isključivanja ili ponovnog pokretanja računara. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))</target>
       </segment>
     </unit>
     <unit id="a4fb8680-3f22-5362-83ae-5af004c24bc1">
@@ -5711,7 +6224,7 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
         <note appliesTo="source">prefix: * </note>
       </notes>
       <segment state="translated">
-        <source>The screen is no longer briefly revealed when reverting or resetting the configuration if Screen Curtain is enabled in both the old and new configurations. (#21163)</source>
+        <source>The screen is no longer briefly revealed when reverting or resetting the configuration if the Screen Curtain is enabled in both the old and new configurations. (#21163)</source>
         <target>Ako je zaslonska zavjesa uključena u obje konfiguracije, sadržaj zaslona više se ne prikazuje nakratko pri vraćanju ili poništavanju postavki. (#21163)</target>
       </segment>
     </unit>

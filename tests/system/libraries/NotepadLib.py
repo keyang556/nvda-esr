@@ -65,7 +65,7 @@ class NotepadLib:
 			spy.emulateKeyPress("alt+f4")
 			process.wait_for_process(
 				NotepadLib.processRFHandleForStart,
-				timeout="10 seconds",
+				timeout=_datetime.timedelta(seconds=10),
 				on_timeout="continue",
 			)
 		else:

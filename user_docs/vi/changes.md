@@ -1,12 +1,68 @@
 # Các tính năng Mới của NVDA
 
+## 2025.4
+
+Liblouis, Unicode CLDR và eSpeak NG đã được cập nhật.
+
+### Các bản sửa lỗi bảo mật
+
+Vui lòng báo các vẫn để theo [chính sách bảo mật của NVDA](https://github.com/nvaccess/nvda/blob/master/security.md).
+
+* Cập nhật Python lên 3.11.18. ([python-build-standalone](https://github.com/astral-sh/python-build-standalone))
+* Cập nhật cryptography lên 48.0.1. ([GHSA-537c-gmf6-5ccf](https://github.com/advisories/GHSA-537c-gmf6-5ccf), [GHSA-m959-cc7f-wv43](https://github.com/advisories/GHSA-m959-cc7f-wv43), [GHSA-r6ph-v2qm-q3c2](https://github.com/advisories/GHSA-r6ph-v2qm-q3c2))
+* Cập nhật Requests lên 2.34.2. ([GHSA-9hjg-9r4m-mvj7](https://github.com/advisories/GHSA-9hjg-9r4m-mvj7), [GHSA-gc5v-m9x4-r6x2](https://github.com/advisories/GHSA-gc5v-m9x4-r6x2))
+* Cập nhật urllib3 lên 2.8.1. ([GHSA-2xpw-w6gg-jr37](https://github.com/advisories/GHSA-2xpw-w6gg-jr37), [GHSA-38jv-5279-wg99](https://github.com/advisories/GHSA-38jv-5279-wg99), [GHSA-8988-9cw3-xx77](https://github.com/advisories/GHSA-8988-9cw3-xx77), [GHSA-gm62-xv2j-4w53](https://github.com/advisories/GHSA-gm62-xv2j-4w53), [GHSA-qccp-gfcp-xxvc](https://github.com/advisories/GHSA-qccp-gfcp-xxvc), [GHSA-vxq7-64xx-v4gw](https://github.com/advisories/GHSA-vxq7-64xx-v4gw))
+* Cập nhật idna lên 3.22. ([GHSA-65pc-fj4g-8rjx](https://github.com/advisories/GHSA-65pc-fj4g-8rjx))
+* Cập nhật lxml lên 6.1.3. ([GHSA-vfmq-68hx-4jfw](https://github.com/advisories/GHSA-vfmq-68hx-4jfw))
+* Cập nhật PyMdown Extensions lên 11.0.1. ([GHSA-62q4-447f-wv8h](https://github.com/advisories/GHSA-62q4-447f-wv8h), [GHSA-9xwg-3r6f-jcx2](https://github.com/advisories/GHSA-9xwg-3r6f-jcx2), [GHSA-gm37-52c6-37mw](https://github.com/advisories/GHSA-gm37-52c6-37mw))
+
+### Các thay đổi
+
+* Cập nhật thành phần:
+  * Cập nhật trình dịch chữ nổi Liblouis lên phiên bản [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0). (#21243, @LeonarddeR)
+    * Thêm các bảng mới cho tiếng Kyrgyz và cho tiếng Ukraina với các chữ cái châu Âu.
+    * Thêm các bảng mới cho tiếng Elfdalian, Sami, Maori, chữ nổi tiếng Anh thống nhất New Zealand và Creole Haiti, một bảng Na Uy cho văn bản tiếng Tây Ban Nha, cùng các biến thể 6 và 8 chấm bổ sung cho tiếng Thụy Điển.
+    * Thêm các bảng 6 chấm mới cho tiếng Ý và tiếng Estonia.
+    * Đã thêm chữ nổi tiếng Nhật (Rokuten Kanji), chữ nổi tiếng Macedonia không viết tắt và chữ nổi tiếng Anh cấp 3.
+  * Đã cập nhật eSpeak NG lên [commit `c6c19ba85`](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).
+    * Thêm hỗ trợ tiếng Liguria và tiếng Abkhaz.
+  * Đã cập nhật Unicode CLDR lên phiên bản 48.2. (#20234, @OzancanKaratas)
+
+### Các thay đổi cho nhà phát triển (Phần này không được dịch. Vui lòng xem bằng tiếng Anh)
+
+Please refer to [the developer guide](https://download.nvaccess.org/documentation/developerGuide.html#API) for information on NVDA's API deprecation and removal process.
+
+* Cập nhật thành phần:
+  * wxPython to 4.2.5.
+  * comtypes to 1.4.16. (#20707)
+  * py2exe to 0.14.2.0. (#20707, #20260, @LeonarddeR)
+  * certifi to 2026.11.20.
+  * url-normalize to 3.0.1.
+  * pycaw to 20260927.
+  * nh3 to 0.3.7.
+  * typing-extensions to 4.16.0.
+  * markdown to 3.11.2.
+  * crowdin-api-client to 1.30.0.
+  * scons to 4.11.1.
+  * setuptools to 84.2.1.
+  * robotframework to 7.5.
+  * unittest-xml-reporting to 4.0.0. (#20707)
+  * uv to 0.13.9.
+  * pre-commit to 4.7.0.
+  * LicenseCheck to 2025.1 (#18728, @bramd)
+  * Configobj to commit `9c8a0a80` (#19196)
+  * IAccessible2 to commit `c9ae003` (#19196)
+  * Sonic to commit `b93885d`
+  * WAI-ARIA Authoring Practices Guide to commit `84b921a0` (#19196)
+  * Windows Implementation Libraries (WIL) to commit `7cf4193` (#19196)
+
 ## 2025.3.4
 
 Phiên bản này khắc phục các vấn đề bảo mật.
 
 ### Các bản sửa lỗi bảo mật
 
-[Chính sách bảo mật](https://github.com/nvaccess/nvda/blob/master/security.md)
+Vui lòng báo các vẫn để theo [chính sách bảo mật của NVDA](https://github.com/nvaccess/nvda/blob/master/security.md).
 
 * Đã sửa lỗi làm lộ khóa truy cập từ xa. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
 * Đã cập nhật certifi lên 2026.10.23. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))

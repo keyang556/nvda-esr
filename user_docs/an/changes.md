@@ -1,13 +1,69 @@
 # Qué bi ha de Nuevo en o NVDA
 
 
+## 2025.4
+
+S'han esviellau Liblouis, Unicode CLDR y eSpeak NG.
+
+### Correccions de seguranza
+
+Per favor, informe d'os problemas de seguranza de traza responsable seguindo a [politica de seguranza](https://github.com/nvaccess/nvda/blob/master/security.md) de NVDA.
+
+* S'ha esviellau Python ta 3.11.18. ([python-build-standalone](https://github.com/astral-sh/python-build-standalone))
+* S'ha esviellau cryptography ta 48.0.1. ([GHSA-537c-gmf6-5ccf](https://github.com/advisories/GHSA-537c-gmf6-5ccf), [GHSA-m959-cc7f-wv43](https://github.com/advisories/GHSA-m959-cc7f-wv43), [GHSA-r6ph-v2qm-q3c2](https://github.com/advisories/GHSA-r6ph-v2qm-q3c2))
+* S'ha esviellau Requests ta 2.34.2. ([GHSA-9hjg-9r4m-mvj7](https://github.com/advisories/GHSA-9hjg-9r4m-mvj7), [GHSA-gc5v-m9x4-r6x2](https://github.com/advisories/GHSA-gc5v-m9x4-r6x2))
+* S'ha esviellau urllib3 ta 2.8.1. ([GHSA-2xpw-w6gg-jr37](https://github.com/advisories/GHSA-2xpw-w6gg-jr37), [GHSA-38jv-5279-wg99](https://github.com/advisories/GHSA-38jv-5279-wg99), [GHSA-8988-9cw3-xx77](https://github.com/advisories/GHSA-8988-9cw3-xx77), [GHSA-gm62-xv2j-4w53](https://github.com/advisories/GHSA-gm62-xv2j-4w53), [GHSA-qccp-gfcp-xxvc](https://github.com/advisories/GHSA-qccp-gfcp-xxvc), [GHSA-vxq7-64xx-v4gw](https://github.com/advisories/GHSA-vxq7-64xx-v4gw))
+* S'ha esviellau idna ta 3.22. ([GHSA-65pc-fj4g-8rjx](https://github.com/advisories/GHSA-65pc-fj4g-8rjx))
+* S'ha esviellau lxml ta 6.1.3. ([GHSA-vfmq-68hx-4jfw](https://github.com/advisories/GHSA-vfmq-68hx-4jfw))
+* S'ha esviellau PyMdown Extensions ta 11.0.1. ([GHSA-62q4-447f-wv8h](https://github.com/advisories/GHSA-62q4-447f-wv8h), [GHSA-9xwg-3r6f-jcx2](https://github.com/advisories/GHSA-9xwg-3r6f-jcx2), [GHSA-gm37-52c6-37mw](https://github.com/advisories/GHSA-gm37-52c6-37mw))
+
+### Cambeos
+
+* Esviellamientos de components:
+  * S'ha esviellau Liblouis ta [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0). (#21243, @LeonarddeR)
+    * Adhibidas tablas nuevas pa lo kirguiz y pa l'ucrainés con letras europeas.
+    * Adhibidas tablas nuevas pa l'elfdaliano, sami, maorí, braille anglés unificau de Nueva Zelanda y criollo haitiano, una tabla noruega pa texto espanyol, y variants suecas adicionals de 6 y 8 puntos.
+    * Adhibidas tablas nuevas de 6 puntos pa l'italiano y l'estonio.
+    * Adhibius lo braille chaponés (Rokuten Kanji), lo braille macedonio no contraito y l'anglés grau 3.
+  * S'ha esviellau eSpeak NG ta [commit `c6c19ba85`](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).
+    * Adhibiu suporte pa lo ligur y l'abkhazo.
+  * S'ha esviellau CLDR ta 48.2. (#20234, @OzancanKaratas)
+
+### Cambeos pa los Desembolicadors
+
+Consulte la [guía d'o desembolicador](https://download.nvaccess.org/documentation/developerGuide.html#API) pa obtener información sobre lo proceso d'obsolescencia y eliminación de l'API de NVDA.
+
+* Esviellamientos de components:
+  * wxPython ta 4.2.5.
+  * comtypes ta 1.4.16. (#20707)
+  * py2exe ta 0.14.2.0. (#20707, #20260, @LeonarddeR)
+  * certifi ta 2026.11.20.
+  * url-normalize ta 3.0.1.
+  * pycaw ta 20260927.
+  * nh3 ta 0.3.7.
+  * typing-extensions ta 4.16.0.
+  * markdown ta 3.11.2.
+  * crowdin-api-client ta 1.30.0.
+  * scons ta 4.11.1.
+  * setuptools ta 84.2.1.
+  * robotframework ta 7.5.
+  * unittest-xml-reporting ta 4.0.0. (#20707)
+  * uv ta 0.13.9.
+  * pre-commit ta 4.7.0.
+  * LicenseCheck ta 2025.1 (#18728, @bramd)
+  * Configobj ta commit `9c8a0a80` (#19196)
+  * IAccessible2 ta commit `c9ae003` (#19196)
+  * Sonic ta commit `b93885d`
+  * WAI-ARIA Authoring Practices Guide ta commit `84b921a0` (#19196)
+  * Windows Implementation Libraries (WIL) ta commit `7cf4193` (#19196)
+
 ## 2025.3.4
 
 Ista versión correche problemas de seguranza.
 
 ### Correccions de seguranza
 
-[Politica de seguranza](https://github.com/nvaccess/nvda/blob/master/security.md)
+Per favor, informe d'os problemas de seguranza de traza responsable seguindo a [politica de seguranza](https://github.com/nvaccess/nvda/blob/master/security.md) de NVDA.
 
 * Correchida a filtración d'a clau d'acceso remoto. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
 * Actualizau certifi a 2026.10.23. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))

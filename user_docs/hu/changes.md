@@ -1,19 +1,75 @@
 # Újdonságok az NVDA-ban
 
 
-## 2025.3.4
+## 2025.4
 
-Ez a kiadás biztonsági hibákat javít.
+Frissült a Liblouis, az Unicode CLDR és az eSpeak NG.
 
 ### Biztonsági javítások
 
-[Biztonsági irányelvek](https://github.com/nvaccess/nvda/blob/master/security.md)
+Kérjük, a biztonsági hibákat felelősségteljesen, az NVDA [biztonsági irányelvét](https://github.com/nvaccess/nvda/blob/master/security.md) követve jelentse be.
+
+* A Python frissült a 3.11.18 verzióra. ([python-build-standalone](https://github.com/astral-sh/python-build-standalone))
+* A cryptography frissült a 48.0.1 verzióra. ([GHSA-537c-gmf6-5ccf](https://github.com/advisories/GHSA-537c-gmf6-5ccf), [GHSA-m959-cc7f-wv43](https://github.com/advisories/GHSA-m959-cc7f-wv43), [GHSA-r6ph-v2qm-q3c2](https://github.com/advisories/GHSA-r6ph-v2qm-q3c2))
+* A Requests frissült a 2.34.2 verzióra. ([GHSA-9hjg-9r4m-mvj7](https://github.com/advisories/GHSA-9hjg-9r4m-mvj7), [GHSA-gc5v-m9x4-r6x2](https://github.com/advisories/GHSA-gc5v-m9x4-r6x2))
+* Az urllib3 frissült a 2.8.1 verzióra. ([GHSA-2xpw-w6gg-jr37](https://github.com/advisories/GHSA-2xpw-w6gg-jr37), [GHSA-38jv-5279-wg99](https://github.com/advisories/GHSA-38jv-5279-wg99), [GHSA-8988-9cw3-xx77](https://github.com/advisories/GHSA-8988-9cw3-xx77), [GHSA-gm62-xv2j-4w53](https://github.com/advisories/GHSA-gm62-xv2j-4w53), [GHSA-qccp-gfcp-xxvc](https://github.com/advisories/GHSA-qccp-gfcp-xxvc), [GHSA-vxq7-64xx-v4gw](https://github.com/advisories/GHSA-vxq7-64xx-v4gw))
+* Az idna frissült a 3.22 verzióra. ([GHSA-65pc-fj4g-8rjx](https://github.com/advisories/GHSA-65pc-fj4g-8rjx))
+* Az lxml frissült a 6.1.3 verzióra. ([GHSA-vfmq-68hx-4jfw](https://github.com/advisories/GHSA-vfmq-68hx-4jfw))
+* A PyMdown Extensions frissült a 11.0.1 verzióra. ([GHSA-62q4-447f-wv8h](https://github.com/advisories/GHSA-62q4-447f-wv8h), [GHSA-9xwg-3r6f-jcx2](https://github.com/advisories/GHSA-9xwg-3r6f-jcx2), [GHSA-gm37-52c6-37mw](https://github.com/advisories/GHSA-gm37-52c6-37mw))
+
+### Változások
+
+* Komponensfrissítések:
+  * A Liblouis Braille fordító frissült a [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0) verzióra. (#21243, @LeonarddeR)
+    * Új kirgiz tábla, valamint európai betűket is tartalmazó ukrán tábla.
+    * Új elfdali, számi, maori, új-zélandi egységesített angol és haiti kreol táblák, egy norvég tábla spanyol szövegekhez, valamint további 6 és 8 pontos svéd változatok.
+    * Új olasz és észt 6 pontos táblák.
+    * Új Braille táblák: Japán (Rokuten Kanji), Macedón (rövidítés nélküli) és Angol (rövidítési fokozat 3).
+  * Az eSpeak NG frissült az alábbi verzióra: [commit `c6c19ba85`](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).
+    * Ligur és abház nyelv támogatása.
+  * A CLDR frissült a 48.2 verzióra. (#20234, @OzancanKaratas)
+
+### Változások fejlesztőknek
+
+Az NVDA API-elavulási és -eltávolítási folyamatáról a [fejlesztői útmutatóban](https://download.nvaccess.org/documentation/developerGuide.html#API) tájékozódhat.
+
+* Frissített komponensek:
+  * wxPython a 4.2.5 verzióra.
+  * comtypes az 1.4.16 verzióra. (#20707)
+  * py2exe a 0.14.2.0 verzióra. (#20707, #20260, @LeonarddeR)
+  * certifi a 2026.11.20 verzióra.
+  * url-normalize a 3.0.1 verzióra.
+  * pycaw a 20260927 verzióra.
+  * nh3 a 0.3.7 verzióra.
+  * typing-extensions a 4.16.0 verzióra.
+  * markdown a 3.11.2 verzióra.
+  * crowdin-api-client az 1.30.0 verzióra.
+  * scons a 4.11.1 verzióra.
+  * setuptools a 84.2.1 verzióra.
+  * robotframework a 7.5 verzióra.
+  * unittest-xml-reporting a 4.0.0 verzióra. (#20707)
+  * uv a 0.13.9 verzióra.
+  * pre-commit a 4.7.0 verzióra.
+  * LicenseCheck a 2025.1 verzióra (#18728, @bramd)
+  * Configobj a `9c8a0a80` commitra (#19196)
+  * IAccessible2 a `c9ae003` commitra (#19196)
+  * Sonic a `b93885d` commitra
+  * WAI-ARIA Authoring Practices Guide a `84b921a0` commitra (#19196)
+  * Windows Implementation Libraries (WIL) a `7cf4193` commitra (#19196)
+
+## 2025.3.4
+
+Ez egy javítókiadás biztonsági hibák elhárítására.
+
+### Biztonsági javítások
+
+Kérjük, a biztonsági hibákat felelősségteljesen, az NVDA [biztonsági irányelvét](https://github.com/nvaccess/nvda/blob/master/security.md) követve jelentse be.
 
 * Megszűnt a távoli hozzáférési kulcs kiszivárgása. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
 * A certifi a 2026.10.23-as verzióra frissült. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))
 * A túl nagy üzenetek már nem okoznak szolgáltatásmegtagadást távoli hozzáféréskor. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
 * Leállításkor vagy újraindításkor nem maradnak érzékeny adatok a Braille-kijelzőn. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
-* Javítva a nem megbízható távoli hozzáférési kiszolgálókhoz való csatlakozás. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Javítva egy hiba, amely miatt az NVDA nem megbízható Remote Access szerverhez csatlakozhatott. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
 * Ha a képernyőfüggöny mindkét konfigurációban aktív, a beállítások visszaállításakor a képernyő tartalma egy pillanatra sem válik láthatóvá. (#21163)
 
 ### Változások

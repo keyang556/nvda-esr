@@ -83,7 +83,7 @@ class ChromeLib:
 		spy.emulateKeyPress("control+w")
 		process.wait_for_process(
 			ChromeLib._processRFHandleForStart,
-			timeout="10 seconds",
+			timeout=_datetime.timedelta(seconds=10),
 			on_timeout="continue",
 		)
 		builtIn.log(

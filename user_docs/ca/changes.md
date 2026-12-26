@@ -1,20 +1,76 @@
 # Què hi ha de nou al NVDA
 
 
-## 2025.3.4
+## 2025.4
 
-Aquesta versió corregeix problemes de seguretat.
+Liblouis, Unicode CLDR i eSpeak NG han estat actualitzats.
 
 ### Correccions de seguretat
 
-[Política de seguretat](https://github.com/nvaccess/nvda/blob/master/security.md)
+Si us plau, reveleu de manera responsable els problemes de seguretat seguint [la política de seguretat de NVDA](https://github.com/nvaccess/nvda/blob/master/security.md).
 
-* S’ha corregit la filtració de la clau d’accés remot. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
-* S’ha actualitzat certifi a 2026.10.23. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))
-* S’evita la denegació de servei per missatges d’accés remot massa grans. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
-* No queden dades sensibles a la línia braille en apagar o reiniciar l’ordinador. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
-* S’ha corregit la connexió a servidors d’accés remot no fiables. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
-* Si la cortina de pantalla està activa en totes dues configuracions, la pantalla ja no es mostra breument en restaurar o reinicialitzar la configuració. (#21163)
+* S'ha actualitzat Python a 3.11.18. ([python-build-standalone](https://github.com/astral-sh/python-build-standalone))
+* S'ha actualitzat cryptography a 48.0.1. ([GHSA-537c-gmf6-5ccf](https://github.com/advisories/GHSA-537c-gmf6-5ccf), [GHSA-m959-cc7f-wv43](https://github.com/advisories/GHSA-m959-cc7f-wv43), [GHSA-r6ph-v2qm-q3c2](https://github.com/advisories/GHSA-r6ph-v2qm-q3c2))
+* S'ha actualitzat Requests a 2.34.2. ([GHSA-9hjg-9r4m-mvj7](https://github.com/advisories/GHSA-9hjg-9r4m-mvj7), [GHSA-gc5v-m9x4-r6x2](https://github.com/advisories/GHSA-gc5v-m9x4-r6x2))
+* S'ha actualitzat urllib3 a 2.8.1. ([GHSA-2xpw-w6gg-jr37](https://github.com/advisories/GHSA-2xpw-w6gg-jr37), [GHSA-38jv-5279-wg99](https://github.com/advisories/GHSA-38jv-5279-wg99), [GHSA-8988-9cw3-xx77](https://github.com/advisories/GHSA-8988-9cw3-xx77), [GHSA-gm62-xv2j-4w53](https://github.com/advisories/GHSA-gm62-xv2j-4w53), [GHSA-qccp-gfcp-xxvc](https://github.com/advisories/GHSA-qccp-gfcp-xxvc), [GHSA-vxq7-64xx-v4gw](https://github.com/advisories/GHSA-vxq7-64xx-v4gw))
+* S'ha actualitzat idna a 3.22. ([GHSA-65pc-fj4g-8rjx](https://github.com/advisories/GHSA-65pc-fj4g-8rjx))
+* S'ha actualitzat lxml a 6.1.3. ([GHSA-vfmq-68hx-4jfw](https://github.com/advisories/GHSA-vfmq-68hx-4jfw))
+* S'ha actualitzat PyMdown Extensions a 11.0.1. ([GHSA-62q4-447f-wv8h](https://github.com/advisories/GHSA-62q4-447f-wv8h), [GHSA-9xwg-3r6f-jcx2](https://github.com/advisories/GHSA-9xwg-3r6f-jcx2), [GHSA-gm37-52c6-37mw](https://github.com/advisories/GHSA-gm37-52c6-37mw))
+
+### Canvis
+
+* Actualització de components:
+  * S'ha actualitzat el transcriptor braille de Liblouis a [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0). (#21243, @LeonarddeR)
+    * S'han afegit noves taules per al kirguís i per a l'ucraïnès amb lletres europees.
+    * S'han afegit noves taules en elfdalià, sami, maori, Braille anglès unificat de Nova Zelanda, crioll haitià, una taula noruega per a text en espanyol i variants addicionals en suec de 6 i 8 punts.
+    * S'han afegit noves taules italianes i estonianes de 6 punts.
+    * S'han afegit braille japonès (Rokuten Kanji), braille macedoni no contractat i anglès de grau 3.
+  * Actualitzat eSpeak NG a [commit 'c6c19ba85'](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).
+    * S'ha afegit el suport ligúria i abkhaz.
+  * Actualitzat CLDR a la versió 48.2. (#20234, @OzancanKaratas)
+
+### Canvis per als desenvolupadors
+
+Si us plau, consulteu [la guia per a desenvolupadors](https://download.nvaccess.org/documentation/developerGuide.html#API) per obtenir informació sobre el procés de depreció i eliminació de l'API de NVDA.
+
+* Components actualitzats:
+  * wxPython a 4.2.5.
+  * comtypes a 1.4.16. (#20707)
+  * py2exe a 0.14.2.0. (#20707, #20260, @LeonarddeR)
+  * certifi a 2026.11.20.
+  * url-normalize a 3.0.1.
+  * pycaw a 20260927.
+  * nh3 a 0.3.7.
+  * typing-extensions a 4.16.0.
+  * markdown a 3.11.2.
+  * crowdin-api-client a la 1.30.0.
+  * scons a 4.11.1.
+  * setuptools a 84.2.1.
+  * robotframework a 7.5.
+  * unittest-xml-reporting a 4.0.0. (#20707)
+  * uv a 0.13.9.
+  * pre-commit a 4.7.0.
+  * LicenseCheck a 2025.1 (#18728, @bramd)
+  * Configobj a commit '9c8a0a80' (#19196)
+  * IAccessible2 a commit 'c9ae003' (#19196)
+  * Sonic a commit 'b93885d'
+  * WAI-ARIA Authoring Practices Guide a commit '84b921a0' (#19196)
+  * Llibreries d'implementació de Windows (WIL) a commit '7cf4193' (#19196)
+
+## 2025.3.4
+
+Aquesta és una versió de pegat per solucionar problemes de seguretat.
+
+### Correccions de seguretat
+
+Si us plau, reveleu de manera responsable els problemes de seguretat seguint [la política de seguretat de NVDA](https://github.com/nvaccess/nvda/blob/master/security.md).
+
+* S'ha corregit la fuita de la clau d'accés remot de NVDA. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
+* Actualitzat certifi a 23.10.2026. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))
+* Evita el DOS quan l'Accés Remot està en funcionament. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
+* Evita mostrar informació potencialment sensible a les línies braille quan l'ordinador s'apaga o es reinicia. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
+* S'ha solucionat un problema que podria fer que NVDA es connectés a un servidor d'accés remot no fiable. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* La pantalla ja no es mostra breument quan es reverteix o es reinicia la configuració si la cortina de pantalla està activada tant en la configuració antiga com en la nova. (#21163)
 
 ### Canvis
 

@@ -5,10 +5,10 @@
 		"highlights": {
 			"en": [
 				"Fixed NVDA leaking the Remote Access key.",
-				"Prevented denial of service caused by oversized Remote Access messages.",
+				"Prevent DOS when Remote Access is running.",
 				"Prevents showing potentially sensitive information on braille displays when the computer is shut down or restarted.",
 				"Fixed an issue which could cause NVDA to connect to an untrusted Remote Access server.",
-				"The screen is no longer briefly revealed when reverting or resetting the configuration if Screen Curtain is enabled in both the old and new configurations.",
+				"The screen is no longer briefly revealed when reverting or resetting the configuration if the Screen Curtain is enabled in both the old and new configurations.",
 				"When NVDA ESR starts on a system that meets the system requirements of NVDA 2026.1, it asks whether to continue and offers to open the download page for the official version.",
 				"NVDA ESR identifies itself to add-ons and the Add-on Store as NVDA 2025.3.3."
 			],
@@ -42,18 +42,18 @@
 			"ar": [
 				"أُصلحت مشكلة تسريب مفتاح الوصول عن بُعد.",
 				"مُنع حجب الخدمة بسبب رسائل الوصول عن بُعد كبيرة الحجم.",
-				"لم تعد البيانات الحساسة تبقى على شاشة برايل عند إيقاف التشغيل أو إعادة التشغيل.",
-				"أُصلحت مشكلة الاتصال بخوادم وصول عن بُعد غير موثوقة.",
+				"منع إظهار المعلومات التي يُحتمل أن تكون حساسة على أسطر برايل الإلكترونية عند إيقاف تشغيل الكمبيوتر أو إعادة تشغيله.",
+				"إصلاح مشكلة اتصال NVDA في بعض الأحيان بخوادم غير موثوقة في جلسات التحكم عن بُعد.",
 				"إذا كانت ستارة الشاشة مفعّلة في كلا الإعدادين، فلن يظهر محتوى الشاشة للحظات عند استعادة الإعدادات أو إعادة ضبطها.",
 				"عند بدء تشغيل NVDA ESR على نظام يستوفي متطلبات NVDA 2026.1، يسألك عما إذا كنت تريد المتابعة ويعرض فتح صفحة تنزيل الإصدار الرسمي.",
 				"يعرّف NVDA ESR نفسه للإضافات ومستودع الإضافات على أنه NVDA 2025.3.3."
 			],
 			"bg": [
-				"Предотвратено е изтичането на ключа за отдалечен достъп.",
-				"Прекалено големите съобщения вече не водят до отказ на услугата за отдалечен достъп.",
-				"При изключване или рестартиране на брайловия дисплей не остава поверителна информация.",
-				"Предотвратено е свързването с ненадеждни сървъри за отдалечен достъп.",
-				"Ако екранната завеса е включена и в двете конфигурации, екранът вече не се показва за миг при възстановяване или нулиране на настройките.",
+				"Коригиран е проблем, при който NVDA разкриваше ключа за отдалечен достъп.",
+				"Предотвратяване на DOS, когато се изпълнява отдалечен достъп.",
+				"Предотвратява показването на потенциално чувствителна информация на брайловия дисплей, когато компютърът бива изключван или рестартиран.",
+				"Отстранен е проблем, който може да доведе до свързване на NVDA с ненадежден сървър за отдалечен достъп.",
+				"Екранът вече не се разкрива за кратко при връщане или нулиране на настройките, ако екранната завеса е задействана както в старата, така и в новата конфигурация.",
 				"Когато NVDA ESR се стартира на система, отговаряща на изискванията на NVDA 2026.1, програмата пита дали да продължи и предлага отваряне на страницата за изтегляне на официалната версия.",
 				"NVDA ESR се представя пред добавките и Магазина за добавки като NVDA 2025.3.3."
 			],
@@ -69,18 +69,18 @@
 			"bs": [
 				"Spriječeno je otkrivanje ključa za udaljeni pristup.",
 				"Prevelike poruke više ne mogu blokirati uslugu udaljenog pristupa.",
-				"Osjetljivi podaci više ne ostaju na brajičnom retku pri isključivanju ili ponovnom pokretanju računala.",
+				"NVDA od sada sprječava prikazivanje potencijalno osjetljivih informacija na brajevom zaslonu prilikom isključivanja ili ponovnog pokretanja računara.",
 				"Spriječeno je povezivanje s nepouzdanim poslužiteljima za udaljeni pristup.",
 				"Ako je zaslonska zavjesa uključena u obje konfiguracije, sadržaj zaslona više se ne prikazuje nakratko pri vraćanju ili poništavanju postavki.",
 				"Kada se NVDA ESR pokrene na sistemu koji ispunjava zahtjeve za NVDA 2026.1, pita želite li nastaviti i nudi otvaranje stranice za preuzimanje službene verzije.",
 				"NVDA ESR se dodacima i Trgovini dodataka predstavlja kao NVDA 2025.3.3."
 			],
 			"ca": [
-				"S’ha corregit la filtració de la clau d’accés remot.",
-				"S’evita la denegació de servei per missatges d’accés remot massa grans.",
-				"No queden dades sensibles a la línia braille en apagar o reiniciar l’ordinador.",
-				"S’ha corregit la connexió a servidors d’accés remot no fiables.",
-				"Si la cortina de pantalla està activa en totes dues configuracions, la pantalla ja no es mostra breument en restaurar o reinicialitzar la configuració.",
+				"S'ha corregit la fuita de la clau d'accés remot de NVDA.",
+				"Evita el DOS quan l'Accés Remot està en funcionament.",
+				"Evita mostrar informació potencialment sensible a les línies braille quan l'ordinador s'apaga o es reinicia.",
+				"S'ha solucionat un problema que podria fer que NVDA es connectés a un servidor d'accés remot no fiable.",
+				"La pantalla ja no es mostra breument quan es reverteix o es reinicia la configuració si la cortina de pantalla està activada tant en la configuració antiga com en la nova.",
 				"Quan NVDA ESR s'inicia en un sistema que compleix els requisits de NVDA 2026.1, pregunta si voleu continuar i ofereix obrir la pàgina de baixada de la versió oficial.",
 				"NVDA ESR s'identifica davant dels complements i de la Botiga de complements com a NVDA 2025.3.3."
 			],
@@ -103,29 +103,29 @@
 				"NVDA ESR se doplňkům a Katalogu doplňků hlásí jako NVDA 2025.3.3."
 			],
 			"da": [
-				"Nøglen til fjernadgang afsløres ikke længere.",
-				"For store beskeder kan ikke længere blokere fjernadgang.",
-				"Følsomme oplysninger bliver ikke stående på punktdisplayet ved nedlukning eller genstart.",
-				"Forbindelser til upålidelige fjernadgangsservere forhindres.",
+				"Rettet en fejl, hvor NVDA lækkede fjernstyringsnøglen.",
+				"Forhindrer DoS-angreb, når Fjernstyring er aktiv.",
+				"Forhindrer, at potentielt følsomme oplysninger vises på punktdisplays, når computeren lukkes eller genstartes.",
+				"Rettet et problem, som kunne få NVDA til at oprette forbindelse til en Remote Access-server, der ikke var tillid til.",
 				"Hvis skærmtæppet er slået til i begge konfigurationer, vises skærmen ikke længere kortvarigt ved gendannelse eller nulstilling.",
 				"Når NVDA ESR startes på et system, der opfylder kravene til NVDA 2026.1, spørger programmet, om du vil fortsætte, og tilbyder at åbne downloadsiden for den officielle version.",
 				"NVDA ESR identificerer sig over for tilføjelser og Tilføjelsescenteret som NVDA 2025.3.3."
 			],
 			"de": [
-				"Der Schlüssel für den Fernzugriff wird nicht mehr offengelegt.",
-				"Zu große Nachrichten können den Fernzugriff nicht mehr lahmlegen.",
-				"Beim Herunterfahren oder Neustart bleiben keine sensiblen Daten auf der Braillezeile stehen.",
-				"Verbindungen zu nicht vertrauenswürdigen Fernzugriffsservern werden verhindert.",
-				"Ist der Bildschirmvorhang in beiden Konfigurationen aktiv, bleibt der Bildschirm beim Wiederherstellen oder Zurücksetzen der Konfiguration durchgehend abgedunkelt.",
+				"Es wurde ein Fehler behoben, durch den NVDA den Schlüssel für den Fernzugriff ungewollt preisgab.",
+				"Verhindert eine Dienstblockade (Denial of Service / DoS) durch Überlastung, wenn der Fernzugriff aktiv ist.",
+				"Verhindert, dass potenziell sensible Informationen auf Braillezeilen angezeigt werden, wenn der Computer heruntergefahren oder neu gestartet wird.",
+				"Es wurde ein Problem behoben, durch das NVDA möglicherweise eine Verbindung zu einem nicht vertrauenswürdigen Server via Fernzugriff hergestellt hat.",
+				"Der Bildschirm wird beim Verwerfen oder Zurücksetzen der Konfiguration nicht mehr kurz sichtbar, wenn der Bildschirmvorhang sowohl in der alten als auch in der neuen Konfiguration aktiviert ist.",
 				"Wenn NVDA ESR auf einem System startet, das die Anforderungen von NVDA 2026.1 erfüllt, wird gefragt, ob Sie fortfahren möchten, und angeboten, die Download-Seite der offiziellen Version zu öffnen.",
 				"NVDA ESR gibt sich gegenüber NVDA-Erweiterungen und dem Store für NVDA-Erweiterungen als NVDA 2025.3.3 aus."
 			],
 			"de_CH": [
-				"Der Schlüssel für den Fernzugriff wird nicht mehr offengelegt.",
-				"Zu grosse Nachrichten können den Fernzugriff nicht mehr lahmlegen.",
-				"Beim Herunterfahren oder Neustart bleiben keine sensiblen Daten auf der Braillezeile stehen.",
-				"Verbindungen zu nicht vertrauenswürdigen Fernzugriffsservern werden verhindert.",
-				"Ist der Bildschirmvorhang in beiden Konfigurationen aktiv, bleibt der Bildschirm beim Wiederherstellen oder Zurücksetzen der Konfiguration durchgehend abgedunkelt.",
+				"Es wurde ein Fehler behoben, durch den NVDA den Schlüssel für den Fernzugriff ungewollt preisgab.",
+				"Verhindert eine Dienstblockade (Denial of Service / DoS) durch Überlastung, wenn der Fernzugriff aktiv ist.",
+				"Verhindert, dass potenziell sensible Informationen auf Braillezeilen angezeigt werden, wenn der Computer heruntergefahren oder neu gestartet wird.",
+				"Es wurde ein Problem behoben, durch das NVDA möglicherweise eine Verbindung zu einem nicht vertrauenswürdigen Server via Fernzugriff hergestellt hat.",
+				"Der Bildschirm wird beim Verwerfen oder Zurücksetzen der Konfiguration nicht mehr kurz sichtbar, wenn der Bildschirmvorhang sowohl in der alten als auch in der neuen Konfiguration aktiviert ist.",
 				"Wenn NVDA ESR auf einem System startet, das die Anforderungen von NVDA 2026.1 erfüllt, wird gefragt, ob Sie fortfahren möchten, und angeboten, die Download-Seite der offiziellen Version zu öffnen.",
 				"NVDA ESR gibt sich gegenüber NVDA-Erweiterungen und dem Store für NVDA-Erweiterungen als NVDA 2025.3.3 aus."
 			],
@@ -139,26 +139,26 @@
 				"Το NVDA ESR αναγνωρίζεται από τα πρόσθετα και το Κατάστημα Πρόσθετων ως NVDA 2025.3.3."
 			],
 			"es": [
-				"Se corrigió la filtración de la clave de acceso remoto.",
-				"Se evita la denegación de servicio por mensajes de acceso remoto demasiado grandes.",
-				"Se evita que queden datos sensibles en la línea braille al apagar o reiniciar el equipo.",
-				"Se corrigió la conexión a servidores de acceso remoto no confiables.",
-				"Si la cortina de pantalla está activa en ambas configuraciones, la pantalla ya no se muestra brevemente al restaurar o restablecer la configuración.",
+				"Se corrigió que NVDA filtrara la clave de acceso remoto.",
+				"Evita DOS cuando se esté ejecutando el acceso remoto.",
+				"Evita que se muestre información potencialmente confidencial en las pantallas braille cuando se apaga o se reinicia el ordenador.",
+				"Se ha solucionado un problema que podía provocar que NVDA se conectara a un servidor de acceso remoto no fiable.",
+				"La pantalla ya no se muestra brevemente al revertir o restablecer la configuración si la Cortina de pantalla está habilitada tanto en la configuración antigua como en la nueva.",
 				"Cuando NVDA ESR se inicia en un sistema que cumple los requisitos de NVDA 2026.1, pregunta si quieres continuar y ofrece abrir la página de descarga de la versión oficial.",
 				"NVDA ESR se identifica ante los complementos y la Tienda de Complementos como NVDA 2025.3.3."
 			],
 			"es_CO": [
-				"Se corrigió la filtración de la clave de acceso remoto.",
-				"Se evita la denegación de servicio por mensajes de acceso remoto demasiado grandes.",
-				"Se evita que queden datos sensibles en la línea braille al apagar o reiniciar el equipo.",
-				"Se corrigió la conexión a servidores de acceso remoto no confiables.",
-				"Si la cortina de pantalla está activa en ambas configuraciones, la pantalla ya no se muestra brevemente al restaurar o restablecer la configuración.",
+				"Se corrigió que NVDA filtrara la clave de acceso remoto.",
+				"Evita DOS cuando se esté ejecutando el acceso remoto.",
+				"Evita que se muestre información potencialmente confidencial en las pantallas braille cuando se apaga o se reinicia el ordenador.",
+				"Se ha solucionado un problema que podía provocar que NVDA se conectara a un servidor de acceso remoto no fiable.",
+				"La pantalla ya no se muestra brevemente al revertir o restablecer la configuración si la Cortina de pantalla está habilitada tanto en la configuración antigua como en la nueva.",
 				"Cuando NVDA ESR se inicia en un sistema que cumple los requisitos de NVDA 2026.1, pregunta si quieres continuar y ofrece abrir la página de descarga de la versión oficial.",
 				"NVDA ESR se identifica ante los complementos y la Tienda de Complementos como NVDA 2025.3.3."
 			],
 			"fa": [
-				"از افشای کلید دسترسی از راه دور جلوگیری شد.",
-				"از اختلال در سرویس بر اثر پیام‌های بیش از حد بزرگ دسترسی از راه دور جلوگیری شد.",
+				"رفع مشکل نشت کلید دسترسی از راه دور در NVDA.",
+				"هنگام اجرای دسترسی از راه دور، از حملات مسدودسازی سرویس جلوگیری می‌کند.",
 				"هنگام خاموش کردن یا راه‌اندازی مجدد، اطلاعات حساس روی نمایشگر بریل باقی نمی‌ماند.",
 				"مشکل اتصال به سرورهای نامطمئن دسترسی از راه دور برطرف شد.",
 				"اگر پردهٔ صفحه در هر دو پیکربندی فعال باشد، هنگام بازیابی یا بازنشانی تنظیمات، صفحه دیگر لحظه‌ای نمایان نمی‌شود.",
@@ -166,20 +166,20 @@
 				"NVDA ESR خود را به افزونه‌ها و فروشگاه افزونه‌ها به‌عنوان NVDA 2025.3.3 معرفی می‌کند."
 			],
 			"fi": [
-				"Etäyhteysavaimen paljastuminen on estetty.",
-				"Liian suuret etäyhteysviestit eivät enää aiheuta palvelunestoa.",
-				"Pistenäytölle ei jää arkaluonteisia tietoja sammutettaessa tai käynnistettäessä tietokone uudelleen.",
-				"Yhteys epäluotettaviin etäyhteyspalvelimiin on estetty.",
-				"Jos näyttöverho on käytössä molemmissa kokoonpanoissa, näyttö ei enää paljastu hetkeksi asetuksia palautettaessa tai nollattaessa.",
+				"Korjattu ongelma, jonka vuoksi etäkäytön salausavain näkyi NVDA:n lokissa.",
+				"Estetään palvelunestohyökkäys etäkäytön ollessa käynnissä.",
+				"Mahdollisesti arkaluonteisten tietojen näyttäminen pistenäytöllä estetään, kun tietokone sammutetaan tai käynnistetään uudelleen.",
+				"Korjattu ongelma, jonka vuoksi NVDA saattoi muodostaa yhteyden epäluotettavaan etäkäyttöpalvelimeen.",
+				"Korjattu ongelma, jonka vuoksi näytön sisältö tuli hetkellisesti näkyviin tallennettuja tai oletusasetuksia palautettaessa, vaikka näyttöverho oli käytössä sekä vanhoissa että uusissa asetuksissa.",
 				"Kun NVDA ESR käynnistetään järjestelmässä, joka täyttää NVDA 2026.1:n vaatimukset, se kysyy, haluatko jatkaa, ja tarjoutuu avaamaan virallisen version lataussivun.",
 				"NVDA ESR ilmoittaa itsensä lisäosille ja Lisäosakaupalle versiona NVDA 2025.3.3."
 			],
 			"fr": [
-				"Correction de la divulgation de la clé d’accès à distance.",
-				"Prévention du déni de service dû à des messages d’accès à distance trop volumineux.",
-				"Les données sensibles ne restent plus sur la plage braille à l’arrêt ou au redémarrage.",
-				"Correction des connexions à des serveurs d’accès à distance non fiables.",
-				"Si le rideau d’écran est activé dans les deux configurations, l’écran n’est plus brièvement visible lors de la restauration ou de la réinitialisation.",
+				"Correction d'un problème de fuite de la clé de l'accès à distance par NVDA.",
+				"Empêche les attaques par déni de service (DoS) lorsque l'accès à distance est activé.",
+				"Empêche l'affichage d'informations potentiellement sensibles sur les plages braille lorsque l'ordinateur est éteint ou redémarré.",
+				"Correction d'un problème pouvant entraîner la connexion de NVDA à un serveur d'accès distant non fiable.",
+				"L'écran n'est plus brièvement révélé lors du rétablissement ou de la réinitialisation de la configuration si le rideau d'écran est activé dans les anciennes et nouvelles configurations.",
 				"Lorsque NVDA ESR démarre sur un système répondant aux exigences de NVDA 2026.1, il demande si vous souhaitez continuer et propose d'ouvrir la page de téléchargement de la version officielle.",
 				"NVDA ESR s'identifie auprès des extensions et de l'Add-on Store comme NVDA 2025.3.3."
 			],
@@ -193,11 +193,11 @@
 				"Cuireann NVDA ESR é féin in aithne do bhreiseáin agus do Stór na mBreiseán mar NVDA 2025.3.3."
 			],
 			"gl": [
-				"Corrixiuse a filtración da chave de acceso remoto.",
-				"Evítase a denegación de servizo por mensaxes de acceso remoto demasiado grandes.",
-				"Non quedan datos sensibles na liña braille ao apagar ou reiniciar o equipo.",
-				"Corrixiuse a conexión a servidores de acceso remoto non fiables.",
-				"Se a cortina de pantalla está activa nas dúas configuracións, a pantalla xa non se amosa brevemente ao restaurar ou restablecer a configuración.",
+				"Arranxouse que o NVDA filtrase a chave de acceso remoto.",
+				"Evita DOS cando o acceso remoto estea en execución.",
+				"Evita que se amose información potencialmente sensible nas pantallas en braille cando o ordenador se apaga ou reinicia.",
+				"Arranxouse un problema que podía provocar que o NVDA se conectase a un servidor de acceso remoto non fiable.",
+				"A pantalla xa non se revela brevemente ao reverter ou restablecer a configuración se a cortina de pantalla está activada tanto na configuración antiga como na nova.",
 				"Cando NVDA ESR se inicia nun sistema que cumpre os requisitos de NVDA 2026.1, pregunta se queres continuar e ofrece abrir a páxina de descarga da versión oficial.",
 				"NVDA ESR identifícase ante os complementos e a Tenda de Complementos como NVDA 2025.3.3."
 			],
@@ -220,11 +220,11 @@
 				"NVDA ESR ऐड-ऑन और ऐड-ऑन स्टोर को अपनी पहचान NVDA 2025.3.3 के रूप में देता है।"
 			],
 			"hr": [
-				"Spriječeno je otkrivanje ključa za udaljeni pristup.",
-				"Prevelike poruke više ne mogu blokirati uslugu udaljenog pristupa.",
-				"Osjetljivi podaci više ne ostaju na brajičnom retku pri isključivanju ili ponovnom pokretanju računala.",
-				"Spriječeno je povezivanje s nepouzdanim poslužiteljima za udaljeni pristup.",
-				"Ako je zaslonska zavjesa uključena u obje konfiguracije, sadržaj zaslona više se ne prikazuje nakratko pri vraćanju ili poništavanju postavki.",
+				"Ispravljeno je curenje ključa udaljene podrške iz NVDA.",
+				"Spriječen je DOS napad dok je pokrenuta udaljena podrška.",
+				"Sprječava se prikaz potencijalno osjetljivih informacija na brajičnim redcima prilikom isključivanja ili ponovnog pokretanja računala.",
+				"Ispravljen je problem koji je mogao uzrokovati da se NVDA poveže na nepouzdani poslužitelj udaljene podrške.",
+				"Zaslon se više ne otkriva nakratko pri vraćanju konfiguracije na posljednje spremljeno stanje ili na tvorničke postavke ako je zaslonska zavjesa uključena i u staroj i u novoj konfiguraciji.",
 				"Kada se NVDA ESR pokrene na sustavu koji ispunjava zahtjeve za NVDA 2026.1, pita želite li nastaviti i nudi otvaranje stranice za preuzimanje službene verzije.",
 				"NVDA ESR se dodacima i Upravitelju dodataka (Add-on Store) predstavlja kao NVDA 2025.3.3."
 			],
@@ -232,7 +232,7 @@
 				"Megszűnt a távoli hozzáférési kulcs kiszivárgása.",
 				"A túl nagy üzenetek már nem okoznak szolgáltatásmegtagadást távoli hozzáféréskor.",
 				"Leállításkor vagy újraindításkor nem maradnak érzékeny adatok a Braille-kijelzőn.",
-				"Javítva a nem megbízható távoli hozzáférési kiszolgálókhoz való csatlakozás.",
+				"Javítva egy hiba, amely miatt az NVDA nem megbízható Remote Access szerverhez csatlakozhatott.",
 				"Ha a képernyőfüggöny mindkét konfigurációban aktív, a beállítások visszaállításakor a képernyő tartalma egy pillanatra sem válik láthatóvá.",
 				"Ha az NVDA ESR olyan rendszeren indul el, amely megfelel az NVDA 2026.1 követelményeinek, megkérdezi, hogy folytatja-e, és felajánlja a hivatalos verzió letöltési oldalának megnyitását.",
 				"Az NVDA ESR a bővítmények és a Bővítménykezelő (Add-on Store) felé NVDA 2025.3.3 verzióként azonosítja magát."
@@ -258,18 +258,18 @@
 			"it": [
 				"Corretta la divulgazione della chiave di accesso remoto.",
 				"Impedita la negazione del servizio dovuta a messaggi di accesso remoto troppo grandi.",
-				"I dati sensibili non rimangono sul display braille allo spegnimento o al riavvio.",
-				"Impedita la connessione a server di accesso remoto non attendibili.",
+				"Impedisce la visualizzazione di informazioni potenzialmente riservate sui display braille quando il computer viene spento o riavviato.",
+				"Corretto un problema che poteva causare la connessione di NVDA a un server di Accesso remoto non attendibile.",
 				"Se la tenda schermo è attiva in entrambe le configurazioni, lo schermo non viene più mostrato brevemente durante il ripristino o la reimpostazione.",
 				"Quando NVDA ESR viene avviato su un sistema che soddisfa i requisiti di NVDA 2026.1, chiede se continuare e propone di aprire la pagina di download della versione ufficiale.",
 				"NVDA ESR si identifica con i componenti aggiuntivi e con l'Add-on Store come NVDA 2025.3.3."
 			],
 			"ja": [
-				"リモートアクセスのキーが漏えいする問題を修正しました。",
-				"過大なリモートアクセスメッセージによるサービス拒否を防止しました。",
-				"シャットダウンや再起動時に点字ディスプレイに機密情報が残るのを防止しました。",
-				"信頼されていないリモートアクセスサーバーに接続する問題を修正しました。",
-				"新旧の設定でスクリーンカーテンが有効な場合、設定の復元やリセット時に画面が一瞬表示されなくなりました。",
+				"リモートアクセスキーの漏洩の修正",
+				"リモートアクセス実行時のDOSの防止",
+				"PCのシャットダウンまたは再起動時の、点字ディスプレイへの潜在的な機密情報表示を防止します。",
+				"信頼できないリモートアクセスサーバーにNVDAが接続される問題を修正しました。",
+				"旧設定と新設定の両方でスクリーンカーテンが有効になっているとき、設定を元に戻したりリセットしたりしても画面が一瞬見えてしまうことがなくなりました。",
 				"NVDA 2026.1 のシステム要件を満たす環境で NVDA ESR を起動すると、続行するかどうかを確認し、公式版のダウンロードページを開く選択肢を提示します。",
 				"NVDA ESR は、アドオンとアドオンストアに対して NVDA 2025.3.3 として認識されます。"
 			],
@@ -301,11 +301,11 @@
 				"ಆಡ್-ಆನ್‌ಗಳು ಮತ್ತು ಆಡ್-ಆನ್ ಸ್ಟೋರ್‌ಗೆ NVDA ESR ತನ್ನನ್ನು NVDA 2025.3.3 ಎಂದು ಗುರುತಿಸಿಕೊಳ್ಳುತ್ತದೆ."
 			],
 			"ko": [
-				"원격 접속 키 유출 문제를 수정했습니다.",
-				"지나치게 큰 원격 접속 메시지로 인한 서비스 거부를 방지합니다.",
-				"종료하거나 다시 시작할 때 점자 디스플레이에 민감한 정보가 남지 않도록 했습니다.",
-				"신뢰할 수 없는 원격 접속 서버에 연결되는 문제를 수정했습니다.",
-				"이전 설정과 새 설정에서 모두 화면 커튼이 켜져 있으면 설정을 복원하거나 초기화할 때 화면이 잠깐 노출되지 않습니다.",
+				"원격 액세스 키가 유출되는 NVDA 문제를 수정했습니다.",
+				"원격 액세스가 실행 중일 때 DOS를 방지합니다.",
+				"컴퓨터가 종료되거나 재시작될 때 점자 디스플레이에 민감할 수 있는 정보가 표시되는 것을 방지합니다.",
+				"NVDA가 신뢰할 수 없는 원격제어 서버에 연결될 수 있던 문제를 수정했습니다.",
+				"이전 설정과 새 설정 모두에서 화면 커튼이 활성화되어 있을 때, 설정을 되돌리거나 초기화하면 화면이 잠시 드러나던 문제를 수정했습니다.",
 				"NVDA 2026.1의 시스템 요구 사항을 충족하는 시스템에서 NVDA ESR을 시작하면 계속 실행할지 묻고 공식 버전 다운로드 페이지를 여는 옵션을 제공합니다.",
 				"NVDA ESR은 추가 기능과 추가 기능 스토어에 NVDA 2025.3.3으로 식별됩니다."
 			],
@@ -375,7 +375,7 @@
 			"nl": [
 				"Het lekken van de sleutel voor toegang op afstand is verholpen.",
 				"Te grote berichten kunnen toegang op afstand niet meer blokkeren.",
-				"Bij afsluiten of opnieuw opstarten blijven geen gevoelige gegevens op de brailleleesregel staan.",
+				"Voorkomt dat potentieel gevoelige informatie op brailleleesregels wordt weergegeven wanneer de computer wordt afgesloten of opnieuw wordt opgestart.",
 				"Verbindingen met onbetrouwbare servers voor toegang op afstand worden voorkomen.",
 				"Als het schermgordijn in beide configuraties actief is, wordt het scherm niet meer kort zichtbaar bij het herstellen of terugzetten van de configuratie.",
 				"Wanneer NVDA ESR start op een systeem dat voldoet aan de vereisten van NVDA 2026.1, wordt gevraagd of u wilt doorgaan en wordt aangeboden de downloadpagina van de officiële versie te openen.",
@@ -400,28 +400,28 @@
 				"NVDA ESR ਐਡ-ਆਨਾਂ ਅਤੇ ਐਡ-ਆਨ ਸਟੋਰ ਨੂੰ ਆਪਣੀ ਪਛਾਣ NVDA 2025.3.3 ਵਜੋਂ ਦੱਸਦਾ ਹੈ।"
 			],
 			"pl": [
-				"Usunięto wyciek klucza dostępu zdalnego.",
-				"Zablokowano zbyt duże wiadomości dostępu zdalnego powodujące odmowę usługi.",
-				"Po wyłączeniu lub ponownym uruchomieniu komputera na monitorze brajlowskim nie pozostają poufne dane.",
-				"Naprawiono problem łączenia z niezaufanym serwerem dostępu zdalnego.",
-				"Jeśli kurtyna jest włączona w obu konfiguracjach, przywrócenie lub zresetowanie konfiguracji nie odsłania już na chwilę ekranu.",
+				"Naprawiono wyciek klucza zdalnego dostępu przez NVDA.",
+				"Zapobiegaj DOS-owi, gdy Remote Access jest uruchomiony.",
+				"Zapobiega wyświetlaniu potencjalnie wrażliwych informacji na monitorach brajlowskich podczas wyłączania lub ponownego uruchamiania komputera.",
+				"Naprawiono problem, który mógł powodować połączenie NVDA z niezaufanym serwerem zdalnego dostępu.",
+				"Ekran nie jest już na chwilę odsłaniany przy przywracaniu zapisanej konfiguracji lub ustawień fabrycznych, jeśli kurtyna jest włączona zarówno w starej, jak i w nowej konfiguracji.",
 				"Po uruchomieniu w systemie spełniającym wymagania NVDA 2026.1 NVDA ESR pyta, czy kontynuować, i proponuje otwarcie strony pobierania oficjalnej wersji.",
 				"NVDA ESR przedstawia się dodatkom i Add-on Store jako NVDA 2025.3.3."
 			],
 			"pt_BR": [
-				"Corrigida a exposição da chave de acesso remoto.",
-				"Prevenção da negação de serviço por mensagens de acesso remoto demasiado grandes.",
-				"Os dados sensíveis deixam de ficar na linha braille ao desligar ou reiniciar o computador.",
-				"Corrigida a ligação a servidores de acesso remoto não confiáveis.",
-				"Se a cortina de tela estiver ativa nas duas configurações, o conteúdo da tela deixa de ficar brevemente visível ao restaurar ou redefinir a configuração.",
+				"Corrigido o vazamento da chave de Acesso Remoto do NVDA.",
+				"Impede DOS — ataques de negação de serviço — quando o Acesso Remoto estiver em execução.",
+				"Evita a exibição de informações potencialmente sensíveis nas linhas braille quando o computador é desligado ou reiniciado.",
+				"Corrigido um problema que poderia fazer com que o NVDA se conectasse a um servidor de Acesso Remoto não confiável.",
+				"A tela não é mais revelada brevemente ao reverter ou redefinir a configuração se a Cortina de Tela estiver habilitada tanto na configuração antiga quanto na nova.",
 				"Quando o NVDA ESR é iniciado em um sistema que atende aos requisitos do NVDA 2026.1, ele pergunta se você deseja continuar e oferece abrir a página de download da versão oficial.",
 				"O NVDA ESR se identifica para os complementos e a Loja de Complementos como NVDA 2025.3.3."
 			],
 			"pt_PT": [
-				"Corrigida a exposição da chave de acesso remoto.",
-				"Prevenção da negação de serviço por mensagens de acesso remoto demasiado grandes.",
-				"Os dados sensíveis deixam de ficar na linha braille ao desligar ou reiniciar o computador.",
-				"Corrigida a ligação a servidores de acesso remoto não confiáveis.",
+				"Corrigido o vazamento da chave de Acesso Remoto no NVDA.",
+				"Impedir o DOS quando o Acesso Remoto estiver em execução.",
+				"Impede que informações potencialmente confidenciais sejam exibidas em visores braille quando o computador é desligado ou reiniciado.",
+				"Corrigimos um problema que poderia fazer com que o NVDA se conectasse a um servidor de acesso remoto não confiável.",
 				"Se a cortina de ecrã estiver ativa nas duas configurações, o conteúdo do ecrã deixa de ficar brevemente visível ao restaurar ou redefinir a configuração.",
 				"Quando o NVDA ESR é iniciado num sistema que cumpre os requisitos do NVDA 2026.1, pergunta se pretende continuar e oferece a abertura da página de transferência da versão oficial.",
 				"O NVDA ESR identifica-se perante os extras e a Loja de Extras como NVDA 2025.3.3."
@@ -436,19 +436,19 @@
 				"NVDA ESR se identifică față de suplimente și Magazinul de suplimente ca NVDA 2025.3.3."
 			],
 			"ru": [
-				"Устранена утечка ключа удалённого доступа.",
-				"Предотвращён отказ в обслуживании из-за слишком больших сообщений удалённого доступа.",
-				"При выключении или перезагрузке на дисплее Брайля не остаются конфиденциальные данные.",
-				"Исправлено подключение к недоверенному серверу удалённого доступа.",
-				"Если затемнение экрана включено в обеих конфигурациях, при восстановлении или сбросе настроек содержимое экрана больше не появляется на мгновение.",
+				"Исправлена ошибка, из-за которой NVDA допускала утечку ключа удалённого доступа.",
+				"Предотвращение DDoS-атак при работающем удалённом доступе.",
+				"Предотвращает отображение потенциально конфиденциальной информации на брайлевских дисплеях при выключении или перезагрузке компьютера.",
+				"Исправлена проблема, из-за которой NVDA могла подключиться к ненадежному серверу удалённого доступа.",
+				"Если затемнение экрана включено как в старой, так и в новой конфигурации, экран больше не появляется на короткое время при возврате или сбросе настроек.",
 				"При запуске в системе, соответствующей требованиям NVDA 2026.1, NVDA ESR спрашивает, следует ли продолжить, и предлагает открыть страницу загрузки официальной версии.",
 				"NVDA ESR представляется дополнениям и Магазину дополнений как NVDA 2025.3.3."
 			],
 			"sk": [
-				"Opravený únik kľúča vzdialeného prístupu.",
-				"Príliš veľké správy vzdialeného prístupu už nespôsobia odmietnutie služby.",
-				"Po vypnutí alebo reštarte počítača nezostávajú na brailovskom riadku citlivé údaje.",
-				"Opravené pripájanie k nedôveryhodným serverom vzdialeného prístupu.",
+				"Opravená chyba, pri ktorej mohol uniknúť kľúč pre vzdialené ovládanie NVDA.",
+				"Zabránené potenciálnemu útoku typu DOS pri spustenom vzdialenom ovládaní.",
+				"Zabraňuje zobrazovaniu potenciálne citlivých informácií na brailovom riadku počas vypínania alebo reštartovania systému.",
+				"Opravená chyba, ktorá spôsobovala, že bolo možné pripojiť sa cez vzdialené ovládanie k nedôverihodnému serveru.",
 				"Ak je clona obrazovky zapnutá v oboch konfiguráciách, pri obnovení alebo resetovaní nastavení sa obrazovka už na okamih neodkryje.",
 				"Pri spustení na systéme, ktorý spĺňa požiadavky NVDA 2026.1, sa NVDA ESR opýta, či chcete pokračovať, a ponúkne otvorenie stránky na stiahnutie oficiálnej verzie.",
 				"NVDA ESR sa doplnkom a Katalógu s doplnkami hlási ako NVDA 2025.3.3."
@@ -483,8 +483,8 @@
 			"sr": [
 				"Sprečeno je otkrivanje ključa za udaljeni pristup.",
 				"Prevelike poruke više ne mogu blokirati uslugu udaljenog pristupa.",
-				"Osetljivi podaci više ne ostaju na Brajevom redu pri gašenju ili ponovnom pokretanju računara.",
-				"Sprečeno je povezivanje sa nepouzdanim serverima za udaljeni pristup.",
+				"Sprečeno prikazivanje potencijalno osetljivih informacija na brajevim redovima kada se računar isključi ili ponovo pokrene.",
+				"Ispravljena greška koja je mogla da izazove da se NVDA poveže na nepouzdan server daljinskog pristupa.",
 				"Ako je zavesa ekrana uključena u obe konfiguracije, sadržaj ekrana se više ne prikazuje nakratko pri vraćanju ili resetovanju podešavanja.",
 				"Када се NVDA ESR покрене на систему који испуњава захтеве за NVDA 2026.1, пита да ли желите да наставите и нуди отварање странице за преузимање званичне верзије.",
 				"NVDA ESR се додацима и Продавници додатака представља као NVDA 2025.3.3."
@@ -519,8 +519,8 @@
 			"tr": [
 				"Uzaktan erişim anahtarının açığa çıkması önlendi.",
 				"Aşırı büyük uzaktan erişim iletilerinin hizmet reddine neden olması önlendi.",
-				"Bilgisayar kapatılırken veya yeniden başlatılırken hassas bilgilerin braille ekranda kalması önlendi.",
-				"Güvenilmeyen uzaktan erişim sunucularına bağlanma sorunu giderildi.",
+				"Bilgisayar kapatıldığında veya yeniden başlatıldığında potansiyel olarak hassas bilgilerin braille ekranlarda gösterilmesi engellenir.",
+				"NVDA'nın güvenilmeyen bir Uzaktan Erişim sunucusuna bağlanmasına neden olabilen bir sorun düzeltildi.",
 				"Ekran perdesi her iki yapılandırmada da etkinse yapılandırmayı geri yüklerken veya sıfırlarken ekran artık kısa süreliğine görünmez.",
 				"NVDA ESR, NVDA 2026.1 gereksinimlerini karşılayan bir sistemde başlatıldığında devam etmek isteyip istemediğinizi sorar ve resmî sürümün indirme sayfasını açmayı önerir.",
 				"NVDA ESR kendisini eklentilere ve Eklenti Mağazası'na NVDA 2025.3.3 olarak tanıtır."
@@ -528,8 +528,8 @@
 			"uk": [
 				"Усунуто витік ключа віддаленого доступу.",
 				"Попереджено відмову в обслуговуванні через завеликі повідомлення віддаленого доступу.",
-				"Під час вимкнення чи перезапуску на брайлівському дисплеї не залишаються конфіденційні дані.",
-				"Виправлено підключення до ненадійного сервера віддаленого доступу.",
+				"Запобігає показу потенційно чутливої інформації на брайлівських дисплеях, коли комп’ютер вимикається або перезавантажується.",
+				"Виправлено проблему, через яку NVDA могла підключатися до ненадійного сервера віддаленого керування.",
 				"Якщо завісу екрана увімкнено в обох конфігураціях, під час відновлення чи скидання налаштувань вміст екрана більше не з’являється на мить.",
 				"Під час запуску в системі, що відповідає вимогам NVDA 2026.1, NVDA ESR запитує, чи продовжити, і пропонує відкрити сторінку завантаження офіційної версії.",
 				"NVDA ESR представляється додаткам і Магазину додатків як NVDA 2025.3.3."
@@ -553,10 +553,10 @@
 				"NVDA ESR tự nhận dạng với các add-on và Cửa hàng Add-on là NVDA 2025.3.3."
 			],
 			"zh_CN": [
-				"修复远程访问密钥泄露问题。",
-				"防止过大的远程访问消息导致拒绝服务。",
-				"防止关机或重启时盲文显示器仍显示敏感信息。",
-				"修复 NVDA 可能连接到不受信任的远程访问服务器的问题。",
+				"修复了 NVDA 泄露远程访问密钥的问题。",
+				"防止远程访问运行时出现拒绝服务（DOS）问题。",
+				"防止在计算机关机或重启时，在盲文点显器上显示可能敏感的信息。",
+				"修复了可能导致 NVDA 连接到不受信任的远程访问服务器的问题。",
 				"如果新旧配置均启用了黑屏功能，还原或重置配置时不再短暂显示屏幕内容。",
 				"在符合 NVDA 2026.1 系统要求的系统上启动 NVDA ESR 时，会询问是否继续运行，并提供打开官方版本下载页面的选项。",
 				"对插件和插件商店而言，NVDA ESR 会将自身标识为 NVDA 2025.3.3。"
@@ -573,8 +573,8 @@
 			"zh_TW": [
 				"修正遠端存取金鑰可能外洩的問題。",
 				"防止過大的遠端存取訊息導致阻斷服務。",
-				"防止電腦關機或重新啟動時，點字顯示器仍顯示敏感資訊。",
-				"修正可能導致 NVDA 連線至不受信任的遠端存取伺服器的問題。",
+				"防止在電腦關機或重新啟動時，點字顯示器顯示可能包含敏感資訊的內容。",
+				"修正一項可能導致 NVDA 連線至不受信任遠端存取伺服器的問題。",
 				"若新舊設定皆啟用螢幕簾幕，還原或重設設定時不再短暫顯示螢幕內容。",
 				"在符合 NVDA 2026.1 系統需求的系統上啟動 NVDA ESR 時，會詢問是否繼續執行，並提供開啟官方版本下載網頁的選項。",
 				"對附加元件及附加元件商店而言，NVDA ESR 會將自身識別為 NVDA 2025.3.3。"
