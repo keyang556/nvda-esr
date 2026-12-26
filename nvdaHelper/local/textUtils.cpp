@@ -33,9 +33,14 @@ bool _calculateUniscribeOffsets(enum UNIT unit, wchar_t* text, int textLength, i
 		*endOffset=offset+1;
 		return true;
 	}
-	SCRIPT_ITEM* pItems=new SCRIPT_ITEM[textLength+1];
+	// It is invalid to call ScriptItemize with a buffer to hold less than two SCRIPT_ITEM structures.
+	int cMaxItems=textLength+1;
+	// The buffer should be (cMaxItems + 1)
+	SCRIPT_ITEM* pItems=new SCRIPT_ITEM[cMaxItems+1];
 	int numItems=0;
-	if(ScriptItemize(text,textLength,textLength,NULL,NULL,pItems,&numItems)!=S_OK||numItems==0) {
+	HRESULT hr;
+	if((hr=ScriptItemize(text,textLength,cMaxItems,NULL,NULL,pItems,&numItems))!=S_OK||numItems==0) {
+		LOG_ERROR(L"ScriptItemize failed; hr="<<hr);
 		delete[] pItems;
 		return false;
 	}
@@ -44,7 +49,8 @@ bool _calculateUniscribeOffsets(enum UNIT unit, wchar_t* text, int textLength, i
 	for(int itemIndex=numItems-1;itemIndex>=0;--itemIndex) {
 		int iCharPos=pItems[itemIndex].iCharPos;
 		int iCharLength=nextICharPos-iCharPos;
-		if(ScriptBreak(text+iCharPos,iCharLength,&(pItems[itemIndex].a),logAttrArray+iCharPos)!=S_OK) {
+		if((hr=ScriptBreak(text+iCharPos,iCharLength,&(pItems[itemIndex].a),logAttrArray+iCharPos))!=S_OK) {
+			LOG_ERROR(L"ScriptBreak failed at run "<<itemIndex<<L"; hr="<<hr);
 			delete[] pItems;
 			delete[] logAttrArray;
 			return false;
@@ -58,6 +64,7 @@ bool _calculateUniscribeOffsets(enum UNIT unit, wchar_t* text, int textLength, i
 				break;
 			}
 		}
+		*endOffset=textLength;
 		for(int i=offset+1;i<textLength;++i) {
 			if(logAttrArray[i].fCharStop) {
 				*endOffset=i;

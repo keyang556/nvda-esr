@@ -696,36 +696,39 @@ class InputGesturesDialog(SettingsDialog):
 			pending = catVM.createPendingEmuGesture()
 			self.tree.doRefresh(focus=(catVM, pending, None))
 			self._refreshButtonState()
-
-			def addKbEmuGestureCaptor(gesture: inputCore.InputGesture):
-				if not isinstance(gesture, keyboardHandler.KeyboardInputGesture) or gesture.isModifier:
-					return False
-				self._setCaptureFunc(None)
-				wx.CallAfter(self._addCapturedKbEmu, gesture, catVM)
-				return False
-
-			self._setCaptureFunc(addKbEmuGestureCaptor)
+			self._setCaptureFunc(lambda g: self._addKbEmuGestureCaptor(g, catVM))
 		elif gestureVM is None and isinstance(scriptVM, _ScriptVM):
 			self.gesturesVM.isExpectingNewGesture = scriptVM
 			pendingGesture = scriptVM.createPendingGesture()
 			self.tree.doRefresh(focus=(catVM, scriptVM, pendingGesture))
 			self._refreshButtonState()
-
-			def addGestureCaptor(gesture: inputCore.InputGesture):
-				if gesture.isModifier:
-					return False
-				if isinstance(catVM, _EmuCategoryVM):
-					gesName = keyLabels.getKeyCombinationLabel(gesture.normalizedIdentifiers[-1][3:])
-					if gesName == scriptVM.scriptInfo.displayName:
-						# Disallow assigning an emulated gesture to itself
-						return False
-				self._setCaptureFunc(None)
-				wx.CallAfter(self._addCaptured, catVM, scriptVM, gesture)
-				return False
-
-			self._setCaptureFunc(addGestureCaptor)
+			self._setCaptureFunc(lambda g: self._addGestureCaptor(g, catVM, scriptVM))
 		else:
 			log.error(f"unable to do 'add' action for selected item")
+
+	def _addKbEmuGestureCaptor(self, gesture: inputCore.InputGesture, catVM: _EmuCategoryVM) -> bool:
+		if not isinstance(gesture, keyboardHandler.KeyboardInputGesture) or gesture.isModifier:
+			return False
+		self._setCaptureFunc(None)
+		wx.CallAfter(self._addCapturedKbEmu, gesture, catVM)
+		return False
+
+	def _addGestureCaptor(
+		self,
+		gesture: inputCore.InputGesture,
+		catVM: _CategoryVMTypes,
+		scriptVM: _ScriptVMTypes,
+	) -> bool:
+		if gesture.isModifier:
+			return False
+		if isinstance(catVM, _EmuCategoryVM):
+			gesName = keyLabels.getKeyCombinationLabel(gesture.normalizedIdentifiers[-1][3:])
+			if gesName == scriptVM.scriptInfo.displayName:
+				# Disallow assigning an emulated gesture to itself
+				return False
+		self._setCaptureFunc(None)
+		wx.CallAfter(self._addCaptured, catVM, scriptVM, gesture)
+		return False
 
 	def _addCaptured(self, catVM: _CategoryVMTypes, scriptVM: _ScriptVMTypes, gesture):
 		gids = gesture.normalizedIdentifiers

@@ -2,6 +2,8 @@
 # This file is covered by the GNU General Public License.
 # See the file COPYING for more details.
 # Copyright (C) 2010-2022 NV Access Limited, Bram Duvigneau
+from __future__ import annotations
+
 from typing import (
 	Optional,
 	Dict,
@@ -199,6 +201,18 @@ class CompoundTextInfo(textInfos.TextInfo):
 
 	def __ne__(self, other):
 		return not self == other
+
+	def moveToCodepointOffset(self, codepointOffset: int) -> CompoundTextInfo:
+		if self._start == self._end:
+			# This is an optimization: if nested TextInfo is an OffsetsTextInfo,
+			# it will do the job faster.
+			nested = self._start.moveToCodepointOffset(codepointOffset)
+			result = self.copy()
+			result._start = result._end = nested
+			return result
+		else:
+			return super().moveToCodepointOffset(codepointOffset)
+
 
 class TreeCompoundTextInfo(CompoundTextInfo):
 	#: Units contained within a single TextInfo.

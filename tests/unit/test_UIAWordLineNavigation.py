@@ -5,6 +5,8 @@
 
 """Word line navigation with a UIA provider that wraps when expanding at document end."""
 
+from __future__ import annotations
+
 import unittest
 from typing import cast
 from unittest.mock import Mock, patch
@@ -126,11 +128,9 @@ class TestWordLineNavigation(unittest.TestCase):
 		obj.UIATextPattern.documentRange = _LineRange(text, 0, len(text))
 		manager: Mock = Mock(isTextSelectionAnchoredAtStart=True)
 		manager.makeTextInfo.side_effect = lambda position: WordDocumentTextInfo(obj, position)
-		with (
-			patch.object(cursorManager, "isScriptWaiting", return_value=False),
-			patch.object(cursorManager, "willSayAllResume", return_value=False),
-			patch.object(cursorManager.speech, "speakTextInfo") as speak,
-		):
+		with patch.object(cursorManager, "isScriptWaiting", return_value=False), \
+			patch.object(cursorManager, "willSayAllResume", return_value=False), \
+			patch.object(cursorManager.speech, "speakTextInfo") as speak:
 			cursorManager.CursorManager._caretMovementScriptHelper(
 				manager,
 				None,

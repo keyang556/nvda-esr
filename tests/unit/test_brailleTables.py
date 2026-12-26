@@ -35,6 +35,11 @@ class TestBrailleTables(unittest.TestCase):
 				self.assertIn(name, tableNames)
 
 
+def _getTableList(fileName):
+	"""Get the paths of the tables which are needed to use the table with the given file name."""
+	return [os.path.join(brailleTables.TABLES_DIR, fileName), "braille-patterns.cti"]
+
+
 class TestTranslate(unittest.TestCase):
 	"""Ensures that all tables can be used for translation."""
 
@@ -46,7 +51,7 @@ class TestTranslate(unittest.TestCase):
 				continue
 			with self.subTest(table=table.fileName):
 				try:
-					louisHelper.translate([table.fileName, "braille-patterns.cti"], "test")
+					louisHelper.translate(_getTableList(table.fileName), "test")
 				except Exception as e:
 					self.fail(f"Translation failed for {table.displayName}: {e}")
 
@@ -58,6 +63,6 @@ class TestTranslate(unittest.TestCase):
 				continue
 			with self.subTest(table=table.fileName):
 				try:
-					louis.backTranslate([table.fileName, "braille-patterns.cti"], "⠞⠑⠎⠞")
+					louis.backTranslate(_getTableList(table.fileName), "⠞⠑⠎⠞")
 				except Exception as e:
 					self.fail(f"Back-translation failed for {table.displayName}: {e}")

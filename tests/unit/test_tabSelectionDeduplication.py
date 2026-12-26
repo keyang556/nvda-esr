@@ -15,10 +15,17 @@ from NVDAObjects.IAccessible.ia2Web import Ia2Web
 from .objectProvider import PlaceholderNVDAObject
 
 
+class _DistinctNVDAObject(PlaceholderNVDAObject):
+	"""An object which is only equal to itself."""
+
+	def _isEqual(self, other):
+		return False
+
+
 class TestTabSelectionDeduplication(unittest.TestCase):
 	def test_event_selection_on_focused_object_does_not_report_focus(self):
 		"""When event_selection fires on the currently focused object, focus should not be re-reported."""
-		tab = PlaceholderNVDAObject()
+		tab = _DistinctNVDAObject()
 		tab.reportFocus = Mock()
 		tab.event_stateChange = Mock()
 
@@ -30,15 +37,15 @@ class TestTabSelectionDeduplication(unittest.TestCase):
 
 	def test_event_selection_on_controlled_descendant_reports_focus(self):
 		"""When event_selection fires on a descendant of a control controlled by focus, focus is reported."""
-		focus = PlaceholderNVDAObject()
-		container = PlaceholderNVDAObject()
-		item = PlaceholderNVDAObject()
+		focus = _DistinctNVDAObject()
+		container = _DistinctNVDAObject()
+		item = _DistinctNVDAObject()
 		item.reportFocus = Mock()
 		item.event_stateChange = Mock()
 
 		with patch.object(api, "getFocusObject", return_value=focus), \
-			patch.object(PlaceholderNVDAObject, "controllerFor", new=[container]), \
-			patch.object(PlaceholderNVDAObject, "isDescendantOf", return_value=True), \
+			patch.object(_DistinctNVDAObject, "controllerFor", new=[container]), \
+			patch.object(_DistinctNVDAObject, "isDescendantOf", return_value=True), \
 			patch.object(braille.handler, "message"):
 			item.event_selection()
 
