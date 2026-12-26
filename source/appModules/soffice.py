@@ -17,7 +17,7 @@ import controlTypes
 from controlTypes import TextPosition
 import textInfos
 import colors
-from compoundDocuments import CompoundDocument, TreeCompoundTextInfo
+from compoundDocuments import CompoundDocument, TreeCompoundTextInfo, CompoundTextLeafTextInfo
 from NVDAObjects import NVDAObject
 from NVDAObjects.IAccessible import IAccessible, IA2TextTextInfo
 from NVDAObjects.behaviors import EditableText
@@ -29,7 +29,7 @@ import languageHandler
 import vision
 
 
-class SymphonyTextInfo(IA2TextTextInfo):
+class SymphonyTextInfo(IA2TextTextInfo, CompoundTextLeafTextInfo):
 
 	def _getFormatFieldAndOffsets(self,offset,formatConfig,calculateOffsets=True):
 		obj = self.obj
