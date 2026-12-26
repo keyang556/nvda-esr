@@ -184,6 +184,10 @@ class ChromeLib:
 		if expectedAddressBarSpeech not in moveToAddressBarSpeech:
 			moveToAddressBarSpeech = _NvdaLib.getSpeechAfterKey('alt+d')  # focus the address bar, chrome shortcut
 			if expectedAddressBarSpeech not in moveToAddressBarSpeech:
+				# The "Ask Google about this page" button is sometimes spoken,
+				# which clobbers the expected output
+				moveToAddressBarSpeech = _NvdaLib.getSpeechAfterKey('nvda+tab')  # report current focus.
+			if expectedAddressBarSpeech not in moveToAddressBarSpeech:
 				builtIn.log(
 					f"Didn't read '{expectedAddressBarSpeech}' after alt+d, instead got: {moveToAddressBarSpeech}"
 				)
