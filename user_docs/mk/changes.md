@@ -1,13 +1,69 @@
 # Што е ново во НВДА
 
 
+## 2025.4
+
+Liblouis, Unicode CLDR и eSpeak NG се ажурирани.
+
+### Безбедносни поправки
+
+Ве молиме одговорно пријавувајте безбедносни проблеми, следејќи ја [безбедносната политика](https://github.com/nvaccess/nvda/blob/master/security.md) на NVDA.
+
+* Python е ажуриран на 3.11.18. ([python-build-standalone](https://github.com/astral-sh/python-build-standalone))
+* cryptography е ажуриран на 48.0.1. ([GHSA-537c-gmf6-5ccf](https://github.com/advisories/GHSA-537c-gmf6-5ccf), [GHSA-m959-cc7f-wv43](https://github.com/advisories/GHSA-m959-cc7f-wv43), [GHSA-r6ph-v2qm-q3c2](https://github.com/advisories/GHSA-r6ph-v2qm-q3c2))
+* Requests е ажуриран на 2.34.2. ([GHSA-9hjg-9r4m-mvj7](https://github.com/advisories/GHSA-9hjg-9r4m-mvj7), [GHSA-gc5v-m9x4-r6x2](https://github.com/advisories/GHSA-gc5v-m9x4-r6x2))
+* urllib3 е ажуриран на 2.8.1. ([GHSA-2xpw-w6gg-jr37](https://github.com/advisories/GHSA-2xpw-w6gg-jr37), [GHSA-38jv-5279-wg99](https://github.com/advisories/GHSA-38jv-5279-wg99), [GHSA-8988-9cw3-xx77](https://github.com/advisories/GHSA-8988-9cw3-xx77), [GHSA-gm62-xv2j-4w53](https://github.com/advisories/GHSA-gm62-xv2j-4w53), [GHSA-qccp-gfcp-xxvc](https://github.com/advisories/GHSA-qccp-gfcp-xxvc), [GHSA-vxq7-64xx-v4gw](https://github.com/advisories/GHSA-vxq7-64xx-v4gw))
+* idna е ажуриран на 3.22. ([GHSA-65pc-fj4g-8rjx](https://github.com/advisories/GHSA-65pc-fj4g-8rjx))
+* lxml е ажуриран на 6.1.3. ([GHSA-vfmq-68hx-4jfw](https://github.com/advisories/GHSA-vfmq-68hx-4jfw))
+* PyMdown Extensions е ажуриран на 11.0.1. ([GHSA-62q4-447f-wv8h](https://github.com/advisories/GHSA-62q4-447f-wv8h), [GHSA-9xwg-3r6f-jcx2](https://github.com/advisories/GHSA-9xwg-3r6f-jcx2), [GHSA-gm37-52c6-37mw](https://github.com/advisories/GHSA-gm37-52c6-37mw))
+
+### Промени
+
+* Ажурирања на компоненти:
+  * Liblouis е ажуриран на [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0). (#21243, @LeonarddeR)
+    * Додадени се нови табели за киргиски и за украински со европски букви.
+    * Додадени се нови табели за елфдалски, сами, маорски, новозеландско унифицирано англиско брајово писмо и хаитски креолски, норвешка табела за шпански текст и дополнителни шведски варијанти со 6 и 8 точки.
+    * Додадени се нови италијански и естонски табели со 6 точки.
+    * Додадени се јапонско брајово писмо (Rokuten Kanji), македонско некратено брајово писмо и англиски степен 3.
+  * eSpeak NG е ажуриран на [commit `c6c19ba85`](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).
+    * Додадена е поддршка за лигурски и абхаски.
+  * CLDR е ажуриран на 48.2. (#20234, @OzancanKaratas)
+
+### Измени за програмерите
+
+Погледнете го [водичот за програмери](https://download.nvaccess.org/documentation/developerGuide.html#API) за информации за процесот на застарување и отстранување на API на NVDA.
+
+* Ажурирања на компоненти:
+  * wxPython на 4.2.5.
+  * comtypes на 1.4.16. (#20707)
+  * py2exe на 0.14.2.0. (#20707, #20260, @LeonarddeR)
+  * certifi на 2026.11.20.
+  * url-normalize на 3.0.1.
+  * pycaw на 20260927.
+  * nh3 на 0.3.7.
+  * typing-extensions на 4.16.0.
+  * markdown на 3.11.2.
+  * crowdin-api-client на 1.30.0.
+  * scons на 4.11.1.
+  * setuptools на 84.2.1.
+  * robotframework на 7.5.
+  * unittest-xml-reporting на 4.0.0. (#20707)
+  * uv на 0.13.9.
+  * pre-commit на 4.7.0.
+  * LicenseCheck на 2025.1 (#18728, @bramd)
+  * Configobj на commit `9c8a0a80` (#19196)
+  * IAccessible2 на commit `c9ae003` (#19196)
+  * Sonic на commit `b93885d`
+  * WAI-ARIA Authoring Practices Guide на commit `84b921a0` (#19196)
+  * Windows Implementation Libraries (WIL) на commit `7cf4193` (#19196)
+
 ## 2025.3.4
 
 Оваа верзија поправа безбедносни проблеми.
 
 ### Безбедносни поправки
 
-[Безбедносна политика](https://github.com/nvaccess/nvda/blob/master/security.md)
+Ве молиме одговорно пријавувајте безбедносни проблеми, следејќи ја [безбедносната политика](https://github.com/nvaccess/nvda/blob/master/security.md) на NVDA.
 
 * Спречено е откривањето на клучот за далечински пристап. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
 * certifi е ажуриран на 2026.10.23. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))

@@ -116,12 +116,13 @@ repos:
     name: Check types with pyright
 
 - repo: https://github.com/astral-sh/uv-pre-commit
-  rev: 0.8.4
+  # Matches uv version in ensureuv.ps1.
+  rev: 0.13.9
   hooks:
     - id: uv-lock
       name: Verify uv lock file
       # Override python interpreter from .python-versions as that is too strict for pre-commit.ci
-      args: ["-p3.11"]
+      args: ["-p3.11", "--python-preference=system"]
 
 - repo: local
   hooks:

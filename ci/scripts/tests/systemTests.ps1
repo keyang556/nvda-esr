@@ -11,7 +11,7 @@
 # Theory: Chrome is busy with post install tasks, so start Chrome in the background ahead of the tests.
 # Use the same arguments to start Chrome as the system tests, some arguments are only observed for the first
 # start of Chrome.
-$chromeStartArgsString = $(py tests/system/libraries/_chromeArgs.py)
+$chromeStartArgsString = $(uv run --no-project python tests/system/libraries/_chromeArgs.py)
 $chromeStartArgsArray = $chromeStartArgsString -split " "
 
 cmd /c start /min $chromeStartArgsArray

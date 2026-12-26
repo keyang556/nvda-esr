@@ -1,20 +1,76 @@
 # Was ist neu in NVDA
 
 
-## 2025.3.4
+## 2025.4
 
-Diese Version behebt Sicherheitsprobleme.
+Liblouis, Unicode CLDR und eSpeak NG wurden aktualisiert.
 
 ### Sicherheitskorrekturen
 
-[Sicherheitsrichtlinie](https://github.com/nvaccess/nvda/blob/master/security.md)
+Bitte melden Sie Sicherheitslücken verantwortungsvoll gemäss der [security policy](https://github.com/nvaccess/nvda/blob/master/security.md) von NVDA.
 
-* Der Schlüssel für den Fernzugriff wird nicht mehr offengelegt. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
-* certifi wurde auf 2026.10.23 aktualisiert. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))
-* Zu grosse Nachrichten können den Fernzugriff nicht mehr lahmlegen. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
-* Beim Herunterfahren oder Neustart bleiben keine sensiblen Daten auf der Braillezeile stehen. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
-* Verbindungen zu nicht vertrauenswürdigen Fernzugriffsservern werden verhindert. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
-* Ist der Bildschirmvorhang in beiden Konfigurationen aktiv, bleibt der Bildschirm beim Wiederherstellen oder Zurücksetzen der Konfiguration durchgehend abgedunkelt. (#21163)
+* Python auf 3.11.18 aktualisiert. ([python-build-standalone](https://github.com/astral-sh/python-build-standalone))
+* cryptography auf 48.0.1 aktualisiert. ([GHSA-537c-gmf6-5ccf](https://github.com/advisories/GHSA-537c-gmf6-5ccf), [GHSA-m959-cc7f-wv43](https://github.com/advisories/GHSA-m959-cc7f-wv43), [GHSA-r6ph-v2qm-q3c2](https://github.com/advisories/GHSA-r6ph-v2qm-q3c2))
+* Requests auf 2.34.2 aktualisiert. ([GHSA-9hjg-9r4m-mvj7](https://github.com/advisories/GHSA-9hjg-9r4m-mvj7), [GHSA-gc5v-m9x4-r6x2](https://github.com/advisories/GHSA-gc5v-m9x4-r6x2))
+* urllib3 auf 2.8.1 aktualisiert. ([GHSA-2xpw-w6gg-jr37](https://github.com/advisories/GHSA-2xpw-w6gg-jr37), [GHSA-38jv-5279-wg99](https://github.com/advisories/GHSA-38jv-5279-wg99), [GHSA-8988-9cw3-xx77](https://github.com/advisories/GHSA-8988-9cw3-xx77), [GHSA-gm62-xv2j-4w53](https://github.com/advisories/GHSA-gm62-xv2j-4w53), [GHSA-qccp-gfcp-xxvc](https://github.com/advisories/GHSA-qccp-gfcp-xxvc), [GHSA-vxq7-64xx-v4gw](https://github.com/advisories/GHSA-vxq7-64xx-v4gw))
+* idna auf 3.22 aktualisiert. ([GHSA-65pc-fj4g-8rjx](https://github.com/advisories/GHSA-65pc-fj4g-8rjx))
+* lxml auf 6.1.3 aktualisiert. ([GHSA-vfmq-68hx-4jfw](https://github.com/advisories/GHSA-vfmq-68hx-4jfw))
+* PyMdown Extensions auf 11.0.1 aktualisiert. ([GHSA-62q4-447f-wv8h](https://github.com/advisories/GHSA-62q4-447f-wv8h), [GHSA-9xwg-3r6f-jcx2](https://github.com/advisories/GHSA-9xwg-3r6f-jcx2), [GHSA-gm37-52c6-37mw](https://github.com/advisories/GHSA-gm37-52c6-37mw))
+
+### Änderungen
+
+* Komponenten-Updates:
+  * Der Braille-Übersetzer Liblouis wurde auf Version [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0) aktualisiert. (#21243, @LeonarddeR)
+    * Neue Braille-Tabellen für Kirgisisch und Ukrainisch mit europäischen Buchstaben hinzugefügt.
+    * Es wurden neue Braille-Tabellen für Elfdalisch, Samisch, Maori, Neuseeländisches Einheits-Englisch-Braille und Haitianisches Kreol hinzugefügt, ebenso eine norwegische Tabelle für spanischen Text und weitere schwedische 6- und 8-Punkt-Varianten.
+    * Neue Italienische und Estnische Tabellen in 6-Punkt.
+    * Japanische (Rokuten Kanji) Brailleschrift, mazedonische Vollschrift und englische Kurzschrift (reformiert) hinzugefügt.
+  * Die Sprachausgabe eSpeak NG wurde auf [commit `c6c19ba85`](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986) aktualisiert.
+    * Ligurisch und Abchasisch werden jetzt unterstützt.
+  * CLDR wurde auf Version 48.2 aktualisiert. (#20234, @OzancanKaratas)
+
+### Änderungen für Entwickler
+
+Informationen dazu, wie Programmierschnittstellen (APIs) in NVDA als veraltet markiert und entfernt werden, finden Sie unter [the developer guide](https://download.nvaccess.org/documentation/developerGuide.html#API).
+
+* Aktualisierte Komponenten:
+  * wxPython wurde auf Version 4.2.5 aktualisiert.
+  * comtypes wurde auf Version 1.4.16 aktualisiert. (#20707)
+  * py2exe wurde auf Version 0.14.2.0 aktualisiert. (#20707, #20260, @LeonarddeR)
+  * certifi wurde auf Version 2026.11.20 aktualisiert.
+  * url-normalize auf Version 3.0.1 aktualisiert.
+  * pycaw auf Version 20260927 aktualisiert.
+  * nh3 auf Version 0.3.7 aktualisiert.
+  * typing-extensions wurde auf Version 4.16.0 aktualisiert.
+  * Markdown auf Version 3.11.2 aktualisiert.
+  * crowdin-api-client auf Version 1.30.0 aktualisiert.
+  * SCons auf Version 4.11.1 aktualisiert.
+  * setuptools wurde auf Version 84.2.1 aktualisiert.
+  * robotframework auf Version 7.5 aktualisiert.
+  * unittest-xml-reporting wurde auf Version 4.0.0 aktualisiert. (#20707)
+  * uv wurde auf Version 0.13.9 aktualisiert.
+  * pre-commit wurde auf Version 4.7.0 aktualisiert.
+  * LicenseCheck aktualisiert auf 2025.1 (#18728, @bramd)
+  * Commit von Configobj `9c8a0a80` (#19196)
+  * Commit von IAccessible2 `c9ae003` (#19196)
+  * Commit von Sonic `b93885d`
+  * WAI-ARIA-Leitfaden für Autoren – Commit `84b921a0` (#19196)
+  * Windows Implementation Libraries (WIL) auf Commit `7cf4193` (#19196)
+
+## 2025.3.4
+
+Dies ist eine Aktualisierung zur Behebung von Sicherheitslücken.
+
+### Sicherheitskorrekturen
+
+Bitte melden Sie Sicherheitslücken verantwortungsvoll gemäss der [security policy](https://github.com/nvaccess/nvda/blob/master/security.md) von NVDA.
+
+* Es wurde ein Fehler behoben, durch den NVDA den Schlüssel für den Fernzugriff ungewollt preisgab. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
+* certifi wurde auf Version 2026.10.23 aktualisiert. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))
+* Verhindert eine Dienstblockade (Denial of Service / DoS) durch Überlastung, wenn der Fernzugriff aktiv ist. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
+* Verhindert, dass potenziell sensible Informationen auf Braillezeilen angezeigt werden, wenn der Computer heruntergefahren oder neu gestartet wird. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
+* Es wurde ein Problem behoben, durch das NVDA möglicherweise eine Verbindung zu einem nicht vertrauenswürdigen Server via Fernzugriff hergestellt hat. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* Der Bildschirm wird beim Verwerfen oder Zurücksetzen der Konfiguration nicht mehr kurz sichtbar, wenn der Bildschirmvorhang sowohl in der alten als auch in der neuen Konfiguration aktiviert ist. (#21163)
 
 ### Änderungen
 

@@ -1,20 +1,76 @@
 # Novedades de NVDA
 
 
-## 2025.3.4
+## 2025.4
 
-Esta versión corrige problemas de seguridad.
+Liblouis, Unicode CLDR y eSpeak NG se han actualizado.
 
 ### Correcciones de seguridad
 
-[política de seguridad](https://github.com/nvaccess/nvda/blob/master/security.md)
+Por favor, divulga responsablemente los problemas de seguridad siguiendo la [política de seguridad](https://github.com/nvaccess/nvda/blob/master/security.md) de NVDA.
 
-* Se corrigió la filtración de la clave de acceso remoto. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
-* Se actualizó certifi a 2026.10.23. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))
-* Se evita la denegación de servicio por mensajes de acceso remoto demasiado grandes. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
-* Se evita que queden datos sensibles en la línea braille al apagar o reiniciar el equipo. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
-* Se corrigió la conexión a servidores de acceso remoto no confiables. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
-* Si la cortina de pantalla está activa en ambas configuraciones, la pantalla ya no se muestra brevemente al restaurar o restablecer la configuración. (#21163)
+* Actualizado Python a 3.11.18. ([python-build-standalone](https://github.com/astral-sh/python-build-standalone))
+* Actualizado cryptography a 48.0.1. ([GHSA-537c-gmf6-5ccf](https://github.com/advisories/GHSA-537c-gmf6-5ccf), [GHSA-m959-cc7f-wv43](https://github.com/advisories/GHSA-m959-cc7f-wv43), [GHSA-r6ph-v2qm-q3c2](https://github.com/advisories/GHSA-r6ph-v2qm-q3c2))
+* Actualizado Requests a 2.34.2. ([GHSA-9hjg-9r4m-mvj7](https://github.com/advisories/GHSA-9hjg-9r4m-mvj7), [GHSA-gc5v-m9x4-r6x2](https://github.com/advisories/GHSA-gc5v-m9x4-r6x2))
+* Actualizado urllib3 a 2.8.1. ([GHSA-2xpw-w6gg-jr37](https://github.com/advisories/GHSA-2xpw-w6gg-jr37), [GHSA-38jv-5279-wg99](https://github.com/advisories/GHSA-38jv-5279-wg99), [GHSA-8988-9cw3-xx77](https://github.com/advisories/GHSA-8988-9cw3-xx77), [GHSA-gm62-xv2j-4w53](https://github.com/advisories/GHSA-gm62-xv2j-4w53), [GHSA-qccp-gfcp-xxvc](https://github.com/advisories/GHSA-qccp-gfcp-xxvc), [GHSA-vxq7-64xx-v4gw](https://github.com/advisories/GHSA-vxq7-64xx-v4gw))
+* Actualizado idna a 3.22. ([GHSA-65pc-fj4g-8rjx](https://github.com/advisories/GHSA-65pc-fj4g-8rjx))
+* Actualizado lxml a 6.1.3. ([GHSA-vfmq-68hx-4jfw](https://github.com/advisories/GHSA-vfmq-68hx-4jfw))
+* Actualizado PyMdown Extensions a 11.0.1. ([GHSA-62q4-447f-wv8h](https://github.com/advisories/GHSA-62q4-447f-wv8h), [GHSA-9xwg-3r6f-jcx2](https://github.com/advisories/GHSA-9xwg-3r6f-jcx2), [GHSA-gm37-52c6-37mw](https://github.com/advisories/GHSA-gm37-52c6-37mw))
+
+### Cambios
+
+* Actualizaciones de componentes:
+  * Se actualizó el transcriptor braille Liblouis a [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0). (#21243, @LeonarddeR)
+    * Se agregaron nuevas tablas para kirguís y ucraniano con letras europeas.
+    * Se han añadido nuevas tablas de elfdaliano, sami, maorí, braille unificado neozelandés y criollo haitiano, una tabla noruega para texto en español y variantes adicionales suecas de 6 y 8 puntos.
+    * Se han añadido nuevas tablas de 6 puntos en italiano y estonio.
+    * Se ha añadido braille japonés (Rokuten Kanji), braille macedonio sin contracciones e inglés de grado 3.
+  * Se actualizó eSpeak NG a [commit `c6c19ba85`](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).
+    * Se ha añadido compatibilidad con el ligur y el abjasio.
+  * Se ha actualizado CLDR a la versión 48.2. (#20234, @OzancanKaratas)
+
+### Cambios para Desarrolladores
+
+Por favor consulta [la guía para desarrolladores](https://download.nvaccess.org/documentation/developerGuide.html#API) para obtener información sobre el proceso de obsolescencia y eliminación de la API de NVDA.
+
+* Componentes actualizados:
+  * wxPython a 4.2.5.
+  * comtypes a 1.4.16. (#20707)
+  * py2exe a 0.14.2.0. (#20707, #20260, @LeonarddeR)
+  * certifi a 2026.11.20.
+  * url-normalize a 3.0.1.
+  * pycaw a 20260927.
+  * nh3 a 0.3.7.
+  * typing-extensions a 4.16.0.
+  * markdown a 3.11.2.
+  * crowdin-api-client a 1.30.0.
+  * scons a 4.11.1.
+  * setuptools a 84.2.1.
+  * robotframework a 7.5.
+  * unittest-xml-reporting a 4.0.0. (#20707)
+  * uv a 0.13.9.
+  * pre-commit a 4.7.0.
+  * Licencia verificada hasta 2025.1 (#18728, @bramd)
+  * Configobj a commit `9c8a0a80` (#19196)
+  * IAccessible2 a commit `c9ae003` (#19196)
+  * Sonic a commit `b93885d`
+  * WAI-ARIA Authoring Practices Guide a commit `84b921a0` (#19196)
+  * Windows Implementation Libraries (WIL) a commit `7cf4193` (#19196)
+
+## 2025.3.4
+
+Esta es una versión parche para corregir fallos de seguridad.
+
+### Correcciones de seguridad
+
+Por favor, divulga responsablemente los problemas de seguridad siguiendo la [política de seguridad](https://github.com/nvaccess/nvda/blob/master/security.md) de NVDA.
+
+* Se corrigió que NVDA filtrara la clave de acceso remoto. (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
+* Certificado actualizado al 2026.10.23. ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))
+* Evita DOS cuando se esté ejecutando el acceso remoto. ([GHSA-v99h-jr79-r5cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-v99h-jr79-r5cr), @Cem-Kaya)
+* Evita que se muestre información potencialmente confidencial en las pantallas braille cuando se apaga o se reinicia el ordenador. ([GHSA-qhjv-3xf4-9c66](https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66))
+* Se ha solucionado un problema que podía provocar que NVDA se conectara a un servidor de acceso remoto no fiable. ([GHSA-m268-mc77-j2cr](https://github.com/nvaccess/nvda/security/advisories/GHSA-m268-mc77-j2cr))
+* La pantalla ya no se muestra brevemente al revertir o restablecer la configuración si la Cortina de pantalla está habilitada tanto en la configuración antigua como en la nueva. (#21163)
 
 ### Cambios
 

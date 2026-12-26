@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Stop";
 
-$pythonVersion = (py --version)
+$pythonVersion = (uv run --no-project python --version)
 Write-Output $pythonVersion
 if ($env:GITHUB_REF_TYPE -eq "tag" -and $env:GITHUB_REF_NAME.StartsWith("release-")) {
 	# Strip "release-" prefix.

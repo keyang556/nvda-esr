@@ -1,13 +1,69 @@
 # NVDA ၏လုပ်ဆောင်ချက်အသစ်များ
 
 
+## 2025.4
+
+Liblouis၊ Unicode CLDR နှင့် eSpeak NG တို့ကို အဆင့်မြှင့်ထားသည်။
+
+### လုံခြုံရေးဆိုင်ရာ ပြင်ဆင်ချက်များ
+
+လုံခြုံရေးပြဿနာများကို NVDA ၏ [လုံခြုံရေးမူဝါဒ](https://github.com/nvaccess/nvda/blob/master/security.md) နှင့်အညီ တာဝန်သိစွာ သတင်းပို့ပါ။
+
+* Python ကို 3.11.18 သို့ အဆင့်မြှင့်ထားသည်။ ([python-build-standalone](https://github.com/astral-sh/python-build-standalone))
+* cryptography ကို 48.0.1 သို့ အဆင့်မြှင့်ထားသည်။ ([GHSA-537c-gmf6-5ccf](https://github.com/advisories/GHSA-537c-gmf6-5ccf), [GHSA-m959-cc7f-wv43](https://github.com/advisories/GHSA-m959-cc7f-wv43), [GHSA-r6ph-v2qm-q3c2](https://github.com/advisories/GHSA-r6ph-v2qm-q3c2))
+* Requests ကို 2.34.2 သို့ အဆင့်မြှင့်ထားသည်။ ([GHSA-9hjg-9r4m-mvj7](https://github.com/advisories/GHSA-9hjg-9r4m-mvj7), [GHSA-gc5v-m9x4-r6x2](https://github.com/advisories/GHSA-gc5v-m9x4-r6x2))
+* urllib3 ကို 2.8.1 သို့ အဆင့်မြှင့်ထားသည်။ ([GHSA-2xpw-w6gg-jr37](https://github.com/advisories/GHSA-2xpw-w6gg-jr37), [GHSA-38jv-5279-wg99](https://github.com/advisories/GHSA-38jv-5279-wg99), [GHSA-8988-9cw3-xx77](https://github.com/advisories/GHSA-8988-9cw3-xx77), [GHSA-gm62-xv2j-4w53](https://github.com/advisories/GHSA-gm62-xv2j-4w53), [GHSA-qccp-gfcp-xxvc](https://github.com/advisories/GHSA-qccp-gfcp-xxvc), [GHSA-vxq7-64xx-v4gw](https://github.com/advisories/GHSA-vxq7-64xx-v4gw))
+* idna ကို 3.22 သို့ အဆင့်မြှင့်ထားသည်။ ([GHSA-65pc-fj4g-8rjx](https://github.com/advisories/GHSA-65pc-fj4g-8rjx))
+* lxml ကို 6.1.3 သို့ အဆင့်မြှင့်ထားသည်။ ([GHSA-vfmq-68hx-4jfw](https://github.com/advisories/GHSA-vfmq-68hx-4jfw))
+* PyMdown Extensions ကို 11.0.1 သို့ အဆင့်မြှင့်ထားသည်။ ([GHSA-62q4-447f-wv8h](https://github.com/advisories/GHSA-62q4-447f-wv8h), [GHSA-9xwg-3r6f-jcx2](https://github.com/advisories/GHSA-9xwg-3r6f-jcx2), [GHSA-gm37-52c6-37mw](https://github.com/advisories/GHSA-gm37-52c6-37mw))
+
+### ပြောင်းလဲမှုများ
+
+* အစိတ်အပိုင်း အဆင့်မြှင့်မှုများ -
+  * Liblouis ကို [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0) သို့ အဆင့်မြှင့်ထားသည်။ (#21243, @LeonarddeR)
+    * ကာဂျစ်ဘာသာနှင့် ဥရောပအက္ခရာများပါသော ယူကရိန်းဘာသာအတွက် ဇယားအသစ်များ ထည့်သွင်းထားသည်။
+    * Elfdalian၊ Sami၊ Maori၊ နယူးဇီလန် Unified English Braille နှင့် Haitian Creole ဇယားအသစ်များ၊ စပိန်စာသားအတွက် နော်ဝေဇယားတစ်ခုနှင့် ဆွီဒင် ၆ စက်နှင့် ၈ စက် ပုံစံအပိုများ ထည့်သွင်းထားသည်။
+    * အီတလီနှင့် အက်စ်တိုးနီးယား ၆ စက် ဇယားအသစ်များ ထည့်သွင်းထားသည်။
+    * ဂျပန် (Rokuten Kanji) ဘရေးလ်၊ မက်ဆီဒိုးနီးယား အကျဉ်းမချုံးသော ဘရေးလ်နှင့် အင်္ဂလိပ် အဆင့် ၃ ထည့်သွင်းထားသည်။
+  * eSpeak NG ကို [commit `c6c19ba85`](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986) သို့ အဆင့်မြှင့်ထားသည်။
+    * Ligurian နှင့် Abkhaz ဘာသာအတွက် ပံ့ပိုးမှု ထည့်သွင်းထားသည်။
+  * CLDR ကို 48.2 သို့ အဆင့်မြှင့်ထားသည်။ (#20234, @OzancanKaratas)
+
+### ဆော့ဖ်ဝဲရေးသားသူများအတွက် ပြောင်းလဲမှုများ
+
+NVDA ၏ API ကို အသုံးပြုရန် မသင့်တော့ကြောင်း သတ်မှတ်ခြင်းနှင့် ဖယ်ရှားခြင်း လုပ်ငန်းစဉ်အကြောင်း သိရှိရန် [developer guide](https://download.nvaccess.org/documentation/developerGuide.html#API) ကို ကြည့်ပါ။
+
+* အစိတ်အပိုင်း အဆင့်မြှင့်မှုများ -
+  * wxPython ကို 4.2.5 သို့။
+  * comtypes ကို 1.4.16 သို့။ (#20707)
+  * py2exe ကို 0.14.2.0 သို့။ (#20707, #20260, @LeonarddeR)
+  * certifi ကို 2026.11.20 သို့။
+  * url-normalize ကို 3.0.1 သို့။
+  * pycaw ကို 20260927 သို့။
+  * nh3 ကို 0.3.7 သို့။
+  * typing-extensions ကို 4.16.0 သို့။
+  * markdown ကို 3.11.2 သို့။
+  * crowdin-api-client ကို 1.30.0 သို့။
+  * scons ကို 4.11.1 သို့။
+  * setuptools ကို 84.2.1 သို့။
+  * robotframework ကို 7.5 သို့။
+  * unittest-xml-reporting ကို 4.0.0 သို့။ (#20707)
+  * uv ကို 0.13.9 သို့။
+  * pre-commit ကို 4.7.0 သို့။
+  * LicenseCheck ကို 2025.1 သို့ (#18728, @bramd)
+  * Configobj ကို commit `9c8a0a80` သို့ (#19196)
+  * IAccessible2 ကို commit `c9ae003` သို့ (#19196)
+  * Sonic ကို commit `b93885d` သို့
+  * WAI-ARIA Authoring Practices Guide ကို commit `84b921a0` သို့ (#19196)
+  * Windows Implementation Libraries (WIL) ကို commit `7cf4193` သို့ (#19196)
+
 ## 2025.3.4
 
 ဤဗားရှင်းတွင် လုံခြုံရေးပြဿနာများကို ပြင်ဆင်ထားသည်။
 
 ### လုံခြုံရေးဆိုင်ရာ ပြင်ဆင်ချက်များ
 
-[လုံခြုံရေးမူဝါဒ](https://github.com/nvaccess/nvda/blob/master/security.md)
+လုံခြုံရေးပြဿနာများကို NVDA ၏ [လုံခြုံရေးမူဝါဒ](https://github.com/nvaccess/nvda/blob/master/security.md) နှင့်အညီ တာဝန်သိစွာ သတင်းပို့ပါ။
 
 * အဝေးမှ ဝင်ရောက်အသုံးပြုရန် သော့ ပေါက်ကြားမှုကို ပြင်ဆင်ထားသည်။ (#21037, [GHSA-prj7-9c78-744j](https://github.com/nvaccess/nvda/security/advisories/GHSA-prj7-9c78-744j))
 * certifi ကို 2026.10.23 သို့ အဆင့်မြှင့်ထားသည်။ ([GHSA-3j65-46c5-4grp](https://github.com/nvaccess/nvda/security/advisories/GHSA-3j65-46c5-4grp))
