@@ -1,5 +1,567 @@
 [
 	{
+		"version": "2025.4beta1",
+		"date": "2026-12-26",
+		"highlights": {
+			"en": [
+				"Updated Python to 3.11.18.",
+				"Updated Liblouis Braille translator to [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"Updated eSpeak NG to [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"Updated CLDR to version 48.2."
+			],
+			"an": [
+				"S'ha esviellau Python ta 3.11.18.",
+				"S'ha esviellau Liblouis ta [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"S'ha esviellau eSpeak NG ta [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"S'ha esviellau CLDR ta 48.2."
+			],
+			"ar": [
+				"تم تحديث Python إلى 3.11.18.",
+				"تحديث مكتبة مترجم Liblouis [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"تحديث آلة eSpeak NG إلى [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"تحديث مكتبةCLDR إلى الإصدار 48.2."
+			],
+			"bg": [
+				"Python е обновен до версия 3.11.18.",
+				"Брайловият преводач Liblouis е обновен до версия [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"Речевият синтезатор eSpeak NG е обновен до [ревизия c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"Unicode CLDR е обновен до версия 48.2."
+			],
+			"bs": [
+				"Ažuriran Python na 3.11.18.",
+				"Liblouis prevoditelj brajice je ažuriran na [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"eSpeak NG je ažuriran na [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"CLDR je ažuriran na verziju 48.2."
+			],
+			"ca": [
+				"S'ha actualitzat Python a 3.11.18.",
+				"S'ha actualitzat el transcriptor braille de Liblouis a [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"Actualitzat eSpeak NG a [commit 'c6c19ba85'](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"Actualitzat CLDR a la versió 48.2."
+			],
+			"cs": [
+				"Python aktualizováno na verzi 3.11.18.",
+				"Liblouis aktualizováno na verzi [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"eSpeak NG aktualizováno na [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"CLDR aktualizováno na verzi 48.2."
+			],
+			"da": [
+				"Opdateret Python til 3.11.18.",
+				"Opdateret Liblouis-punktskriftsoversætter til [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"eSpeak NG er blevet opdateret til [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"CLDR er opdateret til version 48.2."
+			],
+			"de": [
+				"Python auf 3.11.18 aktualisiert.",
+				"Der Braille-Übersetzer Liblouis wurde auf Version [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0) aktualisiert.",
+				"Die Sprachausgabe eSpeak NG wurde auf [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986) aktualisiert.",
+				"CLDR wurde auf Version 48.2 aktualisiert."
+			],
+			"de_CH": [
+				"Python auf 3.11.18 aktualisiert.",
+				"Der Braille-Übersetzer Liblouis wurde auf Version [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0) aktualisiert.",
+				"Die Sprachausgabe eSpeak NG wurde auf [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986) aktualisiert.",
+				"CLDR wurde auf Version 48.2 aktualisiert."
+			],
+			"el": [
+				"Το Python ενημερώθηκε στην έκδοση 3.11.18.",
+				"Το Liblouis ενημερώθηκε στην έκδοση [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"Το eSpeak NG ενημερώθηκε στο [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"Το CLDR ενημερώθηκε στην έκδοση 48.2."
+			],
+			"es": [
+				"Actualizado Python a 3.11.18.",
+				"Se actualizó el transcriptor braille Liblouis a [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"Se actualizó eSpeak NG a [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"Se ha actualizado CLDR a la versión 48.2."
+			],
+			"es_CO": [
+				"Actualizado Python a 3.11.18.",
+				"Se actualizó el transcriptor braille Liblouis a [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"Se actualizó eSpeak NG a [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"Se ha actualizado CLDR a la versión 48.2."
+			],
+			"fa": [
+				"Python به 3.11.18 به‌روز شد.",
+				"برگرداننده‌ی بریل Liblouis به [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0) به‌روز شد.",
+				"ESpeak NG به [ویراست c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986) به‌روزرسانی شد.",
+				"CLDR به نسخه ۴۸.۲ به‌روز شد."
+			],
+			"fi": [
+				"Päivitetty Python versioksi 3.11.18.",
+				"Liblouis-pistekirjoituskääntäjä päivitetty versioon [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"eSpeak NG on päivitetty [versioon c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"CLDR on päivitetty versioon 48.2."
+			],
+			"fr": [
+				"Mise à jour de Python vers 3.11.18.",
+				"Mise à jour du traducteur braille Liblouis à la version [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"Mise à jour de eSpeak NG à la version [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"CLDR a été mis à jour à la version 48.2."
+			],
+			"gl": [
+				"Actualizado Python a 3.11.18.",
+				"Actualizouse o transcriptor braille Liblouis a [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"Actualizouse eSpeak NG a [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"Actualizado o CLDR á versión 48.2."
+			],
+			"hi": [
+				"Python को 3.11.18 में अपडेट किया गया।",
+				"Liblouis को [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0) में अपडेट किया गया।",
+				"eSpeak NG को [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986) में अपडेट किया गया।",
+				"CLDR को 48.2 में अपडेट किया गया।"
+			],
+			"hr": [
+				"Ažuriran Python na verziju 3.11.18.",
+				"Ažuriran Liblouis brajični prevoditelj na verziju [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"Ažuriran eSpeak NG na [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"Ažuriran CLDR na verziju 48.2."
+			],
+			"hu": [
+				"A Python frissült a 3.11.18 verzióra.",
+				"A Liblouis Braille fordító frissült a [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0) verzióra.",
+				"Az eSpeak NG frissült az alábbi verzióra: [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"A CLDR frissült a 48.2 verzióra."
+			],
+			"is": [
+				"Python var uppfært í 3.11.18.",
+				"Liblouis var uppfært í [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"eSpeak NG var uppfært í [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"CLDR var uppfært í 48.2."
+			],
+			"it": [
+				"Aggiornato Python alla versione 3.11.18.",
+				"Aggiornato il traduttore braille Liblouis alla versione [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"Aggiornato eSpeak NG al [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"Aggiornato CLDR alla versione 48.2."
+			],
+			"ja": [
+				"Python を 3.11.18 に更新しました。",
+				"LibLouis 点訳エンジンを[3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0)に更新しました。",
+				"eSpeak NG を [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986) に更新しました。",
+				"CLDRをバージョン48.2に更新しました。"
+			],
+			"ko": [
+				"Python을 3.11.18로 업데이트했습니다.",
+				"Liblouis 점자 변환기를 [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0)으로 업데이트했습니다.",
+				"eSpeak NG를 [커밋 c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986)로 업데이트했습니다.",
+				"CLDR을 48.2 버전으로 업데이트했습니다."
+			],
+			"mk": [
+				"Python е ажуриран на 3.11.18.",
+				"Liblouis е ажуриран на [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"eSpeak NG е ажуриран на [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"CLDR е ажуриран на 48.2."
+			],
+			"mn": [
+				"Python-г 3.11.18 хувилбар болгон шинэчилсэн.",
+				"Liblouis-г [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0) хувилбар болгон шинэчилсэн.",
+				"eSpeak NG-г [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986) болгож шинэчилсэн.",
+				"CLDR-г 48.2 хувилбар болгон шинэчилсэн."
+			],
+			"my": [
+				"Python ကို 3.11.18 သို့ အဆင့်မြှင့်ထားသည်။",
+				"Liblouis ကို [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0) သို့ အဆင့်မြှင့်ထားသည်။",
+				"eSpeak NG ကို [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986) သို့ အဆင့်မြှင့်ထားသည်။",
+				"CLDR ကို 48.2 သို့ အဆင့်မြှင့်ထားသည်။"
+			],
+			"nl": [
+				"Python bijgewerkt naar 3.11.18.",
+				"De Liblouis-braillevertaler bijgewerkt naar [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"eSpeak NG bijgewerkt naar [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"CLDR bijgewerkt naar versie 48.2."
+			],
+			"pl": [
+				"Zaktualizowano Python do wersji 3.11.18.",
+				"Zaktualizowano translator brajlowski Liblouis do wersji [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"Zaktualizowano eSpeak NG do [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"Zaktualizowano CLDR do wersji 48.2."
+			],
+			"pt_BR": [
+				"Atualizado Python para 3.11.18.",
+				"Atualizado transcritor Braille Liblouis para [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"Atualizado eSpeak NG para [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"Atualizado CLDR para versão 48.2."
+			],
+			"pt_PT": [
+				"Atualização do Python para 3.11.18.",
+				"Atualizou o tradutor de Braille Liblouis para [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"Atualizou o eSpeak NG para [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"Atualizado o CLDR para a versão 48.2."
+			],
+			"ro": [
+				"Python a fost actualizat la 3.11.18.",
+				"Liblouis a fost actualizat la [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"eSpeak NG a fost actualizat la [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"CLDR a fost actualizat la 48.2."
+			],
+			"ru": [
+				"Обновлён Python до 3.11.18.",
+				"Liblouis Braille translator обновлён до [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"Обновлён eSpeak NG до [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"Обновлён CLDR до версии 48.2."
+			],
+			"sk": [
+				"Python aktualizovaný na verziu 3.11.18.",
+				"Brailová prekladová tabuľka Liblouis aktualizovaná na verziu [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"Hlasový výstup eSpeak NG aktualizovaný na verziu [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"Unicode databáza znakov CLDR aktualizovaná na verziu 48.2."
+			],
+			"sr": [
+				"Ažuriran Python na 3.11.18.",
+				"Ažuriran Liblouis brajev prevodilac na [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"Ažuriran eSpeak NG na [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"Ažuriran CLDR na verziju 48.2."
+			],
+			"sv": [
+				"Python har uppdaterats till 3.11.18.",
+				"Liblouis har uppdaterats till [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"eSpeak NG har uppdaterats till [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"CLDR har uppdaterats till 48.2."
+			],
+			"tr": [
+				"Python 3.11.18 sürümüne güncellendi.",
+				"Liblouis Braille çeviricisi [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0) sürümüne güncellendi.",
+				"eSpeak NG [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986) sürümüne güncellendi.",
+				"CLDR 48.2 sürümüne güncellendi."
+			],
+			"uk": [
+				"Оновлено Python до 3.11.18.",
+				"Liblouis Braille translator оновлено до [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"Оновлено eSpeak NG до [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"CLDR оновлено до версії 48.2."
+			],
+			"vi": [
+				"Cập nhật Python lên 3.11.18.",
+				"Cập nhật trình dịch chữ nổi Liblouis lên phiên bản [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0).",
+				"Đã cập nhật eSpeak NG lên [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).",
+				"Đã cập nhật Unicode CLDR lên phiên bản 48.2."
+			],
+			"zh_CN": [
+				"将 Python 更新到 3.11.18。",
+				"将 Liblouis 盲文翻译器更新到 [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0)。",
+				"将 eSpeak NG 更新到 [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986)。",
+				"将 CLDR 更新到版本 48.2。"
+			],
+			"zh_TW": [
+				"已將 Python 更新到 3.11.18。",
+				"Liblouis 點字轉譯器版本已更新為 [3.40.0](https://github.com/liblouis/liblouis/releases/tag/v3.40.0)。",
+				"eSpeak NG 已更新至 [commit c6c19ba85](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986)。",
+				"CLDR 已更新至 48.2 版。"
+			]
+		}
+	},
+	{
+		"version": "2023.3.5beta1",
+		"date": "2026-12-26",
+		"highlights": {
+			"en": [
+				"Prevents showing potentially sensitive information on braille displays when the device is locked.",
+				"Prevents showing potentially sensitive information on braille displays when the computer is shut down or restarted.",
+				"Prevents a situation where NVDA may unexpectedly run as an administrator.",
+				"Prevents the installer from loading unwanted DLLs from its directory.",
+				"When NVDA ESR starts on Windows 8.1 or later, it asks whether to continue and offers to open the download page for a newer version of NVDA.",
+				"On Windows 7, security update KB2533623 or a newer update which replaces it, such as KB3063858, must be installed."
+			],
+			"an": [
+				"Priva que s'amuestre información potencialment sensible en las linias braille quan lo dispositivo ye bloqueyau.",
+				"Priva que s'amuestre información potencialment sensible en las linias braille quan l'ordinador s'amorta u se reinicia.",
+				"Priva una situación en que NVDA podría executar-se inasperadament como administrador.",
+				"Priva que l'instalador cargue DLLs no deseyadas dende la suya carpeta.",
+				"Quan NVDA ESR s'inicia en Windows 8.1 u posterior, pregunta si se quiere continar y ofrex ubrir la pachina de descarga d'una versión mas nueva de NVDA.",
+				"En Windows 7, ha d'estar instalada l'actualización de seguranza KB2533623 u una actualización posterior que la reemplace, como KB3063858."
+			],
+			"ar": [
+				"عدم إظهار معلومات حساسة على شاشة برايل عندما يكون الجهاز مغلقا.",
+				"منع إظهار المعلومات التي يُحتمل أن تكون حساسة على أسطر برايل الإلكترونية عند إيقاف تشغيل الكمبيوتر أو إعادة تشغيله.",
+				"تم حل مشكلة كانت تؤدي إلى قيام NVDA بالعمل كمسؤول في بعض الحالات.",
+				"منع مثبّت البرنامج من جلب ملفات DLL غير المرغوب فيها.",
+				"عند بدء تشغيل NVDA ESR على Windows 8.1 أو أحدث، يسأل عما إذا كنت تريد المتابعة ويعرض فتح صفحة تنزيل إصدار أحدث من NVDA.",
+				"على Windows 7، يجب تثبيت تحديث الأمان KB2533623 أو تحديث أحدث يحل محله، مثل KB3063858."
+			],
+			"bg": [
+				"Предотвратява показването на потенциално чувствителна информация на брайлови дисплеи, когато устройството е заключено.",
+				"Предотвратява показването на потенциално чувствителна информация на брайловия дисплей, когато компютърът бива изключван или рестартиран.",
+				"Предотвратява ситуация, в която NVDA може неочаквано да се стартира с администраторски права.",
+				"Предотвратява зареждането на нежелани DLL файлове от директорията на инсталатора.",
+				"Когато NVDA ESR се стартира на Windows 8.1 или по-нова версия, се задава въпрос дали да се продължи и се предлага отваряне на страницата за изтегляне на по-нова версия на NVDA.",
+				"Под Windows 7 трябва да е инсталирана актуализацията на защитата KB2533623 или по-нова актуализация, която я заменя, като например KB3063858."
+			],
+			"ca": [
+				"Impedeix mostrar informació potencialment sensible a les línies braille quan el dispositiu està bloquejat.",
+				"Evita mostrar informació potencialment sensible a les línies braille quan l'ordinador s'apaga o es reinicia.",
+				"Evita una situació en què NVDA pot funcionar inesperadament com a administrador.",
+				"Impedeix que l'instal·lador carregui DLLS no desitjades des del seu directori.",
+				"Quan l'NVDA ESR s'inicia al Windows 8.1 o posterior, pregunta si es vol continuar i ofereix obrir la pàgina de baixada d'una versió més nova de l'NVDA.",
+				"Al Windows 7, cal tenir instal·lada l'actualització de seguretat KB2533623 o una actualització posterior que la substitueixi, com ara la KB3063858."
+			],
+			"cs": [
+				"Zabraňuje zobrazení potenciálně citlivých informací na braillských řádcích, když je zařízení zamčeno.",
+				"Zabraňuje zobrazení potenciálně citlivých informací na braillských řádcích při vypínání nebo restartování počítače.",
+				"Zabraňuje situaci, kdy by se NVDA mohlo neočekávaně spustit s oprávněním správce.",
+				"Zabraňuje instalačnímu programu načítat nežádoucí knihovny DLL ze své složky.",
+				"Při spuštění ve Windows 8.1 nebo novějším se NVDA ESR zeptá, zda pokračovat, a nabídne otevření stránky pro stažení novější verze NVDA.",
+				"Ve Windows 7 musí být nainstalována aktualizace zabezpečení KB2533623 nebo novější aktualizace, která ji nahrazuje, například KB3063858."
+			],
+			"da": [
+				"Forhindrer visning af potentielt følsomme oplysninger på punktdisplays, når enheden er låst.",
+				"Forhindrer, at potentielt følsomme oplysninger vises på punktdisplays, når computeren lukkes eller genstartes.",
+				"Forhindrer en situation, hvor NVDA uhensigtsmæssigt kunne køre som administrator.",
+				"Forhindrer installationsprogrammet i at indlæse uønskede DLL'er fra sin mappe.",
+				"Når NVDA ESR starter på Windows 8.1 eller nyere, spørger det, om du vil fortsætte, og tilbyder at åbne downloadsiden for en nyere version af NVDA.",
+				"På Windows 7 skal sikkerhedsopdateringen KB2533623 eller en senere opdatering, som erstatter den, f.eks. KB3063858, være installeret."
+			],
+			"de": [
+				"Verhindert die Anzeige potenziell sensibler Informationen auf Braillezeilen, sobald das Gerät gesperrt ist.",
+				"Verhindert, dass potenziell sensible Informationen auf Braillezeilen angezeigt werden, wenn der Computer heruntergefahren oder neu gestartet wird.",
+				"Verhindert, dass NVDA unerwartet als Administrator ausgeführt wird.",
+				"Verhindert, dass das Installationsprogramm unerwünschte Programmbibliotheken (DLLs) aus seinem Verzeichnis lädt.",
+				"Wenn NVDA ESR unter Windows 8.1 oder neuer gestartet wird, wird gefragt, ob fortgefahren werden soll, und angeboten, die Download-Seite für eine neuere Version von NVDA zu öffnen.",
+				"Unter Windows 7 muss das Sicherheitsupdate KB2533623 oder ein neueres Update, das dieses ersetzt, wie z. B. KB3063858, installiert sein."
+			],
+			"de_CH": [
+				"Verhindert die Anzeige potenziell sensibler Informationen auf Braillezeilen, sobald das Gerät gesperrt ist.",
+				"Verhindert, dass potenziell sensible Informationen auf Braillezeilen angezeigt werden, wenn der Computer heruntergefahren oder neu gestartet wird.",
+				"Verhindert, dass NVDA unerwartet als Administrator ausgeführt wird.",
+				"Verhindert, dass das Installationsprogramm unerwünschte Programmbibliotheken (DLLs) aus seinem Verzeichnis lädt.",
+				"Wenn NVDA ESR unter Windows 8.1 oder neuer gestartet wird, wird gefragt, ob fortgefahren werden soll, und angeboten, die Download-Seite für eine neuere Version von NVDA zu öffnen.",
+				"Unter Windows 7 muss das Sicherheitsupdate KB2533623 oder ein neueres Update, das dieses ersetzt, wie z. B. KB3063858, installiert sein."
+			],
+			"el": [
+				"Αποτρέπει την εμφάνιση δυνητικά ευαίσθητων πληροφοριών σε οθόνες braille όταν η συσκευή είναι κλειδωμένη.",
+				"Αποτρέπει την εμφάνιση δυνητικά ευαίσθητων πληροφοριών σε οθόνες braille κατά τον τερματισμό ή την επανεκκίνηση του υπολογιστή.",
+				"Αποτρέπει μια κατάσταση όπου το NVDA μπορεί να εκτελεστεί απροσδόκητα ως διαχειριστής.",
+				"Αποτρέπει τη φόρτωση ανεπιθύμητων DLL από τον φάκελο του προγράμματος εγκατάστασης.",
+				"Όταν το NVDA ESR εκκινείται σε Windows 8.1 ή νεότερα, ρωτά αν θέλετε να συνεχίσετε και προσφέρει το άνοιγμα της σελίδας λήψης μιας νεότερης έκδοσης του NVDA.",
+				"Στα Windows 7 πρέπει να είναι εγκατεστημένη η ενημέρωση ασφαλείας KB2533623 ή μια νεότερη ενημέρωση που την αντικαθιστά, όπως η KB3063858."
+			],
+			"es": [
+				"Evita que se muestre información potencialmente sensible en las pantallas braille cuando el dispositivo está bloqueado.",
+				"Evita que se muestre información potencialmente confidencial en las pantallas braille cuando se apaga o se reinicia el ordenador.",
+				"Evita que NVDA se ejecute inesperadamente como administrador.",
+				"Evita que el instalador cargue DLL no deseadas desde su directorio.",
+				"Cuando NVDA ESR se inicia en Windows 8.1 o posterior, pregunta si se desea continuar y ofrece abrir la página de descarga de una versión más reciente de NVDA.",
+				"En Windows 7, debe estar instalada la actualización de seguridad KB2533623 o una actualización posterior que la reemplace, como KB3063858."
+			],
+			"es_CO": [
+				"Evita que se muestre información potencialmente sensible en las pantallas braille cuando el dispositivo está bloqueado.",
+				"Evita que se muestre información potencialmente confidencial en las pantallas braille cuando se apaga o se reinicia el ordenador.",
+				"Evita que NVDA se ejecute inesperadamente como administrador.",
+				"Evita que el instalador cargue DLL no deseadas desde su directorio.",
+				"Cuando NVDA ESR se inicia en Windows 8.1 o posterior, pregunta si se desea continuar y ofrece abrir la página de descarga de una versión más reciente de NVDA.",
+				"En Windows 7, debe estar instalada la actualización de seguridad KB2533623 o una actualización posterior que la reemplace, como KB3063858."
+			],
+			"fi": [
+				"Estää mahdollisesti arkaluontoisten tietojen näyttämisen pistenäytöllä laitteen ollessa lukittuna.",
+				"Mahdollisesti arkaluonteisten tietojen näyttäminen pistenäytöllä estetään, kun tietokone sammutetaan tai käynnistetään uudelleen.",
+				"Estää tilanteen, jossa NVDA saattaa yllättäen käynnistyä järjestelmänvalvojan oikeuksin.",
+				"Estää asennusohjelmaa lataamasta ei-toivottuja DLL-tiedostoja hakemistostaan.",
+				"Kun NVDA ESR käynnistetään Windows 8.1:ssä tai uudemmassa, se kysyy, jatketaanko, ja tarjoutuu avaamaan NVDA:n uudemman version lataussivun.",
+				"Windows 7:ssä on oltava asennettuna tietoturvapäivitys KB2533623 tai sen korvaava myöhempi päivitys, kuten KB3063858."
+			],
+			"fr": [
+				"Empêche l'affichage d'informations potentiellement sensibles sur les afficheurs braille lorsque l'appareil est verrouillé.",
+				"Empêche l'affichage d'informations potentiellement sensibles sur les plages braille lorsque l'ordinateur est éteint ou redémarré.",
+				"Empêche une situation dans laquelle NVDA pourrait s'exécuter de manière inattendue en tant qu'administrateur.",
+				"Empêche l'installateur de charger des fichiers DLL indésirables depuis son répertoire.",
+				"Lorsque NVDA ESR démarre sous Windows 8.1 ou ultérieur, il demande s'il faut continuer et propose d'ouvrir la page de téléchargement d'une version plus récente de NVDA.",
+				"Sous Windows 7, la mise à jour de sécurité KB2533623 ou une mise à jour ultérieure qui la remplace, telle que KB3063858, doit être installée."
+			],
+			"gl": [
+				"Evita que se amose información potencialmente sensible nas pantallas braille cando o dispositivo está bloqueado.",
+				"Evita que se amose información potencialmente sensible nas pantallas en braille cando o ordenador se apaga ou reinicia.",
+				"Impide unha situación na que NVDA se poida executar inesperadamente como administrador.",
+				"Evita que o instalador cargue DLL non desexadas dende o seu cartafol.",
+				"Cando o NVDA ESR se inicia en Windows 8.1 ou posterior, pregunta se se desexa continuar e ofrece abrir a páxina de descarga dunha versión máis recente do NVDA.",
+				"En Windows 7, debe estar instalada a actualización de seguridade KB2533623 ou unha actualización posterior que a substitúa, coma KB3063858."
+			],
+			"hr": [
+				"Od sada je onemogućen prikaz potencijalno osjetljivih informacija kada je uređaj zaključan.",
+				"Sprječava se prikaz potencijalno osjetljivih informacija na brajičnim redcima prilikom isključivanja ili ponovnog pokretanja računala.",
+				"Sprječava situaciju u kojoj se NVDA neočekivano može pokrenuti kao administrator.",
+				"Od sada je onemogućeno učitavanje nepoželjnih Dll datoteka posredstvom instalacijskog programa.",
+				"Kad se NVDA ESR pokrene na Windowsu 8.1 ili novijem, pita želite li nastaviti i nudi otvaranje stranice za preuzimanje novije verzije NVDA-a.",
+				"Na Windowsu 7 mora biti instalirano sigurnosno aktualiziranje KB2533623 ili kasnije aktualiziranje koje ga zamjenjuje, poput KB3063858."
+			],
+			"hu": [
+				"Megakadályozza a potenciálisan érzékeny információk braille kijelzőn való megjelenítését, amikor az eszköz zárolva van.",
+				"Leállításkor vagy újraindításkor nem maradnak érzékeny adatok a Braille-kijelzőn.",
+				"Megakadályozták, hogy az NVDA váratlanul rendszergazdai jogosultsággal fusson.",
+				"Megakadályozza, hogy a telepítő nem kívánt DLL-eket töltsön be a könyvtárából.",
+				"Amikor az NVDA ESR Windows 8.1 vagy újabb rendszeren indul el, megkérdezi, hogy folytatja-e, és felajánlja az NVDA újabb verziójának letöltési oldalának megnyitását.",
+				"Windows 7 rendszeren telepítve kell lennie a KB2533623 biztonsági frissítésnek vagy egy azt felváltó későbbi frissítésnek, például a KB3063858-nak."
+			],
+			"is": [
+				"Kemur í veg fyrir að mögulega viðkvæmar upplýsingar birtist á punktaletursskjáum þegar tækið er læst.",
+				"Kemur í veg fyrir að mögulega viðkvæmar upplýsingar birtist á punktaletursskjáum þegar slökkt er á tölvunni eða hún endurræst.",
+				"Kemur í veg fyrir aðstæður þar sem NVDA gæti óvænt keyrt sem kerfisstjóri.",
+				"Kemur í veg fyrir að uppsetningarforritið hlaði óæskilegum DLL skrám úr möppu sinni.",
+				"Þegar NVDA ESR er ræst á Windows 8.1 eða nýrra er spurt hvort halda eigi áfram og boðið upp á að opna niðurhalssíðu nýrri útgáfu af NVDA.",
+				"Á Windows 7 þarf öryggisuppfærslan KB2533623, eða nýrri uppfærsla sem kemur í hennar stað eins og KB3063858, að vera uppsett."
+			],
+			"it": [
+				"Impedisce la visualizzazione di informazioni potenzialmente sensibili sui display Braille quando il dispositivo è bloccato.",
+				"Impedisce la visualizzazione di informazioni potenzialmente riservate sui display braille quando il computer viene spento o riavviato.",
+				"Impedisce una situazione in cui NVDA potrebbe essere eseguito inaspettatamente come amministratore.",
+				"Impedisce al programma di installazione di caricare DLL indesiderate dalla sua directory.",
+				"Quando NVDA ESR viene avviato su Windows 8.1 o versioni successive, chiede se continuare e propone di aprire la pagina di download di una versione più recente di NVDA.",
+				"Su Windows 7 deve essere installato l'aggiornamento di sicurezza KB2533623 o un aggiornamento successivo che lo sostituisce, come KB3063858."
+			],
+			"ja": [
+				"デバイスがロックされている場合に、点字ディスプレイに潜在的に機密情報が表示されることを防止します。",
+				"PCのシャットダウンまたは再起動時の、点字ディスプレイへの潜在的な機密情報表示を防止します。",
+				"NVDA が管理者として実行される可能性がある状況を防ぎます。",
+				"インストーラーが自身のディレクトリから不要なDLLを読み込むことを防止します。",
+				"NVDA ESR を Windows 8.1 以降で起動すると、続行するかどうかを確認し、より新しいバージョンの NVDA のダウンロードページを開くことができます。",
+				"Windows 7 では、セキュリティ更新プログラム KB2533623 または KB3063858 などのその後継の更新プログラムがインストールされている必要があります。"
+			],
+			"ko": [
+				"기기가 잠겨 있을 때 점자 디스플레이에 민감할 수 있는 정보가 표시되지 않도록 수정했습니다.",
+				"컴퓨터가 종료되거나 재시작될 때 점자 디스플레이에 민감할 수 있는 정보가 표시되는 것을 방지합니다.",
+				"NVDA가 예상치 못하게 관리자 권한으로 실행될 수 있는 상황을 방지합니다.",
+				"설치 프로그램이 디렉토리에서 원치 않는 DLL을 로드하지 못하도록 합니다.",
+				"Windows 8.1 이상에서 NVDA ESR을 시작하면 계속할지 묻고 최신 NVDA 버전의 다운로드 페이지를 열 수 있도록 안내합니다.",
+				"Windows 7에서는 보안 업데이트 KB2533623 또는 KB3063858과 같이 이를 대체하는 이후 업데이트가 설치되어 있어야 합니다."
+			],
+			"mk": [
+				"Спречува прикажување на потенцијално чувствителни информации на брајовите дисплеи кога уредот е заклучен.",
+				"Спречува прикажување на потенцијално чувствителни информации на брајовите дисплеи кога компјутерот се исклучува или рестартира.",
+				"Спречува ситуација во која NVDA може неочекувано да се изврши како администратор.",
+				"Спречува инсталаторот да вчитува несакани DLL-датотеки од својата папка.",
+				"Кога NVDA ESR ќе се стартува на Windows 8.1 или понова верзија, прашува дали да продолжи и нуди отворање на страницата за преземање на понова верзија на NVDA.",
+				"На Windows 7 мора да биде инсталирано безбедносното ажурирање KB2533623 или подоцнежно ажурирање што го заменува, како KB3063858."
+			],
+			"mn": [
+				"Төхөөрөмж түгжигдсэн үед брайл дэлгэц дээр эмзэг байж болзошгүй мэдээлэл харагдахаас сэргийлнэ.",
+				"Компьютерийг унтраах эсвэл дахин эхлүүлэх үед брайл дэлгэц дээр эмзэг байж болзошгүй мэдээлэл харагдахаас сэргийлнэ.",
+				"NVDA санамсаргүйгээр администраторын эрхээр ажиллаж болзошгүй нөхцөлөөс сэргийлнэ.",
+				"Суулгагч өөрийн хавтаснаас хүсээгүй DLL ачаалахаас сэргийлнэ.",
+				"NVDA ESR нь Windows 8.1 эсвэл түүнээс хойшхи хувилбар дээр эхлэхдээ үргэлжлүүлэх эсэхийг асууж, NVDA-гийн шинэ хувилбарыг татах хуудсыг нээхийг санал болгоно.",
+				"Windows 7 дээр KB2533623 аюулгүй байдлын шинэчлэлт эсвэл түүнийг орлох KB3063858 зэрэг дараагийн шинэчлэлт суусан байх ёстой."
+			],
+			"my": [
+				"ကိရိယာကို လော့ခ်ချထားသည့်အခါ ဘရေးပြသကိရိယာများတွင် အရေးကြီးနိုင်သော အချက်အလက်များ ပြသခြင်းကို တားဆီးသည်။",
+				"ကွန်ပျူတာကို ပိတ်သည့်အခါ သို့မဟုတ် ပြန်စတင်သည့်အခါ ဘရေးပြသကိရိယာများတွင် အရေးကြီးနိုင်သော အချက်အလက်များ ပြသခြင်းကို တားဆီးသည်။",
+				"NVDA သည် မမျှော်လင့်ဘဲ administrator အဖြစ် လည်ပတ်နိုင်သည့် အခြေအနေကို တားဆီးသည်။",
+				"Installer သည် ၎င်း၏ ဖိုင်တွဲမှ မလိုလားအပ်သော DLL များကို ဖွင့်ခြင်းမှ တားဆီးသည်။",
+				"NVDA ESR ကို Windows 8.1 သို့မဟုတ် နောက်ပိုင်းဗားရှင်းတွင် စတင်သည့်အခါ ဆက်လုပ်မလုပ် မေးမြန်းပြီး NVDA ဗားရှင်းအသစ်၏ ဒေါင်းလုဒ်စာမျက်နှာကို ဖွင့်ရန် ကမ်းလှမ်းသည်။",
+				"Windows 7 တွင် လုံခြုံရေးမွမ်းမံမှု KB2533623 သို့မဟုတ် ၎င်းကိုအစားထိုးသော KB3063858 ကဲ့သို့ နောက်ပိုင်းမွမ်းမံမှုကို ထည့်သွင်းထားရမည်။"
+			],
+			"nl": [
+				"Voorkomt dat mogelijk gevoelige informatie op brailleleesregels wordt weergegeven wanneer het apparaat is vergrendeld.",
+				"Voorkomt dat potentieel gevoelige informatie op brailleleesregels wordt weergegeven wanneer de computer wordt afgesloten of opnieuw wordt opgestart.",
+				"Voorkomt een situatie waarin NVDA onverwacht als administrator kan worden uitgevoerd.",
+				"Voorkomt dat het installatieprogramma ongewenste DLL's uit zijn eigen map laadt.",
+				"Wanneer NVDA ESR wordt gestart op Windows 8.1 of hoger, wordt gevraagd of u wilt doorgaan en wordt aangeboden de downloadpagina voor een nieuwere versie van NVDA te openen.",
+				"Op Windows 7 moet beveiligingsupdate KB2533623 of een latere update die deze vervangt, zoals KB3063858, zijn geïnstalleerd."
+			],
+			"pl": [
+				"Zapobiega wyświetlaniu potencjalnie poufnych informacji, gdy urządzenie jest zablokowane.",
+				"Zapobiega wyświetlaniu potencjalnie wrażliwych informacji na monitorach brajlowskich podczas wyłączania lub ponownego uruchamiania komputera.",
+				"Zapobieganie sytuacji, w której NVDA może niespodziewanie uruchomić się jako administrator.",
+				"Uniemożliwia instalatorowi ładowanie niechcianych bibliotek DLL z jego katalogu.",
+				"Gdy NVDA ESR zostanie uruchomiony w systemie Windows 8.1 lub nowszym, pyta, czy kontynuować, i proponuje otwarcie strony pobierania nowszej wersji NVDA.",
+				"W systemie Windows 7 musi być zainstalowana aktualizacja zabezpieczeń KB2533623 lub późniejsza aktualizacja, która ją zastępuje, taka jak KB3063858."
+			],
+			"pt_BR": [
+				"Impede a exibição de informações potencialmente confidenciais em linhas braille quando o dispositivo está bloqueado.",
+				"Evita a exibição de informações potencialmente sensíveis nas linhas braille quando o computador é desligado ou reiniciado.",
+				"Previne uma situação em que o NVDA seja executado inesperadamente como administrador.",
+				"Impede que o instalador carregue DLLs indesejadas de seu diretório.",
+				"Quando o NVDA ESR é iniciado no Windows 8.1 ou posterior, ele pergunta se deseja continuar e oferece a opção de abrir a página de download de uma versão mais recente do NVDA.",
+				"No Windows 7, a atualização de segurança KB2533623 ou uma atualização posterior que a substitua, como a KB3063858, deve estar instalada."
+			],
+			"pt_PT": [
+				"Evita a apresentação de informações potencialmente sensíveis em dispositivos Braille quando o dispositivo está bloqueado.",
+				"Impede que informações potencialmente confidenciais sejam exibidas em visores braille quando o computador é desligado ou reiniciado.",
+				"Impede uma situação em que o NVDA possa ser executado inesperadamente como administrador.",
+				"Impede que o instalador carregue DLLs indesejadas a partir do seu diretório.",
+				"Quando o NVDA ESR é iniciado no Windows 8.1 ou posterior, pergunta se pretende continuar e oferece a possibilidade de abrir a página de transferência de uma versão mais recente do NVDA.",
+				"No Windows 7, tem de estar instalada a actualização de segurança KB2533623 ou uma actualização posterior que a substitua, como a KB3063858."
+			],
+			"ro": [
+				"Previne afișarea informațiilor potențial sensibile pe afișajele braille când dispozitivul este blocat.",
+				"Previne afișarea informațiilor potențial sensibile pe afișajele braille când calculatorul este închis sau repornit.",
+				"Previne o situație în care NVDA ar putea rula în mod neașteptat ca administrator.",
+				"Împiedică programul de instalare să încarce DLL-uri nedorite din directorul său.",
+				"Când NVDA ESR pornește pe Windows 8.1 sau o versiune ulterioară, întreabă dacă să continue și oferă deschiderea paginii de descărcare a unei versiuni mai noi a NVDA.",
+				"Pe Windows 7 trebuie să fie instalată actualizarea de securitate KB2533623 sau o actualizare ulterioară care o înlocuiește, cum ar fi KB3063858."
+			],
+			"ru": [
+				"Предотвращает отображение потенциально конфиденциальной информации на дисплеях Брайля, когда устройство заблокировано.",
+				"Предотвращает отображение потенциально конфиденциальной информации на брайлевских дисплеях при выключении или перезагрузке компьютера.",
+				"Предотвращается ситуация, когда NVDA может неожиданно запуститься от имени администратора.",
+				"Предотвращает загрузку установщиком нежелательных библиотек DLL из своего каталога.",
+				"При запуске NVDA ESR в Windows 8.1 или более новой версии программа спрашивает, следует ли продолжить, и предлагает открыть страницу загрузки более новой версии NVDA.",
+				"В Windows 7 должно быть установлено обновление безопасности KB2533623 или заменяющее его более позднее обновление, например KB3063858."
+			],
+			"sk": [
+				"Ak je zariadenie uzamknuté, potom sa na brailovom riadku viac nezobrazujú potenciálne citlivé informácie.",
+				"Zabraňuje zobrazovaniu potenciálne citlivých informácií na brailovom riadku počas vypínania alebo reštartovania systému.",
+				"Odstránené situácie, keď NVDA neočakávane získal práva administrátora.",
+				"Zabraňuje inštalátoru načítať nežiadúce DLL knižnice z aktuálneho priečinka.",
+				"Keď sa NVDA ESR spustí vo Windows 8.1 alebo novšom, opýta sa, či chcete pokračovať, a ponúkne otvorenie stránky na stiahnutie novšej verzie NVDA.",
+				"Vo Windows 7 musí byť nainštalovaná aktualizácia zabezpečenia KB2533623 alebo neskoršia aktualizácia, ktorá ju nahrádza, napríklad KB3063858."
+			],
+			"sr": [
+				"Sprečeno prikazivanje potencijalno osetljivih informacija na brajevim redovima kada je uređaj zaključan.",
+				"Sprečeno prikazivanje potencijalno osetljivih informacija na brajevim redovima kada se računar isključi ili ponovo pokrene.",
+				"Sprečava situaciju u kojoj se NVDA neočekivano može pokrenuti kao administrator.",
+				"Sprečava učitavanje neželjenih DLL datoteka instalacije iz njenog direktorijuma.",
+				"Kada se NVDA ESR pokrene na Windowsu 8.1 ili novijem, pita da li želite da nastavite i nudi otvaranje stranice za preuzimanje novije verzije programa NVDA.",
+				"Na Windowsu 7 mora biti instalirana bezbednosna ispravka KB2533623 ili kasnija ispravka koja je zamenjuje, kao što je KB3063858."
+			],
+			"sv": [
+				"Förhindrar att potentiellt känslig information visas på punktskriftsdisplayer när enheten är låst.",
+				"Förhindrar att potentiellt känslig information visas på punktskriftsdisplayer när datorn stängs av eller startas om.",
+				"Förhindrar en situation där NVDA oväntat kan köras som administratör.",
+				"Förhindrar att installationsprogrammet laddar oönskade DLL-filer från sin mapp.",
+				"När NVDA ESR startas på Windows 8.1 eller senare frågar det om du vill fortsätta och erbjuder att öppna nedladdningssidan för en nyare version av NVDA.",
+				"På Windows 7 måste säkerhetsuppdateringen KB2533623 eller en senare uppdatering som ersätter den, till exempel KB3063858, vara installerad."
+			],
+			"tr": [
+				"Cihaz kilitlendiğinde braille ekranlarda potansiyel olarak hassas bilgilerin gösterilmesi önlendi.",
+				"Bilgisayar kapatıldığında veya yeniden başlatıldığında potansiyel olarak hassas bilgilerin braille ekranlarda gösterilmesi engellenir.",
+				"NVDA'nın beklenmedik bir şekilde yönetici olarak çalışabileceği bir durum önlendi.",
+				"Kurulumun, dizininden istenmeyen DLL'leri yüklemesini önler.",
+				"NVDA ESR, Windows 8.1 veya sonrasında başlatıldığında devam edilip edilmeyeceğini sorar ve NVDA'nın daha yeni bir sürümünün indirme sayfasını açmayı önerir.",
+				"Windows 7'de KB2533623 güvenlik güncellemesi veya KB3063858 gibi onun yerini alan daha sonraki bir güncelleme kurulu olmalıdır."
+			],
+			"uk": [
+				"Запобігає показу потенційно конфіденційної інформації на брайлівських дисплеях, коли пристрій заблоковано.",
+				"Запобігає показу потенційно чутливої інформації на брайлівських дисплеях, коли комп’ютер вимикається або перезавантажується.",
+				"Запобігає ситуації, коли NVDA може раптово запускатися від імені адміністратора.",
+				"Забороняє програмі встановлення завантажувати небажані DLL зі свого каталогу.",
+				"Коли NVDA ESR запускається у Windows 8.1 або новішій версії, програма запитує, чи продовжити, і пропонує відкрити сторінку завантаження новішої версії NVDA.",
+				"У Windows 7 має бути встановлено оновлення безпеки KB2533623 або пізніше оновлення, яке його замінює, наприклад KB3063858."
+			],
+			"vi": [
+				"Ngăn việc hiển thị thông tin có thể nhạy cảm trên màn hình nổi khi thiết bị bị khóa.",
+				"Thông tin nhạy cảm không còn lưu trên màn hình chữ nổi khi tắt hoặc khởi động lại máy tính.",
+				"Ngăn tình huống NVDA có thể bất ngờ chạy với quyền quản trị.",
+				"Ngăn trình cài đặt tải các DLL không mong muốn từ thư mục của nó.",
+				"Khi khởi động trên Windows 8.1 trở lên, NVDA ESR sẽ hỏi có tiếp tục hay không và đề nghị mở trang tải về của một phiên bản NVDA mới hơn.",
+				"Trên Windows 7, phải cài đặt bản cập nhật bảo mật KB2533623 hoặc một bản cập nhật mới hơn thay thế nó, chẳng hạn KB3063858."
+			],
+			"zh_CN": [
+				"防止设备锁定时在点显器上显示潜在的敏感信息。",
+				"防止在计算机关机或重启时，在盲文点显器上显示可能敏感的信息。",
+				"修复了 NVDA 可能意外以管理员身份运行的问题。",
+				"防止安装程序从其目录加载不需要的 DLL 文件。",
+				"当 NVDA ESR 在 Windows 8.1 或更高版本上启动时，会询问是否继续，并提供打开较新版本 NVDA 下载页面的选项。",
+				"在 Windows 7 上，必须安装安全更新 KB2533623 或取代它的后续更新，例如 KB3063858。"
+			],
+			"zh_TW": [
+				"防止裝置鎖定時在點字顯示器上顯示可能的敏感資訊。",
+				"防止在電腦關機或重新啟動時，點字顯示器顯示可能包含敏感資訊的內容。",
+				"防止可能導致 NVDA 意外以系統管理員身分執行的情況。",
+				"防止安裝程式從其目錄載入非預期的 DLL。",
+				"當 NVDA ESR 在 Windows 8.1 或更新版本上啟動時，會詢問是否繼續，並提供開啟較新版 NVDA 下載頁面的選項。",
+				"在 Windows 7 上，必須安裝安全性更新 KB2533623 或取代它的後續更新，例如 KB3063858。"
+			]
+		}
+	},
+	{
 		"version": "2025.3.4",
 		"date": "2026-12-22",
 		"highlights": {
