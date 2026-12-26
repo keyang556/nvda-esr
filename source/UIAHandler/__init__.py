@@ -3,6 +3,8 @@
 # This file is covered by the GNU General Public License.
 # See the file COPYING for more details.
 
+from __future__ import annotations
+
 from typing import Optional
 import ctypes
 import ctypes.wintypes
@@ -37,6 +39,9 @@ import winKernel
 import winUser
 import winVersion
 import eventHandler
+import exceptions
+import watchdog
+import weakref
 from logHandler import log
 from . import utils
 from comInterfaces import UIAutomationClient as UIA
@@ -423,8 +428,11 @@ class UIAHandler(COMObject):
 		self.globalEventHandlerGroup = None
 		self.localEventHandlerGroup = None
 		self.localEventHandlerGroupWithTextChanges = None
-		self._localEventHandlerGroupElements = set()
-		self.MTAThreadInitEvent=threading.Event()
+		self._localEventHandlerGroupElements: weakref.WeakKeyDictionary[
+			UIA.IUIAutomationElement,
+			UIA.IUIAutomationEventHandlerGroup | utils.FakeEventHandlerGroup,
+		] = weakref.WeakKeyDictionary()
+		self.MTAThreadInitEvent = threading.Event()
 		self.MTAThreadQueue = Queue()
 		self.MTAThreadInitException=None
 		self.MTAThread = threading.Thread(
@@ -678,22 +686,25 @@ class UIAHandler(COMObject):
 			except COMError:
 				log.error("Could not register for UIA events for element", exc_info=True)
 			else:
-				self._localEventHandlerGroupElements.add(element)
+				self._localEventHandlerGroupElements[element] = group
+
 		self.MTAThreadQueue.put_nowait(func)
 
 	def removeLocalEventHandlerGroupFromElement(self, element):
-		if not self.localEventHandlerGroup or element not in self._localEventHandlerGroupElements:
+		if not self.localEventHandlerGroup:
 			return
 
 		def func():
 			try:
-				self.removeEventHandlerGroup(element, self.localEventHandlerGroup)
+				self.removeEventHandlerGroup(element, self._localEventHandlerGroupElements.pop(element))
+			except KeyError:
+				pass
 			except COMError:
 				# The old UIAElement has probably died as the window was closed.
 				# The system should forget the old event registration itself.
 				# Yet, as we don't expect this to happen very often, log a debug warning.
 				log.debugWarning("Could not unregister for UIA events for element", exc_info=True)
-			self._localEventHandlerGroupElements.remove(element)
+
 		self.MTAThreadQueue.put_nowait(func)
 
 	def IUIAutomationEventHandler_HandleAutomationEvent(self,sender,eventID):
@@ -707,19 +718,27 @@ class UIAHandler(COMObject):
 			if _isDebug():
 				log.debug("HandleAutomationEvent: event received while not fully initialized")
 			return
-		if eventID==UIA_MenuOpenedEventId and eventHandler.isPendingEvents("gainFocus"):
+		if utils._shouldSkipEventForHungWindow(sender):
+			if _isDebug():
+				log.debug("HandleAutomationEvent: dropping event; sender's application is not responding")
+			return
+		if eventID == UIA_MenuOpenedEventId and eventHandler.isPendingEvents("gainFocus"):
 			# We don't need the menuOpened event if focus has been fired,
 			# as focus should be more correct.
 			if _isDebug():
 				log.debug("HandleAutomationEvent: Ignored MenuOpenedEvent while focus event pending")
 			return
 		if eventID == UIA.UIA_Text_TextChangedEventId:
+			# Use the cached class name: NVDA registers every event handler group with
+			# baseCacheRequest, which caches UIA_ClassNamePropertyId, so this avoids a
+			# slow (and, for an unresponsive app, hanging) live cross-process fetch on
+			# this high-frequency text-change path.
 			if (
-				sender.currentClassName in textChangeUIAClassNames
+				sender.CachedClassName in textChangeUIAClassNames
 				or sender.CachedAutomationID in textChangeUIAAutomationIDs
 				or (
 					not utils._shouldUseWindowsTerminalNotifications()
-					and sender.currentClassName in windowsTerminalUIAClassNames
+					and sender.CachedClassName in windowsTerminalUIAClassNames
 				)
 			):
 				NVDAEventName = "textChange"
@@ -807,6 +826,10 @@ class UIAHandler(COMObject):
 			# UIAHandler hasn't finished initialising yet, so just ignore this event.
 			if _isDebug():
 				log.debug("HandleFocusChangedEvent: event received while not fully initialized")
+			return
+		if utils._shouldSkipEventForHungWindow(sender):
+			if _isDebug():
+				log.debug("HandleFocusChangedEvent: dropping event; sender's application is not responding")
 			return
 		self.lastFocusedUIAElement = sender
 		if not self.isNativeUIAElement(sender):
@@ -896,6 +919,13 @@ class UIAHandler(COMObject):
 			# UIAHandler hasn't finished initialising yet, so just ignore this event.
 			if _isDebug():
 				log.debug("HandlePropertyChangedEvent: event received while not fully initialized")
+			return
+		# Note: this is intentionally after the #3867 newValue.vt = VT_EMPTY workaround above.
+		if utils._shouldSkipEventForHungWindow(sender):
+			if _isDebug():
+				log.debug(
+					"HandlePropertyChangedEvent: dropping event; sender's application is not responding",
+				)
 			return
 		try:
 			processId = sender.CachedProcessID
@@ -987,6 +1017,10 @@ class UIAHandler(COMObject):
 			if _isDebug():
 				log.debug("HandleNotificationEvent: event received while not fully initialized")
 			return
+		if utils._shouldSkipEventForHungWindow(sender):
+			if _isDebug():
+				log.debug("HandleNotificationEvent: dropping event; sender's application is not responding")
+			return
 		import NVDAObjects.UIA
 		try:
 			obj = NVDAObjects.UIA.UIA(UIAElement=sender)
@@ -1031,6 +1065,13 @@ class UIAHandler(COMObject):
 			# UIAHandler hasn't finished initialising yet, so just ignore this event.
 			if _isDebug():
 				log.debug("HandleActiveTextPositionchangedEvent: event received while not fully initialized")
+			return
+		if utils._shouldSkipEventForHungWindow(sender):
+			if _isDebug():
+				log.debug(
+					"HandleActiveTextPositionChangedEvent: dropping event; "
+					"sender's application is not responding",
+				)
 			return
 		import NVDAObjects.UIA
 		try:
@@ -1126,8 +1167,16 @@ class UIAHandler(COMObject):
 							log.debug("Office 2013 ribon or older. Treating as non-UIA")
 						return False
 					parentHwnd = winUser.getAncestor(parentHwnd, winUser.GA_PARENT)
-		# Ask the window if it supports UIA natively
-		res=windll.UIAutomationCore.UiaHasServerSideProvider(hwnd)
+		# Ask the window if it supports UIA natively.
+		# Run via the watchdog's cancellable thread: this is a blocking
+		# cross-process call that the watchdog cannot otherwise cancel, so a
+		# hung application could freeze the core here until it is killed.
+		try:
+			res = watchdog.cancellableExecute(windll.UIAutomationCore.UiaHasServerSideProvider, hwnd)
+		except exceptions.CallCancelled:
+			if isDebug:
+				log.debug("UiaHasServerSideProvider cancelled; treating window as non-UIA")
+			return False
 		if res:
 			if isDebug:
 				log.debug("window has UIA server side provider")

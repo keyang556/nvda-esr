@@ -49,7 +49,7 @@ def _getAddonBundleToInstallIfValid(addonPath: str) -> "AddonBundle":
 			).format(filePath=addonPath)
 		)
 
-	if not bundle.isCompatible and not bundle.overrideIncompatibility:
+	if not bundle.isCompatible and not (bundle.canOverrideCompatibility and bundle._hasOverriddenCompat):
 		# This should not happen, only compatible or overridable add-ons are
 		# intended to be presented in the add-on store.
 		raise DisplayableError(
@@ -78,19 +78,21 @@ def installAddon(addonPath: PathLike) -> None:
 	@note See also L{gui.addonGui.installAddon}
 	@raise DisplayableError on failure
 	"""
-	from addonHandler import AddonError, installAddonBundle
+	from addonHandler import installAddonBundle
 	from gui.message import DisplayableError
 
 	addonPath = cast(str, addonPath)
 	bundle = _getAddonBundleToInstallIfValid(addonPath)
 	prevAddon = _getPreviouslyInstalledAddonById(bundle)
 
-	try:
-		systemUtils.ExecAndPump(installAddonBundle, bundle)
+	systemUtils.ExecAndPump(installAddonBundle, bundle)
+	if not bundle._installExceptions:
 		if prevAddon:
 			prevAddon.requestRemove()
-	except AddonError:  # Handle other exceptions as they are known
-		log.error("Error installing addon bundle from %s" % addonPath, exc_info=True)
+	else:
+		log.error(f"Error(s) installing addon bundle from {addonPath}")
+		for e in bundle._installExceptions:
+			log.error(e, exc_info=True)
 		raise DisplayableError(
 			displayMessage=pgettext(
 				"addonStore",

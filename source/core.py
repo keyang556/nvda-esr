@@ -609,10 +609,18 @@ def main():
 			# Automatically restart NVDA on Windows Store update
 			ctypes.windll.kernel32.RegisterApplicationRestart(None,0)
 	app.Bind(wx.EVT_QUERY_END_SESSION, onQueryEndSession)
+
+	def returnFalse() -> bool:
+		return False
+
 	def onEndSession(evt):
 		# NVDA will be terminated as soon as this function returns, so save configuration if appropriate.
 		config.saveOnExit()
 		speech.cancelSpeech()
+		# Clear the braille display, and ensure that nothing else is written to it.
+		braille.decide_enabled.register(returnFalse)
+		if braille.handler is not None:
+			braille.handler._clearAll()
 		if not globalVars.appArgs.minimal and config.conf["general"]["playStartAndExitSounds"]:
 			try:
 				nvwave.playWaveFile(
@@ -869,6 +877,7 @@ def main():
 	_terminate(hwIo)
 	_terminate(addonHandler)
 	_terminate(dataManager, name="addon dataManager")
+	_terminate(nvwave)
 	_terminate(garbageHandler)
 	# DMP is only started if needed.
 	# Terminate manually (and let it write to the log if necessary)

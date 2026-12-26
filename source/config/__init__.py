@@ -596,7 +596,10 @@ class ConfigManager(object):
 		profile.newlines = "\r\n"
 		profileCopy = deepcopy(profile)
 		try:
-			writeProfileFunc = self._writeProfileToFile if NVDAState.shouldWriteToDisk() else None
+			if NVDAState.shouldWriteToDisk() and profile.filename is not None:
+				writeProfileFunc = self._writeProfileToFile
+			else:
+				writeProfileFunc = None
 			profileUpgrader.upgrade(profile, self.validator, writeProfileFunc)
 		except Exception as e:
 			# Log at level info to ensure that the profile is logged.
@@ -711,8 +714,7 @@ class ConfigManager(object):
 				log.info("Saved configuration profile %s" % name)
 			self._dirtyProfiles.clear()
 		except PermissionError as e:
-			log.warning("Error saving configuration; probably read only file system")
-			log.debugWarning("", exc_info=True)
+			log.warning("Error saving configuration; probably read only file system", exc_info=True)
 			raise e
 		post_configSave.notify()
 
@@ -736,7 +738,8 @@ class ConfigManager(object):
 		@type name: str
 		@raise ValueError: If a profile with this name already exists.
 		"""
-		if globalVars.appArgs.secure:
+		if not NVDAState.shouldWriteToDisk():
+			log.debug("Not creating configuration profile, as shouldWriteToDisk returned False.")
 			return
 		if not name:
 			raise ValueError("Missing name.")
@@ -756,7 +759,8 @@ class ConfigManager(object):
 		@type name: str
 		@raise LookupError: If the profile doesn't exist.
 		"""
-		if globalVars.appArgs.secure:
+		if not NVDAState.shouldWriteToDisk():
+			log.debug("Not deleting profile, as shouldSaveToDisk returned False.")
 			return
 		fn = self._getProfileFn(name)
 		if not os.path.isfile(fn):
@@ -812,7 +816,8 @@ class ConfigManager(object):
 		@raise LookupError: If the profile doesn't exist.
 		@raise ValueError: If a profile with the new name already exists.
 		"""
-		if globalVars.appArgs.secure:
+		if not NVDAState.shouldWriteToDisk():
+			log.debug("Not renaming profile, as shouldWriteToDisk returned False.")
 			return
 		if newName == oldName:
 			return
@@ -991,8 +996,9 @@ class ConfigManager(object):
 		"""Save profile trigger information to disk.
 		This should be called whenever L{profilesToTriggers} is modified.
 		"""
-		if globalVars.appArgs.secure:
+		if not NVDAState.shouldWriteToDisk():
 			# Never save if running securely.
+			log.debug("Not saving profile triggers, as shouldWriteToDisk returned False.")
 			return
 		self.triggersToProfiles.parent.write()
 		log.info("Profile triggers saved")

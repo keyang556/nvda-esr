@@ -483,8 +483,20 @@ def getKeyState(v):
 def isWindow(hwnd):
 	return user32.IsWindow(hwnd)
 
-def isDescendantWindow(parentHwnd,childHwnd):
-	if (parentHwnd==childHwnd) or user32.IsChild(parentHwnd,childHwnd):
+
+def isHungAppWindow(hwnd: HWNDVal) -> bool:
+	"""Whether the system considers the given window's application to be not responding.
+
+	This is a read-only query against the
+	window manager's input-processing state; it does not pump messages or enter the
+	target process, so it is safe to call from any thread (including the UIA event
+	delivery thread).
+	"""
+	return bool(user32.IsHungAppWindow(hwnd))
+
+
+def isDescendantWindow(parentHwnd, childHwnd):
+	if (parentHwnd == childHwnd) or user32.IsChild(parentHwnd, childHwnd):
 		return True
 	else:
 		return False

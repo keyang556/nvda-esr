@@ -452,15 +452,27 @@ if winVersion.getWinVer() >= winVersion.WIN10:
 	defaultSynthPriorityList.insert(0, 'oneCore')
 
 
-def setSynth(name: Optional[str], isFallback: bool = False):
+def setSynth(name: Optional[str], isFallback: bool = False, *, _leftToTry: Optional[List[str]] = None) -> bool:
+	"""Set the currently active speech synth by name.
+
+	If the chosen synth cannot be used, this function will attempt to fall back to another synth.
+	Fallback synths are tried in the order given in :var:`defaultSynthPriorityList`.
+
+	:param name: The name of the synth driver to use.
+	:param isFallback: Whether this synth is a fallback, i.e. it isn't the synth that the user wants.
+	:param _leftToTry: List of synth names to try falling back to, in reverse order of priority.
+		If ``None``, the list will be calculated automatically.
+	:return: ``True`` if switching to the named synthesizer succeeds; ``False`` otherwise.
+	"""
 	from synthDrivers.silence import SynthDriver as SilenceSynthDriver
 
 	asDefault = False
 	global _curSynth, _audioOutputDevice
 	if name is None:
-		_curSynth.cancel()
-		_curSynth.terminate()
-		_curSynth = None
+		if _curSynth is not None:
+			_curSynth.cancel()
+			_curSynth.terminate()
+			_curSynth = None
 		return True
 	if name == 'auto':
 		asDefault = True
@@ -491,26 +503,31 @@ def setSynth(name: Optional[str], isFallback: bool = False):
 		# There was a previous synthesizer, so switch back to that one.
 		setSynth(prevSynthName, isFallback=True)
 	else:
-		# There was no previous synth, so fallback to the next available default synthesizer
+		# There was no previous synth, so fall back to the first available default synthesizer
 		# that has not been tried yet.
 		log.info("Searching for next synthDriver")
-		findAndSetNextSynth(name)
+		findAndSetNextSynth(name, _leftToTry=_leftToTry)
 	return False
 
 
-def findAndSetNextSynth(currentSynthName: str) -> bool:
-	"""Returns True if the next synth could be found, False if currentSynthName is the last synth
-	in the defaultSynthPriorityList"""
-	if currentSynthName in defaultSynthPriorityList:
-		nextIndex = defaultSynthPriorityList.index(currentSynthName) + 1
-	else:
-		nextIndex = 0
-	if nextIndex < len(defaultSynthPriorityList):
-		newName = defaultSynthPriorityList[nextIndex]
-		log.info(f"Falling back to next synthDriver {newName}")
-		setSynth(newName, isFallback=True)
-		return True
-	return False
+def findAndSetNextSynth(currentSynthName: str, *, _leftToTry: Optional[List[str]] = None) -> bool:
+	"""Finds the first untried synth in ``defaultSynthPriorityList`` and switches to it.
+
+	:param currentSynthName: The name of the synth driver that was just tried.
+		Only used if ``_leftToTry`` is ``None``.
+	:param _leftToTry: A list of synth drivers that haven't been tried yet, in reverse order of priority.
+		If ``None``, the list of synths left to try will be calculated automatically.
+	:return: ``True`` if an attempt was made to switch to a synth driver;
+		``False`` if there are no more drivers in ``defaultSynthPriorityList`` to try.
+	"""
+	if _leftToTry is None:
+		_leftToTry = [synth for synth in reversed(defaultSynthPriorityList) if synth != currentSynthName]
+	if not _leftToTry:
+		return False
+	newName = _leftToTry.pop()
+	log.info(f"Falling back to next synthDriver {newName}")
+	setSynth(newName, isFallback=True, _leftToTry=_leftToTry)
+	return True
 
 
 def handlePostConfigProfileSwitch(resetSpeechIfNeeded=True):

@@ -36,7 +36,8 @@ from ctypes.wintypes import (
 	UINT,
 	LPUINT
 )
-from comtypes import HRESULT, BSTR
+from comtypes import HRESULT
+from comtypes.hresult import E_INVALIDARG
 from comtypes.hresult import S_OK
 import atexit
 import weakref
@@ -45,11 +46,12 @@ import garbageHandler
 import winKernel
 import wave
 import config
-from logHandler import log
+from logHandler import log, getOnErrorSoundRequested
 import os.path
 import extensionPoints
 import NVDAHelper
 import core
+import globalVars
 
 
 __all__ = (
@@ -749,11 +751,6 @@ def isInError() -> bool:
 wasPlay_callback = CFUNCTYPE(None, c_void_p, c_uint)
 
 
-def _wasPlay_errcheck(res, func, args):
-	if res != S_OK:
-		raise WindowsError(res)
-
-
 class WasapiWavePlayer(garbageHandler.TrackedObject):
 	"""Synchronously play a stream of audio using WASAPI.
 	To use, construct an instance and feed it waveform audio using L{feed}.
@@ -978,7 +975,14 @@ class WasapiWavePlayer(garbageHandler.TrackedObject):
 				raise ValueError("all specified, so left and right must not be specified")
 			left = right = all
 		NVDAHelper.localLib.wasPlay_setChannelVolume(self._player, 0, c_float(left))
-		NVDAHelper.localLib.wasPlay_setChannelVolume(self._player, 1, c_float(right))
+		try:
+			NVDAHelper.localLib.wasPlay_setChannelVolume(self._player, 1, c_float(right))
+		except OSError as e:
+			# E_INVALIDARG indicates that the audio device doesn't support this channel.
+			# If we're trying to set all channels, that's fine; we've already set the
+			# single channel that this device supports.
+			if not (all and e.winerror == E_INVALIDARG):
+				raise
 
 	def _setVolumeFromConfig(self):
 		if self._purpose is not AudioPurpose.SOUNDS:
@@ -1050,6 +1054,7 @@ class WasapiWavePlayer(garbageHandler.TrackedObject):
 def initialize():
 	global WavePlayer
 	if not config.conf["audio"]["WASAPI"]:
+		getOnErrorSoundRequested().register(playErrorSound)
 		return
 	WavePlayer = WasapiWavePlayer
 	NVDAHelper.localLib.wasPlay_create.restype = c_void_p
@@ -1065,9 +1070,24 @@ def initialize():
 		NVDAHelper.localLib.wasPlay_setChannelVolume,
 	):
 		func.restype = HRESULT
-		func.errcheck = _wasPlay_errcheck
 	NVDAHelper.localLib.wasPlay_startup()
+	getOnErrorSoundRequested().register(playErrorSound)
+
+
+def terminate() -> None:
+	getOnErrorSoundRequested().unregister(playErrorSound)
 
 
 def usingWasapiWavePlayer() -> bool:
 	return issubclass(WavePlayer, WasapiWavePlayer)
+
+
+def playErrorSound() -> None:
+	if isInError():
+		if _isDebugForNvWave():
+			log.debug("No beep for log; nvwave is in error state")
+		return
+	try:
+		playWaveFile(os.path.join(globalVars.appDir, "waves", "error.wav"))
+	except Exception:
+		pass

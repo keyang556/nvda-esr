@@ -111,19 +111,43 @@ class AcrobatNode(IAccessible):
 			return self.accID == other.accID
 		return super(AcrobatNode, self)._isEqual(other)
 
-	def _getNodeMathMl(self, node):
+	@staticmethod
+	def getMathMLAttributes(node: IPDDomElement, attrList: list) -> str:
+		"""Get the MathML attributes in 'attrList' for a 'node' (MathML element)."""
+		attrValues = ""
+		for attr in attrList:
+			# "NSO" comes from the PDF spec
+			val = node.GetAttribute(attr, "NSO")
+			if val:
+				attrValues += f' {attr}="{val}"'
+		return attrValues
+
+	def _getNodeMathMl(self, node: IPDDomElement) -> str:
+		"""Traverse the MathML tree and return an XML string representing the math"""
+
 		tag = node.GetTagName()
-		yield "<%s" % tag
-		# Output relevant attributes.
-		if tag == "mfenced":
-			for attr in "open", "close", "separators":
-				val = node.GetAttribute(attr, "XML-1.00")
-				if val:
-					yield ' %s="%s"' % (attr, val)
-		yield ">"
+		answer = f"<{tag}"
+		# Output relevant attributes
+		id = node.GetID()
+		if id:
+			answer += f' id="{id}"'
+		# The PDF interface lacks a way to get all the attributes, so we have to get specific ones
+		# The attributes below affect accessibility
+		answer += AcrobatNode.getMathMLAttributes(node, ["intent", "arg"])
+		if tag in ("mi", "mn", "mo", "mtext"):
+			answer += AcrobatNode.getMathMLAttributes(node, ["mathvariant"])
+		elif tag == "mfenced":
+			answer += AcrobatNode.getMathMLAttributes(node, ["open", "close", "separators"])
+		elif tag == "menclose":
+			answer += AcrobatNode.getMathMLAttributes(node, ["notation", "notationtype"])
+		elif tag in ("annotation-xml", "annotation"):
+			answer += AcrobatNode.getMathMLAttributes(node, ["encoding"])
+		elif tag == "ms":
+			answer += AcrobatNode.getMathMLAttributes(node, ["open", "close"])
+		answer += ">"
 		val = node.GetValue()
 		if val:
-			yield val
+			answer += val
 		else:
 			for childNum in range(node.GetChildCount()):
 				try:
@@ -131,8 +155,8 @@ class AcrobatNode(IAccessible):
 				except COMError:
 					continue
 				for sub in self._getNodeMathMl(subNode):
-					yield sub
-		yield "</%s>" % tag
+					answer += sub
+		return answer + f"</{tag}>"
 
 	def _get_mathMl(self):
 		# There could be other stuff before the math element. Ug.

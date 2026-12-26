@@ -56,12 +56,14 @@ def displayDialogAsModal(dialog: wx.Dialog) -> int:
 	with _messageBoxCounterLock:
 		_messageBoxCounter += 1
 
+	# The dialog may be destroyed before ShowModal returns, so cache this state before showing it.
+	hasParent: bool = bool(dialog.GetParent())
 	try:
-		if not dialog.GetParent():
+		if not hasParent:
 			mainFrame.prePopup()
 		res = dialog.ShowModal()
 	finally:
-		if not dialog.GetParent():
+		if not hasParent:
 			mainFrame.postPopup()
 		with _messageBoxCounterLock:
 			_messageBoxCounter -= 1

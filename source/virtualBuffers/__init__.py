@@ -47,6 +47,10 @@ VBufStorage_findDirection_up=2
 VBufRemote_nodeHandle_t=ctypes.c_ulonglong
 
 
+def _normalizeIdentifier(docHandle: int | None, ID: int | None) -> tuple[int, int]:
+	return (docHandle if docHandle is not None else 0, ID if ID is not None else 0)
+
+
 class VBufStorage_findMatch_word(str):
 	pass
 VBufStorage_findMatch_notEmpty = object()
@@ -188,9 +192,9 @@ class VirtualBufferTextInfo(browseMode.BrowseModeDocumentTextInfo,textInfos.offs
 			return None
 		return self.obj.getNVDAObjectFromIdentifier(docHandle,ID)
 
-	def _getOffsetsFromNVDAObjectInBuffer(self,obj):
-		docHandle,ID=self.obj.getIdentifierFromNVDAObject(obj)
-		return self._getOffsetsFromFieldIdentifier(docHandle,ID)
+	def _getOffsetsFromNVDAObjectInBuffer(self, obj):
+		docHandle, ID = _normalizeIdentifier(*self.obj.getIdentifierFromNVDAObject(obj))
+		return self._getOffsetsFromFieldIdentifier(docHandle, ID)
 
 	def _getOffsetsFromNVDAObject(self, obj):
 		while True:
@@ -416,12 +420,14 @@ class VirtualBuffer(browseMode.BrowseModeDocumentTreeInterceptor):
 	#: Maps root identifiers (docHandle and ID) to buffers.
 	rootIdentifiers = weakref.WeakValueDictionary()
 
-	def __init__(self,rootNVDAObject,backendName=None):
-		super(VirtualBuffer,self).__init__(rootNVDAObject)
-		self.backendName=backendName
-		self.VBufHandle=None
-		self.isLoading=False
-		self.rootDocHandle,self.rootID=self.getIdentifierFromNVDAObject(self.rootNVDAObject)
+	def __init__(self, rootNVDAObject, backendName=None):
+		super().__init__(rootNVDAObject)
+		self.backendName = backendName
+		self.VBufHandle = None
+		self.isLoading = False
+		self.rootDocHandle, self.rootID = _normalizeIdentifier(
+			*self.getIdentifierFromNVDAObject(self.rootNVDAObject),
+		)
 		self.rootIdentifiers[self.rootDocHandle, self.rootID] = self
 
 	def prepare(self):
@@ -518,10 +524,10 @@ class VirtualBuffer(browseMode.BrowseModeDocumentTreeInterceptor):
 				pass
 			self.VBufHandle=None
 
-	def isNVDAObjectPartOfLayoutTable(self,obj):
-		docHandle,ID=self.getIdentifierFromNVDAObject(obj)
-		ID=str(ID)
-		info=self.makeTextInfo(obj)
+	def isNVDAObjectPartOfLayoutTable(self, obj):
+		docHandle, ID = _normalizeIdentifier(*self.getIdentifierFromNVDAObject(obj))
+		ID = str(ID)
+		info = self.makeTextInfo(obj)
 		info.collapse()
 		info.expand(textInfos.UNIT_CHARACTER)
 		fieldCommands=[x for x in info.getTextWithFields() if isinstance(x,textInfos.FieldCommand)]
@@ -744,7 +750,7 @@ class VirtualBuffer(browseMode.BrowseModeDocumentTreeInterceptor):
 		braille.handler.handleUpdate(self)
 
 	def getControlFieldForNVDAObject(self, obj):
-		docHandle, objId = self.getIdentifierFromNVDAObject(obj)
+		docHandle, objId = _normalizeIdentifier(*self.getIdentifierFromNVDAObject(obj))
 		objId = str(objId)
 		info = self.makeTextInfo(obj)
 		info.collapse()
@@ -763,7 +769,7 @@ class VirtualBuffer(browseMode.BrowseModeDocumentTreeInterceptor):
 			return inApp
 		# If the object is in the buffer, it's definitely not in an application.
 		try:
-			docHandle, objId = self.getIdentifierFromNVDAObject(obj)
+			docHandle, objId = _normalizeIdentifier(*self.getIdentifierFromNVDAObject(obj))
 		except:
 			log.debugWarning("getIdentifierFromNVDAObject failed. "
 				"Object probably died while walking ancestors.", exc_info=True)

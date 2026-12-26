@@ -179,6 +179,13 @@ def removeOldLibFiles(destPath, rebootOK=False):
 					try:
 						os.rmdir(path)
 					except OSError:
+						if rebootOK:
+							log.debugWarning(f"Failed to remove old lib directory {path!r}, marking for delete on reboot")
+							try:
+								winKernel.moveFileEx("\\\\?\\" + path, None, winKernel.MOVEFILE_DELAY_UNTIL_REBOOT)
+								continue
+							except OSError:
+								pass
 						log.warning(
 							"Failed to remove a directory no longer needed. "
 							"This can be manually removed after a reboot or the  installer will try"

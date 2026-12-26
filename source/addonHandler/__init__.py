@@ -163,6 +163,7 @@ class AddonsState(collections.UserDict):
 			self[AddonStateCategory.BLOCKED].update(self[AddonStateCategory.OVERRIDE_COMPATIBILITY])
 			# Reset overridden compatibility for add-ons that were overridden by older versions of NVDA.
 			self[AddonStateCategory.OVERRIDE_COMPATIBILITY].clear()
+			self[AddonStateCategory.PENDING_OVERRIDE_COMPATIBILITY].clear()
 		self.manualOverridesAPIVersion = MajorMinorPatch(*addonAPIVersion.BACK_COMPAT_TO)
 
 	def removeStateFile(self) -> None:
@@ -292,6 +293,12 @@ def initialize():
 	if NVDAState.shouldWriteToDisk():
 		state.save()
 	initializeModulePackagePaths()
+	if state[AddonStateCategory.PENDING_OVERRIDE_COMPATIBILITY]:
+		log.error(
+			"The following add-ons which were marked as compatible are no longer installed: "
+			f"{', '.join(state[AddonStateCategory.PENDING_OVERRIDE_COMPATIBILITY])}"
+		)
+		state[AddonStateCategory.PENDING_OVERRIDE_COMPATIBILITY].clear()
 
 
 def terminate():
@@ -320,7 +327,7 @@ def _getAvailableAddonsFromPath(
 	log.debug("Listing add-ons from %s", path)
 	for p in os.listdir(path):
 		if p.endswith(DELETEDIR_SUFFIX):
-			if isFirstLoad:
+			if isFirstLoad and NVDAState.shouldWriteToDisk():
 				removeFailedDeletion(os.path.join(path, p))
 			continue
 		addon_path = os.path.join(path, p)
@@ -334,6 +341,7 @@ def _getAvailableAddonsFromPath(
 					name = a.manifest['name']
 					if (
 						isFirstLoad
+						and NVDAState.shouldWriteToDisk()
 						and name in state[AddonStateCategory.PENDING_REMOVE]
 						and not a.path.endswith(ADDON_PENDINGINSTALL_SUFFIX)
 					):
@@ -344,6 +352,7 @@ def _getAvailableAddonsFromPath(
 						continue
 					if(
 						isFirstLoad
+						and NVDAState.shouldWriteToDisk()
 						and (
 							name in state[AddonStateCategory.PENDING_INSTALL]
 							or a.path.endswith(ADDON_PENDINGINSTALL_SUFFIX)
@@ -352,6 +361,9 @@ def _getAvailableAddonsFromPath(
 						newPath = a.completeInstall()
 						if newPath:
 							a = Addon(newPath)
+					if isFirstLoad and name in state[AddonStateCategory.PENDING_OVERRIDE_COMPATIBILITY]:
+						state[AddonStateCategory.OVERRIDE_COMPATIBILITY].add(name)
+						state[AddonStateCategory.PENDING_OVERRIDE_COMPATIBILITY].remove(name)
 					log.debug(
 						"Found add-on {name} - {a.version}."
 						" Requires API: {a.minimumNVDAVersion}."
@@ -397,25 +409,49 @@ def getAvailableAddons(
 	return (addon for addon in _availableAddons.values() if not filterFunc or filterFunc(addon))
 
 
-def installAddonBundle(bundle: "AddonBundle") -> "Addon":
+def installAddonBundle(bundle: "AddonBundle") -> "Optional[Addon]":
 	""" Extracts an Addon bundle in to a unique subdirectory of the user addons directory,
 	marking the addon as needing 'install completion' on NVDA restart.
+
+	:param bundle: The add-on bundle to install.
+	The bundle._installExceptions property is modified to store any raised exceptions
+	during the installation process.
+
+	:return: The extracted add-on object, or None if the add-on bundle fails to be extracted.
+	Regardless if the add-on installation failed, the created add-on object from the bundle should be returned
+	to give caller a chance to clean-up modules imported as part of install tasks.
+	This clean-up cannot be done here, as install tasks are blocking,
+	and this function returns as soon as they're started,
+	so removing modules before they're done may cause unpredictable effects.
 	"""
-	bundle.extract()
-	addon = Addon(bundle.pendingInstallPath)
+	try:
+		bundle.extract()
+		addon = Addon(bundle.pendingInstallPath)
+	except Exception as extractException:
+		bundle._installExceptions.append(extractException)
+		log.error(f"Error extracting add-on bundle {bundle}", exc_info=True)
+		return None
+
 	# #2715: The add-on must be added to _availableAddons here so that
 	# translations can be used in installTasks module.
-	_availableAddons[addon.path]=addon
+	_availableAddons[addon.path] = addon
 	try:
 		addon.runInstallTask("onInstall")
-	except:
-		log.error("task 'onInstall' on addon '%s' failed"%addon.name,exc_info=True)
+	except Exception as onInstallException:
+		bundle._installExceptions.append(onInstallException)
+		# Broad except used, since we can not know what exceptions might be thrown by the install tasks.
+		log.error(f"task 'onInstall' on addon '{addon.name}' failed", exc_info=True)
 		del _availableAddons[addon.path]
-		addon.completeRemove(runUninstallTask=False)
-		raise AddonError("Installation failed")
-	state[AddonStateCategory.PENDING_INSTALL].add(bundle.manifest['name'])
-	state.save()
+		try:
+			addon.completeRemove(runUninstallTask=False)
+		except Exception as removeException:
+			log.error(f"Failed to remove add-on {addon.name}", exc_info=True)
+			bundle._installExceptions.append(removeException)
+	else:
+		state[AddonStateCategory.PENDING_INSTALL].add(bundle.manifest['name'])
+		state.save()
 	return addon
+
 
 class AddonError(Exception):
 	""" Represents an exception coming from the addon subsystem. """
@@ -505,6 +541,7 @@ class Addon(AddonBase):
 			self.completeRemove()
 			state[AddonStateCategory.PENDING_INSTALL].discard(self.name)
 			state[AddonStateCategory.OVERRIDE_COMPATIBILITY].discard(self.name)
+			state[AddonStateCategory.PENDING_OVERRIDE_COMPATIBILITY].discard(self.name)
 			# Force availableAddons to be updated
 			getAvailableAddons(refresh=True)
 		else:
@@ -569,17 +606,24 @@ class Addon(AddonBase):
 		self._extendedPackages.add(package)
 		log.debug("Addon %s added to %s package path", self.manifest['name'], package.__name__)
 
+	@property
+	def _canBeEnabled(self) -> bool:
+		return (
+			self.isCompatible  # Incompatible add-ons cannot be enabled
+			or (
+				self.canOverrideCompatibility  # Theoretically possible to mark it as compatible
+				# Its compatibility has either been overridden, or would be on the next restart
+				and self._hasOverriddenCompat
+			)
+		)
+
 	def enable(self, shouldEnable: bool) -> None:
 		"""
 		Sets this add-on to be disabled or enabled when NVDA restarts.
 		@raises: AddonError on failure.
 		"""
 		if shouldEnable:
-			if not (
-				isAddonCompatible(self)
-				or self.overrideIncompatibility
-			):
-				import addonAPIVersion
+			if not self._canBeEnabled:
 				raise AddonError(
 					"Add-on is not compatible:"
 					" minimum NVDA version {}, last tested version {},"
@@ -594,15 +638,7 @@ class Addon(AddonBase):
 				# Undoing a pending disable.
 				state[AddonStateCategory.PENDING_DISABLE].discard(self.name)
 			else:
-				if self.canOverrideCompatibility and not self.overrideIncompatibility:
-					from gui import mainFrame
-					from gui._addonStoreGui.controls.messageDialogs import _shouldInstallWhenAddonTooOldDialog
-					if not _shouldInstallWhenAddonTooOldDialog(mainFrame, self._addonGuiModel):
-						import addonAPIVersion
-						raise AddonError("Add-on is not compatible and over ride was abandoned")
 				state[AddonStateCategory.PENDING_ENABLE].add(self.name)
-			if self.overrideIncompatibility:
-				state[AddonStateCategory.BLOCKED].discard(self.name)
 		else:
 			if self.name in state[AddonStateCategory.PENDING_ENABLE]:
 				# Undoing a pending enable.
@@ -787,6 +823,9 @@ class AddonBundle(AddonBase):
 		""" Constructs an L{AddonBundle} from a filename.
 		@param bundlePath: The path for the bundle file.
 		"""
+		self._installExceptions: list[Exception] = []
+		"""Exceptions thrown during the installation process."""
+
 		self._path = bundlePath
 		# Read manifest:
 		translatedInput = None

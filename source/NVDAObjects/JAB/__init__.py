@@ -181,8 +181,11 @@ class JABTextInfo(textInfos.offsets.OffsetsTextInfo):
 		end = end + 1
 		return (start, end)
 
-	def _getParagraphOffsets(self,offset):
-		return self._getLineOffsets(offset)
+	def _getStoryText(self) -> str:
+		return self._getTextRange(0, self._getStoryLength())
+
+	def _getParagraphOffsets(self, offset):
+		return super()._getLineOffsets(offset)
 
 	def _getFormatFieldAndOffsets(self, offset, formatConfig, calculateOffsets=True):
 		attribs: JABHandler.AccessibleTextAttributesInfo

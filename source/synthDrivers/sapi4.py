@@ -111,10 +111,16 @@ class SynthDriver(SynthDriver):
 		self._enginesList=self._fetchEnginesList()
 		if len(self._enginesList)==0:
 			raise RuntimeError("No Sapi4 engines available")
-		self.voice=str(self._enginesList[0].gModeID)
+		self._rateDelta = 0
+		self._pitchDelta = 0
+		self._volume = 100
+		self._paused = False
+		self.voice = str(self._enginesList[0].gModeID)
 
 	def terminate(self):
 		self._bufSink._allowDelete = True
+		self._ttsCentral = None
+		self._ttsAttrs = None
 
 	def speak(self,speechSequence):
 		textList=[]
@@ -181,6 +187,12 @@ class SynthDriver(SynthDriver):
 			)
 
 	def cancel(self):
+		if self._paused:
+			# Unpause the voice before resetting,
+			# because some voices keep the pausing state
+			# even after resetting.
+			self._ttsCentral.AudioResume()
+			self._paused = False
 		self._ttsCentral.AudioReset()
 		self.lastIndex=None
 
@@ -192,11 +204,12 @@ class SynthDriver(SynthDriver):
 				pass
 		else:
 			self._ttsCentral.AudioResume()
+		self._paused = switch
 
-	def removeSetting(self,name):
-		#Putting it here because currently no other synths make use of it. OrderedDict, where you are?
-		for i,s in enumerate(self.supportedSettings):
-			if s.name==name:
+	def removeSetting(self, name):
+		# Putting it here because currently no other synths make use of it. OrderedDict, where you are?
+		for i, s in enumerate(self.supportedSettings):
+			if s.id == name:
 				del self.supportedSettings[i]
 				return
 
@@ -214,6 +227,12 @@ class SynthDriver(SynthDriver):
 		self._currentMode=mode
 		self._ttsAudio=CoCreateInstance(CLSID_MMAudioDest,IAudioMultiMediaDevice)
 		self._ttsAudio.DeviceNumSet(nvwave.outputDeviceNameToID(config.conf["speech"]["outputDevice"], True))
+		# Some SAPI4 synthesizers assume that only one instance of ITTSCentral
+		# will be created by the client, and will stop working if more are created.
+		# Here we make sure that the previous _ttsCentral is released
+		# before the next _ttsCentral is created.
+		self._ttsCentral = None
+		self._ttsAttrs = None
 		self._ttsCentral=POINTER(ITTSCentralW)()
 		self._ttsEngines.Select(self._currentMode.gModeID,byref(self._ttsCentral),self._ttsAudio)
 		self._ttsAttrs=self._ttsCentral.QueryInterface(ITTSAttributes)
@@ -223,6 +242,7 @@ class SynthDriver(SynthDriver):
 			try:
 				oldVal=DWORD()
 				self._ttsAttrs.SpeedGet(byref(oldVal))
+				self._defaultRate = oldVal.value
 				self._ttsAttrs.SpeedSet(TTSATTR_MINSPEED)
 				newVal=DWORD()
 				self._ttsAttrs.SpeedGet(byref(newVal))
@@ -230,10 +250,11 @@ class SynthDriver(SynthDriver):
 				self._ttsAttrs.SpeedSet(TTSATTR_MAXSPEED)
 				self._ttsAttrs.SpeedGet(byref(newVal))
 				# ViaVoice (and perhaps other synths) doesn't seem to like the speed being set to maximum.
-				self._maxRate=newVal.value-1
-				self._ttsAttrs.SpeedSet(oldVal.value)
-				if self._maxRate<=self._minRate:
-					hasRate=False
+				self._maxRate = newVal.value - 1
+				val = max(self._minRate, min(self._maxRate, self._defaultRate + self._rateDelta))
+				self._ttsAttrs.SpeedSet(val)
+				if self._maxRate <= self._minRate:
+					hasRate = False
 			except COMError:
 				hasRate=False
 		if hasRate:
@@ -247,16 +268,18 @@ class SynthDriver(SynthDriver):
 			try:
 				oldVal=WORD()
 				self._ttsAttrs.PitchGet(byref(oldVal))
+				self._defaultPitch = oldVal.value
 				self._ttsAttrs.PitchSet(TTSATTR_MINPITCH)
 				newVal=WORD()
 				self._ttsAttrs.PitchGet(byref(newVal))
 				self._minPitch=newVal.value
 				self._ttsAttrs.PitchSet(TTSATTR_MAXPITCH)
 				self._ttsAttrs.PitchGet(byref(newVal))
-				self._maxPitch=newVal.value
-				self._ttsAttrs.PitchSet(oldVal.value)
-				if self._maxPitch<=self._minPitch:
-					hasPitch=False
+				self._maxPitch = newVal.value
+				val = max(self._minPitch, min(self._maxPitch, self._defaultPitch + self._pitchDelta))
+				self._ttsAttrs.PitchSet(val)
+				if self._maxPitch <= self._minPitch:
+					hasPitch = False
 			except COMError:
 				hasPitch=False
 		if hasPitch:
@@ -277,7 +300,7 @@ class SynthDriver(SynthDriver):
 				self._ttsAttrs.VolumeSet(TTSATTR_MAXVOLUME)
 				self._ttsAttrs.VolumeGet(byref(newVal))
 				self._maxVolume=newVal.value
-				self._ttsAttrs.VolumeSet(oldVal.value)
+				self._set_volume(self._volume)
 				if self._maxVolume<=self._minVolume:
 					hasVolume=False
 			except COMError:
@@ -311,6 +334,7 @@ class SynthDriver(SynthDriver):
 	def _set_rate(self,val):
 		val=self._percentToParam(val,self._minRate,self._maxRate)
 		self._ttsAttrs.SpeedSet(val)
+		self._rateDelta = val - self._defaultRate
 
 	def _get_pitch(self):
 		val=WORD()
@@ -320,6 +344,7 @@ class SynthDriver(SynthDriver):
 	def _set_pitch(self,val):
 		val=self._percentToParam(val,self._minPitch,self._maxPitch)
 		self._ttsAttrs.PitchSet(val)
+		self._pitchDelta = val - self._defaultPitch
 
 	def _get_volume(self):
 		val=DWORD()
@@ -327,6 +352,7 @@ class SynthDriver(SynthDriver):
 		return self._paramToPercent(val.value&0xffff,self._minVolume&0xffff,self._maxVolume&0xffff)
 
 	def _set_volume(self,val):
+		self._volume = val
 		val=self._percentToParam(val,self._minVolume&0xffff,self._maxVolume&0xffff)
 		val+=val<<16
 		self._ttsAttrs.VolumeSet(val)

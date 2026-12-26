@@ -6,6 +6,7 @@
 
 import os
 
+from utils.security import _isRunningElevated
 import winUser
 import wx
 import config
@@ -99,6 +100,8 @@ def doInstall(
 			_("Error"),
 			wx.OK | wx.ICON_ERROR)
 		return
+
+	startAfterInstall = startAfterInstall and not _isRunningElevated()
 	if not silent:
 		msg = (
 			# Translators: The message displayed when NVDA has been successfully installed.
@@ -107,7 +110,16 @@ def doInstall(
 			else _("Successfully updated your installation of NVDA. "))
 		# Translators: The message displayed to the user after NVDA is installed
 		# and the installed copy is about to be started.
-		gui.messageBox(msg+_("Please press OK to start the installed copy."),
+		gui.messageBox(
+			msg + (
+				# Translators: The message displayed to the user after NVDA is installed
+				# and the installed copy is about to be started.
+				_("Please press OK to start the installed copy.")
+				if startAfterInstall
+				# Translators: The message displayed to the user after NVDA is installed
+				# and the installer is about to close without starting the installed copy.
+				else _("Please press OK to close the installer.")
+			),
 			# Translators: The title of a dialog presented to indicate a successful operation.
 			_("Success"))
 
@@ -384,6 +396,7 @@ class PortableCreaterDialog(
 		startAfterCreateText = _("&Start the new portable copy after creation")
 		self.startAfterCreateCheckbox = sHelper.addItem(wx.CheckBox(self, label=startAfterCreateText))
 		self.startAfterCreateCheckbox.Value = False
+		self.startAfterCreateCheckbox.Enable(not _isRunningElevated())
 
 		bHelper = sHelper.addDialogDismissButtons(guiHelper.ButtonHelper(wx.HORIZONTAL), separated=True)
 		
@@ -486,6 +499,7 @@ def doCreatePortable(
 			# Translators: Title of a dialog shown when a portable copy of NVDA is created.
 			_("Success")
 		)
+	startAfterCreate = startAfterCreate and not _isRunningElevated()
 	if silent or startAfterCreate:
 		newNVDA = None
 		if startAfterCreate:

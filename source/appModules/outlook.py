@@ -43,6 +43,8 @@ from NVDAObjects.IAccessible.MSHTML import MSHTML
 from NVDAObjects.behaviors import RowWithFakeNavigation, Dialog
 from NVDAObjects.UIA import UIA
 from NVDAObjects.UIA.wordDocument import WordDocument as UIAWordDocument
+from NVDAObjects import NVDAObject
+import vision
 import languageHandler
 
 PR_LAST_VERB_EXECUTED=0x10810003
@@ -202,8 +204,13 @@ class AppModule(appModuleHandler.AppModule):
 		windowClassName=obj.windowClassName
 		# AutoComplete listItems.
 		# This class is abstract enough to  support both UIA and MSAA
-		if role==controlTypes.Role.LISTITEM and (windowClassName.startswith("REListBox") or windowClassName.startswith("NetUIHWND")):
-			clsList.insert(0,AutoCompleteListItem)
+		if role == controlTypes.Role.LISTITEM and (
+			windowClassName.startswith("REListBox") or windowClassName.startswith("NetUIHWND")
+		):
+			clsList.insert(0, AutoCompleteListItem)
+		if role == controlTypes.Role.EDITABLETEXT and windowClassName.startswith("RichEdit20W"):
+			clsList.insert(0, ContactEditField)
+
 		#  all   remaining classes are IAccessible
 		if not isinstance(obj,IAccessible):
 			return
@@ -296,6 +303,24 @@ class AddressBookEntry(IAccessible):
 		for gesture in self.__moveByEntryGestures:
 			self.bindGesture(gesture, "moveByEntry")
 
+
+class ContactEditField(NVDAObject):
+	@script(gestures=["kb:escape"])
+	def script_hide(self, gesture):
+		"""The auto-complete list is getting closed, set focus back to the edit field."""
+		if vision.handler:
+			vision.handler.handleGainFocus(self)
+			api.setNavigatorObject(self)
+		gesture.send()
+
+	def event_valueChange(self):
+		"""Set focus back to the edit field when an auto-complete list item is confirmed."""
+		if vision.handler:
+			vision.handler.handleGainFocus(self)
+			api.setNavigatorObject(self, isFocus=True)
+		super().event_valueChange()
+
+
 class AutoCompleteListItem(Window):
 
 	def event_stateChange(self):
@@ -308,6 +333,11 @@ class AutoCompleteListItem(Window):
 			if not text:
 				text=self.parent.name
 			ui.message(text)
+
+			if vision.handler:
+				vision.handler.handleGainFocus(self)
+			api.setNavigatorObject(self)
+
 
 class CalendarView(IAccessible):
 	"""Support for announcing time slots and appointments in Outlook Calendar.

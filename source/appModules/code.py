@@ -8,6 +8,7 @@
 
 import appModuleHandler
 import controlTypes
+from NVDAObjects.behaviors import EditableTextBase
 from NVDAObjects.IAccessible.ia2Web import Editor
 from NVDAObjects.IAccessible.chromium import Document
 from NVDAObjects.IAccessible.ia2TextMozilla import MozillaCompoundTextInfo
@@ -44,6 +45,8 @@ class AppModule(appModuleHandler.AppModule):
 			clsList.insert(0, VSCodeEditor)
 
 	def event_NVDAObject_init(self, obj: NVDAObject):
+		if isinstance(obj, EditableTextBase):
+			obj._supportsSentenceNavigation = False
 		# TODO: This is a specific fix for Visual Studio Code.
 		# Once the underlying issue is resolved, this workaround can be removed.
 		# See issue #15159 for more details.

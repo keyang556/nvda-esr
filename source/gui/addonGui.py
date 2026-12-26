@@ -4,6 +4,8 @@
 # Copyright (C) 2012-2023 NV Access Limited, Beqa Gozalishvili, Joseph Lee,
 # Babbage B.V., Ethan Holliger, Arnold Loubriat, Thomas Stivers
 
+from __future__ import annotations
+
 import os
 from typing import (
 	List,
@@ -16,6 +18,7 @@ import addonAPIVersion
 import wx
 import core
 import config
+from contextlib import contextmanager
 import gui
 from addonHandler import Addon
 from logHandler import log
@@ -459,11 +462,8 @@ class AddonsDialog(
 		))
 
 
-# C901 'installAddon' is too complex (16)
-# Note: when working on installAddon, look for opportunities to simplify
-# and move logic out into smaller helper functions.
-def installAddon(parentWindow: wx.Window, addonPath: str) -> bool:  # noqa: C901
-	""" Installs the addon bundle at path.
+def installAddon(parentWindow: wx.Window, addonPath: str) -> bool:
+	"""Installs the addon bundle at path.
 	Only used for installing external add-on bundles.
 	Any error messages / warnings are presented to the user via a GUI message box.
 	If attempting to install an addon that is pending removal, it will no longer be pending removal.
@@ -490,8 +490,7 @@ def installAddon(parentWindow: wx.Window, addonPath: str) -> bool:  # noqa: C901
 		from gui._addonStoreGui.controls.messageDialogs import _shouldInstallWhenAddonTooOldDialog
 		if _shouldInstallWhenAddonTooOldDialog(parentWindow, bundle._addonGuiModel):
 			# Install incompatible version
-			if not bundle.overrideIncompatibility:
-				bundle.enableCompatibilityOverride()
+			bundle.enableCompatibilityOverride()
 		else:
 			# Exit early, addon is not up to date with the latest API version.
 			return False
@@ -531,20 +530,34 @@ def installAddon(parentWindow: wx.Window, addonPath: str) -> bool:  # noqa: C901
 		) != wx.YES:
 			return False
 
-	from contextlib import contextmanager
+	return _performExternalAddonBundleInstall(parentWindow, bundle, prevAddon)
 
-	@contextmanager
-	def doneAndDestroy(window):
-		try:
-			yield window
-		except:
-			# pass on any exceptions
-			raise
-		finally:
-			# but ensure that done and Destroy are called.
-			window.done()
-			window.Destroy()
 
+@contextmanager
+def _doneAndDestroy(window: gui.IndeterminateProgressDialog):
+	try:
+		yield window
+	except Exception as e:
+		# pass on any exceptions
+		raise e
+	finally:
+		# but ensure that done and Destroy are called.
+		window.done()
+		window.Destroy()
+
+
+def _performExternalAddonBundleInstall(
+	parentWindow: wx.Window,
+	bundle: addonHandler.AddonBundle,
+	prevAddon: addonHandler.Addon | None,
+) -> bool:
+	"""
+	Perform the installation of an add-on bundle.
+	:param parentWindow: The parent window for the progress dialog.
+	:param bundle: The add-on bundle to install.
+	:param prevAddon: The previously installed add-on, if any.
+	:return: True if the installation was successful, False otherwise.
+	"""
 	#  use a progress dialog so users know that something is happening.
 	progressDialog = gui.IndeterminateProgressDialog(
 		parentWindow,
@@ -554,27 +567,28 @@ def installAddon(parentWindow: wx.Window, addonPath: str) -> bool:  # noqa: C901
 		_("Please wait while the add-on is being installed.")
 	)
 
-	try:
-		# Use context manager to ensure that `done` and `Destroy` are called on the progress dialog afterwards
-		with doneAndDestroy(progressDialog):
-			systemUtils.ExecAndPump(addonHandler.installAddonBundle, bundle)
-			if prevAddon:
-				from _addonStore.dataManager import addonDataManager
-				assert addonDataManager
-				# External install should remove cached add-on
-				addonDataManager._deleteCacheInstalledAddon(prevAddon.name)
-				prevAddon.requestRemove()
-			return True
-	except:
-		log.error("Error installing  addon bundle from %s" % addonPath, exc_info=True)
+	# Use context manager to ensure that `done` and `Destroy` are called on the progress dialog afterwards
+	with _doneAndDestroy(progressDialog):
+		systemUtils.ExecAndPump(addonHandler.installAddonBundle, bundle)
+	if not bundle._installExceptions:
+		if prevAddon:
+			from _addonStore.dataManager import addonDataManager
+			assert addonDataManager
+			# External install should remove cached add-on store data
+			addonDataManager._deleteCacheInstalledAddon(prevAddon.name)
+			prevAddon.requestRemove()
+	else:
+		log.error(f"Error(s) installing addon bundle from {bundle}")
+		for e in bundle._installExceptions:
+			log.error(e, exc_info=True)
 		gui.messageBox(
 			# Translators: The message displayed when an error occurs when installing an add-on package.
-			_("Failed to install add-on from %s") % addonPath,
+			_("Failed to install add-on from %s") % bundle._path,
 			# Translators: The title of a dialog presented when an error occurs.
 			_("Error"),
 			wx.OK | wx.ICON_ERROR
 		)
-	return False
+	return not bundle._installExceptions
 
 
 def handleRemoteAddonInstall(addonPath: str):

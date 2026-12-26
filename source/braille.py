@@ -26,6 +26,7 @@ from typing import (
 from locale import strxfrm
 
 from annotation import _AnnotationRolesT
+from editableText import EditableText
 import driverHandler
 import pkgutil
 import importlib
@@ -63,7 +64,7 @@ import bdDetect
 import queueHandler
 import brailleViewer
 from autoSettingsUtils.driverSetting import BooleanDriverSetting, NumericDriverSetting
-from utils.security import objectBelowLockScreenAndWindowsIsLocked
+from utils.security import objectBelowLockScreenAndWindowsIsLocked, post_sessionLockStateChanged
 import hwIo
 from buildVersion import version_year
 import NVDAState
@@ -384,9 +385,9 @@ def NVDAObjectHasUsefulText(obj: "NVDAObject") -> bool:
 	if issubclass(obj.TextInfo,displayModel.DisplayModelTextInfo):
 		# #1711: Flat review (using displayModel) should always be presented on the braille display
 		return True
-	else:
-		# Let the NVDAObject choose if the text should be presented
-		return obj._hasNavigableText
+	if obj._hasNavigableText or isinstance(obj, EditableText):
+		return True
+	return False
 
 
 def _getDisplayDriver(moduleName: str, caseSensitive: bool = True) -> Type["BrailleDisplayDriver"]:
@@ -2076,13 +2077,16 @@ class BrailleHandler(baseObject.AutoPropertyObject):
 		if config.conf["braille"]["tetherTo"] == TetherTo.AUTO.value:
 			self._tether = TetherTo.FOCUS.value
 		else:
-			self._tether = config.conf["braille"]["tetherTo"]
+			configuredTether = config.conf["braille"]["tetherTo"]
+			if configuredTether != TetherTo.AUTO.value:
+				self._tether = configuredTether
 		self._detector = None
 		self._rawText = u""
 
 		self.queuedWriteLock = threading.Lock()
 		self.ackTimerHandle = winKernel.createWaitableTimer()
 
+		post_sessionLockStateChanged.register(self._onSessionLockStateChanged)
 		brailleViewer.postBrailleViewerToolToggledAction.register(self._onBrailleViewerChangedState)
 
 	def terminate(self):
@@ -2094,6 +2098,7 @@ class BrailleHandler(baseObject.AutoPropertyObject):
 			self._cursorBlinkTimer.Stop()
 			self._cursorBlinkTimer = None
 		config.post_configProfileSwitch.unregister(self.handlePostConfigProfileSwitch)
+		post_sessionLockStateChanged.unregister(self._onSessionLockStateChanged)
 		if self.display:
 			self.display.terminate()
 			self.display = None
@@ -2428,6 +2433,21 @@ class BrailleHandler(baseObject.AutoPropertyObject):
 			self._messageCallLater.Restart(timeout)
 		else:
 			self._messageCallLater = wx.CallLater(timeout, self._dismissMessage)
+
+	def _clearAll(self) -> None:
+		"""Clear the braille buffers and update the braille display."""
+		self.mainBuffer.clear()
+		if self.buffer is self.messageBuffer:
+			self._dismissMessage(False)
+		self.update()
+
+	def _onSessionLockStateChanged(self, isNowLocked: bool):
+		"""Clear the braille buffers and update the braille display to prevent leaking potentially sensitive information from a locked session.
+
+		:param isNowLocked: True if the session is now locked; false if it is now unlocked.
+		"""
+		if isNowLocked:
+			self._clearAll()
 
 	def _dismissMessage(self, shouldUpdate: bool = True):
 		"""Dismiss the current message.
@@ -2911,11 +2931,27 @@ class BrailleDisplayDriver(driverHandler.Driver):
 	numCells: int
 
 	def _get_numCells(self) -> int:
-		"""Obtain the number of braille cells on this  display.
+		"""Obtain the number of braille cells on this display.
 		@note: 0 indicates that braille should be disabled.
+		@note: For multi line displays, this is the total number of cells (e.g. numRows * numCols)
 		@return: The number of cells.
 		"""
-		return 0
+		return self.numRows * self.numCols
+
+	def _set_numCells(self, numCells: int):
+		if self.numRows > 1:
+			raise ValueError(
+				"Please set numCols explicitly and don't set numCells for multi line braille displays"
+			)
+		self.numCols = numCells
+
+	#: Number of rows of the braille display, this will be 1 for most displays
+	#: Note: Setting this to 0 will cause numCells to be 0 and hence will disable braille.
+	numRows: int = 1
+
+	#: Number of columns (cells per row) of the braille display
+	#: 0 indicates that braille should be disabled.
+	numCols: int = 0
 
 	def __repr__(self):
 		return f"{self.__class__.__name__}({self.name!r}, numCells={self.numCells!r})"

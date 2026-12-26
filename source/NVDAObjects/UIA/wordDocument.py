@@ -267,8 +267,19 @@ class WordDocumentTextInfo(UIATextInfo):
 
 	def move(self,unit,direction,endPoint=None):
 		if endPoint is None:
-			res=super(WordDocumentTextInfo,self).move(unit,direction)
-			if res==0:
+			if unit == textInfos.UNIT_LINE and direction > 0 and self._get_isCollapsed():
+				# A collapsed UIA range can move beyond the final line to the document end.
+				# Expanding that position in Outlook can then wrap to the first line.
+				# Move an expanded line instead, preserving the original range at boundaries.
+				lineInfo: WordDocumentTextInfo = self.copy()
+				lineInfo.expand(unit)
+				res = super(WordDocumentTextInfo, lineInfo).move(unit, direction)
+				if res:
+					lineInfo.collapse()
+					self._rangeObj = lineInfo._rangeObj
+			else:
+				res = super().move(unit, direction)
+			if res == 0:
 				return 0
 			# Skip over end of Row marks
 			while self._isEndOfRow():
@@ -277,8 +288,18 @@ class WordDocumentTextInfo(UIATextInfo):
 			return res
 		return super(WordDocumentTextInfo,self).move(unit,direction,endPoint)
 
-	def expand(self,unit):
-		super(WordDocumentTextInfo,self).expand(unit)
+	def expand(self, unit):
+		lineAnchor = (
+			self.copy() if unit == textInfos.UNIT_LINE and self._get_isCollapsed() else None
+		)
+		super().expand(unit)
+		if lineAnchor is not None and self.compareEndPoints(lineAnchor, "endToStart") < 0:
+			# At the document's final insertion point, Word can expand to the first line.
+			# Retry from the preceding character, which belongs to the actual final line.
+			log.debug("Word UIA line expansion moved before its anchor; retrying from the previous character")
+			self._rangeObj = lineAnchor._rangeObj
+			super().move(textInfos.UNIT_CHARACTER, -1)
+			super().expand(unit)
 		# #7970: MS Word refuses to expand to line when on the final line and it is blank.
 		# This among other things causes a newly inserted bullet not to be spoken or brailled.
 		# Therefore work around this by detecting if the expand to line failed, and moving the end of the range to the end of the document manually.

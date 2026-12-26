@@ -47,6 +47,7 @@ class EnabledStatus(DisplayStringEnum):
 
 
 @enum.unique
+# TODO refactor rename from AvailableAddonStatus to AddonStatus
 class AvailableAddonStatus(DisplayStringEnum):
 	""" Values to represent the status of add-ons within the NVDA add-on store.
 	Although related, these are independent of the states in L{addonHandler}
@@ -55,6 +56,7 @@ class AvailableAddonStatus(DisplayStringEnum):
 	PENDING_REMOVE = enum.auto()
 	AVAILABLE = enum.auto()
 	UPDATE = enum.auto()
+	UPDATE_INCOMPATIBLE = enum.auto()
 	REPLACE_SIDE_LOAD = enum.auto()
 	"""
 	Used when an addon in the store matches an installed add-on ID.
@@ -87,6 +89,8 @@ class AvailableAddonStatus(DisplayStringEnum):
 			self.AVAILABLE: pgettext("addonStore", "Available"),
 			# Translators: Status for addons shown in the add-on store dialog
 			self.UPDATE: pgettext("addonStore", "Update Available"),
+			# Translators: Status for addons shown in the add-on store dialog
+			self.UPDATE_INCOMPATIBLE: pgettext("addonStore", "Update Available (incompatible)"),
 			# Translators: Status for addons shown in the add-on store dialog
 			self.REPLACE_SIDE_LOAD: pgettext("addonStore", "Migrate to add-on store"),
 			# Translators: Status for addons shown in the add-on store dialog
@@ -145,9 +149,69 @@ class AddonStateCategory(str, enum.Enum):
 	"""
 	BLOCKED = "blocked"
 	"""Add-ons that are blocked from running because they are incompatible"""
+	PENDING_OVERRIDE_COMPATIBILITY = "PENDING_OVERRIDE_COMPATIBILITY"
+	"""Add-ons in this state are incompatible but their compatibility would be overridden on the next restart."""
 
 
-def _getDownloadableStatus(model: "_AddonGUIModel") -> Optional[AvailableAddonStatus]:
+class _StatusFilterKey(DisplayStringEnum):
+	"""Keys for filtering by status in the NVDA add-on store."""
+
+	INSTALLED = enum.auto()
+	UPDATE = enum.auto()
+	AVAILABLE = enum.auto()
+	INCOMPATIBLE = enum.auto()
+
+	@property
+	def _displayStringLabels(self) -> dict["_StatusFilterKey", str]:
+		return {
+			# Translators: The label of a tab to display installed add-ons in the add-on store.
+			# Ensure the translation matches the label for the add-on list which includes an accelerator key.
+			self.INSTALLED: pgettext("addonStore", "Installed add-ons"),
+			# Translators: The label of a tab to display updatable add-ons in the add-on store.
+			# Ensure the translation matches the label for the add-on list which includes an accelerator key.
+			self.UPDATE: pgettext("addonStore", "Updatable add-ons"),
+			# Translators: The label of a tab to display available add-ons in the add-on store.
+			# Ensure the translation matches the label for the add-on list which includes an accelerator key.
+			self.AVAILABLE: pgettext("addonStore", "Available add-ons"),
+			# Translators: The label of a tab to display incompatible add-ons in the add-on store.
+			# Ensure the translation matches the label for the add-on list which includes an accelerator key.
+			self.INCOMPATIBLE: pgettext("addonStore", "Installed incompatible add-ons"),
+		}
+
+	@property
+	def _displayStringLabelsWithAccelerators(self) -> dict["_StatusFilterKey", str]:
+		return {
+			# Translators: The label of the add-ons list in the corresponding panel.
+			# Preferably use the same accelerator key for the four labels.
+			# Ensure the translation matches the label for the add-on tab which has the accelerator key removed.
+			self.INSTALLED: pgettext("addonStore", "Installed &add-ons"),
+			# Translators: The label of the add-ons list in the corresponding panel.
+			# Preferably use the same accelerator key for the four labels.
+			# Ensure the translation matches the label for the add-on tab which has the accelerator key removed.
+			self.UPDATE: pgettext("addonStore", "Updatable &add-ons"),
+			# Translators: The label of the add-ons list in the corresponding panel.
+			# Preferably use the same accelerator key for the four labels.
+			# Ensure the translation matches the label for the add-on tab which has the accelerator key removed.
+			self.AVAILABLE: pgettext("addonStore", "Available &add-ons"),
+			# Translators: The label of the add-ons list in the corresponding panel.
+			# Preferably use the same accelerator key for the four labels.
+			# Ensure the translation matches the label for the add-on tab which has the accelerator key removed.
+			self.INCOMPATIBLE: pgettext("addonStore", "Installed incompatible &add-ons"),
+		}
+
+	@property
+	def displayStringWithAccelerator(self) -> str:
+		"""
+		@return: The translated UI display string with accelerator that should be used for this value of the enum.
+		"""
+		try:
+			return self._displayStringLabelsWithAccelerators[self]
+		except KeyError as e:
+			log.error(f"No translation mapping for: {self}")
+			raise e
+
+
+def _getDownloadableStatus(model: "_AddonGUIModel") -> AvailableAddonStatus | None:
 	from ..dataManager import addonDataManager
 	assert addonDataManager is not None
 
@@ -186,6 +250,8 @@ def _getUpdateStatus(model: "_AddonGUIModel") -> Optional[AvailableAddonStatus]:
 	addonStoreInstalledData = addonDataManager._getCachedInstalledAddonData(model.addonId)
 	if addonStoreInstalledData is not None:
 		if model.addonVersionNumber > addonStoreInstalledData.addonVersionNumber:
+			if not model.isCompatible:
+				return AvailableAddonStatus.UPDATE_INCOMPATIBLE
 			return AvailableAddonStatus.UPDATE
 	else:
 		# Parsing from a side-loaded add-on
@@ -200,22 +266,19 @@ def _getUpdateStatus(model: "_AddonGUIModel") -> Optional[AvailableAddonStatus]:
 			return AvailableAddonStatus.REPLACE_SIDE_LOAD
 
 		if model.addonVersionNumber > manifestAddonVersion:
+			if not model.isCompatible:
+				return AvailableAddonStatus.UPDATE_INCOMPATIBLE
 			return AvailableAddonStatus.UPDATE
 
 	return None
 
 
-def getStatus(model: "_AddonGUIModel") -> AvailableAddonStatus:
+def _getInstalledStatus(model: "_AddonGUIModel") -> AvailableAddonStatus | None:
 	from addonHandler import state as addonHandlerState
+	from ..dataManager import addonDataManager
 
-	downloadableStatus = _getDownloadableStatus(model)
-	if downloadableStatus:
-		# Is this available in the add-on store and not installed?
-		return downloadableStatus
-	else:
-		# Add-on is currently installed or pending restart
-		addonHandlerModel = model._addonHandlerModel
-		assert addonHandlerModel
+	assert addonDataManager is not None
+	assert model._addonHandlerModel is not None
 
 	for storeState, handlerStateCategories in _addonStoreStateToAddonHandlerState.items():
 		# Match special addonHandler states early for installed add-ons.
@@ -233,108 +296,73 @@ def getStatus(model: "_AddonGUIModel") -> AvailableAddonStatus:
 			# and another for enabled/disabled.
 			return storeState
 
-	updateStatus = _getUpdateStatus(model)
-	if updateStatus:
-		# Can add-on be updated?
-		return updateStatus
-
-	if addonHandlerModel.isRunning:
+	if model._addonHandlerModel.isRunning:
 		return AvailableAddonStatus.RUNNING
-	
-	if addonHandlerModel.isEnabled:
+
+	if model._addonHandlerModel.isEnabled:
 		return AvailableAddonStatus.ENABLED
 
-	log.error(f"Add-on in unknown state: {model.addonId}")
+	return None
+
+
+def getStatus(model: "_AddonGUIModel", context: _StatusFilterKey) -> AvailableAddonStatus:
+	"""Get status for an add-on in the context of the current tab in the add-on store.
+	e.g. "update available" from the update tab, and "installed (incompatible)" from the installed tab.
+
+	:param model: Add-on to determine the status of.
+	:param context: Add-on Store tab context we are checking the status for.
+	:return: Status of add-on for the context of the current tab.
+	"""
+
+	if context in (_StatusFilterKey.AVAILABLE, _StatusFilterKey.UPDATE):
+		downloadableStatus = _getDownloadableStatus(model)
+		if downloadableStatus:
+			# Is this available in the add-on store and not installed?
+			return downloadableStatus
+
+		updateStatus = _getUpdateStatus(model)
+		if updateStatus:
+			# Can add-on be updated?
+			return updateStatus
+
+	# This add-on should be installed if we aren't fetching for the available add-ons tab
+	installedStatus = _getInstalledStatus(model)
+	if installedStatus:
+		return installedStatus
+
+	log.error(f"Add-on in unknown state: {model.addonId} {context}")
 	return AvailableAddonStatus.UNKNOWN
 
 
-_addonStoreStateToAddonHandlerState: OrderedDict[
-	AvailableAddonStatus,
-	Set[AddonStateCategory]
-	] = OrderedDict({
-	# Pending states must be first as the pending state may be altering another state.
-	AvailableAddonStatus.PENDING_INCOMPATIBLE_DISABLED: {
-		AddonStateCategory.BLOCKED,
-		AddonStateCategory.PENDING_DISABLE,
-	},
-	AvailableAddonStatus.PENDING_INCOMPATIBLE_ENABLED: {
-		AddonStateCategory.OVERRIDE_COMPATIBILITY,
-		AddonStateCategory.PENDING_ENABLE,
-	},
-	# If an add-on is being updated,
-	# it will be in both pending remove and pending install
-	AvailableAddonStatus.INSTALLED: {
-		AddonStateCategory.PENDING_INSTALL,
-		AddonStateCategory.PENDING_REMOVE,
-	},
-	AvailableAddonStatus.PENDING_REMOVE: {AddonStateCategory.PENDING_REMOVE},
-	AvailableAddonStatus.PENDING_ENABLE: {AddonStateCategory.PENDING_ENABLE},
-	AvailableAddonStatus.PENDING_DISABLE: {AddonStateCategory.PENDING_DISABLE},
-	AvailableAddonStatus.INCOMPATIBLE_DISABLED: {AddonStateCategory.BLOCKED},
-	AvailableAddonStatus.INCOMPATIBLE_ENABLED: {AddonStateCategory.OVERRIDE_COMPATIBILITY},
-	AvailableAddonStatus.DISABLED: {AddonStateCategory.DISABLED},
-	AvailableAddonStatus.INSTALLED: {AddonStateCategory.PENDING_INSTALL},
-})
+_addonStoreStateToAddonHandlerState: OrderedDict[AvailableAddonStatus, set[AddonStateCategory]] = OrderedDict(
+	{
+		# Pending states must be first as the pending state may be altering another state.
+		AvailableAddonStatus.PENDING_INCOMPATIBLE_DISABLED: {
+			AddonStateCategory.BLOCKED,
+			AddonStateCategory.PENDING_DISABLE,
+		},
+		AvailableAddonStatus.PENDING_INCOMPATIBLE_ENABLED: {
+			AddonStateCategory.PENDING_OVERRIDE_COMPATIBILITY,
+			AddonStateCategory.PENDING_ENABLE,
+		},
+		# If an add-on is being updated,
+		# it will be in both pending remove and pending install
+		AvailableAddonStatus.INSTALLED: {
+			AddonStateCategory.PENDING_INSTALL,
+			AddonStateCategory.PENDING_REMOVE,
+		},
+		AvailableAddonStatus.PENDING_REMOVE: {AddonStateCategory.PENDING_REMOVE},
+		AvailableAddonStatus.PENDING_ENABLE: {AddonStateCategory.PENDING_ENABLE},
+		AvailableAddonStatus.PENDING_DISABLE: {AddonStateCategory.PENDING_DISABLE},
+		AvailableAddonStatus.INCOMPATIBLE_DISABLED: {AddonStateCategory.BLOCKED},
+		AvailableAddonStatus.INCOMPATIBLE_ENABLED: {AddonStateCategory.OVERRIDE_COMPATIBILITY},
+		AvailableAddonStatus.DISABLED: {AddonStateCategory.DISABLED},
+		AvailableAddonStatus.INSTALLED: {AddonStateCategory.PENDING_INSTALL},
+	}
+)
 
 
-class _StatusFilterKey(DisplayStringEnum):
-	"""Keys for filtering by status in the NVDA add-on store."""
-	INSTALLED = enum.auto()
-	UPDATE = enum.auto()
-	AVAILABLE = enum.auto()
-	INCOMPATIBLE = enum.auto()
-
-	@property
-	def _displayStringLabels(self) -> Dict["_StatusFilterKey", str]:
-		return {
-			# Translators: The label of a tab to display installed add-ons in the add-on store.
-			# Ensure the translation matches the label for the add-on list which includes an accelerator key.
-			self.INSTALLED: pgettext("addonStore", "Installed add-ons"),
-			# Translators: The label of a tab to display updatable add-ons in the add-on store.
-			# Ensure the translation matches the label for the add-on list which includes an accelerator key.
-			self.UPDATE: pgettext("addonStore", "Updatable add-ons"),
-			# Translators: The label of a tab to display available add-ons in the add-on store.
-			# Ensure the translation matches the label for the add-on list which includes an accelerator key.
-			self.AVAILABLE: pgettext("addonStore", "Available add-ons"),
-			# Translators: The label of a tab to display incompatible add-ons in the add-on store.
-			# Ensure the translation matches the label for the add-on list which includes an accelerator key.
-			self.INCOMPATIBLE: pgettext("addonStore", "Installed incompatible add-ons"),
-		}
-
-	@property
-	def _displayStringLabelsWithAccelerators(self) -> Dict["_StatusFilterKey", str]:
-		return {
-			# Translators: The label of the add-ons list in the corresponding panel.
-			# Preferably use the same accelerator key for the four labels.
-			# Ensure the translation matches the label for the add-on tab which has the accelerator key removed.
-			self.INSTALLED: pgettext("addonStore", "Installed &add-ons"),
-			# Translators: The label of the add-ons list in the corresponding panel.
-			# Preferably use the same accelerator key for the four labels.
-			# Ensure the translation matches the label for the add-on tab which has the accelerator key removed.
-			self.UPDATE: pgettext("addonStore", "Updatable &add-ons"),
-			# Translators: The label of the add-ons list in the corresponding panel.
-			# Preferably use the same accelerator key for the four labels.
-			# Ensure the translation matches the label for the add-on tab which has the accelerator key removed.
-			self.AVAILABLE: pgettext("addonStore", "Available &add-ons"),
-			# Translators: The label of the add-ons list in the corresponding panel.
-			# Preferably use the same accelerator key for the four labels.
-			# Ensure the translation matches the label for the add-on tab which has the accelerator key removed.
-			self.INCOMPATIBLE: pgettext("addonStore", "Installed incompatible &add-ons"),
-		}
-
-	@property
-	def displayStringWithAccelerator(self) -> str:
-		"""
-		@return: The translated UI display string with accelerator that should be used for this value of the enum.
-		"""
-		try:
-			return self._displayStringLabelsWithAccelerators[self]
-		except KeyError as e:
-			log.error(f"No translation mapping for: {self}")
-			raise e
-
-
-_installedAddonStatuses: Set[AvailableAddonStatus] = {
+_installedAddonStatuses: set[AvailableAddonStatus] = {
 	AvailableAddonStatus.UPDATE,
 	AvailableAddonStatus.REPLACE_SIDE_LOAD,
 	AvailableAddonStatus.INSTALLED,
@@ -351,32 +379,38 @@ _installedAddonStatuses: Set[AvailableAddonStatus] = {
 	AvailableAddonStatus.DOWNLOAD_SUCCESS,
 }
 
-_statusFilters: OrderedDict[_StatusFilterKey, Set[AvailableAddonStatus]] = OrderedDict({
-	_StatusFilterKey.INSTALLED: _installedAddonStatuses,
-	_StatusFilterKey.UPDATE: {
-		AvailableAddonStatus.UPDATE,
-		AvailableAddonStatus.REPLACE_SIDE_LOAD,
-	},
-	_StatusFilterKey.AVAILABLE: _installedAddonStatuses.union({
-		AvailableAddonStatus.INCOMPATIBLE,
-		AvailableAddonStatus.AVAILABLE,
-		AvailableAddonStatus.UPDATE,
-		AvailableAddonStatus.REPLACE_SIDE_LOAD,
-		AvailableAddonStatus.DOWNLOAD_FAILED,
-		AvailableAddonStatus.DOWNLOAD_SUCCESS,
-		AvailableAddonStatus.DOWNLOADING,
-		AvailableAddonStatus.INSTALLING,
-		AvailableAddonStatus.INSTALL_FAILED,
-		AvailableAddonStatus.INSTALLED,
-	}),
-	_StatusFilterKey.INCOMPATIBLE: {
-		AvailableAddonStatus.PENDING_INCOMPATIBLE_DISABLED,
-		AvailableAddonStatus.PENDING_INCOMPATIBLE_ENABLED,
-		AvailableAddonStatus.INCOMPATIBLE_DISABLED,
-		AvailableAddonStatus.INCOMPATIBLE_ENABLED,
-		AvailableAddonStatus.UNKNOWN,
-	},
-})
+_statusFilters: OrderedDict[_StatusFilterKey, set[AvailableAddonStatus]] = OrderedDict(
+	{
+		_StatusFilterKey.INSTALLED: _installedAddonStatuses,
+		_StatusFilterKey.UPDATE: {
+			AvailableAddonStatus.UPDATE,
+			AvailableAddonStatus.UPDATE_INCOMPATIBLE,
+			AvailableAddonStatus.REPLACE_SIDE_LOAD,
+		},
+		_StatusFilterKey.AVAILABLE: _installedAddonStatuses.union(
+			{
+				AvailableAddonStatus.INCOMPATIBLE,
+				AvailableAddonStatus.AVAILABLE,
+				AvailableAddonStatus.UPDATE,
+				AvailableAddonStatus.UPDATE_INCOMPATIBLE,
+				AvailableAddonStatus.REPLACE_SIDE_LOAD,
+				AvailableAddonStatus.DOWNLOAD_FAILED,
+				AvailableAddonStatus.DOWNLOAD_SUCCESS,
+				AvailableAddonStatus.DOWNLOADING,
+				AvailableAddonStatus.INSTALLING,
+				AvailableAddonStatus.INSTALL_FAILED,
+				AvailableAddonStatus.INSTALLED,
+			}
+		),
+		_StatusFilterKey.INCOMPATIBLE: {
+			AvailableAddonStatus.PENDING_INCOMPATIBLE_DISABLED,
+			AvailableAddonStatus.PENDING_INCOMPATIBLE_ENABLED,
+			AvailableAddonStatus.INCOMPATIBLE_DISABLED,
+			AvailableAddonStatus.INCOMPATIBLE_ENABLED,
+			AvailableAddonStatus.UNKNOWN,
+		},
+	}
+)
 """A dictionary where the keys are a status to filter by,
 and the values are which statuses should be shown for a given filter.
 """

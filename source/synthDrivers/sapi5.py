@@ -7,7 +7,7 @@
 from typing import Optional
 from enum import IntEnum
 import locale
-from collections import OrderedDict
+from collections import OrderedDict, deque
 import comtypes.client
 from comtypes import COMError
 import winreg
@@ -66,6 +66,9 @@ class SapiSink(object):
 		if synth is None:
 			log.debugWarning("Called StartStream method on SapiSink while driver is dead")
 			return
+		# The stream has been started. Move the bookmark list to _streamBookmarks.
+		if streamNum in synth._streamBookmarksNew:
+			synth._streamBookmarks[streamNum] = synth._streamBookmarksNew.pop(streamNum)
 		if synth._audioDucker:
 			if audioDucking._isDebug():
 				log.debug("Enabling audio ducking due to starting speech stream")
@@ -77,12 +80,20 @@ class SapiSink(object):
 			log.debugWarning("Called Bookmark method on SapiSink while driver is dead")
 			return
 		synthIndexReached.notify(synth=synth, index=bookmarkId)
+		# Remove already triggered bookmarks.
+		bookmarks = synth._streamBookmarks.get(streamNum)
+		while bookmarks:
+			if bookmarks.popleft() == bookmarkId:
+				break
 
 	def EndStream(self, streamNum, pos):
 		synth = self.synthRef()
 		if synth is None:
 			log.debugWarning("Called Bookmark method on EndStream while driver is dead")
 			return
+		# #16691: Some voices don't support bookmarks. Trigger all untriggered bookmarks.
+		for bookmark in synth._streamBookmarks.pop(streamNum, ()):
+			synthIndexReached.notify(synth=synth, index=bookmark)
 		synthDoneSpeaking.notify(synth=synth)
 		if synth._audioDucker:
 			if audioDucking._isDebug():
@@ -129,6 +140,12 @@ class SynthDriver(SynthDriver):
 		if audioDucking.isAudioDuckingSupported():
 			self._audioDucker = audioDucking.AudioDucker()
 		self._pitch=50
+		self._rate = 50
+		self._volume = 100
+		# Bookmarks which are not reached yet, for each stream which has been started.
+		self._streamBookmarks = {}
+		# Bookmarks of each stream which has not been started yet.
+		self._streamBookmarksNew = {}
 		self._initTts(_defaultVoiceToken)
 
 	def terminate(self):
@@ -158,13 +175,13 @@ class SynthDriver(SynthDriver):
 		return self.tts.getVoices()
 
 	def _get_rate(self):
-		return (self.tts.rate*5)+50
+		return self._rate
 
 	def _get_pitch(self):
 		return self._pitch
 
 	def _get_volume(self) -> int:
-		return self.tts.volume
+		return self._volume
 
 	def _get_voice(self):
 		return self.tts.voice.Id
@@ -180,13 +197,15 @@ class SynthDriver(SynthDriver):
 		return (percent - 50) // 5
 
 	def _set_rate(self,rate):
+		self._rate = rate
 		self.tts.Rate = self._percentToRate(rate)
 
 	def _set_pitch(self,value):
 		#pitch is really controled with xml around speak commands
 		self._pitch=value
 
-	def _set_volume(self,value):
+	def _set_volume(self, value):
+		self._volume = value
 		self.tts.Volume = value
 
 	def _initTts(self, voice=None):
@@ -223,6 +242,9 @@ class SynthDriver(SynthDriver):
 			# Voice not found.
 			return
 		self._initTts(voice=voice)
+		# As _initTts resets the voice parameters on the tts object, set them back to current values.
+		self._set_rate(self._rate)
+		self._set_volume(self._volume)
 
 	def _percentToPitch(self, percent):
 		return percent // 2 - 25
@@ -253,6 +275,7 @@ class SynthDriver(SynthDriver):
 
 	def speak(self, speechSequence):
 		textList = []
+		bookmarks = deque()
 
 		# NVDA SpeechCommands are linear, but XML is hierarchical.
 		# Therefore, we track values for non-empty tags.
@@ -287,6 +310,7 @@ class SynthDriver(SynthDriver):
 				textList.append(item.replace("<", "&lt;"))
 			elif isinstance(item, IndexCommand):
 				textList.append('<Bookmark Mark="%d" />' % item.index)
+				bookmarks.append(item.index)
 			elif isinstance(item, CharacterModeCommand):
 				if item.state:
 					tags["spell"] = {}
@@ -371,7 +395,10 @@ class SynthDriver(SynthDriver):
 				log.debug("Enabling audio ducking due to speak call")
 			tempAudioDucker.enable()
 		try:
-			self.tts.Speak(text, flags)
+			streamNum = self.tts.Speak(text, flags)
+			# When Speak returns, the previous stream may not have been ended.
+			# So the bookmark list is stored in another dict until this stream starts.
+			self._streamBookmarksNew[streamNum] = bookmarks
 		finally:
 			if tempAudioDucker:
 				if audioDucking._isDebug():
@@ -383,6 +410,8 @@ class SynthDriver(SynthDriver):
 		# Therefore  instruct the underlying audio interface to stop first, before interupting and purging any remaining speech.
 		if self.ttsAudioStream:
 			self.ttsAudioStream.setState(SPAudioState.STOP, 0)
+		self._streamBookmarksNew.clear()
+		self._streamBookmarks.clear()
 		self.tts.Speak(None, SpeechVoiceSpeakFlags.Async | SpeechVoiceSpeakFlags.PurgeBeforeSpeak)
 		if self._audioDucker:
 			if audioDucking._isDebug():

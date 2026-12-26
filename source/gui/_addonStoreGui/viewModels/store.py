@@ -139,6 +139,16 @@ class AddonStoreVM:
 				listItemVM=selectedListItem
 			),
 			AddonActionVM(
+				# Translators: Label for an action that installs the selected addon
+				displayName=pgettext("addonStore", "&Update (override incompatibility)"),
+				actionHandler=self.installOverrideIncompatibilityForAddon,
+				validCheck=lambda aVM: (
+					aVM.status == AvailableAddonStatus.UPDATE_INCOMPATIBLE
+					and aVM.model.canOverrideCompatibility
+				),
+				listItemVM=selectedListItem
+			),
+			AddonActionVM(
 				# Translators: Label for an action that replaces the selected addon with
 				# an add-on store version.
 				displayName=pgettext("addonStore", "Re&place"),
@@ -260,7 +270,7 @@ class AddonStoreVM:
 			assert listItemVM.model._addonHandlerModel is not None
 			listItemVM.model._addonHandlerModel.requestRemove()
 			self.refresh()
-			listItemVM.status = getStatus(listItemVM.model)
+			listItemVM.status = getStatus(listItemVM.model, self._filteredStatusKey)
 
 	def installOverrideIncompatibilityForAddon(self, listItemVM: AddonListItemVM) -> None:
 		from gui import mainFrame
@@ -298,7 +308,7 @@ class AddonStoreVM:
 			# ensure calling on the main thread.
 			core.callLater(delay=0, callable=self.onDisplayableError.notify, displayableError=displayableError)
 
-		listItemVM.status = getStatus(listItemVM.model)
+		listItemVM.status = getStatus(listItemVM.model, self._filteredStatusKey)
 		self.refresh()
 
 	def enableOverrideIncompatibilityForAddon(self, listItemVM: AddonListItemVM[_AddonManifestModel]) -> None:
@@ -470,7 +480,7 @@ class AddonStoreVM:
 			raise NotImplementedError(f"Unhandled status filter key {self._filteredStatusKey}")
 
 		addonsWithStatus = (
-			(model, getStatus(model))
+			(model, getStatus(model, self._filteredStatusKey))
 			for channel in addons
 			for model in addons[channel].values()
 		)
