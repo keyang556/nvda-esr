@@ -4,18 +4,31 @@ NVDA ESR (Extended Support Release) is an unofficial, community-maintained conti
 
 NVDA (NonVisual Desktop Access) is a free and open source screen reader for Microsoft Windows developed by [NV Access](https://www.nvaccess.org/) and the wider NVDA community. This independent project is not an official NV Access release.
 
-This branch maintains NVDA ESR 2023.3 for Windows 7. NVDA ESR 2025.4, for 32-bit Windows 8.1 and 10, is maintained in the [master branch](https://github.com/keyang556/nvda-esr/tree/master).
+This branch maintains NVDA ESR 2023.3.x for Windows 7. NVDA ESR 2025.x, for Windows 8.1 and 32-bit Windows 10, is maintained in the [master branch](https://github.com/keyang556/nvda-esr/tree/master).
+
+## Which version should I use?
+
+| Your system | Recommended version | For testing |
+|---|---|---|
+| 64-bit Windows 10 or 11, and Windows Server 2016 or later, which meet the requirements of NVDA 2026.1 | [Latest official NVDA](https://www.nvaccess.org/download/) | |
+| Windows 8.1, 32-bit Windows 10, Windows 10 on ARM64, and Windows Server 2012 R2 | [NVDA ESR 2025.3.4](https://github.com/keyang556/nvda-esr/releases/latest) | [2025.4beta1](https://github.com/keyang556/nvda-esr/releases/tag/release-2025.4beta1) |
+| Windows 7 Service Pack 1, Windows 8, Windows Server 2008 R2 Service Pack 1, and Windows Server 2012 | No stable NVDA ESR release yet | [2023.3.5beta1](https://github.com/keyang556/nvda-esr/releases/tag/release-2023.3.5beta1) |
+| Windows XP and Windows Vista | Not supported by NVDA ESR yet | |
+
+NVDA ESR 2025.3.4 is the latest stable release. Beta releases are for testing only, and may contain bugs. Install a beta only if you can go back to another version.
+
+Support for Windows XP and Windows Vista has not been integrated yet, so no current release of NVDA ESR runs on them.
 
 ## System requirements
 
-NVDA ESR retains the original system requirements of NVDA 2023.3.4: 32-bit and 64-bit Windows 7 Service Pack 1, Windows 8, Windows 8.1, Windows 10 and Windows 11, and all server operating systems starting from Windows Server 2008 R2 Service Pack 1, with at least 150 MB of storage. This does not extend Microsoft's support for obsolete operating systems or guarantee that all security vulnerabilities can be fixed.
+NVDA ESR 2023.3.x retains the original system requirements of NVDA 2023.3.4: 32-bit and 64-bit Windows 7 Service Pack 1, Windows 8, Windows 8.1, Windows 10 and Windows 11, and all server operating systems starting from Windows Server 2008 R2 Service Pack 1, with at least 150 MB of storage. This does not extend Microsoft's support for obsolete operating systems or guarantee that all security vulnerabilities can be fixed.
 
 On Windows 7 and Windows Server 2008 R2, security update KB2533623 or a newer update which replaces it, such as KB3063858, must be installed. NVDA ESR uses Python 3.8, which cannot run without this update. Systems which are up to date already include it.
 
 If your system runs Windows 8.1 or later, it meets the minimum requirements of NVDA 2024.1, and we recommend installing a newer version instead:
 
 * The **latest official stable NVDA** from [the NV Access download page](https://www.nvaccess.org/download/), if your system meets its requirements.
-* Otherwise, such as on Windows 8.1 or 32-bit Windows 10, the latest [NVDA ESR](https://github.com/keyang556/nvda-esr/releases) based on NVDA 2025.3.3.
+* Otherwise, such as on Windows 8.1 or 32-bit Windows 10, the latest stable [NVDA ESR](https://github.com/keyang556/nvda-esr/releases/latest) based on NVDA 2025.3.3.
 
 When this version starts on Windows 8.1 or later, it asks whether to continue and offers to open the download page for a newer version.
 
