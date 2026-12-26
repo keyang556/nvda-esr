@@ -10,6 +10,7 @@ from unittest.mock import Mock, patch
 
 import api
 import braille
+import speech
 from NVDAObjects.IAccessible.ia2Web import Ia2Web
 
 from .objectProvider import PlaceholderNVDAObject
@@ -46,6 +47,7 @@ class TestTabSelectionDeduplication(unittest.TestCase):
 		with patch.object(api, "getFocusObject", return_value=focus), \
 			patch.object(_DistinctNVDAObject, "controllerFor", new=[container]), \
 			patch.object(_DistinctNVDAObject, "isDescendantOf", return_value=True), \
+			patch.object(speech, "cancelSpeech"), \
 			patch.object(braille.handler, "message"):
 			item.event_selection()
 
