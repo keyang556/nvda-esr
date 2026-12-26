@@ -12602,3 +12602,36 @@ msgstr ""
 #. Translators: a message when switching to 1.5 line spaceing  in Microsoft word
 msgid "1.5 line spacing"
 msgstr ""
+
+#. Translators: The label of a button to continue using NVDA ESR.
+msgid "&Continue using NVDA ESR"
+msgstr "NVDA ESR प्रयोग गर्न जारी राख्नुहोस् (&C)"
+
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"तपाईंको प्रणालीले NVDA को नयाँ आधिकारिक संस्करणका प्रणाली आवश्यकताहरू पूरा गर्छ।\n"
+"हामी NV Access बाट आधिकारिक संस्करण डाउनलोड गर्न सिफारिस गर्छौं।\n"
+"के तपाईं NVDA ESR प्रयोग गर्न जारी राख्न चाहनुहुन्छ?"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+msgid "&Download the official version"
+msgstr "आधिकारिक संस्करण डाउनलोड गर्नुहोस् (&D)"
+
+#. Translators: Shown when NVDA ESR for Windows 7 starts on a system which can't run the newest
+#. official version of NVDA, but can run a newer version of NVDA ESR.
+msgid ""
+"Your system meets the system requirements of a newer version of NVDA ESR.\n"
+"We recommend downloading the newer version.\n"
+"Do you want to continue using this version?"
+msgstr ""
+"तपाईंको प्रणालीले NVDA ESR को नयाँ संस्करणका प्रणाली आवश्यकताहरू पूरा गर्छ।\n"
+"हामी नयाँ संस्करण डाउनलोड गर्न सिफारिस गर्छौं।\n"
+"के तपाईं यो संस्करण प्रयोग गर्न जारी राख्न चाहनुहुन्छ?"
+
+#. Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+msgid "&Download the newer version"
+msgstr "नयाँ संस्करण डाउनलोड गर्नुहोस् (&D)"

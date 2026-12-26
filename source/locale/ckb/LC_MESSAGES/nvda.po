@@ -12932,6 +12932,39 @@ msgstr "بۆشایی دوو ئەوەندەی نێوان ڕیزەکان"
 msgid "1.5 line spacing"
 msgstr "1.5 بۆشایی نێوان ڕیزەکان"
 
+#. Translators: The label of a button to continue using NVDA ESR.
+msgid "&Continue using NVDA ESR"
+msgstr "بەردەوامبوون لە بەکارهێنانی NVDA ESR (&C)"
+
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"سیستەمەکەت مەرجەکانی سیستەمی وەشانی فەرمیی نوێتری NVDA ی تێدایە.\n"
+"پێشنیار دەکەین وەشانی فەرمی لە NV Access دابەزێنیت.\n"
+"دەتەوێت بەردەوام بیت لە بەکارهێنانی NVDA ESR؟"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+msgid "&Download the official version"
+msgstr "دابەزاندنی وەشانی فەرمی (&D)"
+
+#. Translators: Shown when NVDA ESR for Windows 7 starts on a system which can't run the newest
+#. official version of NVDA, but can run a newer version of NVDA ESR.
+msgid ""
+"Your system meets the system requirements of a newer version of NVDA ESR.\n"
+"We recommend downloading the newer version.\n"
+"Do you want to continue using this version?"
+msgstr ""
+"سیستەمەکەت مەرجەکانی سیستەمی وەشانێکی نوێتری NVDA ESR ی تێدایە.\n"
+"پێشنیار دەکەین وەشانە نوێترەکە دابەزێنیت.\n"
+"دەتەوێت بەردەوام بیت لە بەکارهێنانی ئەم وەشانە؟"
+
+#. Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+msgid "&Download the newer version"
+msgstr "دابەزاندنی وەشانی نوێتر (&D)"
+
 #~ msgid "Moves the navigator object to the first row"
 #~ msgstr "ئامرازی ڕێبەری دەگوازێتەوە بۆ یەکەم ڕیز"
 

@@ -14378,6 +14378,323 @@ msgctxt "addonStore"
 msgid "Could not disable the add-on: {addon}."
 msgstr "Не вдалося вимкнути додаток: {addon}."
 
+#. Translators: Status for addons shown in the add-on store dialog
+msgctxt "addonStore"
+msgid "Update Available (incompatible)"
+msgstr "Доступне оновлення (несумісне)"
+
+#. Translators: Description of a message spoken when clearing the Python Console output pane
+msgid "Output pane cleared"
+msgstr "Область виводу очищено"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Akkadian (US) grade 1"
+msgstr "Аккадська (США) рівень 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Akkadian (Borger) grade 1"
+msgstr "Аккадська (боргерська) рівень 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Belarusian literary braille (detailed)"
+msgstr "Білоруський літературний брайль (докладна)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Coptic grade 1"
+msgstr "Коптська, рівень 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Cuneiform (transliterated) grade 1"
+msgstr "Клинопис (транслітерований) рівень 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Cuneiform (transliterated, compact diacritics) grade 1"
+msgstr "Клинопис (транслітерований, компактні діакритичні знаки) рівень 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "English grade 3"
+msgstr "Англійська, рівень 3"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "English (New Zealand) grade 1"
+msgstr "Англійська (Нова Зеландія), рівень 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "English (New Zealand) grade 2"
+msgstr "Англійська (Нова Зеландія), рівень 2"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Spanish (Norway)"
+msgstr "Іспанська (Норвегія)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Estonian 6 dot"
+msgstr "Естонська 6-крапкова"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Filipino grade 2"
+msgstr "Філіппінська рівень 2"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Greek international braille (2-cell accented letters)"
+msgstr "Грецький міжнародний брайль (2-клітинкові наголошені літери)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Greek international braille (single-cell accented letters)"
+msgstr "Грецький міжнародний брайль (1-клітинкові наголошені літери)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Spanish for Greek text"
+msgstr "Іспанська для грецького тексту"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Hebrew (Biblical) IHBC"
+msgstr "Іврит (Біблійний) IHBC"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Hebrew (Biblical) full cantillation"
+msgstr "Іврит (Біблійний) повна кантиляція"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Hebrew (Biblical) Slim"
+msgstr "Іврит (Біблійний) компактний"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Haitian Creole Braille"
+msgstr "Гаїтянський креольський брайль"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "International Phonetic Alphabet"
+msgstr "Міжнародна фонетична абетка"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Italian 6 dot"
+msgstr "Італійська 6-крапкова"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Japanese (Rokuten Kanji) Braille"
+msgstr "Японський (Rokuten Kanji) брайль"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Lao Grade 1"
+msgstr "Лаоська рівень 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Māori Braille"
+msgstr "Брайль маорі"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Macedonian grade 1"
+msgstr "Македонська рівень 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Elfdalian 6 dot"
+msgstr "Ельфдальський, 6 крапок"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Elfdalian 8 dot"
+msgstr "Ельфдальський, 8 крапок"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Portuguese 6 dot computer braille"
+msgstr "Португальський 6-крапковий комп’ютерний брайль"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Romanian 6 dot"
+msgstr "Румунська 6 крапок"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Russian 6 dot computer braille"
+msgstr "Російський 6-крапковий комп’ютерний брайль"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Russian 8 dot computer braille"
+msgstr "Російський 8-крапковий комп’ютерний брайль"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Sami 6 dot"
+msgstr "Саа́мі, 6 крапок"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Sami 8 dot"
+msgstr "Саа́мі, 8 крапок"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Serbian Cyrillic grade 1"
+msgstr "Сербська кирилична рівень 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish uncontracted braille (detailed)"
+msgstr "Шведський не скорописний брайль (докладний)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish uncontracted braille (phonetics)"
+msgstr "Шведський не скорописний брайль (фонетичний)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish partially contracted braille (detailed)"
+msgstr "Шведський частково скорописний брайль (докладна)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish contracted braille (detailed)"
+msgstr "Шведський скорописний брайль (докладний)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish 8 dot uncontracted braille"
+msgstr "Шведський 8-крапковий не скорописний брайль"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish 8 dot uncontracted braille (detailed)"
+msgstr "Шведський 8-крапковий не скорописний брайль (докладний)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish 8 dot partially contracted braille"
+msgstr "Шведський 8-крапковий частково скорописний брайль"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish 8 dot partially contracted braille (detailed)"
+msgstr "Шведський 8-крапковий частково скорописний брайль (докладна)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish 8 dot contracted braille"
+msgstr "Шведський 8-крапковий скорописний брайль"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish 8 dot contracted braille (detailed)"
+msgstr "Шведський 8-крапковий скорописний брайль (докладний)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Syriac grade 1"
+msgstr "Сирійська рівень 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai 8 dot computer braille"
+msgstr "Тайський 8-крапковий комп’ютерний брайль"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai grade 0"
+msgstr "Тайська, рівень 0"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai grade 1"
+msgstr "Тайська, рівень 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai grade 2"
+msgstr "Тайська, рівень 2"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Turkish 8 dot computer braille"
+msgstr "Турецький 8-крапковий комп’ютерний брайль"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Turkish grade 2"
+msgstr "Турецька рівень 2"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Ugaritic grade 1"
+msgstr "Угаритська рівень 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Ukrainian literary braille (detailed)"
+msgstr "Український літературний брайль (докладна)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Yiddish grade 1"
+msgstr "Їдиш рівень 1"
+
+#. Translators: Label for an action that installs the selected addon
+msgctxt "addonStore"
+msgid "&Update (override incompatibility)"
+msgstr "&Оновити (обійти несумісність)"
+
+#. Translators: The label of a button to continue using NVDA ESR.
+msgid "&Continue using NVDA ESR"
+msgstr "&Продовжити користуватися NVDA ESR"
+
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"Ваша система відповідає системним вимогам новішої офіційної версії NVDA.\n"
+"Радимо завантажити офіційну версію з сайту NV Access.\n"
+"Продовжити користуватися NVDA ESR?"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+msgid "&Download the official version"
+msgstr "&Завантажити офіційну версію"
+
+#. Translators: Shown when NVDA ESR for Windows 7 starts on a system which can't run the newest
+#. official version of NVDA, but can run a newer version of NVDA ESR.
+msgid ""
+"Your system meets the system requirements of a newer version of NVDA ESR.\n"
+"We recommend downloading the newer version.\n"
+"Do you want to continue using this version?"
+msgstr ""
+"Ваша система відповідає системним вимогам новішої версії NVDA ESR.\n"
+"Радимо завантажити новішу версію.\n"
+"Продовжити користуватися цією версією?"
+
+#. Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+msgid "&Download the newer version"
+msgstr "&Завантажити новішу версію"
+
 #~ msgid "Donate"
 #~ msgstr "Пожертвувати"
 

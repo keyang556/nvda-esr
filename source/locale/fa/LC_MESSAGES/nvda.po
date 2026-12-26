@@ -14276,6 +14276,323 @@ msgctxt "addonStore"
 msgid "Could not disable the add-on: {addon}."
 msgstr "نمیتوانم افزونه‌ی {addon} را غیرفعال کنم."
 
+#. Translators: Status for addons shown in the add-on store dialog
+msgctxt "addonStore"
+msgid "Update Available (incompatible)"
+msgstr "بروزرسانی موجود (ناسازگار)"
+
+#. Translators: Description of a message spoken when clearing the Python Console output pane
+msgid "Output pane cleared"
+msgstr "بخشِ خروجی پاک شد"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Akkadian (US) grade 1"
+msgstr "اکَدی (آمریکا) درجه ۱"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Akkadian (Borger) grade 1"
+msgstr "اکَدی (بُرگِر) درجه ۱"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Belarusian literary braille (detailed)"
+msgstr "بلاروسی بریلِ معمولی (مفصّل)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Coptic grade 1"
+msgstr "قبطی درجه ۱"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Cuneiform (transliterated) grade 1"
+msgstr "خطِّ میخی (حرف‌نگاری‌شده)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Cuneiform (transliterated, compact diacritics) grade 1"
+msgstr "خطِّ میخی (حرف‌نگاشته، اعرابِ مختصر) درجه ۱"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "English grade 3"
+msgstr "انگلیسیِ درجه ۳"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "English (New Zealand) grade 1"
+msgstr "انگلیسی (نیوزیلند) درجه ۱"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "English (New Zealand) grade 2"
+msgstr "انگلیسی (نیوزیلند) درجه ۲"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Spanish (Norway)"
+msgstr "اسپانیایی (نروژ)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Estonian 6 dot"
+msgstr "استونیاییِ ۶ نقطه"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Filipino grade 2"
+msgstr "فیلیپینی درجه ۲"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Greek international braille (2-cell accented letters)"
+msgstr "بریل بین‌المللیِ یونانی (حروفِ علامت‌دارِ دو‌خانه‌ای)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Greek international braille (single-cell accented letters)"
+msgstr "بریل بین‌المللیِ یونانی (حروفِ علامت‌دارِ یک‌خانه‌ای)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Spanish for Greek text"
+msgstr "اسپانیایی برای متنِ یونانی"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Hebrew (Biblical) IHBC"
+msgstr "عبری (کتاب مقدس) IHBC"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Hebrew (Biblical) full cantillation"
+msgstr "عبری (کتابِ مقدس)، تلاوت کامل"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Hebrew (Biblical) Slim"
+msgstr "عبری (کتابِ مقدس)، کم‌حجم"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Haitian Creole Braille"
+msgstr "بریلِ کریولِ هائیتیایی"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "International Phonetic Alphabet"
+msgstr "الفبای بین المللیِ آوانگاری"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Italian 6 dot"
+msgstr "ایتالیاییِ ۶ نقطه"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Japanese (Rokuten Kanji) Braille"
+msgstr "بریلِ ژاپنی (Rokuten Kanji)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Lao Grade 1"
+msgstr "لاؤسی درجه ۱"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Māori Braille"
+msgstr "بریلِ مائوری"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Macedonian grade 1"
+msgstr "مقدونی درجه ۱"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Elfdalian 6 dot"
+msgstr "اِلفْدالی شش نقطه"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Elfdalian 8 dot"
+msgstr "اِلفْدالی ۸ نقطه"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Portuguese 6 dot computer braille"
+msgstr "پرتغالی بریلِ ۶ نقطه‌ی رایانه"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Romanian 6 dot"
+msgstr "رومانیایی ۶ش نقطه"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Russian 6 dot computer braille"
+msgstr "روسی بریلِ ۶ نقطه‌ی رایانه"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Russian 8 dot computer braille"
+msgstr "روسی بریلِ ۸ نقطه‌ی رایانه"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Sami 6 dot"
+msgstr "سامی ۶ نقطه"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Sami 8 dot"
+msgstr "سامی ۸ نقطه"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Serbian Cyrillic grade 1"
+msgstr "صربیِ سیریلیک درجه ۱"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish uncontracted braille (detailed)"
+msgstr "بریلِ بلندنویسیِ سوئدی (مفصّل)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish uncontracted braille (phonetics)"
+msgstr "بریلِ بلندنویسیِ سوئدی (آوانگاری)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish partially contracted braille (detailed)"
+msgstr "بریلِ نیمه‌کوتاهنویسیِ سوئدی [مفصّل)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish contracted braille (detailed)"
+msgstr "بریلِ کوتاهنویسیِ سوئدی [مفصّل)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish 8 dot uncontracted braille"
+msgstr "بریلِ ۸ نقطه‌ی بلندنویسیِ سوئدی"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish 8 dot uncontracted braille (detailed)"
+msgstr "بریلِ ۸ نقطه‌ی بلندنویسیِ سوئدی (مفصّل)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish 8 dot partially contracted braille"
+msgstr "بریلِ ۸ نقطه‌ی نیمه‌کوتاهنویسیِ سوئدی"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish 8 dot partially contracted braille (detailed)"
+msgstr "بریلِ ۸ نقطه‌ی نیمه‌کوتاهنویسیِ سوئدی (مفصّل)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish 8 dot contracted braille"
+msgstr "بریلِ ۸ نقطه‌ی کوتاهنویسیِ سوئدی"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish 8 dot contracted braille (detailed)"
+msgstr "بریلِ ۸ نقطه‌ی کوتاهنویسیِ سوئدی (مفصّل)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Syriac grade 1"
+msgstr "سُریانی درجه ۱"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai 8 dot computer braille"
+msgstr "تایلندی بریلِ ۸ نقطه‌ی رایانه"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai grade 0"
+msgstr "تایلندی درجه ۰"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai grade 1"
+msgstr "تایلندی درجه ۱"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai grade 2"
+msgstr "تایلندی درجه ۲"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Turkish 8 dot computer braille"
+msgstr "ترکیِ استانبولی، بریلِ ۸ نقطه‌ایِ رایانه"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Turkish grade 2"
+msgstr "ترکی استانبولی درجه ۲"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Ugaritic grade 1"
+msgstr "اوگاریتی درجه ۱"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Ukrainian literary braille (detailed)"
+msgstr "اوکراینی بریل معمولی (مفصّل)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Yiddish grade 1"
+msgstr "یهودی درجه ۱"
+
+#. Translators: Label for an action that installs the selected addon
+msgctxt "addonStore"
+msgid "&Update (override incompatibility)"
+msgstr "&بروزرسانی (نادیده گرفتنِ ناسازگاری)"
+
+#. Translators: The label of a button to continue using NVDA ESR.
+msgid "&Continue using NVDA ESR"
+msgstr "&ادامهٔ استفاده از NVDA ESR"
+
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"سیستم شما نیازمندی‌های سیستمی نسخهٔ رسمی جدیدتر NVDA را دارد.\n"
+"توصیه می‌کنیم نسخهٔ رسمی را از NV Access دانلود کنید.\n"
+"آیا می‌خواهید به استفاده از NVDA ESR ادامه دهید؟"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+msgid "&Download the official version"
+msgstr "&دانلود نسخهٔ رسمی"
+
+#. Translators: Shown when NVDA ESR for Windows 7 starts on a system which can't run the newest
+#. official version of NVDA, but can run a newer version of NVDA ESR.
+msgid ""
+"Your system meets the system requirements of a newer version of NVDA ESR.\n"
+"We recommend downloading the newer version.\n"
+"Do you want to continue using this version?"
+msgstr ""
+"سیستم شما نیازمندی‌های سیستمی نسخهٔ جدیدتری از NVDA ESR را دارد.\n"
+"توصیه می‌کنیم نسخهٔ جدیدتر را دانلود کنید.\n"
+"آیا می‌خواهید به استفاده از این نسخه ادامه دهید؟"
+
+#. Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+msgid "&Download the newer version"
+msgstr "&دانلود نسخهٔ جدیدتر"
+
 #~ msgid "Donate"
 #~ msgstr "کمکِ مالی"
 

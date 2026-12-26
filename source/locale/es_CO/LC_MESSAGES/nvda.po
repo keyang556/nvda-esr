@@ -12816,3 +12816,141 @@ msgstr "Espaciado doble"
 #. Translators: a message when switching to 1.5 line spaceing  in Microsoft word
 msgid "1.5 line spacing"
 msgstr "Espaciado de 1.5"
+
+#. Translators: Status for addons shown in the add-on store dialog
+msgctxt "addonStore"
+msgid "Update Available (incompatible)"
+msgstr "Actualización disponible (incompatible)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Akkadian (US) grade 1"
+msgstr "Acadio (Estados Unidos) grado 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Akkadian (Borger) grade 1"
+msgstr "Akkadio (Borger) grado 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Belarusian literary braille (detailed)"
+msgstr "Braille literario bielorruso (detallado)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Cuneiform (transliterated) grade 1"
+msgstr "Cuneiforme (transliterado) grado 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Filipino grade 2"
+msgstr "Filipino grade 2"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Greek international braille (2-cell accented letters)"
+msgstr "Braille griego internacional (letras acentuadas de dos celdas)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Greek international braille (single-cell accented letters)"
+msgstr "Braille griego internacional (letras acentuadas de una sola celda"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Spanish for Greek text"
+msgstr "Español para textos en griego"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "International Phonetic Alphabet"
+msgstr "Alfabeto fonético internacional"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Lao Grade 1"
+msgstr "Lao grado 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Romanian 6 dot"
+msgstr "Rumano 6 puntos"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Serbian Cyrillic grade 1"
+msgstr "Servio cirílico grado 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Syriac grade 1"
+msgstr "Sirio grado 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai 8 dot computer braille"
+msgstr "Braille tailandés computarizado de 8 puntos"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai grade 0"
+msgstr "Tailandés grado 0"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai grade 1"
+msgstr "Tailandés grado 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Turkish grade 2"
+msgstr "Turco grado 2"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Ugaritic grade 1"
+msgstr "Ugarítico Grado 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Ukrainian literary braille (detailed)"
+msgstr "Ucraniano literario (detallado)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Yiddish grade 1"
+msgstr "Yiddish grado 1"
+
+#. Translators: The label of a button to continue using NVDA ESR.
+msgid "&Continue using NVDA ESR"
+msgstr "&Continuar utilizando NVDA ESR"
+
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"Tu sistema cumple los requisitos de la versión oficial más reciente de NVDA.\n"
+"Recomendamos descargar la versión oficial de NV Access.\n"
+"¿Quieres continuar utilizando NVDA ESR?"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+msgid "&Download the official version"
+msgstr "&Descargar la versión oficial"
+
+#. Translators: Shown when NVDA ESR for Windows 7 starts on a system which can't run the newest
+#. official version of NVDA, but can run a newer version of NVDA ESR.
+msgid ""
+"Your system meets the system requirements of a newer version of NVDA ESR.\n"
+"We recommend downloading the newer version.\n"
+"Do you want to continue using this version?"
+msgstr ""
+"Tu sistema cumple los requisitos de una versión más reciente de NVDA ESR.\n"
+"Recomendamos descargar la versión más reciente.\n"
+"¿Quieres continuar utilizando esta versión?"
+
+#. Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+msgid "&Download the newer version"
+msgstr "&Descargar la versión más reciente"

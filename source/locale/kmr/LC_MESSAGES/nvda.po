@@ -12603,3 +12603,205 @@ msgstr "navbera cotrêz"
 #. Translators: a message when switching to 1.5 line spaceing  in Microsoft word
 msgid "1.5 line spacing"
 msgstr ""
+
+#. Translators: Status for addons shown in the add-on store dialog
+msgctxt "addonStore"
+msgid "Update Available (incompatible)"
+msgstr "Rojanekirin Guncav (ne li hev hatî)"
+
+#. Translators: Description of a message spoken when clearing the Python Console output pane
+msgid "Output pane cleared"
+msgstr "Panoya derî hat paqijkirin"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Akkadian (US) grade 1"
+msgstr "Akkadian (US) asta 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Akkadian (Borger) grade 1"
+msgstr "Akkadian (Borger) asta 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Belarusian literary braille (detailed)"
+msgstr "Braille ya wêjeyî bi Belarûsî (bi hurgilî)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Coptic grade 1"
+msgstr "Koptî asta 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Cuneiform (transliterated) grade 1"
+msgstr "Nivîsa mîxî (elfabeta latînî) asta 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Cuneiform (transliterated, compact diacritics) grade 1"
+msgstr "Nivîsa mîxî (elfabeta latînî, sembolên fonetîk yên givaştî) asta 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Filipino grade 2"
+msgstr "Filîpînî asta 2"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Greek international braille (2-cell accented letters)"
+msgstr "Brailleyê navnetewî ya Yewnanî (tîpên bi devoka 2 jurî)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Greek international braille (single-cell accented letters)"
+msgstr "Brailleyê navnetewî ya Yewnanî (tîpên bi devoka 1 jurî)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Spanish for Greek text"
+msgstr "Îspanyolî ji bo nivîsa Yewnanî"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Hebrew (Biblical) IHBC"
+msgstr "Îbranî (Mîzgînî) IHBC"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Hebrew (Biblical) full cantillation"
+msgstr "Îbranî (Mîzgînî) meqama tumarî"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Hebrew (Biblical) Slim"
+msgstr "Îbranî (Mîzgînî) zirav"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "International Phonetic Alphabet"
+msgstr "Elfabeta Fonetîk ya Navnetewî"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Japanese (Rokuten Kanji) Braille"
+msgstr "Braille ya (Rokuten Kanji) Japonî"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Lao Grade 1"
+msgstr "Lao Asta 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Portuguese 6 dot computer braille"
+msgstr "Braille ya Komputerê ya 6 Xalî bi Portekîzî"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Romanian 6 dot"
+msgstr "Romanî 6 xalî"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Russian 6 dot computer braille"
+msgstr "Kompitûr braille ya 6 xalî ya Ûrisî"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Russian 8 dot computer braille"
+msgstr "Kompitûr braille ya 8 noqte ya Ûrisî"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Serbian Cyrillic grade 1"
+msgstr "Kîrîla Sirbî asta 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Syriac grade 1"
+msgstr "Suryanî asta 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai 8 dot computer braille"
+msgstr "Braille ya Komputerê ya 8 Xalî bi Thayî"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai grade 0"
+msgstr "Taî asta 0"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai grade 1"
+msgstr "Taî asta 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai grade 2"
+msgstr "Taî asta 2"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Turkish 8 dot computer braille"
+msgstr "Kompitûra braille ya 8 noqte ya Tirkî"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Turkish grade 2"
+msgstr "Tirkî asta 2"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Ugaritic grade 1"
+msgstr "Ûgarîtî asta 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Ukrainian literary braille (detailed)"
+msgstr "Braille ya wêjeyî bi Ûkraynî (bi hurgilî)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Yiddish grade 1"
+msgstr "Yîdîş asta 1"
+
+#. Translators: Label for an action that installs the selected addon
+msgctxt "addonStore"
+msgid "&Update (override incompatibility)"
+msgstr "&rojane bike (lihevnehatinê nebîne)"
+
+#. Translators: The label of a button to continue using NVDA ESR.
+msgid "&Continue using NVDA ESR"
+msgstr "&Bikaranîna NVDA ESR bidomîne"
+
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"Pergala te pêdiviyên pergalê yên guhertoya fermî ya nûtir a NVDAyê pêk tîne.\n"
+"Em pêşniyar dikin ku tu guhertoya fermî ji NV Access daxînî.\n"
+"Tu dixwazî bikaranîna NVDA ESR bidomînî?"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+msgid "&Download the official version"
+msgstr "&Guhertoya fermî daxîne"
+
+#. Translators: Shown when NVDA ESR for Windows 7 starts on a system which can't run the newest
+#. official version of NVDA, but can run a newer version of NVDA ESR.
+msgid ""
+"Your system meets the system requirements of a newer version of NVDA ESR.\n"
+"We recommend downloading the newer version.\n"
+"Do you want to continue using this version?"
+msgstr ""
+"Pergala te pêdiviyên pergalê yên guhertoyeke nûtir a NVDA ESRyê pêk tîne.\n"
+"Em pêşniyar dikin ku tu guhertoya nûtir daxînî.\n"
+"Tu dixwazî bikaranîna vê guhertoyê bidomînî?"
+
+#. Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+msgid "&Download the newer version"
+msgstr "&Guhertoya nûtir daxîne"

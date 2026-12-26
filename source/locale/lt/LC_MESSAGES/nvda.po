@@ -12780,3 +12780,36 @@ msgstr "Dviejų eilučių intervalas"
 #. Translators: a message when switching to 1.5 line spaceing  in Microsoft word
 msgid "1.5 line spacing"
 msgstr "Pusantros eilutės intervalas"
+
+#. Translators: The label of a button to continue using NVDA ESR.
+msgid "&Continue using NVDA ESR"
+msgstr "&Toliau naudoti NVDA ESR"
+
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"Jūsų sistema atitinka naujesnės oficialios NVDA versijos sistemos reikalavimus.\n"
+"Rekomenduojame atsisiųsti oficialią versiją iš NV Access.\n"
+"Ar norite toliau naudoti NVDA ESR?"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+msgid "&Download the official version"
+msgstr "&Atsisiųsti oficialią versiją"
+
+#. Translators: Shown when NVDA ESR for Windows 7 starts on a system which can't run the newest
+#. official version of NVDA, but can run a newer version of NVDA ESR.
+msgid ""
+"Your system meets the system requirements of a newer version of NVDA ESR.\n"
+"We recommend downloading the newer version.\n"
+"Do you want to continue using this version?"
+msgstr ""
+"Jūsų sistema atitinka naujesnės NVDA ESR versijos sistemos reikalavimus.\n"
+"Rekomenduojame atsisiųsti naujesnę versiją.\n"
+"Ar norite toliau naudoti šią versiją?"
+
+#. Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+msgid "&Download the newer version"
+msgstr "&Atsisiųsti naujesnę versiją"

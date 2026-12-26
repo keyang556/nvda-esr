@@ -12862,6 +12862,39 @@ msgstr "Dvojni razmik med vrsticami"
 msgid "1.5 line spacing"
 msgstr "1,5 razmik med vrsticami"
 
+#. Translators: The label of a button to continue using NVDA ESR.
+msgid "&Continue using NVDA ESR"
+msgstr "&Nadaljuj z uporabo NVDA ESR"
+
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"Vaš sistem izpolnjuje sistemske zahteve novejše uradne različice NVDA.\n"
+"Priporočamo, da uradno različico prenesete s strani NV Access.\n"
+"Želite še naprej uporabljati NVDA ESR?"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+msgid "&Download the official version"
+msgstr "&Prenesi uradno različico"
+
+#. Translators: Shown when NVDA ESR for Windows 7 starts on a system which can't run the newest
+#. official version of NVDA, but can run a newer version of NVDA ESR.
+msgid ""
+"Your system meets the system requirements of a newer version of NVDA ESR.\n"
+"We recommend downloading the newer version.\n"
+"Do you want to continue using this version?"
+msgstr ""
+"Vaš sistem izpolnjuje sistemske zahteve novejše različice NVDA ESR.\n"
+"Priporočamo, da prenesete novejšo različico.\n"
+"Želite še naprej uporabljati to različico?"
+
+#. Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+msgid "&Download the newer version"
+msgstr "&Prenesi novejšo različico"
+
 #~ msgid "Moves the navigator object to the first row"
 #~ msgstr "Premakne predmet krmiljenja v prvo vrstico"
 

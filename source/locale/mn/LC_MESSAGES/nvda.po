@@ -14393,6 +14393,153 @@ msgctxt "addonStore"
 msgid "Could not disable the add-on: {addon}."
 msgstr "Хэрэглүүр идэвхгүй болгож чадсангүй: {addon}."
 
+#. Translators: Status for addons shown in the add-on store dialog
+msgctxt "addonStore"
+msgid "Update Available (incompatible)"
+msgstr "Шинэчлэх хэрэгтэй (тохирох хувилбар биш байна)"
+
+#. Translators: Description of a message spoken when clearing the Python Console output pane
+msgid "Output pane cleared"
+msgstr "Гаралтын самбар арилсан"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Akkadian (US) grade 1"
+msgstr "Аккад (АНУ) 1-р брайл бичиг"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Akkadian (Borger) grade 1"
+msgstr "Аккад (Боргер) 1-р брайл бичиг"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Belarusian literary braille (detailed)"
+msgstr "Беларусийн уран зохиолын брайль (дэлгэрэнгүй)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Cuneiform (transliterated) grade 1"
+msgstr "Дөрвөлжин бичиг (галга) 1-р брайл бичиг"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Filipino grade 2"
+msgstr "Филиппин 2-р брайл бичиг"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Greek international braille (2-cell accented letters)"
+msgstr "Грекийн олон улсын брайль (2 нүдтэй өргөлттэй үсэг)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Greek international braille (single-cell accented letters)"
+msgstr "Грекийн олон улсын брайл үсэг (нэг нүдтэй өргөлттэй үсэг)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Spanish for Greek text"
+msgstr "Грек бичвэр дээрх испани хэл"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "International Phonetic Alphabet"
+msgstr "Олон улсын авиа зүйн цагаан толгой"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Lao Grade 1"
+msgstr "Лаос 1-р брайл бичиг"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Romanian 6 dot"
+msgstr "румын 6 цэгийн брайл бичиг"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Serbian Cyrillic grade 1"
+msgstr "Сербийн кирилл 1-р брайл бичиг"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Syriac grade 1"
+msgstr "Сири хэлний 1-р брайл бичиг"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai 8 dot computer braille"
+msgstr "Тайланд 8 цэгтэй компьютерийн брайл бичиг"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai grade 0"
+msgstr "Тайланд 0 брайл бичиг"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai grade 1"
+msgstr "Тайланд 1-р брайл бичиг"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Turkish grade 2"
+msgstr "Турк 2-р брайл бичиг"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Ugaritic grade 1"
+msgstr "Угарит 1-р брайл бичиг"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Ukrainian literary braille (detailed)"
+msgstr "Украины уран зохиолын брайль (дэлгэрэнгүй)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Yiddish grade 1"
+msgstr "Идиш 1-р брайл бичиг"
+
+#. Translators: Label for an action that installs the selected addon
+msgctxt "addonStore"
+msgid "&Update (override incompatibility)"
+msgstr "&Шинэчлэлт хийвэл ( ажиллагаагүй байдал засагдана)"
+
+#. Translators: The label of a button to continue using NVDA ESR.
+msgid "&Continue using NVDA ESR"
+msgstr "NVDA ESR-ийг &үргэлжлүүлэн ашиглах"
+
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"Таны систем NVDA-ийн илүү шинэ албан ёсны хувилбарын системийн шаардлагыг хангаж байна.\n"
+"Албан ёсны хувилбарыг NV Access-ээс татаж авахыг зөвлөж байна.\n"
+"Та NVDA ESR-ийг үргэлжлүүлэн ашиглах уу?"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+msgid "&Download the official version"
+msgstr "Албан ёсны хувилбарыг &татах"
+
+#. Translators: Shown when NVDA ESR for Windows 7 starts on a system which can't run the newest
+#. official version of NVDA, but can run a newer version of NVDA ESR.
+msgid ""
+"Your system meets the system requirements of a newer version of NVDA ESR.\n"
+"We recommend downloading the newer version.\n"
+"Do you want to continue using this version?"
+msgstr ""
+"Таны систем NVDA ESR-ийн илүү шинэ хувилбарын системийн шаардлагыг хангаж байна.\n"
+"Илүү шинэ хувилбарыг татаж авахыг зөвлөж байна.\n"
+"Та энэ хувилбарыг үргэлжлүүлэн ашиглах уу?"
+
+#. Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+msgid "&Download the newer version"
+msgstr "Илүү шинэ хувилбарыг &татах"
+
 #~ msgid "Donate"
 #~ msgstr "Хандивлах"
 

@@ -14051,6 +14051,40 @@ msgid "Could not disable the add-on: {addon}."
 msgstr "無法禁用 {description} 附加組件。"
 
 #, fuzzy
+
+#. Translators: The label of a button to continue using NVDA ESR.
+msgid "&Continue using NVDA ESR"
+msgstr "繼續使用 NVDA ESR(&C)"
+
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"您的系統符合 NVDA 官方新版的系統需求。\n"
+"建議您從 NV Access 下載官方版本。\n"
+"是否繼續使用 NVDA ESR？"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+msgid "&Download the official version"
+msgstr "下載官方版本(&D)"
+
+#. Translators: Shown when NVDA ESR for Windows 7 starts on a system which can't run the newest
+#. official version of NVDA, but can run a newer version of NVDA ESR.
+msgid ""
+"Your system meets the system requirements of a newer version of NVDA ESR.\n"
+"We recommend downloading the newer version.\n"
+"Do you want to continue using this version?"
+msgstr ""
+"您的系統符合 NVDA ESR 較新版本的系統需求。\n"
+"建議您下載較新的版本。\n"
+"是否繼續使用此版本？"
+
+#. Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+msgid "&Download the newer version"
+msgstr "下載較新的版本(&D)"
+
 #~ msgid "NVDA sounds"
 #~ msgstr "NVDA 設定"
 

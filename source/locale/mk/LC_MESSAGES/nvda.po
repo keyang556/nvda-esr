@@ -13671,6 +13671,39 @@ msgid ""
 "internal menu at most "
 msgstr ""
 
+#. Translators: The label of a button to continue using NVDA ESR.
+msgid "&Continue using NVDA ESR"
+msgstr "&Продолжи со NVDA ESR"
+
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"Вашиот систем ги исполнува системските барања на поновата официјална верзија на NVDA.\n"
+"Препорачуваме да ја преземете официјалната верзија од NV Access.\n"
+"Дали сакате да продолжите да користите NVDA ESR?"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+msgid "&Download the official version"
+msgstr "П&реземи ја официјалната верзија"
+
+#. Translators: Shown when NVDA ESR for Windows 7 starts on a system which can't run the newest
+#. official version of NVDA, but can run a newer version of NVDA ESR.
+msgid ""
+"Your system meets the system requirements of a newer version of NVDA ESR.\n"
+"We recommend downloading the newer version.\n"
+"Do you want to continue using this version?"
+msgstr ""
+"Вашиот систем ги исполнува системските барања на понова верзија на NVDA ESR.\n"
+"Препорачуваме да ја преземете поновата верзија.\n"
+"Дали сакате да продолжите да ја користите оваа верзија?"
+
+#. Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+msgid "&Download the newer version"
+msgstr "П&реземи ја поновата верзија"
+
 #~ msgid "Unable to determine remaining time"
 #~ msgstr "Не може да се утврди преостанатото време"
 

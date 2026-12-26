@@ -14160,6 +14160,341 @@ msgctxt "addonStore"
 msgid "Could not disable the add-on: {addon}."
 msgstr "{addon} நீட்சிநிரலினை முடக்கிட இயலவில்லை."
 
+#. Translators: Status for addons shown in the add-on store dialog
+msgctxt "addonStore"
+msgid "Update Available (incompatible)"
+msgstr "இற்றாக்கம் கிடைப்பிலுள்ளது (இணக்கமற்றவை)"
+
+#. Translators: Description of a message spoken when clearing the Python Console output pane
+msgid "Output pane cleared"
+msgstr "வெளியீட்டுப் பலகை துடைக்கப்பட்டது"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Akkadian (US) grade 1"
+msgstr "அக்காடியன் (அமெரிக்கா) படிநிலை 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Akkadian (Borger) grade 1"
+msgstr "அக்காடியன் (போர்ஜர்) படிநிலை 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Belarusian literary braille (detailed)"
+msgstr "பெலரூசிய இலக்கிய பிரெயில் (விளக்கமானது)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Coptic grade 1"
+msgstr "காப்டிக் படிநிலை 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Cuneiform (transliterated) grade 1"
+msgstr "கனேஃபோர்ன் (ஒலிபெயர்ப்பு) படிநிலை 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Cuneiform (transliterated, compact diacritics) grade 1"
+msgstr "ஆப்பு வடிவம் (ஒலிபெயர்ப்பு, கையடக்க அழுத்தக்குறிகள்) படிநிலை 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "English grade 3"
+msgstr "ஆங்கிலம் படிநிலை 3"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "English (New Zealand) grade 1"
+msgstr "ஆங்கிலம் (நியூசிலாந்து) படிநிலை 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "English (New Zealand) grade 2"
+msgstr "ஆங்கிலம் (நியூசிலாந்து) படிநிலை 2"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Spanish (Norway)"
+msgstr "ஸ்பானிஷ் (நார்வே)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Estonian 6 dot"
+msgstr "எஸ்டோனியன் 6 புள்ளி"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Filipino grade 2"
+msgstr "பிலிப்பினோ படிநிலை 2"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Greek international braille (2-cell accented letters)"
+msgstr "கிரேக்க அனைத்துலக பிரெயில் (இரட்டைக் கள ஒலியழுத்த எழுத்துக்கள்)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Greek international braille (single-cell accented letters)"
+msgstr "கிரேக்க அனைத்துலக பிரெயில் (ஒற்றைக் கள ஒலியழுத்த எழுத்துக்கள்)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Spanish for Greek text"
+msgstr "கிரேக்க உரைக்கான ஸ்பானிஷ்"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Hebrew (Biblical) IHBC"
+msgstr "ஹீப்ரு (விவிலியம்) IHBC"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Hebrew (Biblical) full cantillation"
+msgstr "ஹீப்ரு (விவிலியம்) முழுமையான ஓசைக் குறிப்புகள்"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Hebrew (Biblical) Slim"
+msgstr "ஹீப்ரு (விவிலியம்) எளியது"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Haitian Creole Braille"
+msgstr "ஹைடியன் கிரியோல் பிரெயில்"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "International Phonetic Alphabet"
+msgstr "அனைத்துலக ஒலிப்பு எழுத்துக்கள்"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Italian 6 dot"
+msgstr "இத்தாலியன் 6 புள்ளி"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Japanese (Rokuten Kanji) Braille"
+msgstr "ஜப்பானிய (ரோகுட்டன் காஞ்சி) பிரெயில்"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Kyrgyz braille"
+msgstr "கிர்கிஸ் பிரெயில்"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Lao Grade 1"
+msgstr "லாவ் படிநிலை 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Māori Braille"
+msgstr "மவோரி பிரெயில்"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Macedonian grade 1"
+msgstr "மாசிடோனியன் படிநிலை 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Elfdalian 6 dot"
+msgstr "எஃப்டேலியன் 6 புள்ளி"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Elfdalian 8 dot"
+msgstr "எஃப்டேலியன் 8 புள்ளி"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Portuguese 6 dot computer braille"
+msgstr "போர்ச்சுகீசிய 6 புள்ளி கணினி பிரெயில்"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Romanian 6 dot"
+msgstr "ரோமானியம் 6 புள்ளி"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Russian 6 dot computer braille"
+msgstr "ரஷ்ய 6 புள்ளி கணினி பிரெயில்"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Russian 8 dot computer braille"
+msgstr "ரஷ்ய 8 புள்ளி கணினி பிரெயில்"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Sami 6 dot"
+msgstr "சாமி 6 புள்ளி"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Sami 8 dot"
+msgstr "சாமி 8 புள்ளி"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Serbian Cyrillic grade 1"
+msgstr "செர்பிய சிரிலிக் படிநிலை 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish uncontracted braille (detailed)"
+msgstr "ஸ்வீடிஷ் குறுக்கப்படாத பிரெயில் (விரிவானது)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish uncontracted braille (phonetics)"
+msgstr "ஸ்வீடிஷ் குறுக்கப்படாத பிரெயில் (ஒலியியல்)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish partially contracted braille (detailed)"
+msgstr "ஸ்வீடிஷ் பகுதி குறுக்கப்பட்ட பிரெயில் (விரிவானது)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish contracted braille (detailed)"
+msgstr "ஸ்வீடிஷ் குறுக்கப்பட்ட பிரெயில் (விரிவானது)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish 8 dot uncontracted braille"
+msgstr "ஸ்வீடிஷ் 8 புள்ளி குறுக்கப்படாத பிரெயில்"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish 8 dot uncontracted braille (detailed)"
+msgstr "ஸ்வீடிஷ் 8 புள்ளி குறுக்கப்படாத பிரெயில் (விரிவானது)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish 8 dot partially contracted braille"
+msgstr "ஸ்வீடிஷ் 8 புள்ளி பகுதி குறுக்கப்பட்ட பிரெயில்"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish 8 dot partially contracted braille (detailed)"
+msgstr "ஸ்வீடிஷ் 8 புள்ளி பகுதி குறுக்கப்பட்ட பிரெயில் (விரிவானது)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish 8 dot contracted braille"
+msgstr "ஸ்வீடிஷ் 8 புள்ளி குறுக்கப்பட்ட பிரெயில்"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Swedish 8 dot contracted braille (detailed)"
+msgstr "ஸ்வீடிஷ் 8 புள்ளி குறுக்கப்பட்ட பிரெயில் (விரிவானது)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Syriac grade 1"
+msgstr "சிரியாக் படிநிலை 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai 8 dot computer braille"
+msgstr "தாய் 8 புள்ளி கணினி பிரெயில்"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai grade 0"
+msgstr "தாய் படிநிலை 0"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai grade 1"
+msgstr "தாய் படிநிலை 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Thai grade 2"
+msgstr "தாய் படிநிலை 2"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Turkish 8 dot computer braille"
+msgstr "துருக்கிய 8 புள்ளி கணினி பிரெயில்"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Turkish grade 2"
+msgstr "துருக்கிய படிநிலை 2"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Ugaritic grade 1"
+msgstr "யுகாரிட்டிக் படிநிலை 1"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Ukrainian literary braille (detailed)"
+msgstr "உக்ரேனிய இலக்கிய பிரெயில் (விளக்கமானது)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Ukrainian braille with European letters"
+msgstr "உக்ரேனிய பிரெயில் (ஐரோப்பிய எழுத்துகளுடன் கூடிய)"
+
+#. Translators: The name of a braille table displayed in the
+#. braille settings dialog.
+msgid "Yiddish grade 1"
+msgstr "இட்டிஷ் படிநிலை 1"
+
+#. Translators: Label for an action that installs the selected addon
+msgctxt "addonStore"
+msgid "&Update (override incompatibility)"
+msgstr "இற்றாக்குக (இணக்கமின்மை இருப்பினும்) (&U)"
+
+#. Translators: An error displayed when a gesture is already assigned.
+msgid "This gesture is already assigned to this script."
+msgstr "இச்சைகை ஏற்கனவே இக்குறுநிரலுக்கு ஒதுக்கப்பட்டுள்ளது."
+
+#. Translators: An error displayed when a gesture is already assigned.
+msgid "Gesture already assigned"
+msgstr "சைகை ஏற்கனவே ஒதுக்கப்பட்டுள்ளது"
+
+#. Translators: The label of a button to continue using NVDA ESR.
+msgid "&Continue using NVDA ESR"
+msgstr "NVDA ESR-ஐத் தொடர்ந்து பயன்படுத்துக (&C)"
+
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"உங்கள் கணினி, NVDA-வின் புதிய அதிகாரப்பூர்வப் பதிப்பின் கணினித் தேவைகளைப் பூர்த்தி செய்கிறது.\n"
+"NV Access-இலிருந்து அதிகாரப்பூர்வப் பதிப்பைத் தரவிறக்கப் பரிந்துரைக்கிறோம்.\n"
+"NVDA ESR-ஐத் தொடர்ந்து பயன்படுத்த விரும்புகிறீர்களா?"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+msgid "&Download the official version"
+msgstr "அதிகாரப்பூர்வப் பதிப்பைத் தரவிறக்குக (&D)"
+
+#. Translators: Shown when NVDA ESR for Windows 7 starts on a system which can't run the newest
+#. official version of NVDA, but can run a newer version of NVDA ESR.
+msgid ""
+"Your system meets the system requirements of a newer version of NVDA ESR.\n"
+"We recommend downloading the newer version.\n"
+"Do you want to continue using this version?"
+msgstr ""
+"உங்கள் கணினி, NVDA ESR-இன் புதிய பதிப்பின் கணினித் தேவைகளைப் பூர்த்தி செய்கிறது.\n"
+"புதிய பதிப்பைத் தரவிறக்கப் பரிந்துரைக்கிறோம்.\n"
+"இந்தப் பதிப்பைத் தொடர்ந்து பயன்படுத்த விரும்புகிறீர்களா?"
+
+#. Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+msgid "&Download the newer version"
+msgstr "புதிய பதிப்பைத் தரவிறக்குக (&D)"
+
 #~ msgid "Donate"
 #~ msgstr "நன்கொடையளியுங்கள் (&D)"
 

@@ -12516,3 +12516,36 @@ msgstr ""
 #. Translators: a message when switching to 1.5 line spaceing  in Microsoft word
 msgid "1.5 line spacing"
 msgstr ""
+
+#. Translators: The label of a button to continue using NVDA ESR.
+msgid "&Continue using NVDA ESR"
+msgstr "&Sii wad isticmaalka NVDA ESR"
+
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"Nidaamkaagu wuxuu buuxiyaa shuruudaha nidaamka ee nooca rasmiga ah ee ka cusub ee NVDA.\n"
+"Waxaan kugula talineynaa inaad nooca rasmiga ah kala soo degto NV Access.\n"
+"Ma rabtaa inaad sii wadato isticmaalka NVDA ESR?"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+msgid "&Download the official version"
+msgstr "Soo &deji nooca rasmiga ah"
+
+#. Translators: Shown when NVDA ESR for Windows 7 starts on a system which can't run the newest
+#. official version of NVDA, but can run a newer version of NVDA ESR.
+msgid ""
+"Your system meets the system requirements of a newer version of NVDA ESR.\n"
+"We recommend downloading the newer version.\n"
+"Do you want to continue using this version?"
+msgstr ""
+"Nidaamkaagu wuxuu buuxiyaa shuruudaha nidaamka ee nooc ka cusub oo NVDA ESR ah.\n"
+"Waxaan kugula talineynaa inaad kala soo degto nooca ka cusub.\n"
+"Ma rabtaa inaad sii wadato isticmaalka noocan?"
+
+#. Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+msgid "&Download the newer version"
+msgstr "Soo &deji nooca ka cusub"

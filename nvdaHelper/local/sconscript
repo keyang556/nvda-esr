@@ -101,7 +101,19 @@ localLib=env.SharedLibrary(
 		"oleaut32",
 		"rpcrt4",
 		"shlwapi",
+		"runtimeobject",
+		"delayimp",
 		detoursLib,
+	],
+	# The Windows Runtime is not available on Windows 7.
+	# It is only used by registerUIAAnnotationType, which is only called on Windows 11,
+	# so make sure that nvdaHelperLocal.dll can be loaded without it.
+	LINKFLAGS=env["LINKFLAGS"] + [
+		"/DELAYLOAD:api-ms-win-core-winrt-l1-1-0.dll",
+		"/DELAYLOAD:api-ms-win-core-winrt-error-l1-1-0.dll",
+		"/DELAYLOAD:api-ms-win-core-winrt-string-l1-1-0.dll",
+		# Don't warn if one of these is not imported.
+		"/IGNORE:4199",
 	],
 )
 
