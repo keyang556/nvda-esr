@@ -4,7 +4,8 @@
 # This file may be used under the terms of the GNU General Public License, version 2 or later.
 # For more details see: https://www.gnu.org/licenses/gpl-2.0.html
 
-from typing import Set
+import os
+from typing import Callable, Set
 import weakref
 import wx
 
@@ -18,6 +19,7 @@ from gui.dpiScalingHelper import DpiScalingHelperMixinWithoutInit
 import keyboardHandler
 from logHandler import log
 import versionInfo
+import winVersion
 
 
 class WelcomeDialog(
@@ -262,6 +264,85 @@ class LauncherDialog(
 		d = cls(gui.mainFrame)
 		d.Show()
 		gui.mainFrame.postPopup()
+
+
+class ContinueRunningESRDialog(wx.Dialog):
+	"""A dialog which recommends a newer version of NVDA on systems which can run it.
+	Its modal result is one of C{wx.ID_YES} to continue, C{wx.ID_SAVE} to download the newer version
+	or C{wx.ID_NO} to exit.
+	"""
+
+	def __init__(self, message: str, downloadLabel: str):
+		super().__init__(gui.mainFrame, title="NVDA ESR")
+		mainSizer = wx.BoxSizer(wx.VERTICAL)
+		sHelper = gui.guiHelper.BoxSizerHelper(self, orientation=wx.VERTICAL)
+		sHelper.addItem(wx.StaticText(self, label=message))
+
+		bHelper = sHelper.addDialogDismissButtons(gui.guiHelper.ButtonHelper(wx.HORIZONTAL))
+		# Translators: The label of a button to continue using NVDA ESR.
+		continueButton = bHelper.addButton(self, id=wx.ID_YES, label=_("&Continue using NVDA ESR"))
+		continueButton.SetDefault()
+		continueButton.SetFocus()
+		bHelper.addButton(self, id=wx.ID_SAVE, label=downloadLabel)
+		# Translators: The label for a button to exit NVDA.
+		bHelper.addButton(self, id=wx.ID_NO, label=_("E&xit"))
+		self.Bind(wx.EVT_BUTTON, lambda evt: self.EndModal(evt.GetId()))
+		# Escape and closing the dialog continue, so that NVDA never exits by accident.
+		self.SetEscapeId(wx.ID_YES)
+
+		mainSizer.Add(sHelper.sizer, border=gui.guiHelper.BORDER_FOR_DIALOGS, flag=wx.ALL)
+		self.Sizer = mainSizer
+		mainSizer.Fit(self)
+		self.CentreOnScreen()
+
+
+def askContinueRunningESR(onContinue: Callable[[], None]) -> None:
+	"""If the system can run a newer version of NVDA, ask whether to continue running this version of NVDA ESR.
+	This version is only intended for Windows 7 and Windows 8.
+	NVDA also keeps running if the user chooses to download the newer version,
+	as they may need it to complete the download.
+	@param onContinue: Called when NVDA should continue starting.
+	"""
+	# Links must not be opened in secure mode.
+	if globalVars.appArgs.secure or not winVersion.isSupportedByNewerNVDA():
+		onContinue()
+		return
+	if winVersion.isSupportedByOfficialNVDA():
+		message = _(
+			# Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+			"Your system meets the system requirements of the newer official version of NVDA.\n"
+			"We recommend downloading the official version from NV Access.\n"
+			"Do you want to continue using NVDA ESR?"
+		)
+		# Translators: The label of a button to open the download page for the official version of NVDA.
+		downloadLabel = _("&Download the official version")
+		downloadUrl = f"{versionInfo.url}/download/"
+	else:
+		message = _(
+			# Translators: Shown when NVDA ESR for Windows 7 starts on a system which can't run the newest
+			# official version of NVDA, but can run a newer version of NVDA ESR.
+			"Your system meets the system requirements of a newer version of NVDA ESR.\n"
+			"We recommend downloading the newer version.\n"
+			"Do you want to continue using this version?"
+		)
+		# Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+		downloadLabel = _("&Download the newer version")
+		downloadUrl = "https://github.com/keyang556/nvda-esr/releases/latest"
+
+	gui.mainFrame.prePopup()
+	with ContinueRunningESRDialog(message, downloadLabel) as dialog:
+		result = dialog.ShowModal()
+	gui.mainFrame.postPopup()
+	if result == wx.ID_NO:
+		if not core.triggerNVDAExit():
+			log.error("NVDA already in process of exiting, this indicates a logic error.")
+		return
+	if result == wx.ID_SAVE:
+		try:
+			os.startfile(downloadUrl)
+		except OSError:
+			log.exception("Unable to open the NVDA download page")
+	onContinue()
 
 
 class AskAllowUsageStatsDialog(

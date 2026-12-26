@@ -204,6 +204,23 @@ def isSupportedOS():
 	return getWinVer() >= WIN7_SP1
 
 
+def isSupportedByNewerNVDA() -> bool:
+	"""Whether this system meets the minimum system requirements of NVDA 2024.1 to 2025.3, and of the NVDA ESR
+	versions based on NVDA 2025.3: Windows 8.1 and above, including 32-bit editions.
+	"""
+	return getWinVer() >= WIN81
+
+
+def isSupportedByOfficialNVDA() -> bool:
+	"""Whether this system meets the minimum system requirements of NVDA 2026.1:
+	64-bit editions of Windows 10, Windows Server 2016 and above, except for Windows 10 on ARM64.
+	"""
+	winVer = getWinVer()
+	if winVer.processorArchitecture == "ARM64":
+		return winVer >= WIN11
+	return winVer.processorArchitecture == "AMD64" and winVer >= WIN10
+
+
 UWP_OCR_DATA_PATH = os.path.expandvars(r"$windir\OCR")
 
 

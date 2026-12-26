@@ -733,12 +733,12 @@ def main():
 			braille.handler.message(_("NVDA started"))
 		except:
 			log.error("", exc_info=True)
-		if globalVars.appArgs.launcher:
-			from gui.startupDialogs import LauncherDialog
-			LauncherDialog.run()
-			# LauncherDialog will call doStartupDialogs() afterwards if required.
-		else:
-			wx.CallAfter(doStartupDialogs)
+		from gui.startupDialogs import askContinueRunningESR, LauncherDialog
+		# LauncherDialog will call doStartupDialogs() afterwards if required.
+		wx.CallAfter(
+			askContinueRunningESR,
+			LauncherDialog.run if globalVars.appArgs.launcher else doStartupDialogs,
+		)
 	import queueHandler
 	# Queue the handling of initial focus,
 	# as API handlers might need to be pumped to get the first focus event.

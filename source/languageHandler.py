@@ -56,7 +56,7 @@ LCIDS_TO_TRANSLATED_LOCALES = {
 }
 """
 Map Windows locale identifiers to language codes.
-These are Windows LCIDs that are used in NVDA but are not found in locale.windows_locale.
+These are Windows LCIDs for which NVDA's language code differs from locale.windows_locale, or which are missing from it.
 These have been added when new locales have been introduced to the translation system and
 we cannot use the results from the Windows function LCIDToLocaleName.
 """
@@ -128,13 +128,13 @@ def windowsLCIDToLocaleName(lcid: int) -> Optional[str]:
 	NVDA should avoid relying on LCIDs in future, as they have been deprecated by MS:
 	https://docs.microsoft.com/en-us/globalization/locale/locale-names
 	"""
+	# Check the manual mapping first, as newer Python versions map some of these LCIDs to other locales.
+	localeName = LCIDS_TO_TRANSLATED_LOCALES.get(lcid)
 	# From the locale.windows_locale in-line code documentation: (#4203)
 	# 	This list has been updated to include every locale up to Windows Vista.
 	# 	NOTE: this mapping is incomplete.
-	localeName = locale.windows_locale.get(lcid)
-	# Check a manual mapping before using Windows to look up the correct LCID locale name.
 	if not localeName:
-		localeName = LCIDS_TO_TRANSLATED_LOCALES.get(lcid)
+		localeName = locale.windows_locale.get(lcid)
 	if not localeName:
 		localeName = winKernel.LCIDToLocaleName(lcid)
 	if localeName:

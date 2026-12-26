@@ -15,7 +15,13 @@ from SystemTestSpy import (
 	_getLib,
 	_blockUntilConditionMet,
 )
-from SystemTestSpy.windows import getWindowHandle, waitUntilWindowFocused, windowWithHandleExists
+from SystemTestSpy.windows import (
+	GetForegroundWindowTitle,
+	getWindowHandle,
+	sendKeyboardEvent,
+	waitUntilWindowFocused,
+	windowWithHandleExists,
+)
 
 # Imported for type information
 from robot.libraries.OperatingSystem import OperatingSystem as _OpSysLib
@@ -120,9 +126,39 @@ def quits_from_keyboard():
 
 
 def test_desktop_shortcut():
-	spy = _nvdaLib.getSpyLib()
-	spy.emulateKeyPress("control+alt+n")
+	# Press Control+Alt+N using keybd_event
+	VK_CONTROL = 17
+	VK_MENU = 18  # Alt key
+	VK_N = 78  # 'N' key
+	KEYEVENTF_KEYDOWN = 0
+	KEYEVENTF_KEYUP = 2
+
+	# Press Control down
+	sendKeyboardEvent(VK_CONTROL, 0, KEYEVENTF_KEYDOWN, 0)
+	# Press Alt down
+	sendKeyboardEvent(VK_MENU, 0, KEYEVENTF_KEYDOWN, 0)
+	# Press N down
+	sendKeyboardEvent(VK_N, 0, KEYEVENTF_KEYDOWN, 0)
+	# Release N
+	sendKeyboardEvent(VK_N, 0, KEYEVENTF_KEYUP, 0)
+	# Release Alt
+	sendKeyboardEvent(VK_MENU, 0, KEYEVENTF_KEYUP, 0)
+	# Release Control
+	sendKeyboardEvent(VK_CONTROL, 0, KEYEVENTF_KEYUP, 0)
+
 	# Takes some time to exit a running process and start a new one
+	# This copy runs without the spy, so NVDA ESR asks whether to continue running first.
+	# The dialog is skipped on systems which can't run a newer version.
+	_blockUntilConditionMet(
+		getValue=GetForegroundWindowTitle,
+		giveUpAfterSeconds=15,
+		shouldStopEvaluator=lambda title: title in ("NVDA ESR", "Welcome to NVDA"),
+		errorMessage="Timed out waiting for NVDA to start from the desktop shortcut",
+	)
+	if GetForegroundWindowTitle() == "NVDA ESR":
+		VK_RETURN = 13
+		sendKeyboardEvent(VK_RETURN, 0, KEYEVENTF_KEYDOWN, 0)
+		sendKeyboardEvent(VK_RETURN, 0, KEYEVENTF_KEYUP, 0)
 	waitUntilWindowFocused("Welcome to NVDA", timeoutSecs=7)
 
 

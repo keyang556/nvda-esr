@@ -6,6 +6,7 @@
 """Unit tests for the Windows version module."""
 
 import unittest
+from unittest.mock import patch
 import sys
 import os
 import winVersion
@@ -85,3 +86,26 @@ class TestWinVersion(unittest.TestCase):
 		# Use os.environ to guard against platform.machine() giving odd results.
 		actualArchitecture = os.environ.get("PROCESSOR_ARCHITEW6432", os.environ["PROCESSOR_ARCHITECTURE"])
 		self.assertEqual(winVersion.getWinVer().processorArchitecture, actualArchitecture)
+
+	def test_isSupportedByNewerNVDA(self):
+		for winVer, architecture, expectedNewer, expectedOfficial in (
+			(winVersion.WIN7_SP1, "AMD64", False, False),
+			(winVersion.WIN8, "AMD64", False, False),
+			(winVersion.WIN81, "x86", True, False),
+			(winVersion.WIN81, "AMD64", True, False),
+			(winVersion.WIN10, "x86", True, False),
+			(winVersion.WIN10, "AMD64", True, True),
+			(winVersion.WIN10_22H2, "ARM64", True, False),
+			(winVersion.WIN11, "ARM64", True, True),
+			(winVersion.WIN11, "AMD64", True, True),
+		):
+			with self.subTest(winVer=winVer, architecture=architecture):
+				current = winVersion.WinVersion(
+					major=winVer.major,
+					minor=winVer.minor,
+					build=winVer.build,
+					processorArchitecture=architecture,
+				)
+				with patch("winVersion.getWinVer", return_value=current):
+					self.assertEqual(winVersion.isSupportedByNewerNVDA(), expectedNewer)
+					self.assertEqual(winVersion.isSupportedByOfficialNVDA(), expectedOfficial)

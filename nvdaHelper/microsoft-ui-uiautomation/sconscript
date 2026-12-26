@@ -40,6 +40,9 @@ env = env.Clone()
 # Building with msbuild requires windir to be set as environment variable,
 # otherwise the build fails with Visual Studio 2022
 env['ENV']['windir'] = os.environ['windir']
+# The C++/WinRT headers in newer Windows SDKs require runtimeobject.lib, which the project does not link against.
+# The linker appends the content of this environment variable to its arguments.
+env['ENV']['_LINK_'] = 'runtimeobject.lib'
 
 
 # We must ensure that msbuild uses the same platform toolset as the rest of NVDA.

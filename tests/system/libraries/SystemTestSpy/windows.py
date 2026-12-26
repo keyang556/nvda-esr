@@ -152,3 +152,18 @@ def getWindowHandle(windowClassName: str, windowName: str) -> HWNDVal:
 
 def windowWithHandleExists(handle: HWNDVal) -> bool:
 	return bool(windll.user32.IsWindow(handle))
+
+
+def sendKeyboardEvent(
+	vk: int,
+	scanCode: int,
+	flags: int,
+	extraInfo: int,
+):
+	"""Wrapper for ctypes.windll.user32.keybd_event to simulate keyboard events."""
+	return windll.user32.keybd_event(
+		vk,
+		scanCode,
+		flags,
+		extraInfo,
+	)

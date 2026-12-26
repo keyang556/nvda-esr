@@ -7,6 +7,7 @@
 """
 
 import unittest
+from unittest.mock import patch
 import languageHandler
 from languageHandler import LCID_NONE, LCIDS_TO_TRANSLATED_LOCALES
 from localesData import LANG_NAMES_TO_LOCALIZED_DESCS
@@ -49,6 +50,14 @@ class TestLocaleNameToWindowsLCID(unittest.TestCase):
 	def test_invalidLocale(self):
 		lcid = languageHandler.localeNameToWindowsLCID("zzzz")
 		self.assertEqual(lcid, LCID_NONE)
+
+
+class TestWindowsLCIDToLocaleName(unittest.TestCase):
+	def test_manualMappingTakesPrecedence(self):
+		"""Newer Python versions map the LCID for Central Kurdish to "ku_IQ", but NVDA uses "ckb"."""
+		LCID_CENTRAL_KURDISH = 1170
+		with patch.dict(locale.windows_locale, {LCID_CENTRAL_KURDISH: "ku_IQ"}):
+			self.assertEqual(languageHandler.windowsLCIDToLocaleName(LCID_CENTRAL_KURDISH), "ckb")
 
 
 class Test_Normalization_For_Win32(unittest.TestCase):
