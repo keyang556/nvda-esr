@@ -167,7 +167,6 @@ Vă rugăm să raportați în mod responsabil problemele de securitate, respect�
 - NVDA va anunța corect schimbările selecției la editarea textului unei celule în Microsoft Excel. (#15843)
 - S-a îmbunătățit fiabilitatea citirii automate a textului, în special în aplicațiile de tip terminal. (#15850, #16027, @Danstiv)
 - Parametrul din linia de comandă ``-h``/``--help`` funcționează din nou corect. (#16522, @XLTechie)
-- În aplicațiile care folosesc Java Access Bridge, NVDA va citi acum corect ultima linie goală a unui text în loc să repete linia anterioară. (#9376, @dmitrii-drobotov)
 - La navigarea cu tastele săgeți în casetele de text din aplicațiile care folosesc UI Automation, NVDA nu mai raportează uneori caracterul, cuvântul etc. greșit. (#16711, @jcsteh)
 - La lipirea în Calculatorul din Windows 10/11, NVDA raportează acum corect numărul complet lipit. (#16573, @TristanBurchett)
 - S-a adăugat suport pentru comenzile de examinare a textului pentru numele unui obiect în Visual Studio Code. (#16248, @Cary-Rowen)

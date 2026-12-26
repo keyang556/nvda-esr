@@ -166,7 +166,6 @@ Bezpečnostné chyby prosím zodpovedne nahlasujte pomocou [Inštrukcií o bezpe
 - NVDA správne oznamuje výber pri úpravách buniek v MS Excely. (#15843)
 - Zlepšená presnosť pri automatickom čítaní textu v termináloch. (#15850, #16027, @Danstiv)
 - Opäť správne na príkazovom riadku funguje parameter ``-h``/``--help`` (#16522, @XLTechie)
-- V aplikáciách postavených na Java Access Bridge, NVDA správne oznamuje posledný prázdny riadok a neopakuje opätovne predchádzajúci riadok. (#9376, @dmitrii-drobotov)
 - Pri navigácii v aplikáciách, ktoré využívajú UI Automation, NVDA viac neoznamuje nesprávny znak, slovo a pod. (#16711, @jcsteh)
 - Pri prilepení obsahu do kalkulačky v systéme Windows 10/11, NVDA oznámi celé vložené číslo. (#16573, @TristanBurchett)
 - Pridaná podpora pre príkazy na čítanie textu v názvoch objektov v aplikácii Visual Studio Code. (#16248, @Cary-Rowen)

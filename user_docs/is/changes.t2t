@@ -166,7 +166,6 @@ Vinsamlegast tilkynnið öryggisvandamál á ábyrgan hátt í samræmi við [ö
 - NVDA tilkynnir rétt um breytingar á vali þegar texta reits er breytt í Microsoft Excel. (#15843)
 - Bættur áreiðanleiki sjálfvirks textalesturs, sérstaklega í skipanalínuforritum. (#15850, #16027, @Danstiv)
 - Skipanalínurofinn ``-h``/``--help`` virkar aftur rétt. (#16522, @XLTechie)
-- Í forritum sem nota Java Access Bridge les NVDA nú rétt síðustu auðu línu texta í stað þess að endurtaka fyrri línu. (#9376, @dmitrii-drobotov)
 - Þegar farið er með örvalyklum um textareiti í forritum sem nota UI Automation tilkynnir NVDA ekki lengur stundum rangan staf, orð o.s.frv. (#16711, @jcsteh)
 - Þegar límt er í reiknivél Windows 10/11 tilkynnir NVDA nú rétt alla töluna sem límd var. (#16573, @TristanBurchett)
 - Bætt við stuðningi við skipanir fyrir textaskoðun á heiti hlutar í Visual Studio Code. (#16248, @Cary-Rowen)

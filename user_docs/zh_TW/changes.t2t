@@ -167,7 +167,6 @@ NVDA 新版資訊
 - 在 Microsoft Excel 中編輯儲存格文字時，NVDA 會正確讀出選取範圍的變更。 (#15843)
 - 提升自動讀出文字的可靠性，特別是在終端機應用程式中。 (#15850, #16027, @Danstiv)
 - 命令列參數 ``-h``/``--help`` 再次正常運作。 (#16522, @XLTechie)
-- 在使用 Java Access Bridge 的應用程式中，NVDA 現在會正確讀出文字的最後一個空白行，而不是重複前一行。 (#9376, @dmitrii-drobotov)
 - 在使用 UI Automation 之應用程式的文字方塊中以方向鍵瀏覽時，NVDA 不再有時報讀錯誤的字元、單字等。 (#16711, @jcsteh)
 - 在 Windows 10/11 小算盤中貼上時，NVDA 現在會正確報讀所貼上的完整數字。 (#16573, @TristanBurchett)
 - 在 Visual Studio Code 中新增以文字檢閱指令檢閱物件名稱的支援。 (#16248, @Cary-Rowen)

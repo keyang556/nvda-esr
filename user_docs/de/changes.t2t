@@ -167,7 +167,6 @@ Bitte melden Sie Sicherheitslücken verantwortungsvoll gemäß der [security pol
 - NVDA teilt Änderungen bei der Auswahl korrekt mit, wenn der Text einer Zelle in Microsoft Excel bearbeitet wird. (#15843)
 - Es ist wieder möglich, die Konfiguration zuverlässig auf die Standard-Einstellungen zurückzusetzen. (#16755, @Emil-18)
 - Der Kommandozeilen-Parameter ``--help`` bzw. ``h`` funktioniert wieder korrekt. (#16522, @XLTechie)
-- In Anwendungen, die Java Access Bridge verwenden, liest NVDA jetzt die letzte Leerzeile eines Textes korrekt vor, anstatt die vorherige Zeile zu wiederholen. (#9376, @dmitrii-drobotov)
 - Beim Navigieren mit den Cursor-Tasten in Textfeldern in Anwendungen, die UIA verwenden, teilt NVDA nicht mehr manchmal das falsche Zeichen mit, Wort usw. (#16711, @jcsteh)
 - Beim Einfügen im Rechner von Windows 10/11 meldet NVDA jetzt korrekt die gesamte eingefügte Zahl. (#16573, @TristanBurchett)
 - Unterstützung für Befehle zum Textbetrachten für den Namen eines Objekts in Visual Studio Code hinzugefügt. (#16248, @Cary-Rowen)

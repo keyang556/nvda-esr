@@ -167,7 +167,6 @@ Merci de divulguer les problèmes de sécurité de manière responsable, conform
 - NVDA annoncera correctement les changements de sélection lors de l'édition du texte d'une cellule dans Microsoft Excel. (#15843)
 - Amélioration de la fiabilité de la lecture automatique de texte, en particulier dans les terminaux. (#15850, #16027, @Danstiv)
 - Le paramètre de ligne de commande ``-h``/``--help`` fonctionne de nouveau correctement. (#16522, @XLTechie)
-- Dans les applications utilisant Java Access Bridge, NVDA annoncera désormais correctement la dernière ligne vide d'un texte au lieu de répéter la ligne précédente. (#9376, @dmitrii-drobotov)
 - Lors de la navigation avec les touches de curseur dans les zones d'édition des applications utilisant UI Automation, NVDA n'annoncera plus parfois le mauvais caractère, mot, etc. (#16711, @jcsteh)
 - Lors du collage dans la calculatrice de Windows 10/11, NVDA annoncera désormais correctement le nombre collé entièrement. (#16573, @TristanBurchett)
 - Ajout de la prise en charge des commandes de révision de texte pour le nom d'un objet dans Visual Studio Code. (#16248, @Cary-Rowen)

@@ -172,7 +172,6 @@ Molimo odgovorno prijavite bezbednosne probleme praćenjem NVDA [politike bezbed
 - NVDA će ispravno izgovarati promene izbora kada se uređuje tekst ćelije u Microsoft Excelu. (#15843)
 - Poboljšana pouzdanost automatskog čitanja teksta, posebno u terminal aplikacijama. (#15850, #16027, @Danstiv)
 - Opcija komandne linije ``-h``/``--help`` ponovo ispravno radi. (#16522, @XLTechie)
-- U aplikacijama koje koriste Java Access Bridge, NVDA će sada ispravno pročitati poslednji prazan red teksta umesto da ponovi prethodni red. (#9376, @dmitrii-drobotov)
 - Kada se krećete kursorskim tasterima po tekstualnim poljima u aplikacijama koje koriste UI Automation, NVDA više neće ponekad prijavljivati pogrešan znak, reč, i tako dalje. (#16711, @jcsteh)
 - Kada nalepite tekst u Windows 10/11 Kalkulator, NVDA sada ispravno prijavljuje celi broj koji je nalepljen. (#16573, @TristanBurchett)
 - Dodata podrška za komande pregleda teksta za ime objekta u programu Visual Studio Code. (#16248, @Cary-Rowen)

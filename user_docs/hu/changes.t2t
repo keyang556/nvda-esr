@@ -166,7 +166,6 @@ Kérjük, a biztonsági hibákat felelősségteljesen, az NVDA [biztonsági irá
 - Microsoft Excel: Az NVDA már helyesen jelenti be a kijelölés változásait egy cella szövegének szerkesztése közben. (#15843)
 - Javult az automatikusan változó szövegek kezelése főleg különbőző terminál programokban. (#15850, #16027, @Danstiv)
 - A '-h'/'--help' parancssori kapcsolók ismét megfelelően működnek. (#16522, @XLTechie)
-- Java Access Bridge-t használó alkalmazások esetén az NVDA már helyesen jelenti be egy szöveg utolsó üres sorát, és már nem mondja be ilyenkor az előző sort. (#9376, @dmitrii-drobotov)
 - Ha a kurzormozgató billentyűkkel navigálunk UI automationt használó alkalmazások szövegmezőiben, az NVDA már nem mond be helytelen karaktert vagy szót. (#16711, @jcsteh)
 - Windows 10/11 Számológép: Számok beillesztése esetén az NVDA már helyesen jelenti be a teljes beillesztett számot. (#16573, @TristanBurchett)
 - Visual Studio Code: Támogatás objektumok nevének szövegáttekintő parancsokkal való eléréséhez. (#16248, @Cary-Rowen)

@@ -472,7 +472,10 @@ class WordDocumentTextInfo(UIATextInfo):
 					textRange,
 					UIACustomAttributeID.PAGE_NUMBER,
 				)
-				if isinstance(pageNumber, int):
+				# Only use valid page numbers (>= 1). Word returns -1 when the value is not available,
+				# particularly when navigating backwards to the first line of a page.
+				# In such cases, we fall back to the control field page number in getTextWithFields.
+				if isinstance(pageNumber, int) and pageNumber > 0:
 					formatField.field["page-number"] = pageNumber
 				sectionNumber = UIARemote.msWord_getCustomAttributeValue(
 					docElement, textRange, UIACustomAttributeID.SECTION_NUMBER

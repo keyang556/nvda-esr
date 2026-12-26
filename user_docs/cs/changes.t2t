@@ -166,7 +166,6 @@ Bezpečnostní problémy prosím oznamujte zodpovědně podle [zásad zabezpeče
 - NVDA správně oznamuje změny výběru při úpravě textu buňky v Microsoft Excelu. (#15843)
 - Zlepšena spolehlivost automatického čtení textu, zejména v terminálových aplikacích. (#15850, #16027, @Danstiv)
 - Přepínač příkazového řádku ``-h``/``--help`` opět funguje správně. (#16522, @XLTechie)
-- V aplikacích používajících Java Access Bridge NVDA nyní správně přečte poslední prázdný řádek textu namísto opakování předchozího řádku. (#9376, @dmitrii-drobotov)
 - Při pohybu kurzorovými klávesami v textových polích aplikací používajících UI Automation již NVDA občas neoznamuje nesprávný znak, slovo atd. (#16711, @jcsteh)
 - Při vkládání do Kalkulačky ve Windows 10/11 NVDA nyní správně oznámí celé vložené číslo. (#16573, @TristanBurchett)
 - Přidána podpora příkazů pro prohlížení textu u názvu objektu ve Visual Studio Code. (#16248, @Cary-Rowen)

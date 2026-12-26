@@ -166,7 +166,6 @@ Vui lòng báo các vẫn để theo [chính sách bảo mật của NVDA https:
 - NVDA sẽ thông báo đúng các thay đổi vùng chọn khi chỉnh sửa văn bản của ô trong Microsoft Excel. (#15843)
 - Cải thiện độ tin cậy của việc đọc văn bản tự động, đặc biệt là trong các ứng dụng terminal. (#15850, #16027, @Danstiv)
 - Dòng lệnh chuyển ``-h``/``--help`` lại hoạt động chính xác. (#16522, @XLTechie)
-- Trong các ứng dụng dùng Java Access Bridge, NVDA giờ đây sẽ đọc chính xác dòng trắng cuối cùng của một văn bản thay vì lặp lại dòng trước. (#9376, @dmitrii-drobotov)
 - Khi điều hướng với các phím con trỏ trong các hộp nhập văn bản trong các ứng dụng có dùng UI Automation, NVDA không còn tình trạng thỉnh thoảng thông báo sai kí tự, từ, v...v.... (#16711, @jcsteh)
 - Khi dán vào Calculator của Windows 10/11, NVDA giờ đây sẽ đọc chính xác toàn bộ số đã được dán vào. (#16573, @TristanBurchett)
 - Đã thêm hỗ trợ cho các lệnh duyệt văn bản cho một đối tượng trong Visual Studio Code. (#16248, @Cary-Rowen)

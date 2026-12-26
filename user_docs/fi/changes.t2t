@@ -167,7 +167,6 @@ Ilmoitathan tietoturvaongelmista vastuullisesti NVDA:n [tietoturvakäytännön h
 - NVDA ilmaisee oikein valinnan muutokset Microsoft Excelissä solun tekstiä muokattaessa. (#15843)
 - Paranneltu automaattisen tekstin lukemisen luotettavuutta erityisesti päätesovelluksissa. (#15850, #16027, @Danstiv)
 - Komentorivivalitsin ``-h``/``--help`` toimii taas oikein. (#16522, @XLTechie)
-- NVDA lukee nyt oikein Java Access Bridgeä käyttävissä sovelluksissa tekstin viimeisen tyhjän rivin sen sijaan, että toistaisi edellisen rivin. (#9376, @dmitrii-drobotov)
 - NVDA ei enää toisinaan puhu väärää merkkiä, sanaa jne., kun UI Automation -rajapintaa käyttävien sovellusten tekstikentissä liikutaan nuolinäppäimillä. (#16711, @jcsteh)
 - Kun tekstiä liitetään Windows 10:n/11:n laskimeen, NVDA puhuu nyt oikein koko liitetyn numeron. (#16573, @TristanBurchett)
 - Lisätty Visual Studio Codeen tuki objektin nimen lukemiselle tekstintarkastelukomennoilla. (#16248, @Cary-Rowen)

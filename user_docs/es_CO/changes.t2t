@@ -166,7 +166,6 @@ Por favor, divulga responsablemente los problemas de seguridad siguiendo la [pol
 - NVDA anunciará correctamente los cambios de selección al editar una celda de texto en Microsoft Excel. (#15843)
 - Mejorada la fiabilidad de la lectura automática de texto, especialmente  en aplicaciones de terminal. (#15850, #16027, @Danstiv)
 - El conmutador de línea de órdenes ``-h``/``--help`` funciona apropiadamente de nuevo. (#16522, @XLTechie)
-- En aplicaciones que utilicen Java Access Bridge, NVDA ahora leerá correctamente la última línea en blanco de un texto en lugar de repetir la línea anterior. (#9376, @dmitrii-drobotov)
 - Al navegar con las flechas en cuadros de texto en aplicaciones que utilicen UI Automation, NVDA ya no anuncia a veces el carácter, palábra, etc. erróneas (#16711, @jcsteh)
 - Al pegar en la calculadora de Windows 10/11, NVDA ahora anuncia correctamente el número entero pegado. (#16573, @TristanBurchett)
 - Añadido soporte para órdenes de revisión de texto para el nombre de un objeto en Visual Studio Code. (#16248, @Cary-Rowen)

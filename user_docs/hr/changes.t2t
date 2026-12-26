@@ -171,7 +171,6 @@ Molimo vas da odgovorno prijavljujete sigurnosne probleme sljedeći NVDA [sigurn
 - NVDA će ispravno izgovarati promjene u označavanju pri uređivanju teksta ćelije u Microsoft Excelu. (#15843)
 - Unapređena pouzdanost automatskog čitanja teksta, osobito u aplikacijama naredbenog retka. (#15850, #16027, @Danstiv)
 - Prekidač naredbenog retka ``-h``/``--help`` ponovno radi ispravno. (#16522, @XLTechie)
-- U aplikacijama koje koriste Jawa access bridge, NVDA će sada ispravno pročitati zadnji prazan redak teksta umjesto ponavljanja prethodnog retka teksta. (#9376, @dmitrii-drobotov)
 - Prilikom navigacije pomoću tipki kursora u tekstualnim okvirima u aplikacijama koje koriste automatizaciju korisničkog sučelja, NVDA više ponekad ne prijavljuje pogrešan znak, riječ itd. (#16711, @jcsteh)
 - Pri ljepljenju u Windows 10/11 kalkulator, NVDA sada ispravno čita cijeli broj koji je zalijepljen. (#16573, @TristanBurchett)
 - Dodana je podrška za prečace za pregledavanje teksta za ime objekta u Visual Studio Codeu. (#16248, @Cary-Rowen)

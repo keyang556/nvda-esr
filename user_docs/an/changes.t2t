@@ -166,7 +166,6 @@ Per favor, informe d'os problemas de seguranza de traza responsable seguindo a [
 - NVDA anunciará correctament los cambios de selección en editar lo texto d'una celda en Microsoft Excel. (#15843)
 - S'ha millorau la fiabilidat d'a lectura automatica de texto, especialment en aplicacions de terminal. (#15850, #16027, @Danstiv)
 - Lo parametro d'a linia d'ordens ``-h``/``--help`` torna a funcionar correctament. (#16522, @XLTechie)
-- En aplicacions que usan Java Access Bridge, NVDA agora leyerá correctament la zaguera linia en blanco d'un texto en cuenta de repetir la linia anterior. (#9376, @dmitrii-drobotov)
 - En navegar con las flechas per quadros de texto en aplicacions que usan UI Automation, NVDA ya no anuncia a vegadas lo caracter, la parola, etc. incorrectos. (#16711, @jcsteh)
 - En apegar en la Calculadora de Windows 10/11, NVDA agora anuncia correctament lo numero completo apegau. (#16573, @TristanBurchett)
 - S'ha anyadiu suporte pa las ordens de revisión de texto en lo nombre d'un obchecto en Visual Studio Code. (#16248, @Cary-Rowen)

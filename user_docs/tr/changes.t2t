@@ -167,7 +167,6 @@ Lütfen güvenlik sorunlarını NVDA'nın [güvenlik politikası https://github.
 - NVDA, Microsoft Excel'de bir hücrenin metnini düzenlerken seçim değişikliklerini doğru bir şekilde seslendirecek. (#15843)
 - Özellikle terminal uygulamalarında otomatik metin okumanın güvenilirliği artırıldı. (#15850, #16027, @Danstiv)
 - ``-h``/``--help`` komut satırı komutu yeniden doğru biçimde çalışıyor. (#16522, @XLTechie)
-- Java Access Bridge kullanan uygulamalarda, NVDA bir önceki satırı tekrarlamak yerine metnin son boş satırını doğru bir şekilde okuyacak. (#9376, @ dmitrii - drobotov)
 - UI Otomasyonu kullanan uygulamaların metin kutularında ok tuşlarıyla dolaşırken, NVDA bazen yanlış karakteri, kelimeyi vb. seslendirmeyecek. (#16711, @jcsteh)
 - Windows 10/11 hesap makinesinde panodan yapıştırıldığında, NVDA yapıştırılan tam sayıyı doğru bir şekilde seslendirecek. (#16573, @TristanBurchett)
 - Visual Studio Code'da bir nesnenin adı için metin inceleme komutları için destek eklendi. (# 16248, @ Cary - Rowen)

@@ -166,7 +166,6 @@ Rapportera säkerhetsproblem på ett ansvarsfullt sätt enligt NVDA:s [säkerhet
 - NVDA läser korrekt upp markeringsändringar när en cells text redigeras i Microsoft Excel. (#15843)
 - Förbättrad tillförlitlighet för automatisk textuppläsning, särskilt i terminalprogram. (#15850, #16027, @Danstiv)
 - Kommandoradsväxeln ``-h``/``--help`` fungerar korrekt igen. (#16522, @XLTechie)
-- I program som använder Java Access Bridge läser NVDA nu korrekt den sista tomma raden i en text i stället för att upprepa föregående rad. (#9376, @dmitrii-drobotov)
 - Vid navigering med piltangenterna i textrutor i program som använder UI Automation rapporterar NVDA inte längre ibland fel tecken, ord osv. (#16711, @jcsteh)
 - När man klistrar in i Kalkylatorn i Windows 10/11 rapporterar NVDA nu korrekt hela det inklistrade talet. (#16573, @TristanBurchett)
 - Lade till stöd för kommandon för textgranskning av ett objekts namn i Visual Studio Code. (#16248, @Cary-Rowen)

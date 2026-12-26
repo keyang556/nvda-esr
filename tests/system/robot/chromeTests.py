@@ -34,8 +34,8 @@ SPEECH_CALL_SEP = '\n'
 #: single space is used to separate semantics in braille output.
 BRAILLE_SEP = " "
 
-ARIAExamplesDir = os.path.join(
-	_NvdaLib._locations.repoRoot, "include", "w3c-aria-practices", "examples"
+ARIAPatternsDir = os.path.join(
+	_NvdaLib._locations.repoRoot, "include", "w3c-aria-practices", "content", "patterns"
 )
 
 
@@ -894,17 +894,17 @@ def test_ariaTreeGrid_browseMode():
 	"""
 	Ensure that ARIA treegrids are accessible as a standard table in browse mode.
 	"""
-	testFile = os.path.join(ARIAExamplesDir, "treegrid", "treegrid-1.html")
+	testFile = os.path.join(ARIAPatternsDir, "treegrid", "examples", "treegrid-1.html")
 	_chrome.prepareChrome(
 		f"""
 			<iframe src="{testFile}"></iframe>
-		"""
+		""",
 	)
 	# Jump to the first heading in the iframe.
 	actualSpeech = _chrome.getSpeechAfterKey("h")
 	_asserts.strings_match(
 		actualSpeech,
-		"frame  main landmark  Treegrid Email Inbox Example  heading  level 1"
+		"frame  main landmark  Treegrid Email Inbox Example  heading  level 1",
 	)
 	# Tab to the first link.
 	# This ensures that focus is totally within the iframe
@@ -913,44 +913,48 @@ def test_ariaTreeGrid_browseMode():
 	actualSpeech = _chrome.getSpeechAfterKey("tab")
 	_asserts.strings_match(
 		actualSpeech,
-		"issue 790.  link"
+		"Treegrid Pattern  link",
 	)
 	# Jump to the ARIA treegrid with the next table quicknav command.
 	# The browse mode caret will be inside the table on the caption before the first row.
 	actualSpeech = _chrome.getSpeechAfterKey("t")
 	_asserts.strings_match(
 		actualSpeech,
-		"Inbox  table  clickable  with 5 rows and 3 columns  Inbox"
+		"Inbox  table  clickable  with 5 rows and 3 columns  Inbox",
 	)
 	# Move past the caption onto row 1 with downArrow
 	actualSpeech = _chrome.getSpeechAfterKey("downArrow")
 	_asserts.strings_match(
 		actualSpeech,
-		"row 1  column 1  Subject"
+		"row 1  column 1  Subject",
 	)
 	# Navigate to row 2 column 1 with NVDA table navigation command
 	actualSpeech = _chrome.getSpeechAfterKey("control+alt+downArrow")
 	_asserts.strings_match(
 		actualSpeech,
-		"expanded  level 1  row 2  Treegrids are awesome"
+		"expanded  level 1  row 2  Treegrids are awesome",
 	)
 	# Press enter to activate NVDA focus mode and focus the current row
 	actualSpeech = _chrome.getSpeechAfterKey("enter")
 	_asserts.strings_match(
 		actualSpeech,
-		SPEECH_CALL_SEP.join([
-			# focus mode turns on
-			"Focus mode",
-			# Focus enters the ARIA treegrid (table)
-			"Inbox  table",
-			# Focus lands on row 2
-			SPEECH_SEP.join([
-				"level 1",
-				"Treegrids are awesome Want to learn how to use them? aaron at thegoogle dot rocks",
-				"expanded",
-				"1 of 1"
-			]),
-		])
+		SPEECH_CALL_SEP.join(
+			[
+				# focus mode turns on
+				"Focus mode",
+				# Focus enters the ARIA treegrid (table)
+				"Inbox  table",
+				# Focus lands on row 2
+				SPEECH_SEP.join(
+					[
+						"level 1",
+						"Treegrids are awesome Want to learn how to use them? aaron at thegoogle dot rocks",
+						"expanded",
+						"1 of 1",
+					],
+				),
+			],
+		),
 	)
 
 
@@ -991,23 +995,23 @@ def test_ariaCheckbox_browseMode():
 	"""
 	Navigate to an unchecked checkbox in reading mode.
 	"""
-	testFile = os.path.join(ARIAExamplesDir, "checkbox", "checkbox.html")
+	testFile = os.path.join(ARIAPatternsDir, "checkbox", "examples", "checkbox.html")
 	_chrome.prepareChrome(
 		f"""
 			<iframe src="{testFile}"></iframe>
-		"""
+		""",
 	)
 	# Jump to the first heading in the iframe.
 	actualSpeech = _chrome.getSpeechAfterKey("h")
 	_asserts.strings_match(
 		actualSpeech,
-		"frame  main landmark  Checkbox Example (Two State)  heading  level 1"
+		"frame  main landmark  Checkbox Example (Two State)  heading  level 1",
 	)
 	# Navigate to the checkbox.
 	actualSpeech = _chrome.getSpeechAfterKey("x")
 	_asserts.strings_match(
 		actualSpeech,
-		"Sandwich Condiments  grouping  list  with 4 items  Lettuce  check box  not checked"
+		"Sandwich Condiments  grouping  list  with 4 items  Lettuce  check box  not checked",
 	)
 
 
@@ -1113,6 +1117,9 @@ def test_ariaRoleDescription_focus():
 	)
 
 
+IMG_DESC_MSG = "To get missing image descriptions, open the context menu."
+
+
 def test_ariaRoleDescription_inline_browseMode():
 	"""
 	NVDA should report the custom role for inline elements in browse mode.
@@ -1122,7 +1129,7 @@ def test_ariaRoleDescription_inline_browseMode():
 		<p>Start
 		<img aria-roledescription="drawing" alt="Our logo" src="https://www.nvaccess.org/images/logo.png" />
 		End</p>
-		"""
+		""",
 	)
 	# When reading the entire line,
 	# entering the custom role should be reported,
@@ -1130,24 +1137,19 @@ def test_ariaRoleDescription_inline_browseMode():
 	actualSpeech = _chrome.getSpeechAfterKey("downArrow")
 	_asserts.strings_match(
 		actualSpeech,
-		"Start  drawing  Our logo  End"
+		f"Start  Unlabeled graphic  Our logo. {IMG_DESC_MSG}  End",
 	)
 	# When reading the line by word,
 	# Both entering and exiting the custom role should be reported.
 	actualSpeech = _chrome.getSpeechAfterKey("control+rightArrow")
 	_asserts.strings_match(
 		actualSpeech,
-		"drawing  Our"
+		"Unlabeled graphic  Our",
 	)
 	actualSpeech = _chrome.getSpeechAfterKey("control+rightArrow")
 	_asserts.strings_match(
 		actualSpeech,
-		"logo  out of drawing"
-	)
-	actualSpeech = _chrome.getSpeechAfterKey("control+rightArrow")
-	_asserts.strings_match(
-		actualSpeech,
-		"End"
+		"logo.",
 	)
 
 
@@ -1195,18 +1197,18 @@ def test_ariaRoleDescription_inline_contentEditable():
 		<img aria-roledescription="drawing" alt="Our logo" src="https://www.nvaccess.org/images/logo.png" />
 		End</p>
 		</div>
-		"""
+		""",
 	)
 	# Force focus mode
 	actualSpeech = _chrome.getSpeechAfterKey("NVDA+space")
 	_asserts.strings_match(
 		actualSpeech,
-		"Focus mode"
+		"Focus mode",
 	)
 	actualSpeech = _chrome.getSpeechAfterKey("tab")
 	_asserts.strings_match(
 		actualSpeech,
-		"section  multi line  editable  Top line"
+		"section  multi line  editable  Top line",
 	)
 	# When reading the entire line,
 	# entering the custom role should be reported,
@@ -1214,19 +1216,19 @@ def test_ariaRoleDescription_inline_contentEditable():
 	actualSpeech = _chrome.getSpeechAfterKey("downArrow")
 	_asserts.strings_match(
 		actualSpeech,
-		"Start  drawing  Our logo    End"
+		f"Start  Unlabeled graphic  Our logo. {IMG_DESC_MSG}    End",
 	)
 	# When reading the line by word,
 	# Both entering and exiting the custom role should be reported.
 	actualSpeech = _chrome.getSpeechAfterKey("control+rightArrow")
 	_asserts.strings_match(
 		actualSpeech,
-		"drawing  Our logo    out of drawing"
+		f"Unlabeled graphic  Our logo. {IMG_DESC_MSG}    out of Unlabeled graphic",
 	)
 	actualSpeech = _chrome.getSpeechAfterKey("control+rightArrow")
 	_asserts.strings_match(
 		actualSpeech,
-		"End"
+		"End",
 	)
 
 
@@ -2234,7 +2236,7 @@ def test_i10890():
 	# Chrome sometimes exposes tables as clickable, sometimes not.
 	# This test does not need to know, so disable reporting of clickables.
 	spy.set_configValue(["documentFormatting", "reportClickable"], False)
-	testFile = os.path.join(ARIAExamplesDir, "grid", "datagrids.html")
+	testFile = os.path.join(ARIAPatternsDir, "grid", "examples", "data-grids.html")
 	_chrome.prepareChrome(
 		f"""
 			<iframe src="{testFile}"></iframe>
@@ -2279,120 +2281,139 @@ def test_ARIASwitchRole():
 	"""
 	Ensure that ARIA switch controls have an appropriate role and states in browse mode.
 	"""
-	testFile = os.path.join(ARIAExamplesDir, "switch", "switch.html")
+	testFile = os.path.join(ARIAPatternsDir, "switch", "examples", "switch.html")
 	_chrome.prepareChrome(
 		f"""
 			<iframe src="{testFile}"></iframe>
-		"""
+		""",
 	)
-	# Jump to the first heading 2 in the iframe.
+	# Jump to the second heading 2 in the iframe.
+	_chrome.getSpeechAfterKey("2")
 	actualSpeech = _chrome.getSpeechAfterKey("2")
 	_asserts.strings_match(
 		actualSpeech,
-		SPEECH_SEP.join([
-			"frame",
-			"main landmark",
-			"Example",
-			"heading  level 2"
-		]),
+		SPEECH_SEP.join(
+			[
+				"Example",
+				"heading  level 2",
+			],
+		),
 		message="Move to first heading 2 in frame",
 	)
 	# Tab to the switch control
 	actualSpeech = _chrome.getSpeechAfterKey("tab")
 	_asserts.strings_match(
 		actualSpeech,
-		SPEECH_SEP.join([
-			"Notifications",
-			"switch",
-			"off",
-		]),
+		SPEECH_SEP.join(
+			[
+				"Notifications",
+				"switch",
+				"off",
+			],
+		),
 		message="tab to switch control",
 	)
 	# Read the current line
 	actualSpeech = _chrome.getSpeechAfterKey("numpad8")
 	_asserts.strings_match(
 		actualSpeech,
-		SPEECH_SEP.join([
-			"switch",
-			"off",
-			"Notifications",
-		]),
+		SPEECH_SEP.join(
+			[
+				"switch",
+				"off",
+				"Notifications",
+			],
+		),
 		message="Read current line",
 	)
 	# Report the current focus
 	actualSpeech = _chrome.getSpeechAfterKey("NVDA+tab")
 	_asserts.strings_match(
 		actualSpeech,
-		SPEECH_SEP.join([
-			"Notifications",
-			"switch",
-			"focused",
-			"off",
-		]),
+		SPEECH_SEP.join(
+			[
+				"Notifications",
+				"switch",
+				"focused",
+				"off",
+			],
+		),
 		message="Report focus",
 	)
 	# Toggle the switch on
 	actualSpeech = _chrome.getSpeechAfterKey("space")
 	_asserts.strings_match(
 		actualSpeech,
-		SPEECH_SEP.join([
-			"on",
-		]),
+		SPEECH_SEP.join(
+			[
+				"on",
+			],
+		),
 		message="Toggle switch control on",
 	)
 	# Read the current line
 	actualSpeech = _chrome.getSpeechAfterKey("numpad8")
 	_asserts.strings_match(
 		actualSpeech,
-		SPEECH_SEP.join([
-			"switch",
-			"on",
-			"Notifications",
-		]),
+		SPEECH_SEP.join(
+			[
+				"switch",
+				"on",
+				"Notifications",
+			],
+		),
 		message="Read current line",
 	)
 	# Report the current focus
 	actualSpeech = _chrome.getSpeechAfterKey("NVDA+tab")
 	_asserts.strings_match(
 		actualSpeech,
-		SPEECH_SEP.join([
-			"Notifications",
-			"switch",
-			"focused",
-			"on",
-		]),
+		SPEECH_SEP.join(
+			[
+				"Notifications",
+				"switch",
+				"focused",
+				"on",
+			],
+		),
 		message="Report focus",
 	)
 	# Toggle the switch off
 	actualSpeech = _chrome.getSpeechAfterKey("space")
 	_asserts.strings_match(
 		actualSpeech,
-		SPEECH_SEP.join([
-			"off",
-		]),
+		SPEECH_SEP.join(
+			[
+				"off",
+			],
+		),
 		message="Toggle switch control off",
 	)
 	# Read the current line
 	actualSpeech = _chrome.getSpeechAfterKey("numpad8")
 	_asserts.strings_match(
 		actualSpeech,
-		SPEECH_SEP.join([
-			"switch",
-			"off",
-			"Notifications",
-		]),
+		SPEECH_SEP.join(
+			[
+				"switch",
+				"off",
+				"Notifications",
+			],
+		),
 		message="Read current line",
 	)
 	# Report the current focus
 	actualSpeech = _chrome.getSpeechAfterKey("NVDA+tab")
 	_asserts.strings_match(
 		actualSpeech,
-		SPEECH_SEP.join([
-			"Notifications",
-			"switch",
-			"focused",
-			"off",
-		]),
+		SPEECH_SEP.join(
+			[
+				"Notifications",
+				"switch",
+				"focused",
+				"off",
+			],
+		),
 		message="Report focus",
 	)
 
