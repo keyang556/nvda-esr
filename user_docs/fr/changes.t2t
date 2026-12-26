@@ -21,6 +21,7 @@ Merci de divulguer les problèmes de sécurité de manière responsable, conform
 == Changements ==
 - Lorsque NVDA ESR démarre sous Windows 8.1 ou ultérieur, il demande s'il faut continuer et propose d'ouvrir la page de téléchargement d'une version plus récente de NVDA.
 - Sous Windows 7, la mise à jour de sécurité KB2533623 ou une mise à jour ultérieure qui la remplace, telle que KB3063858, doit être installée.
+- L'installateur de NVDA ne joue plus de son au lancement. (#14068)
 - Mises à jour de composants :
   - Mise à jour du traducteur braille Liblouis à la version [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
     - Ajout de nouvelles tables pour le kirghize et pour l’ukrainien avec lettres européennes.

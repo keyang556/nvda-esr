@@ -21,6 +21,7 @@ Lütfen güvenlik sorunlarını NVDA'nın [güvenlik politikası https://github.
 == Değişiklikler ==
 - NVDA ESR, Windows 8.1 veya sonrasında başlatıldığında devam edilip edilmeyeceğini sorar ve NVDA'nın daha yeni bir sürümünün indirme sayfasını açmayı önerir.
 - Windows 7'de KB2533623 güvenlik güncellemesi veya KB3063858 gibi onun yerini alan daha sonraki bir güncelleme kurulu olmalıdır.
+- NVDA kurulumu başlatıldığında ses çalmayacak. (#14068)
 - Bileşen güncellemeleri:
   - Liblouis Braille çeviricisi [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0] sürümüne güncellendi. (#21243, @LeonarddeR)
     - Kırgızca ve Avrupa harfleri içeren Ukraynaca için yeni tablolar eklendi.

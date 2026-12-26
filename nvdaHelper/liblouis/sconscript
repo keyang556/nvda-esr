@@ -106,7 +106,12 @@ env.Install(sourceDir, louisLib)
 louisPython = env.Substfile(
 	outDir.File("__init__.py"),
 	louisRootDir.File("python/louis/__init__.py.in"),
-	SUBST_DICT={"###LIBLOUIS_SONAME###": louisLib[0].name},
+	SUBST_DICT={
+		"###LIBLOUIS_SONAME###": louisLib[0].name,
+		# Python 3.8 can't evaluate the type hints used by liblouis.
+		"from atexit import register": "from __future__ import annotations\nfrom atexit import register",
+		"TableListT = list[str | bytes]": 'TableListT = "list[str | bytes]"',
+	},
 )
 
 env.Install(

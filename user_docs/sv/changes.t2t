@@ -20,6 +20,7 @@ Rapportera säkerhetsproblem på ett ansvarsfullt sätt enligt NVDA:s [säkerhet
 == Ändringar ==
 - När NVDA ESR startas på Windows 8.1 eller senare frågar det om du vill fortsätta och erbjuder att öppna nedladdningssidan för en nyare version av NVDA.
 - På Windows 7 måste säkerhetsuppdateringen KB2533623 eller en senare uppdatering som ersätter den, till exempel KB3063858, vara installerad.
+- NVDA:s installationsprogram spelar inte längre upp ett ljud när det startas. (#14068)
 - Komponentuppdateringar:
   - Liblouis har uppdaterats till [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
     - Nya tabeller har lagts till för kirgiziska och för ukrainska med europeiska bokstäver.

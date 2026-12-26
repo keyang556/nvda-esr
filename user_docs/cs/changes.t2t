@@ -20,6 +20,7 @@ Bezpečnostní problémy prosím oznamujte zodpovědně podle [zásad zabezpeče
 == Změny ==
 - Při spuštění ve Windows 8.1 nebo novějším se NVDA ESR zeptá, zda pokračovat, a nabídne otevření stránky pro stažení novější verze NVDA.
 - Ve Windows 7 musí být nainstalována aktualizace zabezpečení KB2533623 nebo novější aktualizace, která ji nahrazuje, například KB3063858.
+- Instalační program NVDA již při spuštění nepřehrává zvuk. (#14068)
 - Aktualizace komponent:
   - Liblouis aktualizováno na verzi [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
     - Přidány nové tabulky pro kyrgyzštinu a pro ukrajinštinu s evropskými písmeny.

@@ -26,6 +26,7 @@ Molimo odgovorno prijavite bezbednosne probleme praćenjem NVDA [politike bezbed
 == Promene ==
 - Kada se NVDA ESR pokrene na Windowsu 8.1 ili novijem, pita da li želite da nastavite i nudi otvaranje stranice za preuzimanje novije verzije programa NVDA.
 - Na Windowsu 7 mora biti instalirana bezbednosna ispravka KB2533623 ili kasnija ispravka koja je zamenjuje, kao što je KB3063858.
+- NVDA instalacija više ne reprodukuje zvuk kada se pokrene. (#14068)
 - Ažurirane komponente:
   - Ažuriran Liblouis brajev prevodilac na [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
     - Dodate su nove tabele za kirgiski i za ukrajinski sa evropskim slovima.

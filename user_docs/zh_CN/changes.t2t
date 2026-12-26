@@ -21,6 +21,7 @@ NVDA 更新日志
 == 改进 ==
 - 当 NVDA ESR 在 Windows 8.1 或更高版本上启动时，会询问是否继续，并提供打开较新版本 NVDA 下载页面的选项。
 - 在 Windows 7 上，必须安装安全更新 KB2533623 或取代它的后续更新，例如 KB3063858。
+- 取消了 NVDA 安装程序启动时的提示音。(#14068)
 - 组件更新：
   - 将 Liblouis 盲文翻译器更新到 [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]。(#21243, @LeonarddeR)
     - 新增吉尔吉斯语盲文表，以及包含欧洲字母的乌克兰语盲文表。

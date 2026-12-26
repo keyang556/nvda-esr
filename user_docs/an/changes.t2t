@@ -20,6 +20,7 @@ Per favor, informe d'os problemas de seguranza de traza responsable seguindo a [
 == Cambeos ==
 - Quan NVDA ESR s'inicia en Windows 8.1 u posterior, pregunta si se quiere continar y ofrex ubrir la pachina de descarga d'una versión mas nueva de NVDA.
 - En Windows 7, ha d'estar instalada l'actualización de seguranza KB2533623 u una actualización posterior que la reemplace, como KB3063858.
+- L'instalador de NVDA ya no reproduce garra son en iniciar-se. (#14068)
 - Esviellamientos de components:
   - S'ha esviellau Liblouis ta [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
     - Adhibidas tablas nuevas pa lo kirguiz y pa l'ucrainés con letras europeas.

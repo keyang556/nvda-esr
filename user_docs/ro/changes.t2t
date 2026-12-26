@@ -21,6 +21,7 @@ Vă rugăm să raportați în mod responsabil problemele de securitate, respect�
 == Modificări ==
 - Când NVDA ESR pornește pe Windows 8.1 sau o versiune ulterioară, întreabă dacă să continue și oferă deschiderea paginii de descărcare a unei versiuni mai noi a NVDA.
 - Pe Windows 7 trebuie să fie instalată actualizarea de securitate KB2533623 sau o actualizare ulterioară care o înlocuiește, cum ar fi KB3063858.
+- Programul de instalare NVDA nu mai redă un sunet la pornire. (#14068)
 - Actualizări ale componentelor:
   - Liblouis a fost actualizat la [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
     - Au fost adăugate tabele noi pentru kirghiză și pentru ucraineană cu litere europene.

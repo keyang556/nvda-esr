@@ -21,6 +21,7 @@ Si prega di segnalare responsabilmente i problemi di sicurezza seguendo la [poli
 == Cambiamenti ==
 - Quando NVDA ESR viene avviato su Windows 8.1 o versioni successive, chiede se continuare e propone di aprire la pagina di download di una versione più recente di NVDA.
 - Su Windows 7 deve essere installato l'aggiornamento di sicurezza KB2533623 o un aggiornamento successivo che lo sostituisce, come KB3063858.
+- Il programma di installazione di NVDA non riproduce più un suono all'avvio. (#14068)
 - Aggiornamento dei componenti:
   - Aggiornato il traduttore braille Liblouis alla versione [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
     - Aggiunte nuove tabelle per il kirghiso e per l'ucraino con lettere europee.
@@ -36,7 +37,7 @@ Si prega di segnalare responsabilmente i problemi di sicurezza seguendo la [poli
 -
 
 == Bug corretti ==
-- <target/>
+- Add-on Store:
   - NVDA non si arresta più in modo anomalo quando la cartella di download dell'add-on store non può essere pulita a causa di errori nei permessi dei file. (#19202, @christopherpross)
   - I trigger dei profili di configurazione ora si attivano quando viene aperto l'add-on store. (#19583, @bramd)
   - Quando si preme ``ctrl+tab``, lo stato attivo si sposta correttamente sul nuovo titolo della scheda corrente. (#14986, @ABuffEr)
@@ -63,7 +64,7 @@ Si prega di segnalare responsabilmente i problemi di sicurezza seguendo la [poli
   - se un dispositivo audio diverso da quello predefinito, dopo  essere stato disconnesso, diventa nuovamente disponibile,  NVDA riprenderà ad utilizzarlo. (#15759, @jcsteh)
   - NVDA ora è in grado di ripristinare l'audio nel caso in cui la configurazione del dispositivo d'uscita viene modificata, o un'altra applicazione ne rilascia il controllo esclusivo. (#15758, #15775, @jcsteh)
   -
-- <target/>
+- Braille:
   - Quando si utilizza Seika Notetaker, i comandi spazio e spazio con punti ora vengono visualizzati correttamente nella finestra di dialogo Comandi di input. (#17047, @school510587)
   - I display Braille con più righe non bloccano più il driver BRLTTY e vengono trattati come un display continuo. (#15386)
   - Vengono rilevati più oggetti che contengono testo utile, inoltre il contenuto del testo viene visualizzato in Braille. (#15605)
@@ -78,7 +79,7 @@ Si prega di segnalare responsabilmente i problemi di sicurezza seguendo la [poli
   - I Cursor routing sono molto più reattivi quando una riga contiene uno o più selettori di variazione Unicode o caratteri scomposti. (#10960, @mltony, @LeonarddeR)
   - NVDA non diventa più instabile dopo aver riavviato lo screen reader durante una scansione Bluetooth Braille automatica. (#16933)
   -
-- <target/>
+- Microsoft Office:
   - In Excel, la finestra di dialogo Elenco elementi (``NVDA+f7``) non fallisce più nell'elencare commenti o formule su alcuni sistemi non in lingua inglese. (#11366, @CyrilleB79)
   - In Word, la cella di destinazione verrà ora letta correttamente quando si utilizzano i comandi nativi di Word per la navigazione nella tabella ``alt+home``, ``alt+end``, ``alt+paginaSu`` e ``alt+paginaGiù``. (#15805, @CyrilleB79)
   - Miglioramenti in PowerPoint:
@@ -249,45 +250,45 @@ Si prega di segnalare responsabilmente i problemi di sicurezza seguendo la [poli
 -
 
 = 2023.3.4 =
-<target/>
+Questa è una versione correttiva che risolve un problema di sicurezza e un problema del programma di installazione.
 Si prega di segnalare responsabilmente i problemi di sicurezza seguendo la [politica di sicurezza https://github.com/nvaccess/nvda/blob/master/security.md] di NVDA.
 
 == Correzioni di sicurezza ==
-- <target/>
+- Impedisce il caricamento di configurazioni personalizzate quando la modalità sicura è forzata.
 ([GHSA-727q-h8j2-6p45 https://github.com/nvaccess/nvda/security/advisories/GHSA-727q-h8j2-6p45])
 
 == Bug corretti ==
-- <target/>
-- <target/>
+- Risolto un bug che impediva al processo di NVDA di terminare correttamente. (#16123)
+- Risolto un bug per cui, se il precedente processo di NVDA non era terminato correttamente, l'installazione di NVDA poteva fallire lasciando uno stato irrecuperabile. (#16122)
 -
 
 = 2023.3.3 =
-<target/>
+Questa è una versione correttiva che risolve un problema di sicurezza.
 Si prega di segnalare responsabilmente i problemi di sicurezza seguendo la [politica di sicurezza https://github.com/nvaccess/nvda/blob/master/security.md] di NVDA.
 
 == Correzioni di sicurezza ==
-- <target/>
+- Impedisce un possibile attacco XSS riflesso tramite contenuti appositamente creati, che potrebbe causare l'esecuzione di codice arbitrario.
 ([GHSA-xg6w-23rw-39r8 https://github.com/nvaccess/nvda/security/advisories/GHSA-xg6w-23rw-39r8])
 -
 
 = 2023.3.2 =
-<target/>
-<target/>
+Questa è una versione correttiva che risolve un problema di sicurezza.
+La correzione di sicurezza della versione 2023.3.1 non era stata risolta correttamente.
 Si prega di segnalare responsabilmente i problemi di sicurezza seguendo la [politica di sicurezza https://github.com/nvaccess/nvda/blob/master/security.md] di NVDA.
 
 == Correzioni di sicurezza ==
-- <target/>
-<target/>
+- La correzione di sicurezza della versione 2023.3.1 non era stata risolta correttamente.
+Impedisce il possibile accesso al sistema e l'esecuzione di codice arbitrario con privilegi di sistema da parte di utenti non autenticati.
 ([GHSA-h7pp-6jqw-g3pj https://github.com/nvaccess/nvda/security/advisories/GHSA-h7pp-6jqw-g3pj])
 -
 
 
 = 2023.3.1 =
-<target/>
+Questa è una versione correttiva che risolve un problema di sicurezza.
 Si prega di segnalare responsabilmente i problemi di sicurezza seguendo la [politica di sicurezza https://github.com/nvaccess/nvda/blob/master/security.md] di NVDA.
 
 == Correzioni di sicurezza ==
-- <target/>
+- Impedisce il possibile accesso al sistema e l'esecuzione di codice arbitrario con privilegi di sistema da parte di utenti non autenticati.
 ([GHSA-h7pp-6jqw-g3pj https://github.com/nvaccess/nvda/security/advisories/GHSA-h7pp-6jqw-g3pj])
 -
 

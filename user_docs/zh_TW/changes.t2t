@@ -21,6 +21,7 @@ NVDA 新版資訊
 == 變更 ==
 - 當 NVDA ESR 在 Windows 8.1 或更新版本上啟動時，會詢問是否繼續，並提供開啟較新版 NVDA 下載頁面的選項。
 - 在 Windows 7 上，必須安裝安全性更新 KB2533623 或取代它的後續更新，例如 KB3063858。
+- NVDA 安裝程式啟動時不再播放提示音。 (#14068)
 - 組件更新：
   - Liblouis 點字轉譯器版本已更新為 [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]。 (#21243, @LeonarddeR)
     - 新增吉爾吉斯文點字表，以及包含歐洲字母的烏克蘭文點字表。

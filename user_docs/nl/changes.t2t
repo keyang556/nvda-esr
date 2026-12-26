@@ -21,6 +21,7 @@ Maak op een verantwoorde manier beveiligingsproblemen bekend volgens het [beveil
 == Veranderingen ==
 - Wanneer NVDA ESR wordt gestart op Windows 8.1 of hoger, wordt gevraagd of u wilt doorgaan en wordt aangeboden de downloadpagina voor een nieuwere versie van NVDA te openen.
 - Op Windows 7 moet beveiligingsupdate KB2533623 of een latere update die deze vervangt, zoals KB3063858, zijn geïnstalleerd.
+- Het installatieprogramma van NVDA speelt geen geluid meer af wanneer het wordt gestart. (#14068)
 - Updates van onderdelen:
   - De Liblouis-braillevertaler bijgewerkt naar [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
     - Nieuwe tabellen toegevoegd voor Kirgizisch en voor Oekraïens met Europese letters.

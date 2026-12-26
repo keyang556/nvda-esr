@@ -20,6 +20,7 @@ Kérjük, a biztonsági hibákat felelősségteljesen, az NVDA [biztonsági irá
 == Változások ==
 - Amikor az NVDA ESR Windows 8.1 vagy újabb rendszeren indul el, megkérdezi, hogy folytatja-e, és felajánlja az NVDA újabb verziójának letöltési oldalának megnyitását.
 - Windows 7 rendszeren telepítve kell lennie a KB2533623 biztonsági frissítésnek vagy egy azt felváltó későbbi frissítésnek, például a KB3063858-nak.
+- Az NVDA telepítője indításkor már nem játszik le hangot. (#14068)
 - Komponensfrissítések:
   - A Liblouis Braille fordító frissült a [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0] verzióra. (#21243, @LeonarddeR)
     - Új kirgiz tábla, valamint európai betűket is tartalmazó ukrán tábla.

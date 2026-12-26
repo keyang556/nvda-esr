@@ -20,6 +20,7 @@ Vui lòng báo các vẫn để theo [chính sách bảo mật của NVDA https:
 == Các thay đổi ==
 - Khi khởi động trên Windows 8.1 trở lên, NVDA ESR sẽ hỏi có tiếp tục hay không và đề nghị mở trang tải về của một phiên bản NVDA mới hơn.
 - Trên Windows 7, phải cài đặt bản cập nhật bảo mật KB2533623 hoặc một bản cập nhật mới hơn thay thế nó, chẳng hạn KB3063858.
+- Trình cài đặt NVDA không còn phát âm thanh khi được khởi chạy. (#14068)
 - Cập nhật thành phần:
   - Cập nhật trình dịch chữ nổi Liblouis lên phiên bản [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
     - Thêm các bảng mới cho tiếng Kyrgyz và cho tiếng Ukraina với các chữ cái châu Âu.

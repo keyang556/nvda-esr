@@ -20,6 +20,7 @@ Bezpečnostné chyby prosím zodpovedne nahlasujte pomocou [Inštrukcií o bezpe
 == Zmeny ==
 - Keď sa NVDA ESR spustí vo Windows 8.1 alebo novšom, opýta sa, či chcete pokračovať, a ponúkne otvorenie stránky na stiahnutie novšej verzie NVDA.
 - Vo Windows 7 musí byť nainštalovaná aktualizácia zabezpečenia KB2533623 alebo neskoršia aktualizácia, ktorá ju nahrádza, napríklad KB3063858.
+- Inštalátor NVDA po spustení viac neprehráva zvukové logo. (#14068)
 - Aktualizácie komponentov:
   - Brailová prekladová tabuľka Liblouis aktualizovaná na verziu [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
     - Pridané nové tabuľky pre kirgizštinu a pre ukrajinčinu s európskymi písmenami.

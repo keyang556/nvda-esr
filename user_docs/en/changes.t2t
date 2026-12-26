@@ -21,6 +21,7 @@ Please responsibly disclose security issues following NVDA's [security policy ht
 == Changes ==
 - When NVDA ESR starts on Windows 8.1 or later, it asks whether to continue and offers to open the download page for a newer version of NVDA.
 - On Windows 7, security update KB2533623 or a newer update which replaces it, such as KB3063858, must be installed.
+- The NVDA installer no longer plays a sound when launched. (#14068)
 - Component updates:
   - Updated Liblouis Braille translator to [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
     - Added new tables for Kyrgyz and for Ukrainian with European letters.

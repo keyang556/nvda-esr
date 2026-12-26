@@ -25,6 +25,7 @@ Prosimy o odpowiedzialne ujawnianie problemów związanych z bezpieczeństwem zg
 == Zmiany ==
 - Gdy NVDA ESR zostanie uruchomiony w systemie Windows 8.1 lub nowszym, pyta, czy kontynuować, i proponuje otwarcie strony pobierania nowszej wersji NVDA.
 - W systemie Windows 7 musi być zainstalowana aktualizacja zabezpieczeń KB2533623 lub późniejsza aktualizacja, która ją zastępuje, taka jak KB3063858.
+- Instalator NVDA nie odtwarza teraz dźwięku przy uruchomieniu. (#14068)
 - Aktualizacje komponentów:
   - Zaktualizowano translator brajlowski Liblouis do wersji [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
     - Dodano nowe tablice dla języka kirgiskiego oraz dla ukraińskiego z literami języków europejskich.

@@ -20,6 +20,7 @@ Vinsamlegast tilkynnið öryggisvandamál á ábyrgan hátt í samræmi við [ö
 == Breytingar ==
 - Þegar NVDA ESR er ræst á Windows 8.1 eða nýrra er spurt hvort halda eigi áfram og boðið upp á að opna niðurhalssíðu nýrri útgáfu af NVDA.
 - Á Windows 7 þarf öryggisuppfærslan KB2533623, eða nýrri uppfærsla sem kemur í hennar stað eins og KB3063858, að vera uppsett.
+- NVDA uppsetningarforritið spilar ekki lengur hljóð þegar það er ræst. (#14068)
 - Uppfærslur á íhlutum:
   - Liblouis var uppfært í [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
     - Nýjum töflum bætt við fyrir kirgisísku og fyrir úkraínsku með evrópskum bókstöfum.

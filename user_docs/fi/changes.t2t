@@ -21,6 +21,7 @@ Ilmoitathan tietoturvaongelmista vastuullisesti NVDA:n [tietoturvakäytännön h
 == Muutokset ==
 - Kun NVDA ESR käynnistetään Windows 8.1:ssä tai uudemmassa, se kysyy, jatketaanko, ja tarjoutuu avaamaan NVDA:n uudemman version lataussivun.
 - Windows 7:ssä on oltava asennettuna tietoturvapäivitys KB2533623 tai sen korvaava myöhempi päivitys, kuten KB3063858.
+- NVDA:n asennusohjelma ei enää toista ääntä käynnistettäessä. (#14068)
 - Päivitetyt osat:
   - Liblouis-pistekirjoituskääntäjä päivitetty versioon [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
     - Lisätty uusi kirgiisiläinen ja eurooppalaisia kirjaimia käyttävä ukrainalainen pistetaulukko.

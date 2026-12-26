@@ -21,6 +21,7 @@ Si us plau, reveleu de manera responsable els problemes de seguretat seguint [la
 == Canvis ==
 - Quan l'NVDA ESR s'inicia al Windows 8.1 o posterior, pregunta si es vol continuar i ofereix obrir la pàgina de baixada d'una versió més nova de l'NVDA.
 - Al Windows 7, cal tenir instal·lada l'actualització de seguretat KB2533623 o una actualització posterior que la substitueixi, com ara la KB3063858.
+- L'instal·lador de NVDA ja no reprodueix cap so quan s'inicia. (#14068)
 - Actualització de components:
   - S'ha actualitzat el transcriptor braille de Liblouis a [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
     - S'han afegit noves taules per al kirguís i per a l'ucraïnès amb lletres europees.

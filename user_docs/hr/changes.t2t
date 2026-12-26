@@ -25,6 +25,7 @@ Molimo vas da odgovorno prijavljujete sigurnosne probleme sljedeći NVDA [sigurn
 == Promjene ==
 - Kad se NVDA ESR pokrene na Windowsu 8.1 ili novijem, pita želite li nastaviti i nudi otvaranje stranice za preuzimanje novije verzije NVDA-a.
 - Na Windowsu 7 mora biti instalirano sigurnosno aktualiziranje KB2533623 ili kasnije aktualiziranje koje ga zamjenjuje, poput KB3063858.
+- NVDA instalacijski program više ne reproducira zvučni signal prilikom pokretanja. (#14068)
 - Ažuriranja komponenti:
   - Ažuriran Liblouis brajični prevoditelj na verziju [3.40.0 https://github.com/liblouis/liblouis/releases/tag/v3.40.0]. (#21243, @LeonarddeR)
     - Dodane su nove brajične tablice za kirgiški i za ukrajinski s europskim slovima.
