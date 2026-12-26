@@ -69,7 +69,10 @@ def checkFile(path: str, localDlls: set) -> list:
 			return problems
 		header = pe.OPTIONAL_HEADER
 		subsystem = (header.MajorSubsystemVersion, header.MinorSubsystemVersion)
-		if subsystem > WINDOWS_7:
+		# The API set forwarders of the Universal C Runtime redistributable are stamped with Windows 10,
+		# but they are meant to be deployed on older versions of Windows and only forward to ucrtbase or kernel32.
+		isApiSet = os.path.basename(path).lower().startswith("api-ms-win-")
+		if subsystem > WINDOWS_7 and not isApiSet:
 			problems.append("requires Windows {}.{}".format(*subsystem))
 		pe.parse_data_directories([pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])
 		for entry in getattr(pe, "DIRECTORY_ENTRY_IMPORT", ()):
