@@ -1,0 +1,8 @@
+SPDX-License-Identifier: GPL-2.0-only
+
+NVDA ESR retains the licensing terms of its NVDA 2025.3.3 base.
+The identifier above describes the underlying GNU General Public License version 2.
+The two upstream special exceptions for non-GPL components in plugins and drivers
+and Microsoft Distributable Code, as well as the separate licenses of third-party
+components, remain applicable. See copying.txt for the full, authoritative
+license terms and exceptions. This notice does not alter or replace them.
