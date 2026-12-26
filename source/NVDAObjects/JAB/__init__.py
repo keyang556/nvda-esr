@@ -172,11 +172,14 @@ class JABTextInfo(textInfos.offsets.OffsetsTextInfo):
 		if end==-1 and offset>0:
 			# #1892: JAB returns -1 for the end insertion position
 			# instead of returning the offsets for the last line.
-			# Try one character back.
-			(start,end)=self.obj.jabContext.getAccessibleTextLineBounds(offset-1)
-		#Java gives end as the last character, not one past the last character
-		end=end+1
-		return (start,end)
+			# Try one character back, unless we're on a new line.
+			if self.obj.jabContext.getAccessibleTextRange(offset - 1, offset - 1) != "\n":
+				(start, end) = self.obj.jabContext.getAccessibleTextLineBounds(offset - 1)
+			else:
+				(start, end) = (offset, offset)
+		# Java gives end as the last character, not one past the last character
+		end = end + 1
+		return (start, end)
 
 	def _getParagraphOffsets(self,offset):
 		return self._getLineOffsets(offset)
@@ -226,12 +229,51 @@ class JAB(Window):
 			clsList.append(ComboBox)
 		elif role=="table":
 			clsList.append(Table)
-		elif self.parent and isinstance(self.parent,Table) and self.parent._jabTableInfo:
+		elif self._hasTableParent():
 			clsList.append(TableCell)
 		elif role == "progress bar":
 			clsList.append(ProgressBar)
 
 		clsList.append(JAB)
+
+	def _hasTableParent(self) -> bool:
+		"""Lightweight check if the immediate parent is a Table.
+
+		Avoids the expensive recursive parent-NVDAObject construction that
+		``isinstance(self.parent, Table)`` would otherwise perform via
+		``findOverlayClasses``.
+
+		On the fast path (parent already cached via ``self._parent``),
+		reuses the cached object; this may still trigger a
+		``getAccessibleTableInfo`` bridge call through ``parent._jabTableInfo``.
+		On the first call, queries the parent's role via a lightweight
+		``getAccessibleContextInfo`` bridge call and only materialises the
+		full NVDAObject when the role is ``"table"``; in that case it also
+		caches the NVDAObject in ``self._parent`` as a side effect, so a
+		subsequent ``_get_parent`` call does not repeat the bridge work.
+		"""
+		if hasattr(self, "_parent"):
+			parent = self._parent
+			return parent is not None and isinstance(parent, Table) and parent._jabTableInfo
+		parentContext = self.jabContext.getAccessibleParentFromContext()
+		if not parentContext:
+			return False
+		try:
+			parentInfo = parentContext.getAccessibleContextInfo()
+		except RuntimeError:
+			log.debugWarning("Could not get accessible context info for parent", exc_info=True)
+			return False
+		if parentInfo.role_en_US != "table":
+			return False
+		if self.indexInParent is None:
+			# Without indexInParent we cannot construct a valid JAB parent;
+			# _get_parent would also fall back to the Window ancestor here.
+			return False
+		# Parent is a table — create the full parent object reusing the context
+		# we already hold, so _get_parent doesn't make a redundant bridge call.
+		self._parent = JAB(jabContext=parentContext)
+		parent = self._parent
+		return parent is not None and isinstance(parent, Table) and parent._jabTableInfo
 
 	@classmethod
 	def kwargsFromSuper(cls,kwargs,relation=None):

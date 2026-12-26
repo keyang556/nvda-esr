@@ -4,6 +4,9 @@
 # This file is covered by the GNU General Public License.
 # See the file COPYING for more details.
 
+from __future__ import annotations
+
+from collections.abc import Callable
 from enum import IntEnum, IntFlag
 import os
 import queue
@@ -379,8 +382,47 @@ vmIDsToWindowHandles={}
 internalFunctionQueue=queue.Queue(1000)
 internalFunctionQueue.__name__="JABHandler.internalFunctionQueue"
 
-def internalQueueFunction(func,*args,**kwargs):
-	internalFunctionQueue.put_nowait((func,args,kwargs))
+def _releaseQueuedAccContext(func: Callable, args: tuple) -> None:
+	"""Release the JOBJECT64 accContext held by a queued JAB callback.
+
+	All handlers queued via :func:`internalQueueFunction` except
+	:func:`enterJavaWindow_helper` follow the ``(vmID, accContext, ...)``
+	convention where ``args[1]`` is a JOBJECT64 handle. This helper
+	releases that handle to prevent JOBJECT64 reference leaks when an
+	event is evicted from the queue or cannot be enqueued at all.
+	"""
+	if func is not enterJavaWindow_helper and len(args) >= 2:
+		bridgeDll.releaseJavaObject(args[0], args[1])
+
+
+def internalQueueFunction(func: Callable, *args, **kwargs) -> None:
+	"""Queue a function for execution on the main thread.
+
+	When the queue is full, the oldest event is evicted to make room.
+	JOBJECT64 handles owned by evicted or dropped events are released
+	via :func:`_releaseQueuedAccContext` to avoid leaks.
+
+	.. note::
+		All queued handler functions except :func:`enterJavaWindow_helper`
+		follow the convention ``(vmID, accContext, ...)``, where ``args[1]``
+		is a JOBJECT64 handle.  If a new handler with a different signature
+		is added, :func:`_releaseQueuedAccContext` must be updated.
+	"""
+	try:
+		internalFunctionQueue.put_nowait((func, args, kwargs))
+	except queue.Full:
+		try:
+			evictedFunc, evictedArgs, _evictedKwargs = internalFunctionQueue.get_nowait()
+			_releaseQueuedAccContext(evictedFunc, evictedArgs)
+		except queue.Empty:
+			pass
+		try:
+			internalFunctionQueue.put_nowait((func, args, kwargs))
+		except queue.Full:
+			_releaseQueuedAccContext(func, args)
+			log.debugWarning("JAB internal function queue full, failed to re-queue after eviction")
+			return
+		log.debugWarning("JAB internal function queue full, evicted oldest event")
 	core.requestPump()
 
 def internal_getWindowHandleFromAccContext(vmID,accContext):
@@ -470,26 +512,60 @@ class JABContext(object):
 		bridgeDll.getAccessibleTextSelectionInfo(self.vmID,self.accContext,byref(textSelectionInfo))
 		return textSelectionInfo
 
-	def getAccessibleTextRange(self,start,end):
-		length=((end+1)-start)
-		if length<=0:
-			return u""
+	def _javaGetAccessibleTextRange(self, start: int, end: int) -> str:
+		"""Helper method that performs the Java Access Bridge call to obtain the text of this object based on a (start, end) range.
+
+		:param start: The start index to get from, inclusive.
+		:param end: The end index to fetch to, exclusive.
+		:return: the text within the given indices as a string.
+		"""
+		length = (end + 1) - start
+		if length <= 0:
+			return ""
 		# Use a string buffer, as from an unicode buffer, we can't get the raw data.
 		buf = create_string_buffer((length +1) * 2)
 		bridgeDll.getAccessibleTextRange(self.vmID, self.accContext, start, end, buf, length)
 		return textUtils.getTextFromRawBytes(buf.raw, numChars=length, encoding=textUtils.WCHAR_ENCODING)
 
-	def getAccessibleTextLineBounds(self,index):
-		index=max(index,0)
-		log.debug("lineBounds: index %s"%index)
-		#Java returns end as the last character, not end as past the last character
-		startIndex=c_int()
-		endIndex=c_int()
-		bridgeDll.getAccessibleTextLineBounds(self.vmID,self.accContext,index,byref(startIndex),byref(endIndex))
-		start=startIndex.value
-		end=endIndex.value
-		log.debug("line bounds: start %s, end %s"%(start,end))
-		if end<start or start<0:
+	# Constant gotten from AccessBridgePackages.h,
+	# minus one to accommodate the null character
+	MAX_BUFFER_SIZE = 10239
+
+	def getAccessibleTextRange(self, start: int, end: int) -> str:
+		"""Obtains the text of this object based on a (start, end) range.
+		If the text is too large to fit in the buffer, this method will split the Java Access Bridge calls in chunks to get the whole text.
+
+		:param start: The start index to get from, inclusive.
+		:param end: The end index to fetch to, exclusive.
+		:return: the text within the given indices as a string.
+		"""
+		length = (end + 1) - start
+		if length < self.MAX_BUFFER_SIZE:
+			# Fast path: perform the Java Access Bridge call directly
+			return self._javaGetAccessibleTextRange(start, end)
+
+		text = []
+		while start <= end:
+			bufferSize = min(self.MAX_BUFFER_SIZE, length)
+			text.append(self._javaGetAccessibleTextRange(start, start + bufferSize - 1))
+			start += bufferSize
+			length -= bufferSize
+
+		return "".join(text)
+
+	def getAccessibleTextLineBounds(self, index):
+		index = max(index, 0)
+		log.debug("lineBounds: index %s" % index)
+		# Java returns end as the last character, not end as past the last character
+		startIndex = c_int()
+		endIndex = c_int()
+		bridgeDll.getAccessibleTextLineBounds(
+			self.vmID, self.accContext, index, byref(startIndex), byref(endIndex)
+		)
+		start = startIndex.value
+		end = endIndex.value
+		log.debug("line bounds: start %s, end %s" % (start, end))
+		if end < start or start < 0:
 			# Invalid or empty line.
 			return (0,-1)
 		ok=False
@@ -678,11 +754,19 @@ def event_gainFocus(vmID,accContext,hwnd):
 	eventHandler.queueEvent("gainFocus",obj)
 
 @AccessBridge_PropertyActiveDescendentChangeFP
-def internal_event_activeDescendantChange(vmID, event, source, oldDescendant, newDescendant):
+def internal_event_activeDescendantChange(
+	vmID: int,
+	event: int,
+	source: int,
+	oldDescendant: int,
+	newDescendant: int,
+) -> None:
 	hwnd = getWindowHandleFromAccContext(vmID, source)
 	sourceContext = JABContext(hwnd=hwnd, vmID=vmID, accContext=source)
 	if internal_hasFocus(sourceContext):
 		internalQueueFunction(event_gainFocus, vmID, newDescendant, hwnd)
+	else:
+		bridgeDll.releaseJavaObject(vmID, newDescendant)
 	for accContext in [event, oldDescendant]:
 		bridgeDll.releaseJavaObject(vmID, accContext)
 
@@ -696,8 +780,19 @@ def internal_hasFocus(sourceContext):
 
 
 @AccessBridge_PropertyNameChangeFP
-def event_nameChange(vmID,event,source,oldVal,newVal):
-	jabContext = JABContext(vmID=vmID, accContext=source)
+def internal_event_nameChange(
+	vmID: int,
+	event: int,
+	source: int,
+	oldVal: str | None,
+	newVal: str | None,
+) -> None:
+	internalQueueFunction(event_nameChange, vmID, source)
+	bridgeDll.releaseJavaObject(vmID, event)
+
+
+def event_nameChange(vmID: int, accContext: int) -> None:
+	jabContext = JABContext(vmID=vmID, accContext=accContext)
 	if jabContext.hwnd:
 		focus = api.getFocusObject()
 		obj = focus if (
@@ -707,11 +802,22 @@ def event_nameChange(vmID,event,source,oldVal,newVal):
 			eventHandler.queueEvent("nameChange", obj)
 	else:
 		log.debugWarning("Unable to obtain window handle for accessible context")
-	bridgeDll.releaseJavaObject(vmID,event)
+
 
 @AccessBridge_PropertyDescriptionChangeFP
-def event_descriptionChange(vmID,event,source,oldVal,newVal):
-	jabContext = JABContext(vmID=vmID, accContext=source)
+def internal_event_descriptionChange(
+	vmID: int,
+	event: int,
+	source: int,
+	oldVal: str | None,
+	newVal: str | None,
+) -> None:
+	internalQueueFunction(event_descriptionChange, vmID, source)
+	bridgeDll.releaseJavaObject(vmID, event)
+
+
+def event_descriptionChange(vmID: int, accContext: int) -> None:
+	jabContext = JABContext(vmID=vmID, accContext=accContext)
 	if jabContext.hwnd:
 		focus = api.getFocusObject()
 		obj = focus if (
@@ -721,11 +827,22 @@ def event_descriptionChange(vmID,event,source,oldVal,newVal):
 			eventHandler.queueEvent("descriptionChange", obj)
 	else:
 		log.debugWarning("Unable to obtain window handle for accessible context")
-	bridgeDll.releaseJavaObject(vmID,event)
+
 
 @AccessBridge_PropertyValueChangeFP
-def event_valueChange(vmID,event,source,oldVal,newVal):
-	jabContext = JABContext(vmID=vmID, accContext=source)
+def internal_event_valueChange(
+	vmID: int,
+	event: int,
+	source: int,
+	oldVal: str | None,
+	newVal: str | None,
+) -> None:
+	internalQueueFunction(event_valueChange, vmID, source)
+	bridgeDll.releaseJavaObject(vmID, event)
+
+
+def event_valueChange(vmID: int, accContext: int) -> None:
+	jabContext = JABContext(vmID=vmID, accContext=accContext)
 	if jabContext.hwnd:
 		focus = api.getFocusObject()
 		obj = focus if (
@@ -735,7 +852,7 @@ def event_valueChange(vmID,event,source,oldVal,newVal):
 			eventHandler.queueEvent("valueChange", obj)
 	else:
 		log.debugWarning("Unable to obtain window handle for accessible context")
-	bridgeDll.releaseJavaObject(vmID,event)
+
 
 @AccessBridge_PropertyStateChangeFP
 def internal_event_stateChange(vmID,event,source,oldState,newState):
@@ -860,9 +977,9 @@ def initialize():
 	# Register java events
 	bridgeDll.setFocusGainedFP(internal_event_focusGained)
 	bridgeDll.setPropertyActiveDescendentChangeFP(internal_event_activeDescendantChange)
-	bridgeDll.setPropertyNameChangeFP(event_nameChange)
-	bridgeDll.setPropertyDescriptionChangeFP(event_descriptionChange)
-	bridgeDll.setPropertyValueChangeFP(event_valueChange)
+	bridgeDll.setPropertyNameChangeFP(internal_event_nameChange)
+	bridgeDll.setPropertyDescriptionChangeFP(internal_event_descriptionChange)
+	bridgeDll.setPropertyValueChangeFP(internal_event_valueChange)
 	bridgeDll.setPropertyStateChangeFP(internal_event_stateChange)
 	bridgeDll.setPropertyCaretChangeFP(internal_event_caretChange)
 	isRunning=True
@@ -877,6 +994,9 @@ def terminate():
 		return
 	bridgeDll.setFocusGainedFP(None)
 	bridgeDll.setPropertyActiveDescendentChangeFP(None)
+	bridgeDll.setPropertyNameChangeFP(None)
+	bridgeDll.setPropertyDescriptionChangeFP(None)
+	bridgeDll.setPropertyValueChangeFP(None)
 	bridgeDll.setPropertyStateChangeFP(None)
 	bridgeDll.setPropertyCaretChangeFP(None)
 	h=bridgeDll._handle

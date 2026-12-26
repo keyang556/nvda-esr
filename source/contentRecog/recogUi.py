@@ -197,6 +197,8 @@ class RefreshableRecogResultNVDAObject(RecogResultNVDAObject, LiveText):
 
 #: Keeps track of the recognition in progress, if any.
 _activeRecog = None
+# Register the fake NVDA object class.
+api.fakeNVDAObjectClasses.add(RecogResultNVDAObject)
 
 
 def recognizeNavigatorObject(recognizer: ContentRecognizer):

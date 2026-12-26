@@ -3,6 +3,8 @@
 # This file is covered by the GNU General Public License.
 # See the file COPYING for more details.
 
+from __future__ import annotations
+
 import typing
 from typing import (
 	Generator,
@@ -223,19 +225,20 @@ class IA2TextTextInfo(textInfos.offsets.OffsetsTextInfo):
 			# where "before" and "after" are plain text and "link" is a link, mousing
 			# over "before" would just read "before", mousing over "link" would read
 			# "link" and mousing over "after" would just read "after".
-			text=self._getTextRange(self._startOffset,self._endOffset)
+			text = self._getTextRange(self._startOffset, self._endOffset)
+			textStart = self._startOffset
 			if not text:
 				return
 			# Make our origin relative to the start of the text we just retrieved.
 			relativeOrigin = origin - self._startOffset
 			try:
 				# Shrink the start to the nearest embedded object before our origin.
-				self._startOffset = text.rindex(textUtils.OBJ_REPLACEMENT_CHAR, 0, relativeOrigin)
+				self._startOffset = textStart + text.rindex(textUtils.OBJ_REPLACEMENT_CHAR, 0, relativeOrigin)
 			except ValueError:
 				pass
 			try:
 				# Shrink the end to the nearest embedded object after our origin.
-				self._endOffset = text.index(textUtils.OBJ_REPLACEMENT_CHAR, relativeOrigin)
+				self._endOffset = textStart + text.index(textUtils.OBJ_REPLACEMENT_CHAR, relativeOrigin)
 			except ValueError:
 				pass
 
@@ -594,6 +597,10 @@ the NVDAObject for IAccessible
 		elif windowClassName == "WebViewWindowClass":
 			from . import webKit
 			webKit.findExtraOverlayClasses(self, clsList)
+		elif windowClassName == "wxWindowNR":
+			from . import wx as wxObjects
+
+			wxObjects.findExtraOverlayClasses(self, clsList)
 		elif windowClassName.startswith("Chrome_"):
 			from . import chromium
 			chromium.findExtraOverlayClasses(self, clsList)
@@ -734,7 +741,13 @@ the NVDAObject for IAccessible
 		#MSAA child elements do not have unique winEvent params as a childID could be reused if an element was deleted etc
 		if self.IAccessibleChildID>0:
 			return False
-		return obj.event_windowHandle==self.event_windowHandle and obj.event_objectID==self.event_objectID and obj.event_childID==self.event_childID
+		if self == obj:
+			return True
+		return (
+			obj.event_windowHandle == self.event_windowHandle
+			and obj.event_objectID == self.event_objectID
+			and obj.event_childID == self.event_childID
+		)
 
 	def _get_shouldAllowIAccessibleFocusEvent(self):
 		"""Determine whether a focus event should be allowed for this object.
@@ -958,8 +971,12 @@ the NVDAObject for IAccessible
 		IAccessible2States = self.IA2States
 		states |= IAccessibleHandler.getStatesSetFromIAccessible2States(IAccessible2States)
 
-		# Readonly should override editable
-		if controlTypes.State.READONLY in states:
+		# Readonly should override editable, except in the case of lists and listitems, where the readonly state
+		# differentiates between interactive and non-interactive lists in Firefox.
+		if (
+			self.role not in (controlTypes.Role.LIST, controlTypes.Role.LISTITEM)
+			and controlTypes.State.READONLY in states
+		):
 			states.discard(controlTypes.State.EDITABLE)
 		try:
 			IA2Attribs=self.IA2Attributes
@@ -1483,8 +1500,14 @@ the NVDAObject for IAccessible
 	def _get_positionInfo(self):
 		if isinstance(self.IAccessibleObject, IA2.IAccessible2):
 			try:
-				info={}
-				info["level"],info["similarItemsInGroup"],info["indexInGroup"]=self.IAccessibleObject.groupPosition
+				info = {}
+				info["level"], info["similarItemsInGroup"], info["indexInGroup"] = (
+					self.IAccessibleObject.groupPosition
+				)
+				if not info["level"]:
+					ia2Attrs = self.IA2Attributes
+					if "level" in ia2Attrs:
+						info["level"] = ia2Attrs["level"]
 				# Object's with an IAccessibleTableCell interface should not expose indexInGroup/similarItemsInGroup as the cell's 2d info is much more useful.
 				if self._IATableCell:
 					del info['indexInGroup']
@@ -1704,6 +1727,11 @@ the NVDAObject for IAccessible
 	def _get_flowsFrom(self) -> typing.Optional["IAccessible"]:
 		return self._getIA2RelationFirstTarget(IAccessibleHandler.RelationType.FLOWS_FROM)
 
+	def _get_errorMessage(self) -> str | None:
+		errorNode = self._getIA2RelationFirstTarget(IAccessibleHandler.RelationType.ERROR)
+		if errorNode is not None:
+			return errorNode.summarizeInProcess()
+
 	def event_valueChange(self):
 		if isinstance(self, EditableTextWithAutoSelectDetection):
 			self.hasContentChangedSinceLastSelection = True
@@ -1725,8 +1753,27 @@ the NVDAObject for IAccessible
 			return
 		speech.speakObject(self, reason=controlTypes.OutputReason.FOCUS, priority=speech.Spri.NOW)
 		braille.handler.message(braille.getPropertiesBraille(name=self.name, role=self.role))
+		hasDescription = bool(self.description)
 		for child in self.recursiveDescendants:
-			if controlTypes.State.FOCUSABLE in child.states:
+			isFocusable = controlTypes.State.FOCUSABLE in child.states
+			if hasDescription and not isFocusable:
+				shouldSpeak = isFocusable
+			else:
+				shouldSpeak = (
+					isFocusable
+					or child.role
+					in (
+						controlTypes.Role.HEADING,
+						controlTypes.Role.LIST,
+						controlTypes.Role.LISTITEM,
+					)
+					or (
+						child.role == controlTypes.Role.STATICTEXT
+						and child.parent is not None
+						and child.parent.role == controlTypes.Role.PARAGRAPH
+					)
+				)
+			if shouldSpeak:
 				speech.speakObject(child, reason=controlTypes.OutputReason.FOCUS, priority=speech.Spri.NOW)
 				braille.handler.message(braille.getPropertiesBraille(name=self.name, role=self.role))
 

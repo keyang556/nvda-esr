@@ -21,6 +21,7 @@ import treeInterceptorHandler
 import cursorManager
 import textInfos
 import browseMode
+from logHandler import log
 from NVDAObjects.UIA import UIA
 
 class UIADocumentWithTableNavigation(documentBase.DocumentWithTableNavigation):
@@ -499,12 +500,6 @@ class UIABrowseModeDocument(UIADocumentWithTableNavigation,browseMode.BrowseMode
 			return UIAControlQuicknavIterator(nodeType,self,pos,condition,direction)
 		raise NotImplementedError
 
-	def _activateNVDAObject(self,obj):
-		try:
-			obj.doAction()
-		except NotImplementedError:
-			pass
-
 	def _get_isAlive(self):
 		if not winUser.isWindow(self.rootNVDAObject.windowHandle):
 			return False
@@ -517,11 +512,19 @@ class UIABrowseModeDocument(UIADocumentWithTableNavigation,browseMode.BrowseMode
 	def __contains__(self,obj):
 		if not isinstance(obj,UIA):
 			return False
-		# Ensure that this object is a descendant of the document or is the document itself. 
-		runtimeID=VARIANT()
-		self.rootNVDAObject.UIAElement._IUIAutomationElement__com_GetCurrentPropertyValue(UIAHandler.UIA_RuntimeIdPropertyId,byref(runtimeID))
-		UIACondition=UIAHandler.handler.clientObject.createPropertyCondition(UIAHandler.UIA_RuntimeIdPropertyId,runtimeID)
-		UIAWalker=UIAHandler.handler.clientObject.createTreeWalker(UIACondition)
+		# Ensure that this object is a descendant of the document or is the document itself.
+		runtimeID = VARIANT()
+		try:
+			self.rootNVDAObject.UIAElement._IUIAutomationElement__com_GetCurrentPropertyValue(
+				UIAHandler.UIA_RuntimeIdPropertyId, byref(runtimeID)
+			)
+		except COMError:
+			log.debugWarning("Could not get runtimeID of document. Most likely document is dead.")
+			return False
+		UIACondition = UIAHandler.handler.clientObject.createPropertyCondition(
+			UIAHandler.UIA_RuntimeIdPropertyId, runtimeID
+		)
+		UIAWalker = UIAHandler.handler.clientObject.createTreeWalker(UIACondition)
 		try:
 			docUIAElement=UIAWalker.normalizeElement(obj.UIAElement)
 		except COMError:

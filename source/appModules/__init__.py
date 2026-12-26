@@ -40,6 +40,8 @@ EXECUTABLE_NAMES_TO_APP_MODS: Dict[str, str] = {
 	# Spring Tool Suite is based on Eclipse and should use its appModule.
 	"springtoolsuite4": "eclipse",
 	"sts": "eclipse",
+	# Microsoft SQL Server Management Studio is based on Visual Studio
+	"ssms": "devenv",
 	# Various versions of Teamtalk.
 	"teamtalk3": "teamtalk4classic",
 	# App module for Windows 10/11 Modern Keyboard aka new touch keyboard panel

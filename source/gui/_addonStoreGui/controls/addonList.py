@@ -92,6 +92,8 @@ class AddonVirtualList(
 	def _itemDataUpdated(self, index: int):
 		log.debug(f"index: {index}")
 		self.RefreshItem(index)
+		# Emit a namechange event for the list item in order for NVDA to report the updated state.
+		wx.Accessible.NotifyEvent(wx.ACC_EVENT_OBJECT_NAMECHANGE, self, wx.OBJID_CLIENT, index + 1)
 
 	def OnItemSelected(self, evt: wx.ListEvent):
 		newIndex = evt.GetIndex()

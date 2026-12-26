@@ -76,23 +76,25 @@ HorizontalTextAlignment_Justified=3
 
 
 # The name of the WDAG (Windows Defender Application Guard) process
-WDAG_PROCESS_NAME=u'hvsirdpclient'
+WDAG_PROCESS_NAME = "hvsirdpclient"
+# The window class of the WDAG (Windows Defender Application Guard) main window
+WDAG_WINDOW_CLASS_NAME = "RAIL_WINDOW"
 
 goodUIAWindowClassNames = (
 	# A WDAG (Windows Defender Application Guard) Window is always native UIA, even if it doesn't report as such.
-	'RAIL_WINDOW',
+	"RAIL_WINDOW",
+	# #17407, #17771: WinUI 3 top-level pane window class name.
+	"Microsoft.UI.Content.DesktopChildSiteBridge",
 )
 
 badUIAWindowClassNames = (
 	# UIA events of candidate window interfere with MSAA events.
 	"Microsoft.IME.CandidateWindow.View",
-	# Known issue with "Reliability Monitor" in explorer.exe #15541.
-	# Task manager and mmc.exe are also affected, but have isBadUIAWindow workarounds.
-	"SysListView32",
 	"SysTreeView32",
 	"WuDuiListView",
 	"ComboBox",
 	"msctls_progress32",
+	"msctls_trackbar32",
 	"Edit",
 	"CommonPlacesWrapperWndClass",
 	"SysMonthCal32",
@@ -1066,7 +1068,9 @@ class UIAHandler(COMObject):
 				log.debug("Window is from NVDA's process. Treating as non-UIA")
 			return False
 		import NVDAObjects.window
-		windowClass=NVDAObjects.window.Window.normalizeWindowClassName(winUser.getClassName(hwnd))
+
+		rawWindowClass = winUser.getClassName(hwnd)
+		windowClass = NVDAObjects.window.Window.normalizeWindowClassName(rawWindowClass)
 		# For certain window classes, we always want to use UIA.
 		if windowClass in goodUIAWindowClassNames:
 			if isDebug:
@@ -1103,8 +1107,17 @@ class UIAHandler(COMObject):
 			# Using IAccessible for NetUIHWND controls causes focus changes not to be reported
 			# when the ribbon is collapsed.
 			# Testing shows that these controls emits proper events but they are ignored by NVDA.
-			isOfficeApp = appModule.productName.startswith(("Microsoft Office", "Microsoft Outlook"))
-			isOffice2013OrOlder = int(appModule.productVersion.split(".")[0]) < 16
+			try:
+				isOfficeApp = appModule.productName.startswith(("Microsoft Office", "Microsoft Outlook"))
+				isOffice2013OrOlder = isOfficeApp and int(appModule.productVersion.split(".")[0]) < 16
+			except RuntimeError:
+				# this is not necessarily an office app, or an app with version information, for example geekbench 6.
+				log.debugWarning(
+					"Failed parsing productName / productVersion, version information likely missing",
+					exc_info=True,
+				)
+				isOfficeApp = False
+				isOffice2013OrOlder = False
 			if isOfficeApp and isOffice2013OrOlder:
 				parentHwnd = winUser.getAncestor(hwnd, winUser.GA_PARENT)
 				while parentHwnd:
@@ -1172,6 +1185,18 @@ class UIAHandler(COMObject):
 					if isDebug:
 						log.debug("Windows console treated as non-UIA")
 					return False
+			elif windowClass == "SysListView32":
+				# #15283: SysListView32 controls in Windows Forms have a native UIA implementation
+				# and lack a MSAA implementation.
+				# We need to rely on UIA for these controls, as otherwise parent/child navigation is broken.
+				# For other instances however, even when the control advertises a native UIA implementation,
+				# the implementation is likely to be incomplete and MSAA should be prefered.
+				if isDebug:
+					log.debug(f"Checking framework of {rawWindowClass} window ")
+				if not utils._isFrameworkIdWinForm(hwnd):
+					if isDebug:
+						log.debug("SysListView32 treated as non-UIA")
+					return False
 			if isDebug:
 				log.debug("Treating as UIA")
 		else:
@@ -1216,10 +1241,27 @@ class UIAHandler(COMObject):
 			return None
 		appModule = appModuleHandler.getAppModuleFromProcessID(processID)
 		# WDAG (Windows Defender application Guard) UIA elements should be treated as being from a remote machine, and therefore their window handles are completely invalid on this machine.
-		# Therefore, jump all the way up to the root of the WDAG process and use that window handle as it is local to this machine.
+		# Unfortunately the remote UIA tree is not parented into the local tree.
+		# Therefore, just use the currently active WDAG local window as the nearest window.
 		if appModule.appName == WDAG_PROCESS_NAME:
 			if _isDebug():
 				log.debug("Detected WDAG element")
+			gi = winUser.getGUIThreadInfo(0)
+			if (
+				winUser.getClassName(gi.hwndActive) == WDAG_WINDOW_CLASS_NAME
+				and winUser.getWindowThreadProcessID(gi.hwndActive)[0] == processID
+			):
+				if _isDebug():
+					log.debug(
+						f"using active WDAG local window {self.getWindowHandleDebugString(gi.hwndActive)}"
+					)
+				return gi.hwndActive
+			else:
+				if _isDebug():
+					log.debug(
+						f"Active window is not WDAG or is wrong instance:  {self.getWindowHandleDebugString(gi.hwndActive)}"
+					)
+				return None
 			condition = utils.createUIAMultiPropertyCondition(
 				{UIA.UIA_ClassNamePropertyId: ['ApplicationFrameWindow', 'CabinetWClass']}
 			)

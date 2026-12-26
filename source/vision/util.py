@@ -25,7 +25,11 @@ def getCaretRect(obj: Optional[TextContainerObject] = None) -> locationHelper.Re
 		obj = api.getCaretObject()
 	if api.isObjectInActiveTreeInterceptor(obj):
 		obj = obj.treeInterceptor
-	if api.isNVDAObject(obj):
+	if (
+		api.isNVDAObject(obj)
+		# Ignore fake NVDAObjects, as the caret rectangle may not be obtainable through the display model.
+		and not api.isFakeNVDAObject(obj)
+	):
 		# Import late to avoid circular import
 		import displayModel
 		# Check whether there is a caret in the window.

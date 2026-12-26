@@ -17,7 +17,7 @@ from gui import guiHelper
 import gui.contextHelp
 from speech import sayAll
 import review
-from scriptHandler import willSayAllResume, script
+from scriptHandler import willSayAllResume, script, isScriptWaiting
 import textInfos
 import api
 import speech
@@ -134,9 +134,23 @@ class CursorManager(documentBase.TextContainerObject,baseObject.ScriptableObject
 		braille.handler.handleCaretMove(self)
 		vision.handler.handleCaretMove(self)
 
-	def _caretMovementScriptHelper(self,gesture,unit,direction=None,posConstant=textInfos.POSITION_SELECTION,posUnit=None,posUnitEnd=False,extraDetail=False,handleSymbols=False):
-		oldInfo=self.makeTextInfo(posConstant)
-		info=oldInfo.copy()
+	def _caretMovementScriptHelper(
+		self,
+		gesture,
+		unit,
+		direction=None,
+		posConstant=textInfos.POSITION_SELECTION,
+		posUnit=None,
+		posUnitEnd=False,
+		extraDetail=False,
+		handleSymbols=False,
+	):
+		if isScriptWaiting():
+			# Moving / reporting is quite costly, so we don't want to do it if there are more scripts waiting.
+			# Otherwise, NVDA could become unusable while it processes many backed up scripts.
+			return
+		oldInfo = self.makeTextInfo(posConstant)
+		info = oldInfo.copy()
 		info.collapse(end=self.isTextSelectionAnchoredAtStart)
 		if self.isTextSelectionAnchoredAtStart and not oldInfo.isCollapsed:
 			info.move(textInfos.UNIT_CHARACTER,-1)

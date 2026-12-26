@@ -254,7 +254,9 @@ class EditableTextBase(editableText.EditableText, NVDAObject):
 			else:
 				# No error.
 				return
-			nvwave.playWaveFile(os.path.join(globalVars.appDir, "waves", "textError.wav"))
+			if speech.getState().speechMode != speech.SpeechMode.off:
+				nvwave.playWaveFile(os.path.join(globalVars.appDir, "waves", "textError.wav"))
+
 		core.callLater(50, _delayedDetection)
 
 	def event_typedCharacter(self, ch: str):
@@ -887,6 +889,13 @@ class _FakeTableCell(NVDAObject):
 			states.add(controlTypes.State.INVISIBLE)
 		states.discard(controlTypes.State.CHECKED)
 		return states
+
+	def _isEqual(self, other: "_FakeTableCell") -> bool:
+		return (
+			self.parent == other.parent
+			and self.columnNumber == other.columnNumber
+			and self.rowNumber == other.rowNumber
+		)
 
 
 class FocusableUnfocusableContainer(NVDAObject):

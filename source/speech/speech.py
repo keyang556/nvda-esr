@@ -7,6 +7,8 @@
 """High-level functions to speak information.
 """ 
 
+from __future__ import annotations
+
 import itertools
 import typing
 import weakref
@@ -17,6 +19,7 @@ import api
 from annotation import _AnnotationRolesT
 import controlTypes
 from controlTypes import OutputReason, TextPosition
+from controlTypes.state import State
 import tones
 from synthDriverHandler import getSynth
 import re
@@ -501,8 +504,11 @@ def getObjectPropertiesSpeech(  # noqa: C901
 		elif value and name == "descriptionFrom" and (
 			obj.descriptionFrom == controlTypes.DescriptionFrom.ARIA_DESCRIPTION
 		):
-			newPropertyValues['_description-from'] = obj.descriptionFrom
-			newPropertyValues['description'] = obj.description
+			newPropertyValues["_description-from"] = obj.descriptionFrom
+			newPropertyValues["description"] = obj.description
+		# Error messages should only be spoken when the input is marked invalid.
+		elif name == "errorMessage" and value and State.INVALID_ENTRY not in obj.states:
+			newPropertyValues["errorMessage"] = None
 		elif value:
 			# Certain properties such as row and column numbers have presentational versions, which should be used for speech if they are available.
 			# Therefore redirect to those values first if they are available, falling back to the normal properties if not.
@@ -703,13 +709,14 @@ def getObjectSpeech(
 
 def _objectSpeech_calculateAllowedProps(reason, shouldReportTextContent):
 	allowProperties = {
-		'name': True,
-		'role': True,
-		'roleText': True,
-		'states': True,
-		'value': True,
-		'description': True,
-		'hasDetails': config.conf["annotations"]["reportDetails"],
+		"name": True,
+		"role": True,
+		"roleText": True,
+		"states": True,
+		"errorMessage": True,
+		"value": True,
+		"description": True,
+		"hasDetails": config.conf["annotations"]["reportDetails"],
 		"detailsRoles": config.conf["annotations"]["reportDetails"],
 		'descriptionFrom': config.conf["annotations"]["reportAriaDescription"],
 		'keyboardShortcut': True,
@@ -1875,6 +1882,11 @@ def getPropertiesSpeech(  # noqa: C901
 				_speechState.oldTreeLevel = level
 			else:
 				textList.append(levelTranslation)
+
+	errorMessage: str | None = propertyValues.get("errorMessage", None)
+	if errorMessage:
+		textList.append(errorMessage)
+
 	types.logBadSequenceTypes(textList)
 	return textList
 
@@ -1948,8 +1960,11 @@ def getControlFieldSpeech(  # noqa: C901
 	isCurrent = attrs.get('current', controlTypes.IsCurrent.NO)
 	hasDetails = attrs.get('hasDetails', False)
 	detailsRoles: _AnnotationRolesT = attrs.get("detailsRoles", tuple())
-	placeholderValue=attrs.get('placeholder', None)
-	value=attrs.get('value',"")
+	placeholderValue = attrs.get("placeholder", None)
+	errorMessage = None
+	if State.INVALID_ENTRY in states:
+		errorMessage = attrs.get("errorMessage", None)
+	value = attrs.get("value", "")
 
 	description: Optional[str] = None
 	_descriptionFrom = attrs.get('_description-from', controlTypes.DescriptionFrom.UNKNOWN)
@@ -2009,6 +2024,7 @@ def getControlFieldSpeech(  # noqa: C901
 	isCurrentSequence = getPropertiesSpeech(reason=reason, current=isCurrent)
 	hasDetailsSequence = getPropertiesSpeech(reason=reason, hasDetails=hasDetails, detailsRoles=detailsRoles)
 	placeholderSequence = getPropertiesSpeech(reason=reason, placeholder=placeholderValue)
+	errorMessageSequence = getPropertiesSpeech(reason=reason, errorMessage=errorMessage)
 	nameSequence = getPropertiesSpeech(reason=reason, name=name)
 	valueSequence = getPropertiesSpeech(reason=reason, value=value, _role=role)
 	descriptionSequence = []
@@ -2183,6 +2199,7 @@ def getControlFieldSpeech(  # noqa: C901
 		out.extend(keyboardShortcutSequence)
 		if content and not speakContentFirst:
 			out.append(content)
+		out.extend(errorMessageSequence)
 
 		types.logBadSequenceTypes(out)
 		return out
@@ -2604,17 +2621,20 @@ def getFormatFieldSpeech(  # noqa: C901
 		oldLineSpacing=attrsCache.get("line-spacing") if attrsCache is not None else None
 		if (lineSpacing or oldLineSpacing is not None) and lineSpacing!=oldLineSpacing:
 			# Translators: a type of line spacing (E.g. single line spacing)
-			textList.append(_("line spacing %s")%lineSpacing)
-	if  formatConfig["reportLinks"]:
-		link=attrs.get("link")
-		oldLink=attrsCache.get("link") if attrsCache is not None else None
-		if (link or oldLink is not None) and link!=oldLink:
-			text=_("link") if link else _("out of %s")%_("link")
-			textList.append(text)
-	if  formatConfig["reportComments"]:
-		comment=attrs.get("comment")
-		oldComment=attrsCache.get("comment") if attrsCache is not None else None
-		if (comment or oldComment is not None) and comment!=oldComment:
+			textList.append(_("line spacing %s") % lineSpacing)
+	if formatConfig["reportLinks"]:
+		link = attrs.get("link")
+		oldLink = attrsCache.get("link") if attrsCache is not None else None
+		if (link or oldLink is not None) and link != oldLink:
+			if link:
+				textList.append(controlTypes.Role.LINK.displayString)
+			elif extraDetail:
+				# Translators: Indicates end of something (example output: at the end of a list, speaks out of list).
+				textList.append(_("out of %s") % controlTypes.Role.LINK.displayString)
+	if formatConfig["reportComments"]:
+		comment = attrs.get("comment")
+		oldComment = attrsCache.get("comment") if attrsCache is not None else None
+		if (comment or oldComment is not None) and comment != oldComment:
 			if comment:
 				if comment is textInfos.CommentType.DRAFT:
 					# Translators: Reported when text contains a draft comment.

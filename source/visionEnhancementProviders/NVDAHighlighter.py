@@ -82,6 +82,9 @@ class HighlightWindow(CustomWindow):
 		# Make this a transparent window,
 		# primarily for accessibility APIs to ignore this window when getting a window from a screen point
 		| winUser.WS_EX_TRANSPARENT
+		# Ensure that the window is treated as a tool window,
+		# so that it will not be shown in the task bar
+		| winUser.WS_EX_TOOLWINDOW
 	)
 	transparentColor = 0  # Black
 

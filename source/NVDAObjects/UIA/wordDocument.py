@@ -326,20 +326,21 @@ class WordDocumentTextInfo(UIATextInfo):
 				curLevel = 0
 				mathLevel = None
 				mathStartIndex = None
-				mathEndIndex = None
-				for index in range(len(fields)):
+				index = 0
+				# we delete items from 'fields' in the loop, so we can't use a for loop
+				while index < len(fields):
 					field = fields[index]
 					if isinstance(field, textInfos.FieldCommand) and field.command == "controlStart":
 						curLevel += 1
-						if mathLevel is None and field.field.get('mathml'):
+						if field.field.get("mathml"):
 							mathLevel = curLevel
 							mathStartIndex = index
 					elif isinstance(field, textInfos.FieldCommand) and field.command == "controlEnd":
-						if curLevel == mathLevel:
-							mathEndIndex = index
+						if curLevel == mathLevel and field.field.get("mathml"):
+							del fields[mathStartIndex + 1 : index]
+							index = mathStartIndex + 1
 						curLevel -= 1
-				if mathEndIndex is not None:
-					del fields[mathStartIndex + 1:mathEndIndex]
+					index += 1
 
 		# Sometimes embedded objects and graphics In MS Word can cause a controlStart then a controlEnd with no actual formatChange / text in the middle.
 		# SpeakTextInfo always expects that the first lot of controlStarts will always contain some text.
@@ -388,8 +389,8 @@ class WordDocumentTextInfo(UIATextInfo):
 		try:
 			page=fields[0].field['page-number']
 		except KeyError:
-			page=None
-		if page is not None:
+			page = None
+		if page is not None and winVersion.getWinVer() < winVersion.WIN11:
 			for field in fields:
 				if isinstance(field,textInfos.FieldCommand) and isinstance(field.field,textInfos.FormatField):
 					field.field['page-number']=page
@@ -431,8 +432,15 @@ class WordDocumentTextInfo(UIATextInfo):
 					docElement, textRange, UIACustomAttributeID.LINE_NUMBER
 				)
 				if isinstance(lineNumber, int):
-					formatField.field['line-number'] = lineNumber
-			if formatConfig['reportPage']:
+					formatField.field["line-number"] = lineNumber
+			if formatConfig["reportPage"]:
+				pageNumber = UIARemote.msWord_getCustomAttributeValue(
+					docElement,
+					textRange,
+					UIACustomAttributeID.PAGE_NUMBER,
+				)
+				if isinstance(pageNumber, int):
+					formatField.field["page-number"] = pageNumber
 				sectionNumber = UIARemote.msWord_getCustomAttributeValue(
 					docElement, textRange, UIACustomAttributeID.SECTION_NUMBER
 				)

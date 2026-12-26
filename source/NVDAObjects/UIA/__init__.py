@@ -5,8 +5,11 @@
 # Bill Dengler, Cyrille Bougot
 
 """Support for UI Automation (UIA) controls."""
+from __future__ import annotations
+
 import typing
 from typing import (
+	Any,
 	Generator,
 	List,
 	Optional,
@@ -18,6 +21,7 @@ from ctypes.wintypes import POINT
 from comtypes import COMError
 import time
 import numbers
+import oleacc
 import colors
 import languageHandler
 import UIAHandler
@@ -653,15 +657,15 @@ class UIATextInfo(textInfos.TextInfo):
 	) -> Generator[textInfos.TextInfo.TextOrFieldsT, None, None]:
 		"""
 		Yields start and end control fields, and text, for the given UI Automation text range.
-		@param rootElement: the highest ancestor that encloses the given text range. This function will not walk higher than this point.
-		@param textRange: the UI Automation text range whos content should be fetched.
-		@param formatConfig: the types of formatting requested.
-		@type formatConfig: a dictionary of NVDA document formatting configuration keys
+		:param rootElement: the highest ancestor that encloses the given text range. This function will not walk higher than this point.
+		:param textRange: the UI Automation text range whos content should be fetched.
+		:param formatConfig: the types of formatting requested.
+		:type formatConfig: a dictionary of NVDA document formatting configuration keys
 			with values set to true for those types that should be fetched.
-		@param includeRoot: If true, then a control start and end will be yielded for the root element.
-		@param alwaysWalkAncestors: If true then control fields will be yielded for any element enclosing the given text range, that is a descendant of the root element. If false then the root element may be  assumed to be the only ancestor.
-		@param recurseChildren: If true, this function will be recursively called for each child of the given text range, clipped to the bounds of this text range. Formatted text between the children will also be yielded. If false, only formatted text will be yielded.
-		@param _rootElementClipped: Indicates if textRange represents all of the given rootElement,
+		:param includeRoot: If true, then a control start and end will be yielded for the root element.
+		:param alwaysWalkAncestors: If true then control fields will be yielded for any element enclosing the given text range, that is a descendant of the root element. If false then the root element may be  assumed to be the only ancestor.
+		:param recurseChildren: If true, this function will be recursively called for each child of the given text range, clipped to the bounds of this text range. Formatted text between the children will also be yielded. If false, only formatted text will be yielded.
+		:param _rootElementClipped: Indicates if textRange represents all of the given rootElement,
 			or is clipped at the start or end.
 		"""
 		debug = UIAHandler._isDebug() and log.isEnabledFor(log.DEBUG)
@@ -695,7 +699,7 @@ class UIATextInfo(textInfos.TextInfo):
 					break
 				else:
 					if debug:
-						log.debug("parentElement: %s"%parentElement.currentLocalizedControlType)
+						log.debug(f"parentElement: {parentElement.currentLocalizedControlType!r}")
 					try:
 						parentRange=self.obj.UIATextPattern.rangeFromChild(parentElement)
 					except COMError:
@@ -704,10 +708,52 @@ class UIATextInfo(textInfos.TextInfo):
 						if debug:
 							log.debug("parentRange is NULL. Breaking")
 						break
-					clippedStart=textRange.CompareEndpoints(UIAHandler.TextPatternRangeEndpoint_Start,parentRange,UIAHandler.TextPatternRangeEndpoint_Start)>0
-					clippedEnd=textRange.CompareEndpoints(UIAHandler.TextPatternRangeEndpoint_End,parentRange,UIAHandler.TextPatternRangeEndpoint_End)<0
-					parentElements.append((parentElement,(clippedStart,clippedEnd)))
-				parentElement=UIAHandler.handler.baseTreeWalker.getParentElementBuildCache(parentElement,self._controlFieldUIACacheRequest)
+					startCmp = textRange.CompareEndpoints(
+						UIAHandler.TextPatternRangeEndpoint_Start,
+						parentRange,
+						UIAHandler.TextPatternRangeEndpoint_Start,
+					)
+					endCmp = textRange.CompareEndpoints(
+						UIAHandler.TextPatternRangeEndpoint_End,
+						parentRange,
+						UIAHandler.TextPatternRangeEndpoint_End,
+					)
+					if startCmp < 0:
+						if debug:
+							log.debug(
+								f"The start of the inner range is before the start of the outer range ({startCmp}). "
+								"This is likely a bug in the UIA implementation. "
+								"Comparing the endpoints of the range between both starts instead",
+							)
+						precedingRange = parentRange.clone()
+						precedingRange.MoveEndpointByRange(
+							UIAHandler.TextPatternRangeEndpoint_End,
+							textRange,
+							UIAHandler.TextPatternRangeEndpoint_Start,
+						)
+						clippedStart = (
+							precedingRange.CompareEndpoints(
+								UIAHandler.TextPatternRangeEndpoint_Start,
+								precedingRange,
+								UIAHandler.TextPatternRangeEndpoint_End,
+							)
+							< 0
+						)
+					else:
+						clippedStart = startCmp > 0
+					if endCmp == startCmp and endCmp > 0:
+						if debug:
+							log.debug(
+								f"The end of the inner range is greater than the end of the outer range ({endCmp}). "
+								"This is likely a bug in the UIA implementation. Assuming clippedEnd=True",
+							)
+						clippedEnd = True
+					else:
+						clippedEnd = endCmp < 0
+					parentElements.append((parentElement, (clippedStart, clippedEnd)))
+				parentElement = UIAHandler.handler.baseTreeWalker.getParentElementBuildCache(
+					parentElement, self._controlFieldUIACacheRequest
+				)
 		else:
 			parentElements.append((rootElement,_rootElementClipped))
 		if debug:
@@ -974,6 +1020,21 @@ class UIA(Window):
 		"""
 		return {}
 
+	def _getUIACacheablePropertyValue_handlesCOMErrors(
+		self,
+		ID: int,
+		ignoreDefault: bool = False,
+		onError: Any = False,
+	) -> Any:
+		"""
+		Identical to _getUIACacheablePropertyValue, except that it will return onError if a COM error occurs.
+		:param onError: The value to return if a COMError is raised (default = False).
+		"""
+		try:
+			return self._getUIACacheablePropertyValue(ID, ignoreDefault=ignoreDefault)
+		except COMError:
+			return onError
+
 	def _getUIACacheablePropertyValue(self,ID,ignoreDefault=False):
 		"""
 		Fetches the value for a UI Automation property from an element cache available in this core cycle. If not cached then a new value will be fetched.
@@ -1013,9 +1074,12 @@ class UIA(Window):
 		for ID in IDs:
 			elementCache[ID]=cacheElement
 
-	def findOverlayClasses(self,clsList):
-		UIAControlType=self.UIAElement.cachedControlType
-		UIAClassName=self.UIAElement.cachedClassName
+	# C901 'findOverlayClasses' is too complex
+	# Note: when working on findOverlayClasses, look for opportunities to simplify
+	# and move logic out into smaller helper functions.
+	def findOverlayClasses(self, clsList):  # NOQA: C901
+		UIAControlType = self.UIAElement.cachedControlType
+		UIAClassName = self.UIAElement.cachedClassName
 		# #11445: to avoid COM errors, do not fetch cached UIA Automation Id from the underlying element.
 		UIAAutomationId = self.UIAAutomationId
 		if UIAClassName=="NetUITWMenuItem" and UIAControlType==UIAHandler.UIA_MenuItemControlTypeId and not self.name and not self.previous:
@@ -1058,8 +1122,11 @@ class UIA(Window):
 				clsList.append(WordDocument)
 			else:
 				clsList.append(WordDocumentNode)
-		# #5136: Windows 8.x and Windows 10 uses different window class and other attributes for toast notifications.
-		elif UIAClassName=="ToastContentHost" and UIAControlType==UIAHandler.UIA_ToolTipControlTypeId: #Windows 8.x
+		# #5136: Windows 8.x and Windows 10 uses different window class
+		# and other attributes for toast notifications.
+		elif (
+			UIAClassName == "ToastContentHost" and UIAControlType == UIAHandler.UIA_ToolTipControlTypeId
+		):  # Windows 8.x
 			clsList.append(Toast_win8)
 		elif (
 			self.windowClassName == "Windows.UI.Core.CoreWindow"
@@ -1067,7 +1134,8 @@ class UIA(Window):
 			and "ToastView" in UIAAutomationId
 		):  # Windows 10
 			clsList.append(Toast_win10)
-		# #8118: treat UIA tool tips (including those found in UWP apps) as proper tool tips, especially those found in Microsoft Edge and other apps.
+		# #8118: treat UIA tool tips (including those found in UWP apps) as proper tool tips,
+		# especially those found in Microsoft Edge and other apps.
 		# Windows 8.x toast, although a form of tool tip, is covered separately.
 		elif UIAControlType==UIAHandler.UIA_ToolTipControlTypeId:
 			clsList.append(ToolTip)
@@ -1099,10 +1167,10 @@ class UIA(Window):
 				clsList.append(spartanEdge.EdgeList)
 			else:
 				clsList.append(spartanEdge.EdgeNode)
-		elif self.windowClassName == "Chrome_WidgetWin_1" and self.UIATextPattern:
-			from . import chromium
-			clsList.append(chromium.ChromiumUIA)
-		elif self.windowClassName == "Chrome_RenderWidgetHostHWND":
+		elif (
+			self.windowClassName == "Chrome_RenderWidgetHostHWND"
+			or self.UIAElement.cachedFrameworkID == "Chrome"
+		):
 			from . import chromium
 			from . import web
 			if (
@@ -1116,6 +1184,12 @@ class UIA(Window):
 				if self.role == controlTypes.Role.LIST:
 					clsList.append(web.List)
 				clsList.append(chromium.ChromiumUIA)
+		elif (
+			self.windowClassName == "Chrome_WidgetWin_1" or self.UIAElement.cachedFrameworkID == "Chrome"
+		) and self.UIATextPattern:
+			from . import chromium
+
+			clsList.append(chromium.ChromiumUIA)
 		elif (
 			self.role == controlTypes.Role.DOCUMENT
 			and UIAAutomationId == "Microsoft.Windows.PDF.DocumentView"
@@ -1143,9 +1217,12 @@ class UIA(Window):
 		if UIAControlType==UIAHandler.UIA_MenuItemControlTypeId:
 			clsList.append(MenuItem)
 		# Some combo boxes and looping selectors do not expose value pattern.
-		elif (UIAControlType==UIAHandler.UIA_ComboBoxControlTypeId
-		# #5231: Announce values in time pickers by "transforming" them into combo box without value pattern objects.
-		or (UIAControlType==UIAHandler.UIA_ListControlTypeId and "LoopingSelector" in UIAClassName)):
+		elif (
+			UIAControlType == UIAHandler.UIA_ComboBoxControlTypeId
+			# #5231: Announce values in time pickers by "transforming" them into
+			# combo box without value pattern objects.
+			or (UIAControlType == UIAHandler.UIA_ListControlTypeId and "LoopingSelector" in UIAClassName)
+		):
 			try:
 				if not self._getUIACacheablePropertyValue(UIAHandler.UIA_IsValuePatternAvailablePropertyId):
 					clsList.append(ComboBoxWithoutValuePattern)
@@ -1153,29 +1230,39 @@ class UIA(Window):
 				pass
 		elif UIAControlType==UIAHandler.UIA_ListItemControlTypeId:
 			clsList.append(ListItem)
-		# #5942: In Windows 10 build 14332 and later, Microsoft rewrote various dialog code including that of User Account Control.
+		# #5942: In Windows 10 build 14332 and later, Microsoft rewrote various dialog code
+		# including that of User Account Control.
 		# #8405: there are more dialogs scattered throughout Windows 10 and various apps.
 		# Dialog detection is a bit easier on build 17682 and later thanks to IsDialog property.
 		try:
 			isDialog = self._getUIACacheablePropertyValue(UIAHandler.UIA_IsDialogPropertyId)
 		except COMError:
-			# We can fallback to a known set of dialog classes for window elements.
-			isDialog = (self.UIAIsWindowElement and UIAClassName in UIAHandler.UIADialogClassNames)
+			# #15729: prepare to fallback if encountering a dialog when UIA says it is not.
+			isDialog = False
+		# We can fallback to a known set of dialog classes for window elements.
+		if not isDialog:
+			isDialog = self.UIAIsWindowElement and UIAClassName in UIAHandler.UIADialogClassNames
 		if isDialog:
 			clsList.append(Dialog)
-		# #6241: Try detecting all possible suggestions containers and search fields scattered throughout Windows 10.
+		# #6241: Try detecting all possible suggestions containers and search fields
+		# scattered throughout Windows 10 and later.
 		if UIAAutomationId in ("SearchTextBox", "TextBox"):
 			clsList.append(SearchField)
 		# #12790: detect suggestions list views firing layout invalidated event.
 		if UIAAutomationId == "SuggestionsList":
 			clsList.append(SuggestionsList)
 		try:
-			# Nested block here in order to catch value error and variable binding error when attempting to access automation ID for invalid elements.
+			# Nested block here in order to catch value error and variable binding error
+			# when attempting to access automation ID for invalid elements.
 			try:
-				# #6241: Raw UIA base tree walker is better than simply looking at self.parent when locating suggestion list items.
+				# #6241: Raw UIA base tree walker is better than simply looking at self.parent
+				# when locating suggestion list items.
 				# #10329: 2019 Windows Search results require special handling due to UI redesign.
-				parentElement=UIAHandler.handler.baseTreeWalker.GetParentElementBuildCache(self.UIAElement,UIAHandler.handler.baseCacheRequest)
-				# Sometimes, fetching parent (list control) via base tree walker fails, especially when dealing with suggestions in Windows10 Start menu.
+				parentElement = UIAHandler.handler.baseTreeWalker.GetParentElementBuildCache(
+					self.UIAElement, UIAHandler.handler.baseCacheRequest
+				)
+				# Sometimes, fetching parent (list control) via base tree walker fails,
+				# especially when dealing with suggestions in Windows10 Start menu.
 				# Oddly, we need to take care of context menu for Start search suggestions as well.
 				if parentElement.cachedAutomationId.lower() in ("suggestionslist", "contextmenu"):
 					clsList.append(SuggestionListItem)
@@ -1432,7 +1519,13 @@ class UIA(Window):
 		p = self.UIASelectionItemPattern
 		if not p:
 			return None
-		e = p.currentSelectionContainer
+		try:
+			e = p.currentSelectionContainer
+		except COMError:
+			# Some providers (e.g. Qt's QWindowsUiaSelectionItemProvider when the
+			# accessible has no actionInterface) raise instead of returning a value.
+			# Treat the same as no selection container so focus speech is not aborted.
+			return None
 		if not e:
 			# Some implementations of SelectionItemPattern, such as the Outlook attachment list
 			# give back a NULL selectionContainer
@@ -1995,11 +2088,13 @@ class UIA(Window):
 		if index==0:
 			if self.UIAInvokePattern:
 				self.UIAInvokePattern.Invoke()
-			elif self.UIATogglePattern:
+				return
+			if self.UIATogglePattern:
 				self.UIATogglePattern.toggle()
-			elif self.UIASelectionItemPattern:
+				return
+			if self.UIASelectionItemPattern:
 				self.UIASelectionItemPattern.select()
-			return
+				return
 		raise NotImplementedError
 
 	def _get_hasFocus(self):
@@ -2188,14 +2283,46 @@ class TreeviewItem(UIA):
 		return info
 
 class MenuItem(UIA):
+	_UIAStatesPropertyIDs: set[int] = UIA._UIAStatesPropertyIDs | {
+		UIAHandler.UIA_LegacyIAccessibleStatePropertyId,
+	}
 
-	def _get_description(self):
-		name=self.name
-		description=super(MenuItem,self)._get_description()
-		if description!=name:
-			return description
-		else:
-			return None
+	def _get_states(self) -> set[controlTypes.State]:
+		states = super()._get_states()
+		if controlTypes.State.CHECKABLE in states:
+			return states
+		# #19335: WinForms ToolStripMenuItems can expose their checked state only through LegacyIAccessible.
+		legacyState = self._getUIACacheablePropertyValue_handlesCOMErrors(
+			UIAHandler.UIA_LegacyIAccessibleStatePropertyId,
+			True,
+		)
+		if isinstance(legacyState, int) and legacyState & oleacc.STATE_SYSTEM_CHECKED:
+			states.update(
+				{
+					controlTypes.State.CHECKABLE,
+					controlTypes.State.CHECKED,
+				},
+			)
+		return states
+
+	def _get_description(self) -> str | None:
+		name = self.name
+		description = super()._get_description()
+		if not description or description == name:
+			providerDescription = self.UIAElement.cachedProviderDescription or ""
+			if (
+				self.UIAElement.cachedFrameworkID == "WinForm"
+				and "System.Windows.Forms, Version=4.0.0.0" in providerDescription
+				and "ToolStripMenuItem" in providerDescription
+			):
+				legacyDescription = self._getUIACacheablePropertyValue_handlesCOMErrors(
+					UIAHandler.UIA_LegacyIAccessibleDescriptionPropertyId,
+					ignoreDefault=True,
+					onError=None,
+				)
+				if isinstance(legacyDescription, str):
+					description = legacyDescription
+		return description if description != name else None
 
 class UIColumnHeader(UIA):
 

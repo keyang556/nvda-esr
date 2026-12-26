@@ -4,6 +4,8 @@
 # This file is covered by the GNU General Public License.
 # See the file COPYING for more details.
 
+from __future__ import annotations
+
 import abc
 import ctypes
 import enum
@@ -48,7 +50,6 @@ import scriptHandler
 from scriptHandler import script
 import browseMode
 import inputCore
-import ctypes
 import vision
 from utils.displayString import DisplayStringIntEnum
 import NVDAState
@@ -147,6 +148,16 @@ xlToRight=-4161
 xlUp=-4162
 xlCellWidthUnitToPixels = 7.5919335705812574139976275207592
 xlSheetVisible=-1
+
+
+class XlApplicationInternational(enum.IntEnum):
+	"""Specifies country/region and international settings.
+
+	.. seealso:: ```XlApplicationInternational`` enumeration (Excel) <https://learn.microsoft.com/en-us/office/vba/api/excel.xlapplicationinternational>`_
+	"""
+
+	LIST_SEPARATOR = 5
+
 
 xlA1 = 1
 xlRC = 2
@@ -1361,11 +1372,11 @@ class ExcelCellInfoQuicknavIterator(object, metaclass=abc.ABCMeta):
 		@param includeCurrent: if true then any item at the initial position will be also emitted
 			rather than just further ones.
 		"""
-		self.document=document
-		self.itemType=itemType
-		self.direction=direction if direction else "next"
-		self.includeCurrent=includeCurrent
-		self.selectedCellInfo=self.document._getSelection().excelCellInfo
+		self.document = document
+		self.itemType = itemType
+		self.direction = direction if direction else "next"
+		self.includeCurrent = includeCurrent
+		self.selectedCellInfo = self.document._getActiveCell().excelCellInfo
 
 	@abc.abstractmethod
 	def collectionFromWorksheet(self,worksheetObject):
@@ -1380,11 +1391,21 @@ class ExcelCellInfoQuicknavIterator(object, metaclass=abc.ABCMeta):
 			return
 		if not collectionObject:
 			return
-		count=collectionObject.count
-		cellInfos=(ExcelCellInfo*count)()
-		numCellsFetched=ctypes.c_long()
-		address=collectionObject.address(True,True,xlA1,True)
-		NVDAHelper.localLib.nvdaInProcUtils_excel_getCellInfos(self.document.appModule.helperLocalBindingHandle,self.document.windowHandle,BSTR(address),self.cellInfoFlags,count,cellInfos,ctypes.byref(numCellsFetched))
+		count = collectionObject.count
+		cellInfos = (ExcelCellInfo * count)()
+		numCellsFetched = ctypes.c_long()
+		address = collectionObject.address(True, True, xlA1, True)
+		sep = worksheet.Application.International(XlApplicationInternational.LIST_SEPARATOR)
+		localeAwareAddress = address.replace(",", sep)
+		NVDAHelper.localLib.nvdaInProcUtils_excel_getCellInfos(
+			self.document.appModule.helperLocalBindingHandle,
+			self.document.windowHandle,
+			BSTR(localeAwareAddress),
+			self.cellInfoFlags,
+			count,
+			cellInfos,
+			ctypes.byref(numCellsFetched),
+		)
 		for index in range(numCellsFetched.value):
 			ci=cellInfos[index]
 			if not ci.address:
@@ -1414,11 +1435,21 @@ class ExcelCell(ExcelBase):
 	def _get_excelCellInfo(self) -> Optional[ExcelCellInfo]:
 		if not self.appModule.helperLocalBindingHandle:
 			return None
-		ci=ExcelCellInfo()
-		numCellsFetched=ctypes.c_long()
-		address=self.excelCellObject.address(True,True,xlA1,True)
-		res=NVDAHelper.localLib.nvdaInProcUtils_excel_getCellInfos(self.appModule.helperLocalBindingHandle,self.windowHandle,BSTR(address),NVCELLINFOFLAG_ALL,1,ctypes.byref(ci),ctypes.byref(numCellsFetched))
-		if res!=0 or numCellsFetched.value==0:
+		ci = ExcelCellInfo()
+		numCellsFetched = ctypes.c_long()
+		address = self.excelCellObject.address(True, True, xlA1, True)
+		sep = self.excelCellObject.Application.International(XlApplicationInternational.LIST_SEPARATOR)
+		localeAwareAddress = address.replace(",", sep)
+		res = NVDAHelper.localLib.nvdaInProcUtils_excel_getCellInfos(
+			self.appModule.helperLocalBindingHandle,
+			self.windowHandle,
+			BSTR(localeAwareAddress),
+			NVCELLINFOFLAG_ALL,
+			1,
+			ctypes.byref(ci),
+			ctypes.byref(numCellsFetched),
+		)
+		if res != 0 or numCellsFetched.value == 0:
 			return None
 		return ci
 

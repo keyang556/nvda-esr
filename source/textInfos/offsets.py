@@ -4,6 +4,8 @@
 #See the file COPYING for more details.
 #Copyright (C) 2006-2019 NV Access Limited, Babbage B.V.
 
+from __future__ import annotations
+
 from abc import abstractmethod
 import re
 import ctypes
@@ -347,7 +349,7 @@ class OffsetsTextInfo(textInfos.TextInfo):
 			ctypes.byref(relEnd)
 		):
 			relStart = relStart.value
-			relEnd = min(lineLength, relEnd.value)
+			relEnd = relEnd.value
 			if self.encoding != textUtils.WCHAR_ENCODING:
 				# We need to convert the uniscribe based offsets to str offsets.
 				relStart, relEnd = offsetConverter.wideToStrOffsets(relStart, relEnd)
@@ -427,7 +429,16 @@ class OffsetsTextInfo(textInfos.TextInfo):
 		end=findEndOfLine(text,offset)
 		return [start,end]
 
-	def _getParagraphOffsets(self,offset):
+	def _getSentenceOffsets(self, offset: int) -> tuple[int, int]:
+		"""
+		Gets the start and end offsets of the sentence containing the given offset.
+		:param offset: The offset of the character within the sentence.
+		:return: A tuple of the start and end offsets of the sentence.
+		:raise NotImplementedError: If the method is not implemented.
+		"""
+		raise NotImplementedError
+
+	def _getParagraphOffsets(self, offset):
 		return self._getLineOffsets(offset)
 
 	def _getReadingChunkOffsets(self,offset):
@@ -489,23 +500,34 @@ class OffsetsTextInfo(textInfos.TextInfo):
 	def _get_NVDAObjectAtStart(self):
 		return self._getNVDAObjectFromOffset(self._startOffset)
 
-	def _getUnitOffsets(self,unit,offset):
-		if unit==textInfos.UNIT_CHARACTER:
-			offsetsFunc=self._getCharacterOffsets
-		elif unit==textInfos.UNIT_WORD:
-			offsetsFunc=self._getWordOffsets
-		elif unit==textInfos.UNIT_LINE:
-			offsetsFunc=self._getLineOffsets
-		elif unit==textInfos.UNIT_PARAGRAPH:
-			offsetsFunc=self._getParagraphOffsets
-		elif unit==textInfos.UNIT_READINGCHUNK:
-			offsetsFunc=self._getReadingChunkOffsets
-		elif unit==textInfos.UNIT_STORY:
-			return 0,self._getStoryLength()
-		elif unit==textInfos.UNIT_OFFSET:
-			return offset,offset+1
+	def _getUnitOffsets(self, unit: str, offset: int) -> tuple[int, int]:
+		"""Gets the start and end offsets of the unit containing the given offset.
+
+		:param unit: Any of UNIT_CHARACTER, UNIT_WORD, UNIT_LINE, UNIT_SENTENCE, UNIT_PARAGRAPH,
+			UNIT_READINGCHUNK, UNIT_STORY, or UNIT_OFFSET as defined in textInfos.
+		:param offset: The offset of the character within the text unit.
+		:return: A tuple of the start and end offsets of the unit.
+		:raises ValueError: If the unit is not recognised.
+		:raises NotImplementedError: If the offset getter for the given unit is not implemented.
+		"""
+		if unit == textInfos.UNIT_CHARACTER:
+			offsetsFunc = self._getCharacterOffsets
+		elif unit == textInfos.UNIT_WORD:
+			offsetsFunc = self._getWordOffsets
+		elif unit == textInfos.UNIT_LINE:
+			offsetsFunc = self._getLineOffsets
+		elif unit == textInfos.UNIT_SENTENCE:
+			offsetsFunc = self._getSentenceOffsets
+		elif unit == textInfos.UNIT_PARAGRAPH:
+			offsetsFunc = self._getParagraphOffsets
+		elif unit == textInfos.UNIT_READINGCHUNK:
+			offsetsFunc = self._getReadingChunkOffsets
+		elif unit == textInfos.UNIT_STORY:
+			return 0, self._getStoryLength()
+		elif unit == textInfos.UNIT_OFFSET:
+			return offset, offset + 1
 		else:
-			raise ValueError("unknown unit: %s"%unit)
+			raise ValueError(f"unknown unit: {unit!r}")
 		return offsetsFunc(offset)
 
 	def _get_pointAtStart(self):
@@ -652,6 +674,18 @@ class OffsetsTextInfo(textInfos.TextInfo):
 			self._endOffset=tempOffset
 		return count
 
+	def _strToEncodedOffset(self, text: str, strOffset: int) -> int:
+		"""Convert an offset in a Python string to an offset in the encoding used by this TextInfo.
+		:param text: The string that strOffset is relative to.
+		:param strOffset: The offset within text, in code points.
+		:return: The corresponding offset in the encoding of this TextInfo.
+		"""
+		if self.encoding == textUtils.WCHAR_ENCODING:
+			return textUtils.WideStringOffsetConverter(text).strToWideOffsets(strOffset, strOffset)[0]
+		if self.encoding == "utf-8":
+			return len(text[:strOffset].encode("utf-8", errors="surrogatepass"))
+		return strOffset
+
 	def find(self,text,caseSensitive=False,reverse=False):
 		if reverse:
 			# When searching in reverse, we reverse both strings and do a forwards search.
@@ -665,10 +699,10 @@ class OffsetsTextInfo(textInfos.TextInfo):
 		if not m:
 			return False
 		if reverse:
-			offset=self._startOffset-m.end()
+			offset = self._startOffset - self._strToEncodedOffset(inText, m.end())
 		else:
-			offset=self._startOffset+1+m.start()
-		self._startOffset=self._endOffset=offset
+			offset = self._startOffset + 1 + self._strToEncodedOffset(inText, m.start())
+		self._startOffset = self._endOffset = offset
 		return True
 
 	def updateCaret(self):

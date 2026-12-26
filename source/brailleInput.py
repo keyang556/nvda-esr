@@ -3,6 +3,8 @@
 # See the file COPYING for more details.
 # Copyright (C) 2012-2021 NV Access Limited, Rui Batista, Babbage B.V.
 
+from __future__ import annotations
+
 import os.path
 import time
 from typing import Optional, List, Set
@@ -314,7 +316,8 @@ class BrailleInputHandler(AutoPropertyObject):
 		"""
 		region = braille.handler.mainBuffer.regions[-1] if braille.handler.mainBuffer.regions else None
 		if isinstance(region, braille.TextInfoRegion):
-			braille.handler._doCursorMove(region)
+			braille.handler._regionsPendingUpdate.add(region)
+			braille.handler._handlePendingUpdate()
 
 	def eraseLastCell(self):
 		# Get the index of the cell being erased.

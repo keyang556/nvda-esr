@@ -30,6 +30,7 @@ http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 #include <vbufBase/storage.h>
 #include <common/log.h>
 #include <vbufBase/utils.h>
+#include <remote/textFromIAccessible.h>
 #include "gecko_ia2.h"
 
 using namespace std;
@@ -286,6 +287,15 @@ OptionalLabelInfo GeckoVBufBackend_t::getLabelInfo(IAccessible2* pacc2) {
 	CComVariant state;
 	HRESULT res = firstAccTarget->get_accState(child, &state);
 	bool isVisible = res == S_OK && !(state.lVal & STATE_SYSTEM_INVISIBLE);
+	// If the label element is visible, also verify it has actual accessible text content.
+	// A label containing only aria-hidden elements would be visible but have no accessible text,
+	// meaning it cannot be the source of the accessible name (e.g. aria-label was used instead).
+	if (isVisible) {
+		wstring labelText;
+		if (!getTextFromIAccessible(labelText, firstAccTarget)) {
+			isVisible = false;
+		}
+	}
 	auto ID = getIAccessible2UniqueID(firstAccTarget);
 	return LabelInfo { isVisible, ID } ;
 }
@@ -499,6 +509,29 @@ void GeckoVBufBackend_t::fillVBufAriaDetails(
 }
 
 
+void GeckoVBufBackend_t::fillVBufAriaError(
+	CComPtr<IAccessible2> pacc,
+	VBufStorage_controlFieldNode_t& nodeBeingFilled
+){
+	// Since we get error targets as IAccessible objects, not as vbuf nodes, we don't need to perform checks in both directions.
+	CComQIPtr<IAccessible2_2> pacc2_2 = pacc.p;
+	if (pacc2_2 == nullptr) {
+		return;
+	}
+	auto errorTargets = getRelationElementsOfType(IA2_RELATION_ERROR, pacc2_2, 1);
+	if(errorTargets.size() > 0) {
+		wstring textBuf;
+		// Since `aria-errormessage` is an ID reference, it can only have one value. Thus, take the first target.
+		IAccessible2 *target = errorTargets[0];
+		if (target != nullptr) {
+			if (getTextFromIAccessible(textBuf, target)) {
+				nodeBeingFilled.addAttribute(L"errorMessage", textBuf);
+			}
+		}
+	}
+}
+
+
 VBufStorage_fieldNode_t* GeckoVBufBackend_t::fillVBuf(
 	IAccessible2* pacc,
 	VBufStorage_buffer_t* buffer,
@@ -582,6 +615,19 @@ VBufStorage_fieldNode_t* GeckoVBufBackend_t::fillVBuf(
 	if(role == ROLE_SYSTEM_OUTLINE) {
 		if(hasXmlRoleAttribContainingValue(IA2AttribsMap, L"treegrid")) {
 			role = ROLE_SYSTEM_TABLE;
+		}
+	}
+
+	// Force equation role back to graphic role if the underlying tag is img.
+	// #16007: Many publishers were setting role=math on images with alt text.
+	// We want to just treat these as normal images.
+	// We do this very early in the rendering so that all our graphic rules apply.
+	if(role == ROLE_SYSTEM_EQUATION) {
+		if(auto it = IA2AttribsMap.find(L"tag");
+			it != IA2AttribsMap.end()
+			&&it->second==L"img"
+		) {
+			role = ROLE_SYSTEM_GRAPHIC;
 		}
 	}
 
@@ -930,7 +976,7 @@ VBufStorage_fieldNode_t* GeckoVBufBackend_t::fillVBuf(
 			
 			{ // Add the table summary if one is present and the table is visible.
 				VBufStorage_fieldNode_t* summaryTempNode = nullptr;
-				if (isVisible && description.has_value()) {
+				if (isVisible && description.has_value() && !description.value().empty()) {
 					tempNode = summaryTempNode = buffer->addTextFieldNode(parentNode, previousNode, description.value());
 				}
 				else if (
@@ -1287,6 +1333,11 @@ VBufStorage_fieldNode_t* GeckoVBufBackend_t::fillVBuf(
 		roleAttr
 	);
 
+	fillVBufAriaError(
+		smartPacc,
+		*parentNode
+	);
+
 	// Clean up.
 	if(name)
 		SysFreeString(name);
@@ -1414,6 +1465,12 @@ void GeckoVBufBackend_t::renderThread_initialize() {
 void GeckoVBufBackend_t::renderThread_terminate() {
 	unregisterWinEventHook(renderThread_winEventProcHook);
 	VBufBackend_t::renderThread_terminate();
+	// The backend holds a reference to the root accessible of the document.
+	// This must be specifically released here, in the UI thread where it was created.
+	// See https://issues.chromium.org/issues/41487612
+	if (this->rootDocAcc) {
+		this->rootDocAcc.Release();
+	}
 }
 
 void GeckoVBufBackend_t::render(VBufStorage_buffer_t* buffer, int docHandle, int ID, VBufStorage_controlFieldNode_t* oldNode) {
@@ -1440,6 +1497,18 @@ GeckoVBufBackend_t::GeckoVBufBackend_t(int docHandle, int ID): VBufBackend_t(doc
 }
 
 GeckoVBufBackend_t::~GeckoVBufBackend_t() {
+	// The backend holds a reference to the root accessible of the document.
+	// This must be specifically released in the UI thread where it was created.
+	// See https://issues.chromium.org/issues/41487612
+	// In most cases this will be released in renderThread_terminate.
+	// However in the unlikely case terminate can't run,
+	// we must detach and leak the COM pointer here.
+	// Otherwise it would be automatically deleted along with the backend which would cause a crash,
+	// as the COM object would be released from within an RPC worker thread.
+	nhAssert(!rootDocAcc);
+	if (this->rootDocAcc) {
+		this->rootDocAcc.Detach();
+	}
 }
 
 VBufBackend_t* GeckoVBufBackend_t_createInstance(int docHandle, int ID) {

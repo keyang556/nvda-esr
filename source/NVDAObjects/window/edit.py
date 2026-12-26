@@ -3,6 +3,8 @@
 # This file is covered by the GNU General Public License.
 # See the file COPYING for more details.
 
+from __future__ import annotations
+
 from typing import (
 	Dict,
 	Optional,
@@ -358,7 +360,7 @@ class EditTextInfo(textInfos.offsets.OffsetsTextInfo):
 
 	def _getStoryText(self):
 		if controlTypes.State.PROTECTED in self.obj.states:
-			return u'*' * (self._getStoryLength() - 1)
+			return "*" * self._getStoryLength()
 		return self.obj.windowText
 
 	def _getStoryLength(self):
@@ -375,19 +377,13 @@ class EditTextInfo(textInfos.offsets.OffsetsTextInfo):
 				winKernel.writeProcessMemory(processHandle,internalInfo,ctypes.byref(info),ctypes.sizeof(info),None)
 				textLen=watchdog.cancellableSendMessage(self.obj.windowHandle,EM_GETTEXTLENGTHEX,internalInfo,0)
 			finally:
-				winKernel.virtualFreeEx(processHandle,internalInfo,0,winKernel.MEM_RELEASE)
-			# Py3 review: investigation with Python 2 NVDA revealed that
-			# adding 1 to this creates an off by one error.
-			# Tested using Wordpad, enforcing EditTextInfo as the textInfo implementation.
-			return textLen+1
+				winKernel.virtualFreeEx(processHandle, internalInfo, 0, winKernel.MEM_RELEASE)
+			return textLen
 		else:
 			# ForWM_GETTEXTLENGTH documentation, see
 			# https://docs.microsoft.com/en-us/windows/desktop/winmsg/wm-gettextlength
 			# It determines the length, in characters, of the text associated with a window.
-			# Py3 review: investigation with Python 2 NVDA revealed that
-			# adding 1 to this created an off by one error.
-			# Tested using Notepad
-			return watchdog.cancellableSendMessage(self.obj.windowHandle,winUser.WM_GETTEXTLENGTH,0,0)+1
+			return watchdog.cancellableSendMessage(self.obj.windowHandle, winUser.WM_GETTEXTLENGTH, 0, 0)
 
 	def _getLineCount(self):
 		return self.obj.windowTextLineCount
@@ -864,8 +860,8 @@ class Edit(EditableTextWithAutoSelectDetection, EditBase):
 	editAPIVersion=0
 	editValueUnit=textInfos.UNIT_LINE
 
-	def _get_TextInfo(self):
-		if self.editAPIVersion!=0 and self.ITextDocumentObject:
+	def _get_TextInfo(self) -> type[textInfos.TextInfo]:
+		if self.editAPIVersion != 0 and self.ITextDocumentObject and self.ITextSelectionObject:
 			return ITextDocumentTextInfo
 		else:
 			return EditTextInfo
@@ -917,11 +913,12 @@ class RichEdit(Edit):
 		# #4090: Sometimes ITextDocument support can fail (security restrictions in Outlook 2010)
 		# We then fall back to normal Edit support.
 		try:
-			return self.TextInfo(self,position)
-		except COMError:
-			log.debugWarning("Could not instanciate ITextDocumentTextInfo",exc_info=True)
-			self.TextInfo=EditTextInfo
-			return self.TextInfo(self,position)
+			return self.TextInfo(self, position)
+		except (COMError, AttributeError):
+			log.debugWarning("Could not instanciate ITextDocumentTextInfo", exc_info=True)
+			self.TextInfo = EditTextInfo
+			return self.TextInfo(self, position)
+
 
 class RichEdit20(RichEdit):
 	editAPIVersion=2

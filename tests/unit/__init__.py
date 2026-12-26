@@ -118,6 +118,14 @@ brailleInput.initialize()
 # Make sure there's no blinking cursor as that relies on wx
 config.conf['braille']['cursorBlink'] = False
 
+# To be able to use uniscribe in textInfos, map the NVDAHelper local library without initializing it.
+import ctypes
+import NVDAHelper
+
+NVDAHelper.localLib = ctypes.cdll.LoadLibrary(
+	os.path.join(NVDAHelper.versionedLibPath, "nvdaHelperLocal.dll")
+)
+
 # The focus and navigator objects need to be initialized to something.
 from .objectProvider import PlaceholderNVDAObject,NVDAObjectWithRole
 phObj = PlaceholderNVDAObject()

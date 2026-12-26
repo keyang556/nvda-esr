@@ -36,6 +36,9 @@ class ImeCandidateUI(UIA):
 		# Therefore we must fake it here.
 		if (self.UIAAutomationId == "IME_Prediction_Window"):
 			candidateItem = self.firstChild
+			# #16283: descend one more level in Windows 11 so hardware input suggestions can be anounced.
+			if isinstance(candidateItem, ImeCandidateUI):
+				candidateItem = candidateItem.firstChild
 			eventHandler.queueEvent("UIA_elementSelected", candidateItem)
 		elif (
 			self.firstChild
@@ -44,6 +47,14 @@ class ImeCandidateUI(UIA):
 		):
 			candidateItem = self.firstChild.firstChild
 			eventHandler.queueEvent("UIA_elementSelected", candidateItem)
+
+	def event_focusEntered(self):
+		# #14023: announce visible IME candidates.
+		if (
+			self.parent.UIAAutomationId == "IME_Candidate_Window"
+			and config.conf["inputComposition"]["autoReportAllCandidates"]
+		):
+			ui.message(self.firstChild.visibleCandidateItemsText)
 
 
 class ImeCandidateItem(CandidateItemBehavior, UIA):
@@ -88,10 +99,6 @@ class ImeCandidateItem(CandidateItemBehavior, UIA):
 		return super(ImeCandidateItem, self).name
 
 	def event_UIA_elementSelected(self):
-		# In Windows 11, focus event is fired when a candidate item receives focus,
-		# therefore ignore this event for now.
-		if winVersion.getWinVer() >= winVersion.WIN11:
-			return
 		oldNav = api.getNavigatorObject()
 		if isinstance(oldNav, ImeCandidateItem) and self.name == oldNav.name:
 			# Duplicate selection event fired on the candidate item. Ignore it.
@@ -107,6 +114,13 @@ class ImeCandidateItem(CandidateItemBehavior, UIA):
 				self.appModule._lastImeCandidateVisibleText = newText
 				# speak the new page
 				ui.message(newText)
+		# In Windows 11, focus event is fired when a candidate item receives focus,
+		# therefore ignore this event for now.
+		# #16283: do handle hardware keyboard input suggestions.
+		if winVersion.getWinVer() >= winVersion.WIN11 and isinstance(
+			api.getFocusObject().parent, ImeCandidateUI
+		):
+			return
 		# Now just report the currently selected candidate item.
 		self.reportFocus()
 
@@ -121,9 +135,6 @@ class AppModule(appModuleHandler.AppModule):
 	disableBrowseModeByDefault: bool = True
 
 	def event_UIA_elementSelected(self, obj, nextHandler):
-		# In Windows 11, candidate panel houses candidate items, not the prediction window.
-		if obj.UIAAutomationId == "TEMPLATE_PART_CandidatePanel":
-			obj = obj.firstChild
 		# Logic for IME candidate items is handled all within its own object
 		# Therefore pass these events straight on.
 		if isinstance(obj, ImeCandidateItem):

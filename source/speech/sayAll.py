@@ -373,7 +373,16 @@ class _CaretTextReader(_TextReader):
 			raise NotImplementedError("Unable to make TextInfo: ", e)
 
 	def updateCaret(self, updater: textInfos.TextInfo) -> None:
+		obj = updater.obj
 		updater.updateCaret()
+		# #3287: cursor managers move the caret without firing an OS caret event,
+		# so we need to communicate movement to handlers explicitly.
+		if api.isCursorManager(obj):
+			import braille
+			import vision
+
+			braille.handler.handleCaretMove(obj)
+			vision.handler.handleCaretMove(obj)
 		if config.conf["reviewCursor"]["followCaret"]:
 			api.setReviewPosition(updater, isCaret=True)
 

@@ -38,6 +38,7 @@ from config.configFlags import (
 )
 import languageHandler
 import speech
+import systemUtils
 import gui
 import gui.contextHelp
 import globalVars
@@ -920,8 +921,8 @@ class GeneralSettingsPanel(SettingsPanel):
 		)
 		while True:
 			try:
-				gui.ExecAndPump(config.setSystemConfigToCurrentConfig)
-				res=True
+				systemUtils.ExecAndPump(config.setSystemConfigToCurrentConfig)
+				res = True
 				break
 			except installer.RetriableFailure:
 				log.debugWarning("Error when copying settings to system config",exc_info=True)
@@ -1448,20 +1449,21 @@ class AutoSettingsMixin(metaclass=ABCMeta):
 				pass
 
 	def onDiscard(self):
-		# unbind change events for string settings as wx closes combo boxes on cancel
-		settingsInst = self.getSettings()
-		for setting in settingsInst.supportedSettings:
-			if isinstance(setting, (NumericDriverSetting, BooleanDriverSetting)):
-				continue
-			getattr(self, f"{setting.id}List").Unbind(wx.EVT_CHOICE)
+		# unbind change events for string settings as wx closes combo boxes on cancel.
+		# Use the controls that were created, as the settings instance may have changed since (#6469).
+		for settingId in self.sizerDict:
+			if combo := getattr(self, f"{settingId}List", None):
+				combo.Unbind(wx.EVT_CHOICE)
 		# restore settings
-		settingsInst.loadSettings()
+		self.getSettings().loadSettings()
 
 	def onSave(self):
 		self.getSettings().saveSettings()
 
 	def refreshGui(self):
-		if not self._currentSettingsRef():
+		# The previous settings instance may outlive its replacement (e.g. a terminated synth awaiting
+		# garbage collection), so compare identity rather than waiting for the weakref to die (#6469).
+		if self._currentSettingsRef() is not self.getSettings():
 			if gui._isDebug():
 				log.debug("refreshing panel")
 			self.sizerDict.clear()
@@ -1471,6 +1473,7 @@ class AutoSettingsMixin(metaclass=ABCMeta):
 				lambda ref: wx.CallAfter(self.refreshGui)
 			)
 			self.makeSettings(self.settingsSizer)
+			self.settingsSizer.Layout()
 
 	def onPanelActivated(self):
 		"""Called after the panel has been activated

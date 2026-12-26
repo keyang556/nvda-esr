@@ -7,6 +7,8 @@ from comtypes import COMError
 import ctypes
 import operator
 import uuid
+import inputCore
+import time
 from logHandler import log
 import winUser
 import speech
@@ -23,6 +25,11 @@ from displayModel import EditableTextDisplayModelTextInfo
 from ..behaviors import EditableTextWithoutAutoSelectDetection
 import NVDAObjects.window.winword as winWordWindowModule
 from speech import sayAll
+
+
+def _stripCellMark(text: str) -> str:
+	"""Remove the end of cell mark (a carriage return and bell character) from the text of a table cell."""
+	return text[:-2] if text.endswith("\r\a") else text
 
 
 class WordDocument(IAccessible, EditableTextWithoutAutoSelectDetection, winWordWindowModule.WordDocument):
@@ -187,7 +194,8 @@ class WordDocument(IAccessible, EditableTextWithoutAutoSelectDetection, winWordW
 							tempColumnNumber-=1
 							continue
 						break
-					textList.append(headerCell.range.text)
+					# 7212: Filter the carriage return and bell character from header text.
+					textList.append(_stripCellMark(headerCell.range.text))
 			else:
 				for headerColumnNumber in range(info.columnNumber,info.columnNumber+info.colSpan): 
 					tempRowNumber=rowNumber
@@ -198,8 +206,9 @@ class WordDocument(IAccessible, EditableTextWithoutAutoSelectDetection, winWordW
 							tempRowNumber-=1
 							continue
 						break
-					textList.append(headerCell.range.text)
-			text=" ".join(textList)
+					# 7212: Filter the carriage return and bell character from header text.
+					textList.append(_stripCellMark(headerCell.range.text))
+			text = " ".join(textList)
 			if text:
 				return text
 
@@ -248,24 +257,52 @@ class WordDocument(IAccessible, EditableTextWithoutAutoSelectDetection, winWordW
 				ui.message(_("Removed row {rowNumber} column {columnNumber}  from row headers").format(rowNumber=cell.rowIndex,columnNumber=cell.columnIndex))
 			else:
 				# Translators: a message reported in the SetRowHeader script for Microsoft Word.
-				ui.message(_("Cannot find row {rowNumber} column {columnNumber}  in row headers").format(rowNumber=cell.rowIndex,columnNumber=cell.columnIndex))
-	script_setRowHeader.__doc__=_("Pressing once will set this cell as the first row header for any cells lower and to the right of it within this table. Pressing twice will forget the current row header for this cell.")
+				ui.message(
+					_("Cannot find row {rowNumber} column {columnNumber}  in row headers").format(
+						rowNumber=cell.rowIndex, columnNumber=cell.columnIndex
+					)
+				)
 
-	def script_reportCurrentHeaders(self,gesture):
-		cell=self.WinwordSelectionObject.cells[1]
-		rowText=self.fetchAssociatedHeaderCellText(cell,False)
-		columnText=self.fetchAssociatedHeaderCellText(cell,True)
-		ui.message("Row %s, column %s"%(rowText or "empty",columnText or "empty"))
+	script_setRowHeader.__doc__ = _(
+		"Pressing once will set this cell as the first row header for any cells lower and to the right of it within this table. Pressing twice will forget the current row header for this cell."
+	)
 
-	def script_caret_moveByCell(self,gesture):
+	def script_reportCurrentHeaders(self, gesture):
+		cell = self.WinwordSelectionObject.cells[1]
+		rowText = self.fetchAssociatedHeaderCellText(cell, False)
+		columnText = self.fetchAssociatedHeaderCellText(cell, True)
+		ui.message("Row %s, column %s" % (rowText or "empty", columnText or "empty"))
+
+	def script_caret_moveByCell(self, gesture: inputCore.InputGesture) -> None:
+		info = self.makeTextInfo(textInfos.POSITION_SELECTION)
+		inTable = info._rangeObj.tables.count > 0
+		if not inTable:
+			gesture.send()
+			return
+		oldSelection = info.start, info.end
 		gesture.send()
-		info=self.makeTextInfo(textInfos.POSITION_SELECTION)
-		inTable=info._rangeObj.tables.count>0
-		isCollapsed=info.isCollapsed
-		if inTable:
-			info.expand(textInfos.UNIT_CELL)
-			speech.speakTextInfo(info, reason=controlTypes.OutputReason.FOCUS)
-			braille.handler.handleCaretMove(self)
+		start = time.time()
+		retryInterval = 0.01
+		maxTimeout = 0.15
+		elapsed = 0
+		while True:
+			if scriptHandler.isScriptWaiting():
+				# Prevent lag if keys are pressed rapidly
+				return
+			info = self.makeTextInfo(textInfos.POSITION_SELECTION)
+			newSelection = info.start, info.end
+			if newSelection != oldSelection:
+				elapsed = time.time() - start
+				log.debug(f"Detected new selection after {elapsed} sec")
+				break
+			elapsed = time.time() - start
+			if elapsed >= maxTimeout:
+				log.debug(f"Canceled detecting new selection after {elapsed} sec")
+				break
+			time.sleep(retryInterval)
+		info.expand(textInfos.UNIT_CELL)
+		speech.speakTextInfo(info, reason=controlTypes.OutputReason.FOCUS)
+		braille.handler.handleCaretMove(self)
 
 	def script_reportCurrentComment(self,gesture):
 		info=self.makeTextInfo(textInfos.POSITION_CARET)

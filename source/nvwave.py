@@ -696,19 +696,16 @@ def playWaveFile(
 			"Playing wave file canceled by handler registered to decide_playWaveFile extension point"
 		)
 		return
-	fileWavePlayer = WavePlayer(
-		channels=f.getnchannels(),
-		samplesPerSec=f.getframerate(),
-		bitsPerSample=f.getsampwidth() * 8,
-		outputDevice=config.conf["speech"]["outputDevice"],
-		wantDucking=False,
-		purpose=AudioPurpose.SOUNDS
-	)
 
 	def play():
 		global fileWavePlayer
-		fileWavePlayer.feed(f.readframes(f.getnframes()))
-		fileWavePlayer.idle()
+		# #17918: Create a function local copy of the player to avoid cases where it becomes None during playback.
+		p = fileWavePlayer
+		try:
+			p.feed(f.readframes(f.getnframes()))
+			p.idle()
+		except Exception:
+			log.exception("Error playing wave file")
 		# #11169: Files might not be played that often. Leaving the device open
 		# until the next file is played really shouldn't be a problem regardless of
 		# how long we wait, but closing the device seems to hang occasionally.
@@ -716,9 +713,17 @@ def playWaveFile(
 		# player for the next file anyway - so just destroy it now.
 		fileWavePlayer = None
 
+	if asynchronous and fileWavePlayerThread is not None:
+		fileWavePlayerThread.join()
+	fileWavePlayer = WavePlayer(
+		channels=f.getnchannels(),
+		samplesPerSec=f.getframerate(),
+		bitsPerSample=f.getsampwidth() * 8,
+		outputDevice=config.conf["speech"]["outputDevice"],
+		wantDucking=False,
+		purpose=AudioPurpose.SOUNDS,
+	)
 	if asynchronous:
-		if fileWavePlayerThread is not None:
-			fileWavePlayerThread.join()
 		fileWavePlayerThread = threading.Thread(
 			name=f"{__name__}.playWaveFile({os.path.basename(fileName)})",
 			target=play,
@@ -769,6 +774,8 @@ class WasapiWavePlayer(garbageHandler.TrackedObject):
 	_IDLE_CHECK_INTERVAL: int = 5000
 	#: Whether there is a pending stream idle check.
 	_isIdleCheckPending: bool = False
+	#: Use the default device, this is the configSpec default value.
+	DEFAULT_DEVICE_KEY = "default"
 
 	def __init__(
 			self,
@@ -810,11 +817,9 @@ class WasapiWavePlayer(garbageHandler.TrackedObject):
 			if audioDucking.isAudioDuckingSupported():
 				self._audioDucker = audioDucking.AudioDucker()
 		self._purpose = purpose
-		self._player = NVDAHelper.localLib.wasPlay_create(
-			self._deviceNameToId(outputDevice),
-			format,
-			WasapiWavePlayer._callback
-		)
+		if self._isDefaultDevice(outputDevice):
+			outputDevice = ""
+		self._player = NVDAHelper.localLib.wasPlay_create(outputDevice, format, WasapiWavePlayer._callback)
 		self._doneCallbacks = {}
 		self._instances[self._player] = self
 		self.open()
@@ -838,7 +843,11 @@ class WasapiWavePlayer(garbageHandler.TrackedObject):
 			return
 		if self._player:
 			NVDAHelper.localLib.wasPlay_destroy(self._player)
-			del self._instances[self._player]
+			# Because _instances is a WeakValueDictionary, it will remove the
+			# reference to this instance by itself. We don't need to do it explicitly
+			# here. Furthermore, doing it explicitly might cause an exception because
+			# a weakref callback can run before __del__ in some cases, which would mean
+			# it has already been removed from _instances.
 			self._player = None
 
 	def open(self):
@@ -878,7 +887,7 @@ class WasapiWavePlayer(garbageHandler.TrackedObject):
 		@param size: The size of the data in bytes if data is a ctypes pointer.
 			If data is a Python bytes object, size should be None.
 		@param onDone: Function to call when this chunk has finished playing.
-		@raise WindowsError: If there was an error playing the audio.
+		@raise WindowsError: If there was an error initially opening the device.
 		"""
 		self.open()
 		if self._audioDucker:
@@ -886,12 +895,20 @@ class WasapiWavePlayer(garbageHandler.TrackedObject):
 		feedId = c_uint() if onDone else None
 		# Never treat this instance as idle while we're feeding.
 		self._lastActiveTime = None
-		NVDAHelper.localLib.wasPlay_feed(
-			self._player,
-			data,
-			size if size is not None else len(data),
-			byref(feedId) if onDone else None
-		)
+		try:
+			NVDAHelper.localLib.wasPlay_feed(
+				self._player, data, size if size is not None else len(data), byref(feedId) if onDone else None
+			)
+		except OSError:
+			# #16722: This might occur on a Remote Desktop server when a client session
+			# disconnects without exiting NVDA. That will cause audio to become
+			# unavailable with an unexpected error code. In any case, the C++
+			# WasapiPlayer code will reopen the device when we next try to feed, so
+			# just log the error here and return without raising it. Otherwise, we
+			# might break code which isn't expecting to handle exceptions from feed
+			# such as the oneCore synth driver.
+			log.debugWarning("Error feeding audio", exc_info=True)
+			return
 		if onDone:
 			self._doneCallbacks[feedId.value] = onDone
 		self._lastActiveTime = time.time()
@@ -1022,33 +1039,12 @@ class WasapiWavePlayer(garbageHandler.TrackedObject):
 			# Schedule another check here in case feed isn't called for a while.
 			cls._scheduleIdleCheck()
 
-	@staticmethod
-	def _getDevices():
-		rawDevs = BSTR()
-		NVDAHelper.localLib.wasPlay_getDevices(byref(rawDevs))
-		chunkIter = iter(rawDevs.value.split("\0"))
-		while True:
-			devId = next(chunkIter)
-			if not devId:
-				break  # Final null.
-			name = next(chunkIter)
-			yield devId, name
-
-	@staticmethod
-	def _deviceNameToId(name, fallbackToDefault=True):
-		if name == WAVE_MAPPER:
-			return ""
-		for devId, devName in WasapiWavePlayer._getDevices():
-			# WinMM device names are truncated to MAXPNAMELEN characters, so we must
-			# use startswith.
-			if devName.startswith(name):
-				return devId
+	@classmethod
+	def _isDefaultDevice(cls, name):
+		if name in (WAVE_MAPPER, cls.DEFAULT_DEVICE_KEY):
+			return True
 		# Check if this is the WinMM sound mapper device, which means default.
-		if name == next(_getOutputDevices())[1]:
-			return ""
-		if fallbackToDefault:
-			return ""
-		raise LookupError
+		return name == next(_getOutputDevices())[1]
 
 
 def initialize():
@@ -1059,6 +1055,7 @@ def initialize():
 	NVDAHelper.localLib.wasPlay_create.restype = c_void_p
 	for func in (
 		NVDAHelper.localLib.wasPlay_startup,
+		NVDAHelper.localLib.wasPlay_open,
 		NVDAHelper.localLib.wasPlay_feed,
 		NVDAHelper.localLib.wasPlay_stop,
 		NVDAHelper.localLib.wasPlay_sync,
@@ -1066,7 +1063,6 @@ def initialize():
 		NVDAHelper.localLib.wasPlay_pause,
 		NVDAHelper.localLib.wasPlay_resume,
 		NVDAHelper.localLib.wasPlay_setChannelVolume,
-		NVDAHelper.localLib.wasPlay_getDevices,
 	):
 		func.restype = HRESULT
 		func.errcheck = _wasPlay_errcheck

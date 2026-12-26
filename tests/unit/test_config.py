@@ -832,3 +832,29 @@ class Config_AggregatedSection_setitem(unittest.TestCase):
 		self.assertIs(self.testSection["foo"], defaultFlag)
 		self.testSection["foo"] = valueOfDefaultFlag
 		self.assertIs(self.testSection["foo"], valueOfDefaultFlag)
+
+
+class Config_AggregatedSection_pollution(unittest.TestCase):
+	"""Ënsure that config profiles don't get polluted with overridden values equal to the base config"""
+
+	def setUp(self):
+		manager = ConfigManager()
+		spec = configobj.ConfigObj({"someBool": "boolean(default=True)"})
+		self.baseConfig = configobj.ConfigObj({"someBool": True})
+		self.profile = configobj.ConfigObj()
+		self.testSection = AggregatedSection(
+			manager=manager,
+			path=(),
+			spec=spec,
+			profiles=[self.baseConfig, self.profile],
+		)
+
+	def test_updateToSameValue(self):
+		self.testSection["someBool"] = True
+		# Since we set someBool to its existing value, don't touch the profile.
+		self.assertEqual(self.profile, {})
+
+	def test_updateToDifferentValue(self):
+		self.testSection["someBool"] = False
+		# Since we set someBool to a different value, update the profile.
+		self.assertEqual(self.profile, {"someBool": False})

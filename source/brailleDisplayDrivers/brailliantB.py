@@ -172,11 +172,27 @@ class BrailleDisplayDriver(braille.BrailleDisplayDriver):
 
 	def _initAttempt(self):
 		if self.isHid:
+			# Ensure to set self.numCells only at the end of this method to prevent display writes before the capabilities/numCells request
+			numCells = 0
+			# First try to get cell count from _writeSize
+			try:
+				# _writeSize includes 4 bytes of overhead, so subtract 4
+				numCells = self._dev._writeSize - 4
+			except AttributeError:
+				log.debugWarning("Could not get _writeSize from HID device")
+
+			# Adjust numCells based on reported number of cells
 			try:
 				data: bytes = self._dev.getFeature(HR_CAPS)
-			except WindowsError:
-				return # Fail!
-			self.numCells = data[24]
+				reportedNumCells = data[24]
+				if reportedNumCells > 0:
+					# Update numCells based on reported cell count from the device
+					numCells = reportedNumCells
+				else:
+					log.debugWarning("Could not get number of cells from HID device using HR_CAPS")
+			except OSError:
+				return  # Fail!
+			self.numCells = numCells
 		else:
 			# This will cause the display to return the number of cells.
 			# The _serOnReceive callback will see this and set self.numCells.
@@ -284,39 +300,42 @@ class BrailleDisplayDriver(braille.BrailleDisplayDriver):
 		else:
 			self._serSendMessage(MSG_DISPLAY, cellBytes)
 
-	gestureMap = inputCore.GlobalGestureMap({
-		"globalCommands.GlobalCommands": {
-			"braille_scrollBack": ("br(brailliantB):left",),
-			"braille_scrollForward": ("br(brailliantB):right",),
-			"braille_previousLine": ("br(brailliantB):up",),
-			"braille_nextLine": ("br(brailliantB):down",),
-			"braille_routeTo": ("br(brailliantB):routing",),
-			"braille_toggleTether": ("br(brailliantB):up+down",),
-			"kb:upArrow": ("br(brailliantB):space+dot1", "br(brailliantB):stickUp"),
-			"kb:downArrow": ("br(brailliantB):space+dot4", "br(brailliantB):stickDown"),
-			"kb:leftArrow": ("br(brailliantB):space+dot3", "br(brailliantB):stickLeft"),
-			"kb:rightArrow": ("br(brailliantB):space+dot6", "br(brailliantB):stickRight"),
-			"showGui": (
-				"br(brailliantB):c1+c3+c4+c5",
-				"br(brailliantB):space+dot1+dot3+dot4+dot5",
-			),
-			"kb:shift+tab": ("br(brailliantB):space+dot1+dot3",),
-			"kb:tab": ("br(brailliantB):space+dot4+dot6",),
-			"kb:alt": ("br(brailliantB):space+dot1+dot3+dot4",),
-			"kb:escape": ("br(brailliantB):space+dot1+dot5",),
-			"kb:enter": ("br(brailliantB):stickAction"),
-			"kb:windows+d": (
-				"br(brailliantB):c1+c4+c5",
-				"br(brailliantB):Space+dot1+dot4+dot5",
-			),
-			"kb:windows": ("br(brailliantB):space+dot3+dot4",),
-			"kb:alt+tab": ("br(brailliantB):space+dot2+dot3+dot4+dot5",),
-			"sayAll": (
-				"br(brailliantB):c1+c2+c3+c4+c5+c6",
-				"br(brailliantB):Space+dot1+dot2+dot3+dot4+dot5+dot6",
-			),
-		},
-	})
+	gestureMap = inputCore.GlobalGestureMap(
+		{
+			"globalCommands.GlobalCommands": {
+				"braille_scrollBack": ("br(brailliantB):left", "br(brailliantB):c2"),
+				"braille_scrollForward": ("br(brailliantB):right", "br(brailliantB):c5"),
+				"braille_previousLine": ("br(brailliantB):up", "br(brailliantB):c1"),
+				"braille_nextLine": ("br(brailliantB):down", "br(brailliantB):c3"),
+				"braille_routeTo": ("br(brailliantB):routing",),
+				"braille_toggleTether": ("br(brailliantB):up+down",),
+				"kb:upArrow": ("br(brailliantB):space+dot1", "br(brailliantB):stickUp"),
+				"kb:downArrow": ("br(brailliantB):space+dot4", "br(brailliantB):stickDown"),
+				"kb:leftArrow": ("br(brailliantB):space+dot3", "br(brailliantB):stickLeft"),
+				"kb:rightArrow": ("br(brailliantB):space+dot6", "br(brailliantB):stickRight"),
+				"showGui": (
+					"br(brailliantB):c1+c3+c4+c5",
+					"br(brailliantB):space+dot1+dot3+dot4+dot5",
+				),
+				"kb:shift+tab": ("br(brailliantB):space+dot1+dot3",),
+				"kb:tab": ("br(brailliantB):space+dot4+dot6",),
+				"kb:alt": ("br(brailliantB):space+dot1+dot3+dot4",),
+				"kb:escape": ("br(brailliantB):space+dot1+dot5",),
+				"kb:enter": ("br(brailliantB):stickAction"),
+				"kb:windows+d": (
+					"br(brailliantB):c1+c4+c5",
+					"br(brailliantB):Space+dot1+dot4+dot5",
+				),
+				"kb:windows": ("br(brailliantB):space+dot3+dot4",),
+				"kb:alt+tab": ("br(brailliantB):space+dot2+dot3+dot4+dot5",),
+				"sayAll": (
+					"br(brailliantB):c1+c2+c3+c4+c5+c6",
+					"br(brailliantB):Space+dot1+dot2+dot3+dot4+dot5+dot6",
+				),
+			},
+		}
+	)
+
 
 class InputGesture(braille.BrailleDisplayGesture, brailleInput.BrailleInputGesture):
 

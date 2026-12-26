@@ -4,6 +4,8 @@
 # Copyright (C) 2008-2023 NV Access Limited, Joseph Lee, Babbage B.V., Davy Kager, Bram Duvigneau,
 # Leonard de Ruijter, Burman's Computer and Education Ltd.
 
+from __future__ import annotations
+
 import itertools
 import os
 import typing
@@ -34,6 +36,7 @@ import wx
 import louisHelper
 import louis
 import gui
+from controlTypes.state import State
 import winKernel
 import keyboardHandler
 import baseObject
@@ -624,6 +627,11 @@ def getPropertiesBraille(**propertyValues) -> str:  # noqa: C901
 		)
 	if roleText:
 		textList.append(roleText)
+
+	errorMessage = propertyValues.get("errorMessage")
+	if errorMessage:
+		textList.append(errorMessage)
+
 	description = propertyValues.get("description")
 	if description:
 		textList.append(description)
@@ -706,6 +714,9 @@ class NVDAObjectRegion(Region):
 		placeholderValue = obj.placeholder
 		if placeholderValue and not obj._isTextEmpty:
 			placeholderValue = None
+		errorMessage = obj.errorMessage
+		if errorMessage and State.INVALID_ENTRY not in obj.states:
+			errorMessage = None
 
 		# determine if description should be read
 		_shouldUseDescription = (
@@ -737,7 +748,10 @@ class NVDAObjectRegion(Region):
 			description=description,
 			keyboardShortcut=obj.keyboardShortcut if presConfig["reportKeyboardShortcuts"] else None,
 			positionInfo=obj.positionInfo if presConfig["reportObjectPositionInformation"] else None,
-			cellCoordsText=obj.cellCoordsText if config.conf["documentFormatting"]["reportTableCellCoords"] else None,
+			cellCoordsText=obj.cellCoordsText
+			if config.conf["documentFormatting"]["reportTableCellCoords"]
+			else None,
+			errorMessage=errorMessage,
 		)
 		if role == controlTypes.Role.MATH:
 			import mathPres
@@ -811,10 +825,14 @@ def getControlFieldBraille(
 		description = field.get("description", None)
 
 	states = field.get("states", set())
-	value=field.get('value',None)
-	current = field.get('current', controlTypes.IsCurrent.NO)
-	placeholder=field.get('placeholder', None)
-	hasDetails = field.get('hasDetails', False) and config.conf["annotations"]["reportDetails"]
+	value = field.get("value", None)
+	current = field.get("current", controlTypes.IsCurrent.NO)
+	placeholder = field.get("placeholder", None)
+	errorMessage = None
+	if State.INVALID_ENTRY in states:
+		errorMessage = field.get("errorMessage", None)
+
+	hasDetails = field.get("hasDetails", False) and config.conf["annotations"]["reportDetails"]
 	if config.conf["annotations"]["reportDetails"]:
 		detailsRoles: Set[Union[None, controlTypes.Role]] = field.get('detailsRoles')
 	else:
@@ -862,6 +880,7 @@ def getControlFieldBraille(
 			value=value,
 			roleText=roleText,
 			placeholder=placeholder,
+			errorMessage=errorMessage,
 		)
 
 	else:
@@ -925,18 +944,19 @@ def _getControlFieldForTableCell(
 
 
 def _getControlFieldForReportStart(
-		description: Optional[str],
-		current: controlTypes.IsCurrent,
-		hasDetails: bool,
-		detailsRoles: _AnnotationRolesT,
-		field: textInfos.Field,
-		role: controlTypes.Role,
-		states: Set[controlTypes.State],
-		content: Optional[str],
-		info: textInfos.TextInfo,
-		value: Optional[str],
-		roleText: str,
-		placeholder: Optional[str],
+	description: str | None,
+	current: controlTypes.IsCurrent,
+	hasDetails: bool,
+	detailsRoles: _AnnotationRolesT,
+	field: textInfos.Field,
+	role: controlTypes.Role,
+	states: set[controlTypes.State],
+	content: str | None,
+	info: textInfos.TextInfo,
+	value: str | None,
+	roleText: str,
+	placeholder: str | None,
+	errorMessage: str | None,
 ) -> str:
 	props = {
 		"states": states,
@@ -947,6 +967,7 @@ def _getControlFieldForReportStart(
 		"description": description,
 		"hasDetails": hasDetails,
 		"detailsRoles": detailsRoles,
+		"errorMessage": errorMessage,
 	}
 
 	if role == controlTypes.Role.MATH:

@@ -8,6 +8,8 @@
 """Module that contains the base NVDA object type with dynamic class creation support,
 as well as the associated TextInfo class."""
 
+from __future__ import annotations
+
 import time
 import typing
 from typing import (
@@ -1045,6 +1047,16 @@ Tries to force this object to take the focus.
 		"""
 		return None
 
+	#: Type definition for auto prop "_get_errorMessage"
+	errorMessage: str | None
+
+	def _get_errorMessage(self) -> str | None:
+		"""Retrieves the string that describes the error for this control, if one exists.
+
+		:return: A string describing the error, else None.
+		"""
+		return None
+
 	#: Type definition for auto prop '_get_positionInfo'
 	positionInfo: Dict[str, int]
 
@@ -1244,6 +1256,9 @@ Tries to force this object to take the focus.
 		# If this object's container / parent is being controlled by the focus,
 		# then report this selection.
 		focus = api.getFocusObject()
+		if not focus or self == focus:
+			self.event_stateChange()
+			return
 		controls = focus.controllerFor
 		for control in controls:
 			# The focus is controling one or more objects.
