@@ -549,8 +549,8 @@ def unregisterInstallation(keepDesktopShortcut: bool = False) -> None:
 			winreg.KEY_WOW64_64KEY,
 		)
 		easeOfAccess.setAutoStart(easeOfAccess.AutoStartContext.ON_LOGON_SCREEN, False)
-	except WindowsError:
-		pass
+	except (OSError, TypeError):
+		log.debug("Could not disable auto start on logon screen.")
 	wsh = _getWSH()
 	desktopPath = os.path.join(wsh.SpecialFolders("AllUsersDesktop"), "NVDA.lnk")
 	if not keepDesktopShortcut and os.path.isfile(desktopPath):
