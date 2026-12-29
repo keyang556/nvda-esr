@@ -1058,7 +1058,7 @@ class Edit(EditableTextWithAutoSelectDetection, EditBase):
 				)
 				self._ITextDocumentObject = ptr
 			except:  # noqa: E722
-				log.error("Error getting ITextDocument", exc_info=True)
+				log.debugWarning("Error getting ITextDocument", exc_info=True)
 				self._ITextDocumentObject = None
 		return self._ITextDocumentObject
 
