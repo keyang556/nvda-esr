@@ -177,10 +177,6 @@ Si us plau, consulteu [la guia per a desenvolupadors](https://download.nvaccess.
 * S'ha corregit una condició de cursa a 'nvdaController_speakSsml' amb 'asynchronous=False' on un senyal de 'speechCanceled' disparat entre el retorn de 'queueFunction' i el fil de sintetitzador executant el 'CallbackCommand' no era detectat, cosa que feia que la trucada es bloquegés indefinidament. (#20220, @LeonarddeR)
 * Els controladors registrats en un registrador 'extensionPoints' ('Action', 'Filter', 'Decider', 'AccumulatingDecider', 'Chain') ara poden registrar o donar de Baixa controladors mentre són cridats, sense generar 'RuntimeError: OrderedDict mutated during iteration'. (#20545, @LeonarddeR)
   * 'HandlerRegistrar.handlers' ara corre sobre una instantània dels controladors registrats presa abans que es produeixi el primer controlador.
-* 'keyboardHandler.KeyboardInputGesture.fromName' ara tracta la tecla no modificadora com la tecla principal, independentment de la seva posició al nom. (#8201, @LeonarddeR)
-  * Per exemple, 'alt+b+control' ara crea el mateix gest que 'alt+control+b'.
-  * Quan el nom només conté modificadors, l'última tecla continua sent la tecla principal.
-  * Ara es genera un 'ValueError' per a noms amb múltiples tecles no modificadores, noms de tecla desconeguts o un nom buit.
 * Les subclasses de 'browseMode.BrowseModeDocumentTreeInterceptor' que permetin que la disposició de la pantalla estigui activada o desactivada haurien de sobreescriure el mètode '_toggleScreenLayout', en lloc d'implementar directament 'script_toggleScreenLayout'. (#19487)
 * S'ha afegit el conjunt 'api.fakeNVDAObjectClasses' i la funció 'api.isFakeNVDAObject' per identificar instàncies falses de NVDAObject. (#19168, @hwf1324)
 * 'synthDriverHandler.setSynth' i 'synthDriverHandler.findAndSetNextSynth' ara intenten trobar sintetitzadors de reserva a partir de l'inici de 'defaultSynthPriorityList', en lloc de començar immediatament després de 'name' o 'currentSynthName', respectivament. (#19603)

@@ -177,10 +177,6 @@ Por favor consulta [la guía para desarrolladores](https://download.nvaccess.org
 * Se ha corregido una condición de carrera en `nvdaController_speakSsml` con `asynchronous=False`, en la que una señal `speechCanceled` activada entre el retorno de `queueFunction` y la ejecución del comando `CallbackCommand` por parte del hilo del sintetizador no se detectaba, lo que provocaba que la llamada se bloqueara indefinidamente. (#20220, @LeonarddeR)
 * Los controladores registrados en un registrador `extensionPoints` (`Action`, `Filter`, `Decider`, `AccumulatingDecider`, `Chain`) ahora pueden registrarse o darse de baja mientras se les invoca, sin que se produzca el error `RuntimeError: OrderedDict mutated during iteration`. (#20545, @LeonarddeR)
   * `HandlerRegistrar.handlers` ahora recorre una instantánea de los controladores registrados tomada antes de que se ceda el primer controlador.
-* `keyboardHandler.KeyboardInputGesture.fromName` ahora trata la tecla no modificadora como la tecla principal, independientemente de su posición en el nombre. (#8201, @LeonarddeR)
-  * Por ejemplo, "alt+b+control" ahora crea el mismo gesto que "alt+control+b".
-  * Cuando el nombre contiene sólo modificadores, la última tecla sigue siendo la tecla principal.
-  * Ahora se genera un `ValueError` para nombres con múltiples teclas  no modificadoras, nombres de tecla desconocidos o un nombre vacío.
 * Las subclases de `browseMode.BrowseModeDocumentTreeInterceptor` que admiten la activación y desactivación del diseño de pantalla deben sobrescribir el método `_toggleScreenLayout`, en lugar de implementar `script_toggleScreenLayout` directamente. (#19487)
 * Se ha añadido el conjunto `api.fakeNVDAObjectClasses` y la función `api.isFakeNVDAObject` para identificar instancias falsas de NVDAObject. (#19168, @hwf1324)
 * `synthDriverHandler.setSynth` y `synthDriverHandler.findAndSetNextSynth` ahora intentan encontrar sintetizadores alternativos comenzando desde el inicio de `defaultSynthPriorityList`, en lugar de comenzar inmediatamente después de `name` o `currentSynthName`, respectivamente. (#19603)

@@ -180,10 +180,6 @@ $(ID:bc2ca6c9-9c09-5201-82ef-1da965dfd0ea)
 * $(ID:8d544005-da55-5a56-b7a5-d1457ecfdd5a)
 * $(ID:06643f80-5b10-5f73-97c9-1292003f63b0)
   * $(ID:e89fae15-8e3b-5734-858e-22321c26d34c)
-* $(ID:f4a41b37-26b4-5339-a0ce-954cb4d52ae9)
-  * $(ID:167a8b65-a6d7-5547-b95e-f96982e90c34)
-  * $(ID:610c219d-6f27-5f5f-be7d-eaf1ae63d2b3)
-  * $(ID:08fbc845-89a6-5e1e-adad-9d1b53986489)
 * $(ID:ea0f29f3-e83f-56fb-a9a1-e3a77ede2dd7)
 * $(ID:370f2d82-a03b-5b21-a294-db48c236c6d0)
 * $(ID:312af1b2-9764-50d4-9f0d-ac2df6f3f045)
@@ -7355,49 +7351,9 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
         <target>`HandlerRegistrar.handlers` now iterates over a snapshot of the registered handlers taken before the first handler is yielded.</target>
       </segment>
     </unit>
-    <unit id="f4a41b37-26b4-5339-a0ce-954cb4d52ae9">
-      <notes>
-        <note appliesTo="source">line: 179</note>
-        <note appliesTo="source">prefix: * </note>
-      </notes>
-      <segment state="initial">
-        <source>`keyboardHandler.KeyboardInputGesture.fromName` now treats the non modifier key as the main key, regardless of its position in the name. (#8201, @LeonarddeR)</source>
-        <target>`keyboardHandler.KeyboardInputGesture.fromName` now treats the non modifier key as the main key, regardless of its position in the name. (#8201, @LeonarddeR)</target>
-      </segment>
-    </unit>
-    <unit id="167a8b65-a6d7-5547-b95e-f96982e90c34">
-      <notes>
-        <note appliesTo="source">line: 180</note>
-        <note appliesTo="source">prefix:   * </note>
-      </notes>
-      <segment state="initial">
-        <source>For example, `alt+b+control` now creates the same gesture as `alt+control+b`.</source>
-        <target>For example, `alt+b+control` now creates the same gesture as `alt+control+b`.</target>
-      </segment>
-    </unit>
-    <unit id="610c219d-6f27-5f5f-be7d-eaf1ae63d2b3">
-      <notes>
-        <note appliesTo="source">line: 181</note>
-        <note appliesTo="source">prefix:   * </note>
-      </notes>
-      <segment state="initial">
-        <source>When the name contains only modifiers, the last key remains the main key.</source>
-        <target>When the name contains only modifiers, the last key remains the main key.</target>
-      </segment>
-    </unit>
-    <unit id="08fbc845-89a6-5e1e-adad-9d1b53986489">
-      <notes>
-        <note appliesTo="source">line: 182</note>
-        <note appliesTo="source">prefix:   * </note>
-      </notes>
-      <segment state="initial">
-        <source>A `ValueError` is now raised for names with multiple non modifier keys, unknown key names, or an empty name.</source>
-        <target>A `ValueError` is now raised for names with multiple non modifier keys, unknown key names, or an empty name.</target>
-      </segment>
-    </unit>
     <unit id="ea0f29f3-e83f-56fb-a9a1-e3a77ede2dd7">
       <notes>
-        <note appliesTo="source">line: 183</note>
+        <note appliesTo="source">line: 179</note>
         <note appliesTo="source">prefix: * </note>
       </notes>
       <segment state="translated">
@@ -7407,7 +7363,7 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
     </unit>
     <unit id="370f2d82-a03b-5b21-a294-db48c236c6d0">
       <notes>
-        <note appliesTo="source">line: 184</note>
+        <note appliesTo="source">line: 180</note>
         <note appliesTo="source">prefix: * </note>
       </notes>
       <segment state="translated">
@@ -7417,7 +7373,7 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
     </unit>
     <unit id="312af1b2-9764-50d4-9f0d-ac2df6f3f045">
       <notes>
-        <note appliesTo="source">line: 185</note>
+        <note appliesTo="source">line: 181</note>
         <note appliesTo="source">prefix: * </note>
       </notes>
       <segment state="translated">
@@ -7427,7 +7383,7 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
     </unit>
     <unit id="0666a0b1-4d53-577c-abcb-97b2d6a1631e">
       <notes>
-        <note appliesTo="source">line: 186</note>
+        <note appliesTo="source">line: 182</note>
         <note appliesTo="source">prefix: * </note>
       </notes>
       <segment state="initial">
@@ -7437,7 +7393,7 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
     </unit>
     <unit id="69bc2400-5b5f-5533-9127-9a27d85f0ff6">
       <notes>
-        <note appliesTo="source">line: 187</note>
+        <note appliesTo="source">line: 183</note>
       </notes>
       <segment state="initial">
         <source>A read completing on the same handle no longer ends the wait while the write is still pending. (#20569, @LeonarddeR)</source>
@@ -7446,7 +7402,7 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
     </unit>
     <unit id="b4f41b31-da2b-5a93-9b97-0e562ee23cb3">
       <notes>
-        <note appliesTo="source">line: 188</note>
+        <note appliesTo="source">line: 184</note>
         <note appliesTo="source">prefix:   * </note>
       </notes>
       <segment state="initial">
@@ -7456,7 +7412,7 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
     </unit>
     <unit id="f1437f9f-59e5-5fe9-a577-5ed7aa8cd8f1">
       <notes>
-        <note appliesTo="source">line: 189</note>
+        <note appliesTo="source">line: 185</note>
         <note appliesTo="source">prefix:   * </note>
       </notes>
       <segment state="initial">
@@ -7466,7 +7422,7 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
     </unit>
     <unit id="5d5367d6-14c9-581e-ad6c-d4a45925fa90">
       <notes>
-        <note appliesTo="source">line: 190</note>
+        <note appliesTo="source">line: 186</note>
         <note appliesTo="source">prefix:   * </note>
       </notes>
       <segment state="initial">
@@ -7476,7 +7432,7 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
     </unit>
     <unit id="34032d00-2519-5a22-a950-99e6647f2f6a">
       <notes>
-        <note appliesTo="source">line: 191</note>
+        <note appliesTo="source">line: 187</note>
         <note appliesTo="source">prefix: * </note>
       </notes>
       <segment state="translated">
@@ -7486,7 +7442,7 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
     </unit>
     <unit id="2732946b-5545-5ea2-9250-fb6ac88620b0">
       <notes>
-        <note appliesTo="source">line: 192</note>
+        <note appliesTo="source">line: 188</note>
         <note appliesTo="source">prefix: * </note>
       </notes>
       <segment state="initial">
@@ -7496,7 +7452,7 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
     </unit>
     <unit id="282db103-4114-5a6d-ba69-f2f73b33f7b3">
       <notes>
-        <note appliesTo="source">line: 193</note>
+        <note appliesTo="source">line: 189</note>
         <note appliesTo="source">prefix:   * </note>
       </notes>
       <segment state="translated">
@@ -7506,7 +7462,7 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
     </unit>
     <unit id="9622e6ee-36b3-51a6-a01a-cc1f9fa048f0">
       <notes>
-        <note appliesTo="source">line: 194</note>
+        <note appliesTo="source">line: 190</note>
         <note appliesTo="source">prefix: * </note>
       </notes>
       <segment state="translated">
@@ -7516,7 +7472,7 @@ $(ID:efa13148-65e5-4484-85b1-9e57c61df3e3)
     </unit>
     <unit id="95ad717c-fce9-5001-95ac-7fdb82bc0bf8">
       <notes>
-        <note appliesTo="source">line: 195</note>
+        <note appliesTo="source">line: 191</note>
       </notes>
       <segment state="translated">
         <source>Use the `OffsetsTextInfo.allowMoveToUnitOffsetPastEnd` method instead. (#19152, @LeonarddeR)</source>

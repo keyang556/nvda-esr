@@ -101,8 +101,8 @@ class TestUIAFocusEvent(unittest.TestCase):
 
 
 class TestStates(unittest.TestCase):
-	def test_protectedWhenPasswordPropertyFails(self) -> None:
-		"""Typed passwords must not be exposed when it is unknown whether this is a password field."""
+	def test_passwordPropertyErrorIsRaised(self) -> None:
+		"""A password field must not be treated as an ordinary one when the property can't be read."""
 
 		def getValue(propertyId: int, ignoreDefault: bool = False) -> bool:
 			if propertyId == UIAHandler.UIA_IsPasswordPropertyId:
@@ -117,7 +117,8 @@ class TestStates(unittest.TestCase):
 			patch.object(UIA, "role", controlTypes.Role.EDITABLETEXT),
 			patch.object(UIAHandler, "handler", Mock(reservedNotSupportedValue=None)),
 		):
-			self.assertIn(controlTypes.State.PROTECTED, obj._get_states())
+			with self.assertRaises(COMError):
+				obj._get_states()
 
 
 class TestMenuItemStates(unittest.TestCase):

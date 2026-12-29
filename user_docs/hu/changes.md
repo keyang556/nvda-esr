@@ -177,10 +177,6 @@ Az NVDA API-elavulási és -eltávolítási folyamatáról a [fejlesztői útmut
 * Javítva egy versenyhelyzet a `nvdaController_speakSsml`-ben `asynchronous=False` esetén, ahol egy `speechCanceled` jel, amely a `queueFunction` visszatérése és a `CallbackCommand` szintézisszál általi végrehajtása között sült el, nem került elkapásra, ami a hívás végtelen blokkolását okozta. (#20220, @LeonarddeR)
 * Handlers registered on an `extensionPoints` registrar (`Action`, `Filter`, `Decider`, `AccumulatingDecider`, `Chain`) may now register or unregister handlers while being called, without raising `RuntimeError: OrderedDict mutated during iteration`. (#20545, @LeonarddeR)
   * `HandlerRegistrar.handlers` now iterates over a snapshot of the registered handlers taken before the first handler is yielded.
-* `keyboardHandler.KeyboardInputGesture.fromName` now treats the non modifier key as the main key, regardless of its position in the name. (#8201, @LeonarddeR)
-  * For example, `alt+b+control` now creates the same gesture as `alt+control+b`.
-  * When the name contains only modifiers, the last key remains the main key.
-  * A `ValueError` is now raised for names with multiple non modifier keys, unknown key names, or an empty name.
 * A `browseMode.BrowseModeDocumentTreeInterceptor` azon alosztályainak, amelyek támogatják a képernyőelrendezés be- és kikapcsolását, a `_toggleScreenLayout` metódust kell felülírniuk, ahelyett hogy közvetlenül a `script_toggleScreenLayout`-ot valósítanák meg. (#19487)
 * Új `api.fakeNVDAObjectClasses` halmaz és `api.isFakeNVDAObject` függvény a hamis NVDAObject-példányok azonosítására. (#19168, @hwf1324)
 * A `synthDriverHandler.setSynth` és a `synthDriverHandler.findAndSetNextSynth` mostantól a `defaultSynthPriorityList` elejétől kezdve keresi a tartalék szintetizátorokat, nem pedig közvetlenül a `name`, illetve a `currentSynthName` után. (#19603)
