@@ -14,7 +14,7 @@ from ctypes import (
 	c_longlong,
 	c_void_p,
 	sizeof,
-	windll,
+	WinDLL,
 	POINTER,
 )
 from ctypes.wintypes import (
@@ -137,7 +137,8 @@ class WNDCLASSEXW(Structure):
 	]
 
 
-dll = windll.user32
+# A separate instance, as setting argument types on the shared one would affect all other callers.
+dll = WinDLL("user32")
 
 CallNextHookEx = dll.CallNextHookEx
 """

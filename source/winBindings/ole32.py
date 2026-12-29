@@ -7,14 +7,15 @@
 
 from ctypes import (
 	c_voidp,
-	windll,
+	WinDLL,
 )
 from ctypes.wintypes import (
 	LPVOID,
 )
 
 
-dll = windll.ole32
+# A separate instance, as setting argument types on the shared one would affect all other callers.
+dll = WinDLL("ole32")
 
 
 CoTaskMemFree = dll.CoTaskMemFree

@@ -6,7 +6,7 @@
 """Functions exported by oleacc.dll, and supporting data structures and enumerations."""
 
 from ctypes import (
-	windll,
+	WinDLL,
 )
 from ctypes.wintypes import (
 	HANDLE,
@@ -14,7 +14,8 @@ from ctypes.wintypes import (
 )
 
 
-dll = windll.oleacc
+# A separate instance, as setting argument types on the shared one would affect all other callers.
+dll = WinDLL("oleacc")
 
 GetProcessHandleFromHwnd = dll.GetProcessHandleFromHwnd
 """

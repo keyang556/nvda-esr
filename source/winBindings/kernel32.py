@@ -9,7 +9,7 @@ from ctypes import (
 	WINFUNCTYPE,
 	c_void_p,
 	c_wchar_p,
-	windll,
+	WinDLL,
 	POINTER,
 	c_size_t,
 )
@@ -30,7 +30,8 @@ __all__ = (
 )
 
 
-dll = windll.kernel32
+# A separate instance, as setting argument types on the shared one would affect all other callers.
+dll = WinDLL("kernel32")
 
 GetModuleHandle = dll.GetModuleHandleW
 """
