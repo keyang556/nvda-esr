@@ -338,21 +338,18 @@ def setStartAfterLogon(enable: bool) -> None:
 		return
 	# We're disabling, so ensure the run key is cleared,
 	# as it might have been set by an old version.
-	k = winreg.OpenKey(winreg.HKEY_CURRENT_USER, _RegistryKey.RUN.value, access=winreg.KEY_WRITE)
 	try:
-		winreg.QueryValue(k, "nvda")
+		with winreg.OpenKey(
+			winreg.HKEY_CURRENT_USER,
+			_RegistryKey.RUN.value,
+			access=winreg.KEY_WRITE,
+		) as k:
+			winreg.DeleteValue(k, "nvda")
 	except FileNotFoundError:
+		# Either the run key itself or its nvda value does not exist.
 		log.debug(
-			"The run registry key is not set for setStartAfterLogon."
+			"The run registry key is not set for setStartAfterLogon. "
 			"This is expected since ease of access is used",
-		)
-		return
-	try:
-		winreg.DeleteValue(k, "nvda")
-	except WindowsError:
-		log.error(
-			"Couldn't unset registry key for nvda to start after logon.",
-			exc_info=True,
 		)
 
 

@@ -18,6 +18,31 @@ from gui import settingsDialogs, startupDialogs
 
 
 class TestAutoStartRegistry(unittest.TestCase):
+	def setUp(self) -> None:
+		# Never touch the real run key of the user running the tests.
+		self.runPath = rf"Software\NVDA_autoStartTestRun_{uuid4().hex}"
+		self.enterContext(
+			patch.object(config, "_RegistryKey", SimpleNamespace(RUN=SimpleNamespace(value=self.runPath))),
+		)
+
+	def test_disablingRemovesOldRunValue(self) -> None:
+		"""Disabling removes the value set by old versions, and leaves other applications alone."""
+		self.enterContext(patch.object(easeOfAccess, "setAutoStart"))
+		self.addCleanup(winreg.DeleteKey, winreg.HKEY_CURRENT_USER, self.runPath)
+		with winreg.CreateKey(winreg.HKEY_CURRENT_USER, self.runPath) as key:
+			for name in ("nvda", "other"):
+				winreg.SetValueEx(key, name, 0, winreg.REG_SZ, "test")
+			config.setStartAfterLogon(False)
+			self.assertEqual(winreg.QueryInfoKey(key)[1], 1)
+			self.assertEqual(winreg.QueryValueEx(key, "other")[0], "test")
+			# The value is now missing, which must not be an error.
+			config.setStartAfterLogon(False)
+
+	def test_disablingWithoutRunKey(self) -> None:
+		"""The run key does not exist for all users."""
+		self.enterContext(patch.object(easeOfAccess, "setAutoStart"))
+		config.setStartAfterLogon(False)
+
 	def test_missingKeyAndPreservingOtherApplications(self) -> None:
 		"""Use a private temporary key to exercise the actual Windows registry API."""
 		path = rf"Software\NVDA_autoStartTest_{uuid4().hex}"
