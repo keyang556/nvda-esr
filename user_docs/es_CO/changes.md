@@ -28,6 +28,121 @@ Por favor, divulga responsablemente los problemas de seguridad siguiendo la [pol
   * Se actualizó eSpeak NG a [commit `c6c19ba85`](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).
     * Se ha añadido compatibilidad con el ligur y el abjasio.
   * Se ha actualizado CLDR a la versión 48.2. (#20234, @OzancanKaratas)
+* Los anuncios sobre la duración de la batería ahora omiten las redundancias «0 horas» y «0 minutos» y utilizan las formas singulares/plurales adecuadas. (#9003, @tareh7z)
+
+### Corrección de errores
+
+* OneCore speech resumes when an audio device becomes available after NVDA started without one, for example in a Remote Desktop session. (#21212, @helmsaccess)
+* Si el sintetizador de voz está configurado en eSpeak NG y no se carga al iniciar NVDA, NVDA ahora intentará recurrir a OneCore antes de dejar de utilizar la voz. (#19603)
+* Fixed a problem where some SAPI 4 voices (e.g. IBM ViaVoice) start speaking in the maximum volume instead of the current volume when speaking capital letters. (#18866, @gexgd0419)
+* Ahora los indicadores de mayúsculas se muestran correctamente al seleccionar caracteres individuales. (#19505, @cary-rowen)
+* NVDA ya no reproduce un sonido para indicar los errores ortográficos al escribir si el modo de voz está configurado en «bajo demanda» o «desactivado». (#19323, @CyrilleB79)
+* Cuando un sintetizador tiene un idioma alternativo para el dialecto actual, el idioma del texto que se está leyendo ya no se notificará como no compatible. (#18876, @nvdaes)
+* Se ha corregido un error que podía producirse cuando NVDA comprobaba si un sintetizador era compatible con un idioma no válido. (#20080, @nvdaes)
+* Cuando se active la normalización Unicode para la lectura en voz alta, al desplazarse carácter por carácter se volverán a anunciar correctamente los caracteres diacríticos combinados, como el acento agudo (&#x0301;). (#18722, @LeonarddeR)
+* Las letras Unicode decorativas, como los caracteres al cuadrado con signo negativo, los caracteres con círculo y el símbolo de indicador regional, ahora se normalizan a sus letras latinas básicas cuando la normalización Unicode está activada. (#19608, @bramd)
+* Se corrigió la pronunciación en inglés de los caracteres braille Unicode ⡸, ⢸ y ⣸, y varios símbolos matemáticos. (#20632)
+* NVDA now announces the newly focused window after switching windows with `alt+tab` or `windows+tab`, such as from Windows Terminal to Firefox, or after hiding or closing a window.
+Previously, NVDA could stay silent and keep reporting the old window until focus moved again. (#20822, @nibarAhmed)
+* NVDA and add-on windows now restore correctly after pressing `windows+d` followed by `alt+tab`. (#21230, @cary-rowen)
+* Tras marcar el inicio del texto que se va a revisar con el cursor de copia mediante `NVDA+f9`, al desplazarse con «"Buscar" o "Ir a" ya no ocurre que `NVDA+f10` indique que no hay ningún marcador de inicio establecido. (#13864, @Cary-rowen)
+* El resaltador del cursor del modo de exploración ahora aparece en los resultados del reconocimiento de contenido, como cuando se utiliza el OCR de Windows. (#19168, @hwf1324)
+* Fixed an issue where updates were blocked when launching the speech viewer without moving the mouse. (#21265, @hwf1324)
+* El cuadro de diálogo de configuración de NVDA ahora se puede cancelar después de cambiar el sintetizador o revertir la configuración mientras esté abierto, y las configuraciones de voz ya no se dibujan una encima de la otra. (#6469, @akj)
+* Las configuraciones "Arrancar NVDA después de iniciar sesión" y "Usar NVDA durante el inicio de sesión": (#20864, ​​@cary-rowen)
+  * Se solucionó un problema que podía impedir que se habilitara el inicio automático en algunos sistemas.
+  * Guardar otras configuraciones ya no desactiva inesperadamente el inicio automático.
+  * Si el guardado falla, NVDA ahora anuncia el error y continúa guardando otras configuraciones.
+* NVDA ahora vuelve a intentar copiar la configuración del usuario para usarla durante el inicio de sesión y en pantallas seguras cuando un archivo de configuración esté bloqueado temporalmente. (#20118, @b-tanyileke)
+* Ciertos ajustes ya no se guardarán erróneamente en el disco cuando se ejecute NVDA desde el lanzador. (#18171)
+* When upgrading NVDA, old library directories whose contents were locked are now also queued for deletion on reboot, keeping the `lib` folder clean after restart. (#19778, @kefaslungu)
+* En el cuadro de diálogo Gestos de entrada, los gestos que incluyan un operador mientras Num Lock está activado ahora se mostrarán correctamente. (#19214, @CyrilleB79)
+* Se asegura de que el cuadro de diálogo Gestos de entrada siga estando accesible incluso si no se agrega un nuevo Gesto de entrada. (#21058, @theshippeys)
+* Se evita agregar un gesto duplicado para el mismo script. (#20890, @theshippeys)
+* La opción "«Activar o desactivar la conservación del diseño de la pantalla al renderizar el contenido del documento", situada en la categoría "Modo exploración" del cuadro de diálogo «Gestos de entrada», ahora funciona correctamente. (#18378)
+* Acceso remoto: NVDA ahora avisa cuando se produce un fallo en el ordenador controlado al establecer la conexión, al tiempo que sigue intentando volver a conectarse en segundo plano. (#19103, @danielw97)
+* NVDA ya no abrirá múltiples cuadros de diálogo de confirmación de desconexión si la acción se activa repetidamente. (#19442, @Cary-rowen)
+* Se han corregido los casos en los que NVDA no podía recuperar información de una aplicación, como el nombre del producto, la versión y la arquitectura. (#18826, @LeonarddeR)
+
+#### Tienda de complementos
+
+* La Tienda de complementos ya no deja de responder al navegar rápidamente por la lista de complementos, por ejemplo, al mantener pulsada una tecla de flecha. (#17351, @christopherpross)
+* La Tienda de complementos ya no da error al volver a abrirse tras instalar un complemento. (#19900, @CyrilleB79)
+* Ahora se puede utilizar el botón de acciones al seleccionar varios complementos en la Tienda de complementos para realizar acciones en bloque, en lugar de hacerlo únicamente a través del menú de contexto de la lista de complementos. (#19971, @amirmahdifard)
+* Ahora los disparadores de los perfiles de configuración se activan cuando la Tienda de complementos está abierta. (#19583, @bramd)
+* Tras cancelar la descarga de un complemento y volver a abrir la Tienda de complementos, la descarga de otro complemento ya no falla. (#20015, @Cary-rowen)
+* NVDA ya no se bloquea cuando no es posible limpiar el directorio de descargas de la Tienda de complementos debido a errores de permisos de archivo. (#19202, @christopherpross)
+* Al intentar instalar un complemento que requiere una versión más reciente de NVDA desde el Explorador de archivos, ya no se produce un error silencioso ni aparece el cuadro de diálogo de complementos incompatibles. (#19260, #19261)
+* Cuando NVDA esté configurado para actualizar los complementos automáticamente en segundo plano, los complementos se pueden actualizar correctamente. (#18965, @nvdaes)
+* Ahora NVDA se reinicia correctamente cuando se le solicita tras instalar un paquete de complementos desde el Explorador de archivos. (#17925, @cary-rowen)
+* Al actualizar un complemento, ya no quedan cargados los módulos de la versión anterior.
+Esto podía provocar errores en el complemento actualizado la primera vez que se inicie NVDA tras la actualización. (#18971, @LeonarddeR)
+
+#### Aplicaciones
+
+* In classic Microsoft Outlook and Microsoft Word with UI Automation enabled, pressing Down Arrow on the last line or pressing Control+End now reads the final line instead of an earlier line. (#21047, @chojiro)
+* En Microsoft Word, con la interfaz de usuario de acceso (UIA) activada, ahora se anuncian correctamente los cambios de página al desplazarse por filas de tablas que abarcan varias páginas. (#19386, @akj)
+* NVDA no longer announces "out of link" when navigating by line in some documents or edit fields, such as in Microsoft Word, Microsoft PowerPoint, and LibreOffice. (#21182, @daarshnicsanjeev)
+* En Excel, cuando la función resaltado visual está activada, la celda seleccionada ahora se resalta correctamente. (#19641, @CyrilleB79)
+* Se solucionó un problema por el cual las fórmulas y notas no aparecían en la lista de elementos de Excel cuando se abría desde una hoja con varias celdas seleccionadas. (#20806, @CyrilleB79)
+* En PowerPoint y otras aplicaciones de Office, NVDA ahora lee y navega correctamente por los campos de edición del cuadro de diálogo "Insertar hipervínculo". (#17390, @aryanchoudharypro)
+* En Notepad++, NVDA ahora sigue leyendo en voz alta y en braille el texto de composición del IME mientras se selecciona o se navega por el texto de composición del IME chino. (#14140, #14152, @keyang556)
+* Al anunciar la ubicación del cursor en las versiones clásicas del Bloc de notas y otros controles de edición Win32, la posición del texto ahora es más precisa. (#18767, @LeonarddeR)
+* Se ha solucionado el bloqueo de NVDA al navegar por los IDE de JetBrains. (#16741, @christopherpross)
+* NVDA ahora anuncia el elemento seleccionado cuando se utilizan las teclas de flecha en los cuadros combinados de Windows Forms de .NET Framework que están contraídos. (#17454, @Cary-rowen)
+* NVDA ahora indica los elementos marcados del menú de la barra de herramientas en las aplicaciones de Windows Forms de .NET Framework mediante UI Automation. (#19335, @Cary-rowen)
+* Ahora se proporcionan descripciones de los objetos para los elementos del menú ToolStrip de Windows Forms de .NET Framework a los que se accede a través de UI Automation. (#20486, @Cary-rowen)
+* NVDA ya no falla al leer el contenido de los controles wx Web View. (#17273, @LeonarddeR)
+* El foco ya no permanece silente en los elementos de las listas de las aplicaciones basadas en Qt (como Telegram Desktop). (#20255, @rezabakhshilaktasaraei)
+* Se ha corregido el error por el que el control deslizante de UAC no se leía al cambiar los valores con las flechas. (#9356, @tareh7z)
+* En Foxit PDF Editor, NVDA vuelve a poder navegar por los documentos PDF. (#20440, @cary-rowen)
+* En Adobe Acrobat, NVDA ahora anuncia la columna correcta para cada celda en las tablas donde un encabezado o celda en la última columna abarque varias filas, por lo que la navegación en la tabla ya no omite esa celda ni anuncia el "borde de la tabla". (#21020, #5140, @raebened)
+* Se ha corregido el error por el que el símbolo «<» no se escapaba en MathML en documentos PDF. (#18520, @NSoiffer)
+* En la Terminal de Windows, es menos probable que NVDA informe de caracteres obsoletos al mover el cursor en sesiones remotas con retraso, como SSH. (#19503, @sheldon-im)
+* En la Terminal de Windows, el seguimiento del ratón ahora indica la línea de texto que se encuentra debajo del puntero del mismo. (#20448, @DataTriny)
+
+#### Braille
+
+* HID braille displays connected via USB are now detected more reliably when they are plugged in. (#21294, @bramd)
+* Ahora el braille sigue el texto hablado durante la función "Leer todo" en el modo de navegación cuando el braille está vinculado al foco. (#3287, @LeonarddeR)
+* En Microsoft Word, cuando UIA esté habilitado, NVDA ya no colocará marcadores de inicio de tabla redundantes en braille al inicio de las celdas de la tabla y en la posición del cursor, y omitirá el contenido de la celda antes del cursor. (#20938, @LeonarddeR)
+* Al mover el Braille a la siguiente línea en LibreOffice Writer cuando el cursor se encuentra al principio de la última línea, ahora se moverá siempre al final del documento. (#19152, @LeonarddeR, @nvdaes)
+* La información incorrecta ya no se muestra en braille al navegar por la lista de mensajes en Outlook Classic. (#18993, @nvdaes)
+* El Braille ya no debería dejar de seguir el foco al desplazarse por la aplicación Microsoft Copilot. (#19646, @Emil-18)
+* Se ha corregido un caso en el que la salida en braille fallaba con un error. (#19025, @LeonarddeR)
+* La configuración de simulación de entrada del teclado HID para las pantallas braille ALVA ahora se conserva tras las reconexiones y los reinicios. (#20455, @Cary-rowen)
+
+#### Navegadores web
+
+* En Mozilla Firefox y en los navegadores basados en Chromium que tengan activado el modo de selección nativa, el cursor ya no se queda atascado al pasar al modo foco, y vuelve a funcionar la escritura en los campos de edición. (#19075, #18028, @LeonarddeR)
+* In Chromium-based web browsers, opening the context menu from browse mode with the applications key or `shift+f10` no longer bounces focus back to browse mode. (#18670, @nibarAhmed)
+* In web browsers such as Google Chrome and Microsoft Edge, switching between ARIA tabs with arrow keys no longer causes the newly selected tab to be announced twice. (#21166, @daarshnicsanjeev)
+* NVDA ahora anuncia los elementos secundarios de encabezado, párrafo, lista y elemento de lista dentro de las alertas de las páginas web (`role=«alert»`). (#14990, @mehm8128)
+* En los navegadores web, NVDA ahora anuncia las etiquetas de las regiones y agrupaciones circundantes al tabular a un elemento con el rol de aplicación. (#20753)
+* Al desplazarse a una celda de la cuadrícula ARIA en modo de enfoque en los navegadores web, NVDA ya no lee tanto los encabezados de fila como los de columna, aunque solo haya cambiado la fila o solo la columna. (#17750, @jcsteh)
+* En el modo exploración de los navegadores web, NVDA ya no trata en ocasiones los controles con anchura o altura visual 0 como invisibles.
+Esta técnica se utiliza a veces para hacer que el contenido sea accesible a los lectores de pantalla sin que sea visible visualmente.
+Ahora se podrá acceder a dichos controles en el modo exploración, donde antes no era posible. (#13897, @jcsteh)
+* En el modo exploración de Firefox, ahora se lee correctamente el nombre accesible de los controles de formulario (como casillas de selección y botones de opción) cuando el control tiene un atributo `aria-label` y un elemento `<label>` asociado que contiene únicamente contenido `aria-hidden`. (#19409, @bramd)
+* En Mozilla Firefox, ahora la función de informar sobre los detalles de las anotaciones funciona correctamente en el modo foco en los controles que no son de texto editable. (#20208, @jcsteh)
+* En el modo exploración en Mozilla Firefox, NVDA ya no falla al leer contenido que tenga marcas con nombres de atributos XML no válidos. (#7173, @akj)
+* En los navegadores Chromium, si un documento contiene enlaces con una URL malformada, volverá a ser posible leer el documento. (#19125, @nvdaes)
+* En los navegadores basados en Chromium, NVDA ya no señala un formato matemático no válido en los elementos ARIA `role=«math»` que cuenten con un nombre accesible proporcionado por el autor y que no incluyan MathML. (#20727, @cary-rowen)
+* MathML se lee de forma más fiable en Chromium tras iniciar o reiniciar NVDA. (#20049, @RyanMcCleary)
+* La orden "NVDA+k" ahora indica correctamente el destino de los enlaces que contienen texto con formato, como negrita o cursiva. (#19428, @Cary-rowen)
+* NVDA ya no debería dejar de navegar por las tablas, leer los campos de texto editables ni activar el modo de selección de aplicaciones nativas en los navegadores web tras un periodo de tiempo aleatorio. (#16020)
+
+#### Rendimiento
+
+* Cuando una aplicación deja de responder, NVDA ya no se bloquea ni inunda su registro con errores; sigue respondiendo y descarta los eventos UIA y MSAA de la aplicación que no responde hasta que esta se recupere. (#16749, @heath-toby)
+* NVDA se recupera más rápidamente cuando una aplicación deja de responder; en concreto, al cambiar de una aplicación bloqueada a otra, NVDA vuelve a responder de inmediato. (#20169, @heath-toby)
+* NVDA intentará recuperarse más rápidamente de los bloqueos que se producen en algunas aplicaciones, especialmente en las escritas en Java. (#14396, @thgcode)
+* Se ha reducido el retraso en los eventos de cambio de texto de UI Automation, lo que mejora la capacidad de respuesta de controles como los cuadros combinados y del Explorador de archivos, al utilizar el nombre de la clase del elemento almacenado en caché en lugar de una recuperación en tiempo real entre procesos. (#16749, @heath-toby)
+* Fixed an issue that could make NVDA progressively less responsive each time Windows Terminal, Windows Console, or a Microsoft Word document accessed via UI Automation regained focus. (#21326, @codeofdusk)
+* Se ha corregido el consumo excesivo de recursos y el parpadeo del resaltado al utilizar Visual Highlight. (#17434, @hwf1324)
+* NVDA ahora detecta y detiene los bucles de bloqueo repetidos para evitar que el sistema se bloquee cuando se producen fallos de inicio. (#19133, @derekriemer)
+* NVDA ya no debería provocar que el Explorador de archivos u otras aplicaciones se cuelguen al salir de NVDA o al reiniciarlo. (#16207)
+* NVDA ya no inunda su registro con errores cuando Windows está bloqueado y un documento en modo exploración sigue actualizándose en segundo plano, como por ejemplo un vídeo que se está reproduciendo en Mozilla Firefox. (#18861, @bramd)
 
 ### Cambios para Desarrolladores
 
@@ -56,6 +171,29 @@ Por favor consulta [la guía para desarrolladores](https://download.nvaccess.org
   * Sonic a commit `b93885d`
   * WAI-ARIA Authoring Practices Guide a commit `84b921a0` (#19196)
   * Windows Implementation Libraries (WIL) a commit `7cf4193` (#19196)
+* La consola remota de Python, disponible al ejecutar NVDA desde el código fuente, vuelve a funcionar. (#20626, @LeonarddeR)
+* Se ha corregido el comportamiento de «TextInfo.collapse()»: anteriormente, en algunos casos, desplazaba TextInfo al párrafo siguiente. (#18320, @mltony)
+* Se ha corregido el comportamiento de `OffsetTextInfo.move()`: anteriormente, no se desplazaba hasta el final del documento a menos que se moviera por caracteres. (#18348, @mltony)
+* Se ha corregido una condición de carrera en `nvdaController_speakSsml` con `asynchronous=False`, en la que una señal `speechCanceled` activada entre el retorno de `queueFunction` y la ejecución del comando `CallbackCommand` por parte del hilo del sintetizador no se detectaba, lo que provocaba que la llamada se bloqueara indefinidamente. (#20220, @LeonarddeR)
+* Los controladores registrados en un registrador `extensionPoints` (`Action`, `Filter`, `Decider`, `AccumulatingDecider`, `Chain`) ahora pueden registrarse o darse de baja mientras se les invoca, sin que se produzca el error `RuntimeError: OrderedDict mutated during iteration`. (#20545, @LeonarddeR)
+  * `HandlerRegistrar.handlers` ahora recorre una instantánea de los controladores registrados tomada antes de que se ceda el primer controlador.
+* `keyboardHandler.KeyboardInputGesture.fromName` ahora trata la tecla no modificadora como la tecla principal, independientemente de su posición en el nombre. (#8201, @LeonarddeR)
+  * Por ejemplo, "alt+b+control" ahora crea el mismo gesto que "alt+control+b".
+  * Cuando el nombre contiene sólo modificadores, la última tecla sigue siendo la tecla principal.
+  * Ahora se genera un `ValueError` para nombres con múltiples teclas  no modificadoras, nombres de tecla desconocidos o un nombre vacío.
+* Las subclases de `browseMode.BrowseModeDocumentTreeInterceptor` que admiten la activación y desactivación del diseño de pantalla deben sobrescribir el método `_toggleScreenLayout`, en lugar de implementar `script_toggleScreenLayout` directamente. (#19487)
+* Se ha añadido el conjunto `api.fakeNVDAObjectClasses` y la función `api.isFakeNVDAObject` para identificar instancias falsas de NVDAObject. (#19168, @hwf1324)
+* `synthDriverHandler.setSynth` y `synthDriverHandler.findAndSetNextSynth` ahora intentan encontrar sintetizadores alternativos comenzando desde el inicio de `defaultSynthPriorityList`, en lugar de comenzar inmediatamente después de `name` o `currentSynthName`, respectivamente. (#19603)
+* Las escrituras superpuestas en `hwIo.base.IoBase` ahora esperan a que se completen en un evento dedicado en lugar de en el identificador del dispositivo.
+Una lectura completa en el mismo identificador ya no finaliza la espera mientras la escritura aún está pendiente. (#20569, @LeonarddeR)
+  * `IoBase.write` ahora genera `OSError` cuando falla una escritura, en lugar de devolverlo silenciosamente.
+  * Cerrar un dispositivo ahora cancela una escritura pendiente y las llamadas repetidas a `close()` son seguras.
+  * Una falla al iniciar una lectura en segundo plano ahora se informa a través de la devolución de llamada de error de lectura del controlador, en lugar de finalizar silenciosamente el ciclo de lectura.
+* El tipo de la propiedad `installDate` de `addonStore.models.addon.AddonManifestModel` y `addonStore.models.addon.InstalledAddonStoreModel` es ahora `datetime | None`. (#19901, @CyrilleB79)
+* Se ha añadido un nuevo método a la clase UIA.UIA, denominado `_getUIACacheablePropertyValue_handlesCOMErrors`. (#19713, @Emil-18)
+  * Este método llama a `_getUIACacheablePropertyValue` y toma un argumento adicional (`onError`) que especifica el valor que se debe devolver si se produce un `COMError`.
+* `textInfos.OffsetsTextInfo.allowMoveToOffsetPastEnd` está obsoleto.
+Utiliza el método `OffsetsTextInfo.allowMoveToUnitOffsetPastEnd` en su lugar. (#19152, @LeonarddeR)
 
 ## 2025.3.4
 

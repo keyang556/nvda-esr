@@ -19035,3 +19035,19 @@ msgctxt "remote"
 msgid "Remote NVDA not connected"
 msgstr "Το απομακρυσμένο NVDA δεν είναι συνδεδεμένο"
 
+#. Translators: This is the estimated remaining runtime of the laptop battery when it is below one minute.
+#: source\winAPI\_powerTracking.py
+msgid "Less than 1 minute remaining"
+msgstr "Απομένει λιγότερο από 1 λεπτό"
+
+#. Translators: This is the estimated remaining runtime of the laptop battery, in hours.
+#: source\winAPI\_powerTracking.py
+#, python-brace-format
+msgid "{hourText} remaining"
+msgstr "Απομένει {hourText}"
+
+#. Translators: This is the estimated remaining runtime of the laptop battery, in minutes.
+#: source\winAPI\_powerTracking.py
+#, python-brace-format
+msgid "{minuteText} remaining"
+msgstr "Απομένει {minuteText}"

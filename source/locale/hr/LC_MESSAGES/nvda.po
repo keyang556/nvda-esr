@@ -19212,3 +19212,45 @@ msgctxt "remote"
 msgid "Remote NVDA not connected"
 msgstr "Udaljeno računalo koje koristi NVDA nije spojeno"
 
+#. Translators: Reported when the initial connection attempt to a Remote Access server fails as the controlled computer.
+#: source\_remoteClient\client.py
+msgctxt "remote"
+msgid "Unable to connect to the Remote Access server. Retrying"
+msgstr "Nije bilo moguće povezati se na poslužitelj udaljene podrške. Ponovni pokušaj"
+
+#. Translators: The message displayed when a gesture is already assigned to a script.
+#: source\gui\inputGestures.py
+msgid "This gesture is already assigned to this script."
+msgstr "Ova je gesta već dodijeljena ovoj naredbi."
+
+#. Translators: The title of the message displayed when a gesture is already assigned to a script.
+#: source\gui\inputGestures.py
+msgid "Gesture already assigned"
+msgstr "Gesta je već dodijeljena"
+
+#. Translators: The message displayed when NVDA cannot change its automatic startup setting.
+#: source\gui\startupDialogs.py
+msgid "Unable to change the setting to start NVDA after you sign in."
+msgstr "Nije moguće promijeniti postavku pokretanja NVDA nakon prijave u sustav."
+
+#. Translators: The message displayed when NVDA cannot change its startup setting for the sign-in screen.
+#: source\gui\settingsDialogs.py
+msgid "Unable to change the setting to use NVDA during sign-in."
+msgstr "Nije moguće promijeniti postavku korištenja NVDA prilikom prijave."
+
+#. Translators: This is the estimated remaining runtime of the laptop battery when it is below one minute.
+#: source\winAPI\_powerTracking.py
+msgid "Less than 1 minute remaining"
+msgstr "Preostalo manje od minute"
+
+#. Translators: This is the estimated remaining runtime of the laptop battery, in hours.
+#: source\winAPI\_powerTracking.py
+#, python-brace-format
+msgid "{hourText} remaining"
+msgstr "preostalo {hourText}"
+
+#. Translators: This is the estimated remaining runtime of the laptop battery, in minutes.
+#: source\winAPI\_powerTracking.py
+#, python-brace-format
+msgid "{minuteText} remaining"
+msgstr "preostalo {minuteText}"

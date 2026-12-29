@@ -19239,3 +19239,45 @@ msgctxt "remote"
 msgid "Remote NVDA not connected"
 msgstr "Vzdialený počítač nie je pripojený"
 
+#. Translators: Reported when the initial connection attempt to a Remote Access server fails as the controlled computer.
+#: source\_remoteClient\client.py
+msgctxt "remote"
+msgid "Unable to connect to the Remote Access server. Retrying"
+msgstr "Nepodarilo sa pripojiť k vzdialenému serveru. Opakujem pokus"
+
+#. Translators: The message displayed when a gesture is already assigned to a script.
+#: source\gui\inputGestures.py
+msgid "This gesture is already assigned to this script."
+msgstr "Táto skratka je už priradená tomuto skriptu."
+
+#. Translators: The title of the message displayed when a gesture is already assigned to a script.
+#: source\gui\inputGestures.py
+msgid "Gesture already assigned"
+msgstr "Skratka je už priradená"
+
+#. Translators: The message displayed when NVDA cannot change its automatic startup setting.
+#: source\gui\startupDialogs.py
+msgid "Unable to change the setting to start NVDA after you sign in."
+msgstr "Nie je možné zmeniť nastavenie Spustiť NVDA po prihlásení."
+
+#. Translators: The message displayed when NVDA cannot change its startup setting for the sign-in screen.
+#: source\gui\settingsDialogs.py
+msgid "Unable to change the setting to use NVDA during sign-in."
+msgstr "Nie je možné zmeniť nastavenie Spúšťať NVDA pri zobrazení prihlasovacej obrazovky."
+
+#. Translators: This is the estimated remaining runtime of the laptop battery when it is below one minute.
+#: source\winAPI\_powerTracking.py
+msgid "Less than 1 minute remaining"
+msgstr "Ostáva menej ako minúta"
+
+#. Translators: This is the estimated remaining runtime of the laptop battery, in hours.
+#: source\winAPI\_powerTracking.py
+#, python-brace-format
+msgid "{hourText} remaining"
+msgstr "{hourText} ostáva"
+
+#. Translators: This is the estimated remaining runtime of the laptop battery, in minutes.
+#: source\winAPI\_powerTracking.py
+#, python-brace-format
+msgid "{minuteText} remaining"
+msgstr "{minuteText} ostáva"
