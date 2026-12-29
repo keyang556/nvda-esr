@@ -296,3 +296,17 @@ SetUnhandledExceptionFilter.argtypes = (
 	UnhandledExceptionFilter,  # lpTopLevelExceptionFilter: A pointer to the new unhandled exception filter function.
 )
 SetUnhandledExceptionFilter.restype = UnhandledExceptionFilter
+
+CopyFile = WINFUNCTYPE(None)(("CopyFileW", dll))
+"""
+Copies an existing file to a new file.
+
+.. seealso::
+	https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfilew
+"""
+CopyFile.argtypes = (
+	LPCWSTR,  # lpExistingFileName: The name of an existing file
+	LPCWSTR,  # lpNewFileName: The name of the new file
+	BOOL,  # bFailIfExists: If TRUE, the function fails if the new file already exists
+)
+CopyFile.restype = BOOL

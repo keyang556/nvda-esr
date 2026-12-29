@@ -21,6 +21,7 @@ from logHandler import log
 import addonHandler
 import easeOfAccess
 import COMRegistrationFixes
+import winBindings.kernel32
 import winKernel
 from typing import (
 	Dict,
@@ -704,28 +705,53 @@ def tryRemoveFile(
 	raise RetriableFailure("File %s could not be removed" % path)
 
 
-def tryCopyFile(sourceFilePath, destFilePath):
+def tryCopyFile(
+	sourceFilePath: str,
+	destFilePath: str,
+	numRetries: int = 6,
+	retryInterval: float = 0.5,
+) -> None:
+	"""Copy a file, retrying initial-copy failures before using the overwrite fallback.
+
+	:param sourceFilePath: The path of the file to copy.
+	:param destFilePath: The destination path for the copied file.
+	:param numRetries: The maximum number of initial copy attempts.
+	:param retryInterval: The time in seconds between initial copy attempts.
+	:raises OSError: If the file cannot be copied after all attempts.
+	:raises RetriableFailure: If an existing destination cannot be renamed.
+	"""
 	if not sourceFilePath.startswith("\\\\"):
 		sourceFilePath = "\\\\?\\" + sourceFilePath
 	if not destFilePath.startswith("\\\\"):
 		destFilePath = "\\\\?\\" + destFilePath
-	if ctypes.windll.kernel32.CopyFileW(sourceFilePath, destFilePath, False) == 0:
+
+	for attempt in range(numRetries):
+		if winBindings.kernel32.CopyFile(sourceFilePath, destFilePath, False) != 0:
+			return
+
 		errorCode = ctypes.GetLastError()
-		log.debugWarning("Unable to copy %s, error %d" % (sourceFilePath, errorCode))
-		if not os.path.exists(destFilePath):
-			raise OSError("error %d copying %s to %s" % (errorCode, sourceFilePath, destFilePath))
-		tempPath = _createEmptyTempFileForDeletingFile(dir=os.path.dirname(destFilePath))
-		try:
-			os.replace(destFilePath, tempPath)
-		except (WindowsError, OSError):
-			log.error("Failed to rename %s after failed overwrite" % destFilePath, exc_info=True)
-			raise RetriableFailure("Failed to rename %s after failed overwrite" % destFilePath)
-		winKernel.moveFileEx(tempPath, None, winKernel.MOVEFILE_DELAY_UNTIL_REBOOT)
-		if ctypes.windll.kernel32.CopyFileW(sourceFilePath, destFilePath, False) == 0:
-			errorCode = ctypes.GetLastError()
-			raise OSError(
-				"Unable to copy file %s to %s, error %d" % (sourceFilePath, destFilePath, errorCode),
-			)
+		log.debugWarning(
+			f"Unable to copy {sourceFilePath}, error {errorCode}, attempt {attempt + 1}/{numRetries}",
+		)
+		if os.path.exists(destFilePath):
+			break
+		# Allow transient source-file locks to clear before trying again.
+		time.sleep(retryInterval)
+	else:
+		raise OSError(f"error {errorCode} copying {sourceFilePath} to {destFilePath}")
+
+	tempPath = _createEmptyTempFileForDeletingFile(dir=os.path.dirname(destFilePath))
+	try:
+		os.replace(destFilePath, tempPath)
+	except OSError:
+		log.exception(f"Failed to rename {destFilePath} after failed overwrite")
+		raise RetriableFailure(f"Failed to rename {destFilePath} after failed overwrite")
+	winKernel.moveFileEx(tempPath, None, winKernel.MOVEFILE_DELAY_UNTIL_REBOOT)
+	if winBindings.kernel32.CopyFile(sourceFilePath, destFilePath, False) == 0:
+		errorCode = ctypes.GetLastError()
+		raise OSError(
+			f"Unable to copy file {sourceFilePath} to {destFilePath}, error {errorCode}",
+		)
 
 
 _nvdaExes = {
