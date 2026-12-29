@@ -281,22 +281,6 @@ SetEvent.argtypes = (
 )
 SetEvent.restype = BOOL
 
-UnhandledExceptionFilter = WINFUNCTYPE(
-	c_void_p,  # lpTopLevelExceptionFilter: The pointer to the old unhandled exception filter function.
-	c_void_p,  # lpTopLevelExceptionFilter: A pointer to the new unhandled exception filter function.
-)
-
-SetUnhandledExceptionFilter = WINFUNCTYPE(None)(("SetUnhandledExceptionFilter", dll))
-"""
-Sets a new unhandled exception filter function for the current process.
-.. seealso::
-	https://learn.microsoft.com/en-us/windows/win32/api/errhandlingapi/nf-errhandlingapi-setunhandledexceptionfilter
-"""
-SetUnhandledExceptionFilter.argtypes = (
-	UnhandledExceptionFilter,  # lpTopLevelExceptionFilter: A pointer to the new unhandled exception filter function.
-)
-SetUnhandledExceptionFilter.restype = UnhandledExceptionFilter
-
 CopyFile = WINFUNCTYPE(None)(("CopyFileW", dll))
 """
 Copies an existing file to a new file.
