@@ -57,7 +57,7 @@ class ReviewCopyMarker(unittest.TestCase):
 			patch.object(globalCommands.ui, "message"),
 		):
 			self.commands.script_review_markStartForCopy(self.gesture)
-			with patch.object(globalCommands, "getLastScriptRepeatCount", return_value=0):
+			with patch.object(globalCommands.scriptHandler, "getLastScriptRepeatCount", return_value=0):
 				self.commands.script_review_copy(self.gesture)
 
 		self.assertEqual(startObj.selectionOffsets, (0, 6))
@@ -92,7 +92,7 @@ class ReviewCopyMarker(unittest.TestCase):
 			patch.object(globalCommands.ui, "message") as message,
 		):
 			self.commands.script_review_markStartForCopy(self.gesture)
-			with patch.object(globalCommands, "getLastScriptRepeatCount", return_value=0):
+			with patch.object(globalCommands.scriptHandler, "getLastScriptRepeatCount", return_value=0):
 				self.commands.script_review_copy(self.gesture)
 
 		self.assertEqual(startObj.selectionOffsets, (0, 0))

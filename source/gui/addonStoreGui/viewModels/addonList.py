@@ -9,6 +9,7 @@ from enum import Enum
 from locale import strxfrm
 from datetime import datetime
 from typing import (
+	cast,
 	FrozenSet,
 	Generic,
 	List,

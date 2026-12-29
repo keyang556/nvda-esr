@@ -7,8 +7,6 @@
 
 import unittest
 from collections import OrderedDict
-from types import SimpleNamespace
-from unittest.mock import patch
 
 import config
 import synthDriverHandler
@@ -63,13 +61,6 @@ class Test_VoiceSettingsPanel_synthChange(unittest.TestCase):
 		self._origSynth = synthDriverHandler._curSynth
 		self._oldSynth = None
 		synthDriverHandler._curSynth = _FakeSynthWithoutVariant()
-		# Speech dictionaries are not initialised in unit tests, but the panel needs at least one.
-		speechDictPatcher = patch(
-			"speechDictHandler.listAvailableSpeechDictDefinitions",
-			return_value=[SimpleNamespace(displayName="default", userVisible=True, enabled=True)],
-		)
-		speechDictPatcher.start()
-		self.addCleanup(speechDictPatcher.stop)
 		self.panel = VoiceSettingsPanel(self.frame)
 
 	def tearDown(self):

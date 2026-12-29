@@ -6,11 +6,17 @@
 """Functions exported by ole32.dll, and supporting data structures and enumerations."""
 
 from ctypes import (
+	HRESULT,
+	WINFUNCTYPE,
 	c_voidp,
 	WinDLL,
 )
 from ctypes.wintypes import (
+	DWORD,
+	LPDWORD,
+	LPHANDLE,
 	LPVOID,
+	ULONG,
 )
 
 
@@ -28,4 +34,20 @@ Frees a block of task memory previously allocated through a call to the CoTaskMe
 CoTaskMemFree.restype = c_voidp
 CoTaskMemFree.argtypes = (
 	LPVOID,  # pv: A pointer to the memory block to be freed.
+)
+
+CoWaitForMultipleHandles = WINFUNCTYPE(None)(("CoWaitForMultipleHandles", dll))
+"""
+Waits for specified handles to be signaled or for a specified timeout period to elapse.
+
+.. seealso::
+	https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cowaitformultiplehandles
+"""
+CoWaitForMultipleHandles.restype = HRESULT
+CoWaitForMultipleHandles.argtypes = (
+	DWORD,  # dwFlags: Indicates how the wait is to be handled.
+	DWORD,  # dwTimeout: The timeout period, in milliseconds.
+	ULONG,  # cHandles: The number of elements in the pHandles array.
+	LPHANDLE,  # pHandles: An array of handles.
+	LPDWORD,  # lpdwindex: A pointer to a variable that receives the zero-based index of the signaled handle.
 )

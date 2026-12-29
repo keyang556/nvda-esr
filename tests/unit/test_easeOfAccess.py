@@ -73,7 +73,7 @@ class TestAutoStartFailures(unittest.TestCase):
 		for value, valueType in ((1, winreg.REG_DWORD), (["Narrator"], winreg.REG_MULTI_SZ)):
 			with self.subTest(value=value):
 				self.queryValue.return_value = (value, valueType)
-				self.assertFalse(config.getStartAfterLogon())
+				self.assertFalse(easeOfAccess.willAutoStart(easeOfAccess.AutoStartContext.AFTER_LOGON))
 				with self.assertRaises(TypeError):
 					config.setStartAfterLogon(True)
 		self.setValue.assert_not_called()

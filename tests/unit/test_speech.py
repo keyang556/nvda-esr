@@ -10,6 +10,8 @@ import typing
 import unittest
 
 import config
+import speech.speech as speechModule
+import textInfos
 from characterProcessing import processSpeechSymbol
 from speech import (
 	_getSpellingCharAddCapNotification,

@@ -8,6 +8,7 @@ import ctypes
 import struct
 import unittest
 from collections.abc import Callable
+from typing import Any
 from unittest import mock
 
 from synthDrivers import oneCore
@@ -56,7 +57,7 @@ class TestInitialAudioOpenRecovery(unittest.TestCase):
 		self.buffer: ctypes.Array[ctypes.c_char] = ctypes.create_string_buffer(wav)
 		self.size: int = len(wav)
 
-	def _patch[T](self, target: object, name: str, value: T) -> T:
+	def _patch(self, target: object, name: str, value: Any) -> Any:
 		patcher = mock.patch.object(target, name, value)
 		patcher.start()
 		self.addCleanup(patcher.stop)
