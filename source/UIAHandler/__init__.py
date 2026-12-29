@@ -161,6 +161,16 @@ NVDAUnitsToUIAUnits: Dict[str, int] = {
 	textInfos.UNIT_FORMATFIELD: UIA.TextUnit_Format,
 }
 
+
+def getUIAUnitFromNVDAUnit(unit: str) -> int:
+	"""Translate an NVDA text unit constant to its UIA ``TextUnit`` equivalent.
+	:raises NotImplementedError: if UIA has no equivalent unit.
+	"""
+	if (UIAUnit := NVDAUnitsToUIAUnits.get(unit)) is None:
+		raise NotImplementedError(f"UIA does not support the {unit!r} text unit")
+	return UIAUnit
+
+
 UIAControlTypesToNVDARoles = {
 	UIA_ButtonControlTypeId: controlTypes.Role.BUTTON,  # noqa: F405
 	UIA_CalendarControlTypeId: controlTypes.Role.CALENDAR,  # noqa: F405
