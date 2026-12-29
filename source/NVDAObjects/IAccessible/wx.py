@@ -5,6 +5,8 @@
 
 """Improvements for wxWidgets objects."""
 
+import time
+
 import api
 import eventHandler
 import winUser
@@ -44,7 +46,9 @@ class WxWebView(IAccessible):
 			case "Chrome_WidgetWin_0":
 				# This is a Edge WebView2 control.
 				# First focus might fail when the inner window is not yet created.
-				while not eventHandler.isPendingEvents("gainFocus"):
+				# Don't wait forever, as the window might never be created.
+				deadline = time.monotonic() + 5
+				while not eventHandler.isPendingEvents("gainFocus") and time.monotonic() < deadline:
 					# Wait for the window and refocus when it is there.
 					try:
 						windowUtils.findDescendantWindow(

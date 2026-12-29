@@ -1981,7 +1981,11 @@ class UIA(Window):
 		)
 		if isFocusable:
 			states.add(controlTypes.State.FOCUSABLE)
-		isPassword = self._getUIACacheablePropertyValue_handlesCOMErrors(UIAHandler.UIA_IsPasswordPropertyId)
+		# If this can't be determined, assume the content is protected, so that typed passwords are never exposed.
+		isPassword = self._getUIACacheablePropertyValue_handlesCOMErrors(
+			UIAHandler.UIA_IsPasswordPropertyId,
+			onError=True,
+		)
 		if isPassword:
 			states.add(controlTypes.State.PROTECTED)
 		# Don't fetch the role unless we must, but never fetch it more than once.

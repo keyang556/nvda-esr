@@ -8,6 +8,8 @@
 import unittest
 from unittest.mock import Mock, patch
 
+from comtypes import COMError
+
 import api
 import controlTypes
 import eventHandler
@@ -96,6 +98,26 @@ class TestUIAFocusEvent(unittest.TestCase):
 		with patch.object(UIA, "_getUIACacheablePropertyValue", return_value=True) as getCachedValue:
 			self.assertFalse(obj._get_shouldAllowUIAFocusEvent())
 			getCachedValue.assert_not_called()
+
+
+class TestStates(unittest.TestCase):
+	def test_protectedWhenPasswordPropertyFails(self) -> None:
+		"""Typed passwords must not be exposed when it is unknown whether this is a password field."""
+
+		def getValue(propertyId: int, ignoreDefault: bool = False) -> bool:
+			if propertyId == UIAHandler.UIA_IsPasswordPropertyId:
+				raise COMError(-1, "", (None, None, None, 0, None))
+			return False
+
+		obj = object.__new__(UIA)
+		with (
+			patch.object(UIA, "_prefetchUIACacheForPropertyIDs"),
+			patch.object(UIA, "_getUIACacheablePropertyValue", side_effect=getValue),
+			patch.object(UIA, "_getReadOnlyState", return_value=False),
+			patch.object(UIA, "role", controlTypes.Role.EDITABLETEXT),
+			patch.object(UIAHandler, "handler", Mock(reservedNotSupportedValue=None)),
+		):
+			self.assertIn(controlTypes.State.PROTECTED, obj._get_states())
 
 
 class TestMenuItemStates(unittest.TestCase):

@@ -72,6 +72,22 @@ class TestFromName(unittest.TestCase):
 		with self.assertRaises(ValueError):
 			KeyboardInputGesture.fromName("control+b+b")
 
+	def test_numLockModifiesNumpadOperators(self):
+		for operator, vk in (
+			("numpadPlus", winUser.VK_ADD),
+			("numpadMinus", winUser.VK_SUBTRACT),
+			("numpadMultiply", winUser.VK_MULTIPLY),
+			("numpadDivide", winUser.VK_DIVIDE),
+		):
+			for name in (f"numLock+{operator}", f"{operator}+numLock", f"control+numLock+{operator}"):
+				with self.subTest(name=name):
+					gesture = KeyboardInputGesture.fromName(name)
+					self.assertEqual(gesture.vkCode, vk)
+					self.assertIn(winUser.VK_NUMLOCK, {mod for mod, _ext in gesture.modifiers})
+
+	def test_numLockAsMainKey(self):
+		self.assertEqual(KeyboardInputGesture.fromName("numLock+control").vkCode, winUser.VK_NUMLOCK)
+
 	def test_unknownKeyName(self):
 		with self.assertRaises(ValueError):
 			KeyboardInputGesture.fromName("control+bogus")

@@ -496,7 +496,7 @@ formatConfigFlagsMap = {
 	"reportColor": 0x8,
 	"reportAlignment": 0x10,
 	"reportStyle": 0x20,
-	"reportSpellingErrors2": 0x40,
+	"reportSpellingErrors": 0x40,
 	"reportPage": 0x80,
 	"reportLineNumber": 0x100,
 	"reportTables": 0x200,

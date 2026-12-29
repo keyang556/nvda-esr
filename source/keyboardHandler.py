@@ -754,6 +754,9 @@ class KeyboardInputGesture(inputCore.InputGesture):
 			if vk not in cls.NORMAL_MODIFIER_KEYS and not isNVDAModifierKey(vk, ext)
 		]
 		if len(mainKeys) > 1:
+			# Num lock is treated as a modifier for some numpad keys, see __init__.
+			mainKeys = [(vk, ext) for vk, ext in mainKeys if vk != winUser.VK_NUMLOCK]
+		if len(mainKeys) > 1:
 			raise ValueError(f"Multiple main keys in name: {name!r}")
 		mainKey = mainKeys[0] if mainKeys else keys[-1]
 		modifiers = list(keys)
