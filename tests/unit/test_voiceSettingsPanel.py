@@ -5,6 +5,7 @@
 
 """Unit tests for the voice settings panel when the synthesizer changes while it is open."""
 
+import gc
 import unittest
 from collections import OrderedDict
 
@@ -56,6 +57,9 @@ class _FakeSynthWithVariant(_FakeSynthWithoutVariant):
 
 class Test_VoiceSettingsPanel_synthChange(unittest.TestCase):
 	def setUp(self):
+		# Destroy apps left over from earlier tests now.
+		# If one were garbage collected later, wx would no longer know about the app created here.
+		gc.collect()
 		self.app = wx.App()
 		self.frame = wx.Frame(None)
 		self._origSynth = synthDriverHandler._curSynth
