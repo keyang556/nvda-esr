@@ -65,7 +65,7 @@
 			],
 			"fr": [
 				"Lorsqu'une application cesse de répondre, NVDA ne se bloque plus et ne sature plus son journal d'erreurs ; il reste réactif et ignore les événements UIA et MSAA de l'application non réactive jusqu'à ce qu'elle reprenne son fonctionnement normal.",
-				"NVDA récupère plus rapidement lorsqu'une application cesse de répondre ; en particulier, le passage à une autre application bloquée permet à NVDA de redevenir immédiatement réactif.",
+				"NVDA récupère plus rapidement lorsqu'une application cesse de répondre ; en particulier, le fait de passer d'une application bloquée à une autre application permet à NVDA de redevenir immédiatement réactif.",
 				"NVDA détecte et arrête désormais les boucles de plantage répétées afin d'éviter les blocages système en cas d'échec au démarrage.",
 				"NVDA ne devrait plus provoquer de plantage de l'Explorateur de fichiers ou d'autres applications lors de sa fermeture ou de son redémarrage.",
 				"Correction d'un problème de blocage de NVDA lors de la navigation dans les IDE JetBrains.",
@@ -75,7 +75,7 @@
 			],
 			"gl": [
 				"Cando unha aplicación deixa de responder, NVDA xa non conxela nin inunda o seu rexistro con erros; permanece sensible e elimina os eventos UIA e MSAA da aplicación que non responde ata que se recupera.",
-				"O NVDA recupérase máis rapidamente cando unha aplicación deixa de responder; en particular, cambiar dunha aplicación colgada.",
+				"O NVDA recupérase máis rapidamente cando unha aplicación deixa de responder; en particular, ao cambiar dunha aplicación colgada a outra, o NVDA volve responder inmediatamente.",
 				"O NVDA agora detecta e detén bucles de fallo repetidos para evitar bloqueos do sistema cando se producen fallos de inicio.",
 				"O NVDA xa non debería causar que o Explorador de ficheiros ou outras aplicacións fallen cando se saia ou se reinicie NVDA.",
 				"Arranxouse a conxelación de NVDA ao navegar nos IDE de JetBrains.",
@@ -164,7 +164,7 @@
 				"NVDA больше не должна давать сбои при навигации по таблицам, чтении редактируемых текстовых полей или включении режима выбора встроенного приложения в веб-браузерах после случайного промежутка времени."
 			],
 			"sk": [
-				"Ak aplikácia neodpovedá, NVDA viac nezamrzne a nezahlcuje záznam chybami, sleduje UIA a MSAA udalosti zo zamrznutej aplikácie až kým znovu nezačne program odpovedať.",
+				"Ak aplikácia neodpovedá, NVDA viac nezamrzne a nezahlcuje záznam chybami, ignoruje UIA a MSAA udalosti zo zamrznutej aplikácie až kým znovu nezačne program odpovedať.",
 				"NVDA viac nezamrzne, ak aplikácia v popredí neodpovedá, opustenie zamrznutej aplikácie spôsobí okamžité správne fungovanie NVDA.",
 				"Ak NVDA spadne opakovane viackrát za sebou, dôjde k automatickému detegovaniu pádov a prerušeniu reštartovania NVDA. Opakované pády NVDA tak nespôsobujú viac zamrznutie celého systému.",
 				"Po reštarte alebo ukončení NVDA viac nedochádza k zamrznutiu alebo pádom Windows prieskumníka a iných aplikácií.",
