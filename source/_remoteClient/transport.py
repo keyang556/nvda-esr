@@ -547,6 +547,9 @@ class TCPTransport(Transport):
 		# Remote Access payloads can contain the connection key.
 		if configuration._isDebugForRemoteClient():
 			log.debug(f"Received message: {messageType}")
+		if messageType is RemoteMessageType.PING:
+			# No handling is required
+			return
 		del obj["type"]
 		extensionPoint = self.inboundHandlers.get(messageType)
 		if not extensionPoint:
