@@ -117,14 +117,21 @@ class _ScriptVM:
 
 	def finalisePending(self, normalizedGestureIdentifier: str) -> _GestureVM:
 		assert self.pending is not None
-		self.gestures.remove(self.pending)
-		return self._addGesture(normalizedGestureIdentifier)
+		pending = self.pending
+		self.gestures.remove(pending)
+		try:
+			gesture = self._addGesture(normalizedGestureIdentifier)
+		except ValueError:
+			self.gestures.append(pending)
+			raise
+		self.pending = None
+		return gesture
 
 	def _addGesture(self, normalizedGestureIdentifier: str) -> _GestureVM:
 		gesture = self.removedGestures.pop(normalizedGestureIdentifier, None)
 		if not gesture:
 			gesture = _GestureVM(normalizedGestureIdentifier)
-			for g in self.addedGestures:
+			for g in self.gestures:
 				if g.normalizedGestureIdentifier == gesture.normalizedGestureIdentifier:
 					raise ValueError("Gesture already added!")
 			self.addedGestures.append(gesture)
@@ -585,6 +592,7 @@ class InputGesturesDialog(SettingsDialog):
 	# Translators: The title of the Input Gestures dialog where the user can remap input gestures for scripts.
 	title = _("Input Gestures")
 	helpId = "InputGestures"
+	lastCaptureFunc = None
 
 	def __init__(self, parent: "InputGesturesDialog"):
 		#: The index in the _GesturesTree of the prompt for entering a new gesture
@@ -635,6 +643,11 @@ class InputGesturesDialog(SettingsDialog):
 		self.tree.SetFocus()
 
 	def _onWindowDestroy(self, evt):
+		"""Remove any references to capture functions - these can stop dialog from being restarted"""
+		if inputCore.manager._captureFunc == self.lastCaptureFunc:
+			self._setCaptureFunc(None)
+		self.lastCaptureFunc = None
+
 		super()._onWindowDestroy(evt)
 
 	def onFilterChange(self, evt):
@@ -681,36 +694,43 @@ class InputGesturesDialog(SettingsDialog):
 			pending = catVM.createPendingEmuGesture()
 			self.tree.doRefresh(focus=(catVM, pending, None))
 			self._refreshButtonState()
-
-			def addKbEmuGestureCaptor(gesture: inputCore.InputGesture):
-				if not isinstance(gesture, keyboardHandler.KeyboardInputGesture) or gesture.isModifier:
-					return False
-				inputCore.manager._captureFunc = None
-				wx.CallAfter(self._addCapturedKbEmu, gesture, catVM)
-				return False
-
-			inputCore.manager._captureFunc = addKbEmuGestureCaptor
+			self._setCaptureFunc(lambda g: self._addKbEmuGestureCaptor(g, catVM))
 		elif gestureVM is None and isinstance(scriptVM, _ScriptVM):
 			self.gesturesVM.isExpectingNewGesture = scriptVM
 			pendingGesture = scriptVM.createPendingGesture()
 			self.tree.doRefresh(focus=(catVM, scriptVM, pendingGesture))
 			self._refreshButtonState()
-
-			def addGestureCaptor(gesture: inputCore.InputGesture):
-				if gesture.isModifier:
-					return False
-				if isinstance(catVM, _EmuCategoryVM):
-					gesName = keyLabels.getKeyCombinationLabel(gesture.normalizedIdentifiers[-1][3:])
-					if gesName == scriptVM.scriptInfo.displayName:
-						# Disallow assigning an emulated gesture to itself
-						return False
-				inputCore.manager._captureFunc = None
-				wx.CallAfter(self._addCaptured, catVM, scriptVM, gesture)
-				return False
-
-			inputCore.manager._captureFunc = addGestureCaptor
+			self._setCaptureFunc(lambda g: self._addGestureCaptor(g, catVM, scriptVM))
 		else:
 			log.error("unable to do 'add' action for selected item")
+
+	def _addKbEmuGestureCaptor(self, gesture: inputCore.InputGesture, catVM: _EmuCategoryVM) -> bool:
+		if not isinstance(gesture, keyboardHandler.KeyboardInputGesture) or gesture.isModifier:
+			return False
+		self._setCaptureFunc(None)
+		wx.CallAfter(self._addCapturedKbEmu, gesture, catVM)
+		return False
+
+	def _setCaptureFunc(self, captureFunc):
+		"""Update the global captureFunc and stash the value locally"""
+		self.lastCaptureFunc = inputCore.manager._captureFunc = captureFunc
+
+	def _addGestureCaptor(
+		self,
+		gesture: inputCore.InputGesture,
+		catVM: _CategoryVMTypes,
+		scriptVM: _ScriptVMTypes,
+	) -> bool:
+		if gesture.isModifier:
+			return False
+		if isinstance(catVM, _EmuCategoryVM):
+			gesName = keyLabels.getKeyCombinationLabel(gesture.normalizedIdentifiers[-1][3:])
+			if gesName == scriptVM.scriptInfo.displayName:
+				# Disallow assigning an emulated gesture to itself
+				return False
+		self._setCaptureFunc(None)
+		wx.CallAfter(self._addCaptured, catVM, scriptVM, gesture)
+		return False
 
 	def _addCaptured(self, catVM: _CategoryVMTypes, scriptVM: _ScriptVMTypes, gesture):
 		gids = gesture.normalizedIdentifiers
@@ -739,10 +759,33 @@ class InputGesturesDialog(SettingsDialog):
 		:param gid:  Normalized gesture ID to be added.
 		:return:
 		"""
-		newItem = scriptVM.finalisePending(gid)
-		log.debug(f"New: {catVM}, {scriptVM}, {newItem}")
-		self.gesturesVM.isExpectingNewGesture = None
-		self.tree.doRefresh(focus=(catVM, scriptVM, newItem))
+		try:
+			newItem = scriptVM.finalisePending(gid)
+		except ValueError:
+			gui.messageBox(
+				# Translators: An error displayed when a gesture is already assigned.
+				_("This gesture is already assigned to this script."),
+				# Translators: An error displayed when a gesture is already assigned.
+				caption=_("Gesture already assigned"),
+				style=wx.OK | wx.ICON_ERROR,
+			)
+			# Prevent the popup-menu fallback from calling _addChoice again synchronously.
+			self.gesturesVM.isExpectingNewGesture = None
+			wx.CallAfter(self._reenterPending, catVM, scriptVM)
+		else:
+			log.debug(f"New: {catVM}, {scriptVM}, {newItem}")
+			self.gesturesVM.isExpectingNewGesture = None
+			self.tree.doRefresh(focus=(catVM, scriptVM, newItem))
+
+		self._refreshButtonState()
+
+	def _reenterPending(self, catVM: _CategoryVMTypes, scriptVM: _ScriptVMTypes) -> None:
+		"""Re-enter pending-add mode after a failed add."""
+		pending = getattr(scriptVM, "pending", None)
+		assert pending is not None
+		self.gesturesVM.isExpectingNewGesture = scriptVM
+		self._setCaptureFunc(lambda g: self._addGestureCaptor(g, catVM, scriptVM))
+		self.tree.doRefresh(focus=(catVM, scriptVM, pending))
 		self._refreshButtonState()
 
 	def _addCapturedKbEmu(self, gesture: inputCore.InputGesture, catVM: _EmulatedGestureVM):

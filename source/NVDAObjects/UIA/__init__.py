@@ -15,12 +15,15 @@ from typing import (
 	Dict,
 	Tuple,
 	Callable,
+	Any,
 )
 import array
+import ctypes
 from ctypes.wintypes import POINT
 from comtypes import COMError
 import time
 import numbers
+import oleacc
 import colors
 import languageHandler
 import NVDAState
@@ -32,6 +35,7 @@ from controlTypes import TextPosition, TextAlign
 import config
 import speech
 import api
+import eventHandler
 import textInfos
 from logHandler import log
 from UIAHandler.types import (
@@ -67,6 +71,7 @@ import braille
 import locationHelper
 import ui
 import winVersion
+from winBindings import user32
 import NVDAObjects
 
 
@@ -99,9 +104,7 @@ class UIATextInfo(textInfos.TextInfo):
 	# UIA property IDs that should be automatically cached for control fields
 	_controlFieldUIACachedPropertyIDs = {
 		UIAHandler.UIA_IsValuePatternAvailablePropertyId,
-		UIAHandler.UIA_HasKeyboardFocusPropertyId,
 		UIAHandler.UIA_NamePropertyId,
-		UIAHandler.UIA_ToggleToggleStatePropertyId,
 		UIAHandler.UIA_HelpTextPropertyId,
 		UIAHandler.UIA.UIA_FullDescriptionPropertyId,
 		UIAHandler.UIA_AccessKeyPropertyId,
@@ -796,7 +799,29 @@ class UIATextInfo(textInfos.TextInfo):
 						parentRange,
 						UIAHandler.TextPatternRangeEndpoint_End,
 					)
-					clippedStart = startCmp > 0
+					if startCmp < 0:
+						if debug:
+							log.debug(
+								f"The start of the inner range is before the start of the outer range ({startCmp}). "
+								"This is likely a bug in the UIA implementation. "
+								"Comparing the endpoints of the range between both starts instead",
+							)
+						precedingRange = parentRange.clone()
+						precedingRange.MoveEndpointByRange(
+							UIAHandler.TextPatternRangeEndpoint_End,
+							textRange,
+							UIAHandler.TextPatternRangeEndpoint_Start,
+						)
+						clippedStart = (
+							precedingRange.CompareEndpoints(
+								UIAHandler.TextPatternRangeEndpoint_Start,
+								precedingRange,
+								UIAHandler.TextPatternRangeEndpoint_End,
+							)
+							< 0
+						)
+					else:
+						clippedStart = startCmp > 0
 					if endCmp == startCmp and endCmp > 0:
 						if debug:
 							log.debug(
@@ -1056,7 +1081,7 @@ class UIATextInfo(textInfos.TextInfo):
 		return self._getBoundingRectsFromUIARange(self._rangeObj)
 
 	def expand(self, unit: str) -> None:
-		UIAUnit = UIAHandler.NVDAUnitsToUIAUnits[unit]
+		UIAUnit = UIAHandler.getUIAUnitFromNVDAUnit(unit)
 		self._rangeObj.ExpandToEnclosingUnit(UIAUnit)
 
 	def move(
@@ -1065,7 +1090,7 @@ class UIATextInfo(textInfos.TextInfo):
 		direction: int,
 		endPoint: Optional[str] = None,
 	):
-		UIAUnit = UIAHandler.NVDAUnitsToUIAUnits[unit]
+		UIAUnit = UIAHandler.getUIAUnitFromNVDAUnit(unit)
 		if endPoint == "start":
 			res = self._rangeObj.MoveEndpointByUnit(
 				UIAHandler.TextPatternRangeEndpoint_Start,
@@ -1145,6 +1170,23 @@ class UIA(Window):
 		An example of where multiple cache elements may exist would be where the UIA NVDAObject was instantiated with a UIA element already containing a UI Automation cache (appropriate for generating control fields) but another UIA NVDAObject property (E.g. states) has a set of UIA properties of its own which should be bulk-fetched, and did not exist in the original cache.
 		"""
 		return {}
+
+	def _getUIACacheablePropertyValue_handlesCOMErrors(
+		self,
+		ID: int,
+		ignoreDefault: bool = False,
+		onError: Any = False,
+	) -> Any:
+		"""
+		Identical to _getUIACacheablePropertyValue, except that it will return onError if a COM error occurs.
+		:param onError: The value to return if a COMError is raised (default = False).
+		"""
+		res = None
+		try:
+			res = self._getUIACacheablePropertyValue(ID, ignoreDefault=ignoreDefault)
+		except COMError:
+			res = onError
+		return res
 
 	def _getUIACacheablePropertyValue(self, ID, ignoreDefault=False):
 		"""
@@ -1357,6 +1399,19 @@ class UIA(Window):
 			try:
 				if not self._getUIACacheablePropertyValue(UIAHandler.UIA_IsValuePatternAvailablePropertyId):
 					clsList.append(ComboBoxWithoutValuePattern)
+				# #17454: Classic .NET Framework WinForms combo boxes expose a ValuePattern,
+				# but don't fire value change events when their selection changes.
+				elif (
+					UIAControlType == UIAHandler.UIA_ComboBoxControlTypeId
+					and self.UIAElement.cachedFrameworkID == "WinForm"
+					and self.normalizeWindowClassName(self.windowClassName) == "COMBOBOX"
+					and "System.Windows.Forms, Version=4.0.0.0"
+					in (self.UIAElement.cachedProviderDescription or "")
+					and not self._getUIACacheablePropertyValue(
+						UIAHandler.UIA_IsSelectionPatternAvailablePropertyId,
+					)
+				):
+					clsList.append(_NetFrameworkWinFormsComboBox)
 			except COMError:
 				pass
 		elif UIAControlType == UIAHandler.UIA_ListItemControlTypeId:
@@ -1581,7 +1636,8 @@ class UIA(Window):
 
 	def _get_shouldAllowUIAFocusEvent(self):
 		try:
-			return bool(self._getUIACacheablePropertyValue(UIAHandler.UIA_HasKeyboardFocusPropertyId))
+			# Focus may have moved since the event sender's cache was populated.
+			return bool(self.UIAElement.currentHasKeyboardFocus)
 		except COMError:
 			return True
 
@@ -1677,7 +1733,13 @@ class UIA(Window):
 		p = self.UIASelectionItemPattern
 		if not p:
 			return None
-		e = p.currentSelectionContainer
+		try:
+			e = p.currentSelectionContainer
+		except COMError:
+			# Some providers (e.g. Qt's QWindowsUiaSelectionItemProvider when the
+			# accessible has no actionInterface) raise instead of returning a value.
+			# Treat the same as no selection container so focus speech is not aborted.
+			return None
 		if not e:
 			# Some implementations of SelectionItemPattern, such as the Outlook attachment list
 			# give back a NULL selectionContainer
@@ -1909,70 +1971,86 @@ class UIA(Window):
 	def _get_states(self):
 		states = set()
 		self._prefetchUIACacheForPropertyIDs(self._UIAStatesPropertyIDs)
-		try:
-			hasKeyboardFocus = self._getUIACacheablePropertyValue(UIAHandler.UIA_HasKeyboardFocusPropertyId)
-		except COMError:
-			hasKeyboardFocus = False
+		hasKeyboardFocus = self._getUIACacheablePropertyValue_handlesCOMErrors(
+			UIAHandler.UIA_HasKeyboardFocusPropertyId,
+		)
 		if hasKeyboardFocus:
 			states.add(controlTypes.State.FOCUSED)
-		if self._getUIACacheablePropertyValue(UIAHandler.UIA_IsKeyboardFocusablePropertyId):
+		isFocusable = self._getUIACacheablePropertyValue_handlesCOMErrors(
+			UIAHandler.UIA_IsKeyboardFocusablePropertyId,
+		)
+		if isFocusable:
 			states.add(controlTypes.State.FOCUSABLE)
-		if self._getUIACacheablePropertyValue(UIAHandler.UIA_IsPasswordPropertyId):
+		# Don't handle COM errors here, as a password field must not be treated as an ordinary one.
+		isPassword = self._getUIACacheablePropertyValue(UIAHandler.UIA_IsPasswordPropertyId)
+		if isPassword:
 			states.add(controlTypes.State.PROTECTED)
 		# Don't fetch the role unless we must, but never fetch it more than once.
 		role = None
-		if self._getUIACacheablePropertyValue(UIAHandler.UIA_IsSelectionItemPatternAvailablePropertyId):
+		isSelectionItemPatternAvailable = self._getUIACacheablePropertyValue_handlesCOMErrors(
+			UIAHandler.UIA_IsSelectionItemPatternAvailablePropertyId,
+		)
+		if isSelectionItemPatternAvailable:
 			role = self.role
 			states.add(
 				controlTypes.State.CHECKABLE
 				if role == controlTypes.Role.RADIOBUTTON
 				else controlTypes.State.SELECTABLE,
 			)
-			if self._getUIACacheablePropertyValue(UIAHandler.UIA_SelectionItemIsSelectedPropertyId):
+			isSelected = self._getUIACacheablePropertyValue_handlesCOMErrors(
+				UIAHandler.UIA_SelectionItemIsSelectedPropertyId,
+			)
+			if isSelected:
 				states.add(
 					controlTypes.State.CHECKED
 					if role == controlTypes.Role.RADIOBUTTON
 					else controlTypes.State.SELECTED,
 				)
-		if not self._getUIACacheablePropertyValue(UIAHandler.UIA_IsEnabledPropertyId, True):
+
+		disabled = not self._getUIACacheablePropertyValue_handlesCOMErrors(
+			UIAHandler.UIA_IsEnabledPropertyId,
+			True,
+			True,
+		)
+		if disabled:
 			states.add(controlTypes.State.UNAVAILABLE)
-		try:
-			isOffScreen = self._getUIACacheablePropertyValue(UIAHandler.UIA_IsOffscreenPropertyId)
-		except COMError:
-			isOffScreen = False
+
+		isOffScreen = self._getUIACacheablePropertyValue_handlesCOMErrors(
+			UIAHandler.UIA_IsOffscreenPropertyId,
+		)
 		if isOffScreen:
 			states.add(controlTypes.State.OFFSCREEN)
-		try:
-			isDataValid = self._getUIACacheablePropertyValue(
-				UIAHandler.UIA_IsDataValidForFormPropertyId,
-				True,
-			)
-		except COMError:
-			isDataValid = UIAHandler.handler.reservedNotSupportedValue
+		isDataValid = self._getUIACacheablePropertyValue_handlesCOMErrors(
+			UIAHandler.UIA_IsDataValidForFormPropertyId,
+			True,
+			UIAHandler.handler.reservedNotSupportedValue,
+		)
 		if not isDataValid:
 			states.add(controlTypes.State.INVALID_ENTRY)
-		if self._getUIACacheablePropertyValue(UIAHandler.UIA_IsRequiredForFormPropertyId):
+		required = self._getUIACacheablePropertyValue_handlesCOMErrors(
+			UIAHandler.UIA_IsRequiredForFormPropertyId,
+		)
+		if required:
 			states.add(controlTypes.State.REQUIRED)
 
 		if self._getReadOnlyState():
 			states.add(controlTypes.State.READONLY)
 
-		try:
-			s = self._getUIACacheablePropertyValue(
-				UIAHandler.UIA_ExpandCollapseExpandCollapseStatePropertyId,
-				True,
-			)
-		except COMError:
-			s = UIAHandler.handler.reservedNotSupportedValue
+		s = self._getUIACacheablePropertyValue_handlesCOMErrors(
+			UIAHandler.UIA_ExpandCollapseExpandCollapseStatePropertyId,
+			True,
+			onError=UIAHandler.handler.reservedNotSupportedValue,
+		)
 		if s != UIAHandler.handler.reservedNotSupportedValue:
 			if s == UIAHandler.ExpandCollapseState_Collapsed:
 				states.add(controlTypes.State.COLLAPSED)
 			elif s == UIAHandler.ExpandCollapseState_Expanded:
 				states.add(controlTypes.State.EXPANDED)
-		try:
-			s = self._getUIACacheablePropertyValue(UIAHandler.UIA_ToggleToggleStatePropertyId, True)
-		except COMError:
-			s = UIAHandler.handler.reservedNotSupportedValue
+		s = self._getUIACacheablePropertyValue_handlesCOMErrors(
+			UIAHandler.UIA_ToggleToggleStatePropertyId,
+			True,
+			onError=UIAHandler.handler.reservedNotSupportedValue,
+		)
 		if s != UIAHandler.handler.reservedNotSupportedValue:
 			if not role:
 				role = self.role
@@ -1988,19 +2066,19 @@ class UIA(Window):
 				states.add(controlTypes.State.CHECKABLE)
 				if s == UIAHandler.ToggleState_On:
 					states.add(controlTypes.State.CHECKED)
-		try:
-			annotationTypes = self._getUIACacheablePropertyValue(UIAHandler.UIA_AnnotationTypesPropertyId)
-		except COMError:
-			# annotationTypes cannot be fetched on older Operating Systems such as Windows 7.
-			annotationTypes = None
+		# annotationTypes cannot be fetched on older Operating Systems such as Windows 7.
+		annotationTypes = self._getUIACacheablePropertyValue_handlesCOMErrors(
+			UIAHandler.UIA_AnnotationTypesPropertyId,
+			onError=None,
+		)
+
 		if annotationTypes:
 			if UIAHandler.AnnotationType_Comment in annotationTypes:
 				states.add(controlTypes.State.HASCOMMENT)
 		# Drag "is grabbed" property was added in Windows 8.
-		try:
-			isGrabbed = self._getUIACacheablePropertyValue(UIAHandler.UIA_DragIsGrabbedPropertyId)
-		except COMError:
-			isGrabbed = False
+		isGrabbed = self._getUIACacheablePropertyValue_handlesCOMErrors(
+			UIAHandler.UIA_DragIsGrabbedPropertyId,
+		)
 		if isGrabbed:
 			states.add(controlTypes.State.DRAGGING)
 		return states
@@ -2524,13 +2602,46 @@ class TreeviewItem(UIA):
 
 
 class MenuItem(UIA):
-	def _get_description(self):
+	_UIAStatesPropertyIDs: set[int] = UIA._UIAStatesPropertyIDs | {
+		UIAHandler.UIA_LegacyIAccessibleStatePropertyId,
+	}
+
+	def _get_states(self) -> set[controlTypes.State]:
+		states = super()._get_states()
+		if controlTypes.State.CHECKABLE in states:
+			return states
+		# #19335: WinForms ToolStripMenuItems can expose their checked state only through LegacyIAccessible.
+		legacyState = self._getUIACacheablePropertyValue_handlesCOMErrors(
+			UIAHandler.UIA_LegacyIAccessibleStatePropertyId,
+			True,
+		)
+		if isinstance(legacyState, int) and legacyState & oleacc.STATE_SYSTEM_CHECKED:
+			states.update(
+				{
+					controlTypes.State.CHECKABLE,
+					controlTypes.State.CHECKED,
+				},
+			)
+		return states
+
+	def _get_description(self) -> str | None:
 		name = self.name
-		description = super(MenuItem, self)._get_description()
-		if description != name:
-			return description
-		else:
-			return None
+		description = super()._get_description()
+		if not description or description == name:
+			providerDescription = self.UIAElement.cachedProviderDescription or ""
+			if (
+				self.UIAElement.cachedFrameworkID == "WinForm"
+				and "System.Windows.Forms, Version=4.0.0.0" in providerDescription
+				and "ToolStripMenuItem" in providerDescription
+			):
+				legacyDescription = self._getUIACacheablePropertyValue_handlesCOMErrors(
+					UIAHandler.UIA_LegacyIAccessibleDescriptionPropertyId,
+					ignoreDefault=True,
+					onError=None,
+				)
+				if isinstance(legacyDescription, str):
+					description = legacyDescription
+		return description if description != name else None
 
 
 class UIColumnHeader(UIA):
@@ -2602,6 +2713,18 @@ class ControlPanelLink(UIA):
 		return desc
 
 
+class _NetFrameworkWinFormsComboBox(UIA):
+	"""A classic .NET Framework WinForms combo box that does not fire UIA value change events."""
+
+	def initOverlayClass(self) -> None:
+		# Ensure selection events from the separate ComboLBox window are accepted.
+		eventHandler.requestEvents(
+			"UIA_elementSelected",
+			processId=self.processID,
+			windowClassName="ComboLBox",
+		)
+
+
 class ComboBoxWithoutValuePattern(UIA):
 	"""A combo box without the Value pattern.
 	UIA combo boxes don't necessarily support the Value pattern unless they take arbitrary text values.
@@ -2626,6 +2749,22 @@ class ComboBoxWithoutValuePattern(UIA):
 
 
 class ListItem(UIA):
+	def event_UIA_elementSelected(self) -> None:
+		super().event_UIA_elementSelected()
+		focus = api.getFocusObject()
+		if (
+			isinstance(focus, _NetFrameworkWinFormsComboBox)
+			and self.processID == focus.processID
+			and self.windowClassName == "ComboLBox"
+		):
+			comboBoxInfo = user32.COMBOBOXINFO()
+			comboBoxInfo.cbSize = ctypes.sizeof(comboBoxInfo)
+			if (
+				user32.GetComboBoxInfo(focus.windowHandle, ctypes.byref(comboBoxInfo))
+				and comboBoxInfo.hwndList == self.windowHandle
+			):
+				focus.event_valueChange()
+
 	def event_stateChange(self):
 		if not self.hasFocus:
 			parent = self.parent

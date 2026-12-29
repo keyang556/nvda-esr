@@ -7,7 +7,7 @@
 
 from ctypes import (
 	POINTER,
-	windll,
+	WinDLL,
 )
 from ctypes.wintypes import (
 	BOOL,
@@ -18,7 +18,8 @@ from ctypes.wintypes import (
 __all__ = ("OpenProcessToken",)
 
 
-dll = windll.advapi32
+# A separate instance, as setting argument types on the shared one would affect all other callers.
+dll = WinDLL("advapi32")
 OpenProcessToken = dll.OpenProcessToken
 """
 Opens the access token associated with a process.

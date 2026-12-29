@@ -40,6 +40,7 @@ import displayModel
 import IAccessibleHandler
 import oleacc
 import JABHandler
+import winBindings.ole32
 import winUser
 import globalVars  # noqa: F401
 from logHandler import log
@@ -710,6 +711,10 @@ class IAccessible(Window):
 			from . import webKit
 
 			webKit.findExtraOverlayClasses(self, clsList)
+		elif windowClassName == "wxWindowNR":
+			from . import wx as wxObjects
+
+			wxObjects.findExtraOverlayClasses(self, clsList)
 		elif windowClassName.startswith("Chrome_"):
 			from . import chromium
 
@@ -860,6 +865,8 @@ class IAccessible(Window):
 		# MSAA child elements do not have unique winEvent params as a childID could be reused if an element was deleted etc
 		if self.IAccessibleChildID > 0:
 			return False
+		if self == obj:
+			return True
 		return (
 			obj.event_windowHandle == self.event_windowHandle
 			and obj.event_objectID == self.event_objectID
@@ -1876,9 +1883,12 @@ class IAccessible(Window):
 		)
 		if config.conf["debugLog"]["annotations"]:
 			log.debug(f"Got {count} relations, given maxRelations: {maxRelations}")
-		if count == 0:
-			return
-		yield from (targets[i] for i in range(min(maxRelations, count)))
+		try:
+			if count == 0:
+				return
+			yield from (targets[i] for i in range(min(maxRelations, count)))
+		finally:
+			winBindings.ole32.CoTaskMemFree(targets)
 
 	def _getIA2RelationFirstTarget(
 		self,
@@ -2034,8 +2044,27 @@ class IAccessible(Window):
 			return
 		speech.speakObject(self, reason=controlTypes.OutputReason.FOCUS, priority=speech.Spri.NOW)
 		braille.handler.message(braille.getPropertiesBraille(name=self.name, role=self.role))
+		hasDescription = bool(self.description)
 		for child in self.recursiveDescendants:
-			if controlTypes.State.FOCUSABLE in child.states:
+			isFocusable = controlTypes.State.FOCUSABLE in child.states
+			if hasDescription and not isFocusable:
+				shouldSpeak = isFocusable
+			else:
+				shouldSpeak = (
+					isFocusable
+					or child.role
+					in (
+						controlTypes.Role.HEADING,
+						controlTypes.Role.LIST,
+						controlTypes.Role.LISTITEM,
+					)
+					or (
+						child.role == controlTypes.Role.STATICTEXT
+						and child.parent is not None
+						and child.parent.role == controlTypes.Role.PARAGRAPH
+					)
+				)
+			if shouldSpeak:
 				speech.speakObject(child, reason=controlTypes.OutputReason.FOCUS, priority=speech.Spri.NOW)
 				braille.handler.message(braille.getPropertiesBraille(name=self.name, role=self.role))
 

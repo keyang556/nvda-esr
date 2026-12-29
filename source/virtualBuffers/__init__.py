@@ -19,7 +19,7 @@ import review  # noqa: F401
 import NVDAHelper
 import XMLFormatting
 import scriptHandler
-from scriptHandler import script
+from scriptHandler import script  # noqa: F401
 import speech  # noqa: F401
 import NVDAObjects  # noqa: F401
 import api
@@ -45,6 +45,10 @@ VBufStorage_findDirection_forward = 0
 VBufStorage_findDirection_back = 1
 VBufStorage_findDirection_up = 2
 VBufRemote_nodeHandle_t = ctypes.c_ulonglong
+
+
+def _normalizeIdentifier(docHandle: int | None, ID: int | None) -> tuple[int, int]:
+	return (docHandle if docHandle is not None else 0, ID if ID is not None else 0)
 
 
 class VBufStorage_findMatch_word(str):
@@ -162,6 +166,10 @@ class VirtualBufferQuickNavItem(browseMode.TextInfoQuickNavItem):
 class VirtualBufferTextInfo(browseMode.BrowseModeDocumentTextInfo, textInfos.offsets.OffsetsTextInfo):
 	allowMoveToOffsetPastEnd = False  #: no need for end insertion point as vbuf is not editable.
 
+	def allowMoveToUnitOffsetPastEnd(self, unit: str) -> bool:
+		"""Virtual buffers have no insertion point, so no need to move past the end of text."""
+		return False
+
 	def _getControlFieldAttribs(self, docHandle, id):
 		info = self.copy()
 		info.expand(textInfos.UNIT_CHARACTER)
@@ -233,7 +241,7 @@ class VirtualBufferTextInfo(browseMode.BrowseModeDocumentTextInfo, textInfos.off
 		return self.obj.getNVDAObjectFromIdentifier(docHandle, ID)
 
 	def _getOffsetsFromNVDAObjectInBuffer(self, obj):
-		docHandle, ID = self.obj.getIdentifierFromNVDAObject(obj)
+		docHandle, ID = _normalizeIdentifier(*self.obj.getIdentifierFromNVDAObject(obj))
 		return self._getOffsetsFromFieldIdentifier(docHandle, ID)
 
 	def _getOffsetsFromNVDAObject(self, obj):
@@ -530,7 +538,9 @@ class VirtualBuffer(browseMode.BrowseModeDocumentTreeInterceptor):
 		self.backendName = backendName
 		self.VBufHandle = None
 		self.isLoading = False
-		self.rootDocHandle, self.rootID = self.getIdentifierFromNVDAObject(self.rootNVDAObject)
+		self.rootDocHandle, self.rootID = _normalizeIdentifier(
+			*self.getIdentifierFromNVDAObject(self.rootNVDAObject),
+		)
 		self.rootIdentifiers[self.rootDocHandle, self.rootID] = self
 
 	def prepare(self):
@@ -638,7 +648,7 @@ class VirtualBuffer(browseMode.BrowseModeDocumentTreeInterceptor):
 			self.VBufHandle = None
 
 	def isNVDAObjectPartOfLayoutTable(self, obj):
-		docHandle, ID = self.getIdentifierFromNVDAObject(obj)
+		docHandle, ID = _normalizeIdentifier(*self.getIdentifierFromNVDAObject(obj))
 		ID = str(ID)
 		info = self.makeTextInfo(obj)
 		info.collapse()
@@ -696,18 +706,11 @@ class VirtualBuffer(browseMode.BrowseModeDocumentTreeInterceptor):
 	# Translators: the description for the refreshBuffer script on virtualBuffers.
 	script_refreshBuffer.__doc__ = _("Refreshes the document content")
 
-	@script(
-		description=_(
-			# Translators: the description for the toggleScreenLayout script on virtualBuffers.
-			"Toggles on and off if the screen layout is preserved while rendering the document content",
-		),
-		gesture="kb:NVDA+v",
-	)
-	def script_toggleScreenLayout(self, gesture):
-		config.conf["virtualBuffers"]["useScreenLayout"] = not config.conf["virtualBuffers"][
-			"useScreenLayout"
-		]
-		if config.conf["virtualBuffers"]["useScreenLayout"]:
+	def _toggleScreenLayout(self):
+		newUseScreenLayout = config.conf["virtualBuffers"]["useScreenLayout"] = not config.conf[
+			"virtualBuffers"
+		]["useScreenLayout"]
+		if newUseScreenLayout:
 			# Translators: Presented when use screen layout option is toggled.
 			ui.message(_("Use screen layout on"))
 		else:
@@ -885,7 +888,7 @@ class VirtualBuffer(browseMode.BrowseModeDocumentTreeInterceptor):
 		braille.handler.handleUpdate(self)
 
 	def getControlFieldForNVDAObject(self, obj):
-		docHandle, objId = self.getIdentifierFromNVDAObject(obj)
+		docHandle, objId = _normalizeIdentifier(*self.getIdentifierFromNVDAObject(obj))
 		objId = str(objId)
 		info = self.makeTextInfo(obj)
 		info.collapse()
@@ -904,7 +907,7 @@ class VirtualBuffer(browseMode.BrowseModeDocumentTreeInterceptor):
 			return inApp
 		# If the object is in the buffer, it's definitely not in an application.
 		try:
-			docHandle, objId = self.getIdentifierFromNVDAObject(obj)
+			docHandle, objId = _normalizeIdentifier(*self.getIdentifierFromNVDAObject(obj))
 		except:  # noqa: E722
 			log.debugWarning(
 				"getIdentifierFromNVDAObject failed. Object probably died while walking ancestors.",

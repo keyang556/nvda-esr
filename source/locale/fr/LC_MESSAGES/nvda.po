@@ -19161,3 +19161,45 @@ msgctxt "remote"
 msgid "Remote NVDA not connected"
 msgstr "NVDA distant non connecté"
 
+#. Translators: Reported when the initial connection attempt to a Remote Access server fails as the controlled computer.
+#: source\_remoteClient\client.py
+msgctxt "remote"
+msgid "Unable to connect to the Remote Access server. Retrying"
+msgstr "Impossible de se connecter au serveur d'accès distant. Nouvelle tentative"
+
+#. Translators: The message displayed when a gesture is already assigned to a script.
+#: source\gui\inputGestures.py
+msgid "This gesture is already assigned to this script."
+msgstr "Ce geste est déjà associé à ce script."
+
+#. Translators: The title of the message displayed when a gesture is already assigned to a script.
+#: source\gui\inputGestures.py
+msgid "Gesture already assigned"
+msgstr "Geste déjà attribué"
+
+#. Translators: The message displayed when NVDA cannot change its automatic startup setting.
+#: source\gui\startupDialogs.py
+msgid "Unable to change the setting to start NVDA after you sign in."
+msgstr "Impossible de modifier le paramètre pour démarrer NVDA après la connexion."
+
+#. Translators: The message displayed when NVDA cannot change its startup setting for the sign-in screen.
+#: source\gui\settingsDialogs.py
+msgid "Unable to change the setting to use NVDA during sign-in."
+msgstr "Impossible de modifier le paramètre pour utiliser NVDA lors de la connexion à Windows."
+
+#. Translators: This is the estimated remaining runtime of the laptop battery when it is below one minute.
+#: source\winAPI\_powerTracking.py
+msgid "Less than 1 minute remaining"
+msgstr "Temps restant moins d'une minute"
+
+#. Translators: This is the estimated remaining runtime of the laptop battery, in hours.
+#: source\winAPI\_powerTracking.py
+#, python-brace-format
+msgid "{hourText} remaining"
+msgstr "Temps restant {hourText}"
+
+#. Translators: This is the estimated remaining runtime of the laptop battery, in minutes.
+#: source\winAPI\_powerTracking.py
+#, python-brace-format
+msgid "{minuteText} remaining"
+msgstr "Temps restant {minuteText}"

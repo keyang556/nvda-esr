@@ -19160,3 +19160,45 @@ msgctxt "remote"
 msgid "Remote NVDA not connected"
 msgstr "NVDA remoto non conectado"
 
+#. Translators: Reported when the initial connection attempt to a Remote Access server fails as the controlled computer.
+#: source\_remoteClient\client.py
+msgctxt "remote"
+msgid "Unable to connect to the Remote Access server. Retrying"
+msgstr "Non se puido conectar ao servidor de acceso remoto. Volvendo a tentar"
+
+#. Translators: The message displayed when a gesture is already assigned to a script.
+#: source\gui\inputGestures.py
+msgid "This gesture is already assigned to this script."
+msgstr "Este xesto xa está asignado a este script."
+
+#. Translators: The title of the message displayed when a gesture is already assigned to a script.
+#: source\gui\inputGestures.py
+msgid "Gesture already assigned"
+msgstr "Xesto xa asignado"
+
+#. Translators: The message displayed when NVDA cannot change its automatic startup setting.
+#: source\gui\startupDialogs.py
+msgid "Unable to change the setting to start NVDA after you sign in."
+msgstr "Imposible cambiar a configuración para arrancar o NVDA despois de iniciar sesión."
+
+#. Translators: The message displayed when NVDA cannot change its startup setting for the sign-in screen.
+#: source\gui\settingsDialogs.py
+msgid "Unable to change the setting to use NVDA during sign-in."
+msgstr "Imposible cambiar a configuración para usar NVDA durante o inicio de sesión."
+
+#. Translators: This is the estimated remaining runtime of the laptop battery when it is below one minute.
+#: source\winAPI\_powerTracking.py
+msgid "Less than 1 minute remaining"
+msgstr "Menos de 1 minuto restante"
+
+#. Translators: This is the estimated remaining runtime of the laptop battery, in hours.
+#: source\winAPI\_powerTracking.py
+#, python-brace-format
+msgid "{hourText} remaining"
+msgstr "{hourText} restantes"
+
+#. Translators: This is the estimated remaining runtime of the laptop battery, in minutes.
+#: source\winAPI\_powerTracking.py
+#, python-brace-format
+msgid "{minuteText} remaining"
+msgstr "{minuteText} restantes"

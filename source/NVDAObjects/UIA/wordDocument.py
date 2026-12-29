@@ -295,9 +295,22 @@ class WordDocumentTextInfo(UIATextInfo):
 		info.expand(textInfos.UNIT_CHARACTER)
 		return info._rangeObj.getText(-1) == "\u0007"
 
-	def move(self, unit, direction, endPoint=None):
+	def move(self, unit: str, direction: int, endPoint: str | None = None) -> int:
+		"""Move by text units, stopping line movement at document boundaries."""
 		if endPoint is None:
-			res = super(WordDocumentTextInfo, self).move(unit, direction)
+			res: int
+			if unit == textInfos.UNIT_LINE and direction > 0 and self._get_isCollapsed():
+				# A collapsed UIA range can move beyond the final line to the document end.
+				# Expanding that position in Outlook can then wrap to the first line.
+				# Move an expanded line instead, preserving the original range at boundaries.
+				lineInfo: WordDocumentTextInfo = self.copy()
+				lineInfo.expand(unit)
+				res = super(WordDocumentTextInfo, lineInfo).move(unit, direction)
+				if res:
+					lineInfo.collapse()
+					self._rangeObj = lineInfo._rangeObj
+			else:
+				res = super().move(unit, direction)
 			if res == 0:
 				return 0
 			# Skip over end of Row marks
@@ -307,14 +320,28 @@ class WordDocumentTextInfo(UIATextInfo):
 			return res
 		return super(WordDocumentTextInfo, self).move(unit, direction, endPoint)
 
-	def expand(self, unit):
-		if unit == textInfos.UNIT_CELL:
-			cell = self.obj._getTableCellCoordsCached(self, axis=None)
-			info = self.obj._getTableCellAt(cell.tableID, self, cell.row, cell.col)
-			self.start = info.start
-			self.end = info.end
-			return
-		super(WordDocumentTextInfo, self).expand(unit)
+	def expand(self, unit: str) -> None:
+		"""Expand to an enclosing text unit, correcting Word's final-line wraparound."""
+		match unit:
+			case textInfos.UNIT_CELL:
+				cell = self.obj._getTableCellCoordsCached(self, axis=None)
+				info = self.obj._getTableCellAt(cell.tableID, self, cell.row, cell.col)
+				self.start = info.start
+				self.end = info.end
+				return
+			case _:
+				pass
+		lineAnchor: WordDocumentTextInfo | None = (
+			self.copy() if unit == textInfos.UNIT_LINE and self._get_isCollapsed() else None
+		)
+		super().expand(unit)
+		if lineAnchor is not None and self.compareEndPoints(lineAnchor, "endToStart") < 0:
+			# At the document's final insertion point, Word can expand to the first line.
+			# Retry from the preceding character, which belongs to the actual final line.
+			log.debug("Word UIA line expansion moved before its anchor; retrying from the previous character")
+			self._rangeObj = lineAnchor._rangeObj
+			super().move(textInfos.UNIT_CHARACTER, -1)
+			super().expand(unit)
 		# #7970: MS Word refuses to expand to line when on the final line and it is blank.
 		# This among other things causes a newly inserted bullet not to be spoken or brailled.
 		# Therefore work around this by detecting if the expand to line failed, and moving the end of the range to the end of the document manually.
@@ -422,17 +449,36 @@ class WordDocumentTextInfo(UIATextInfo):
 				# Not a controlStart, formatChange or text string. Nothing to do.
 				break
 		# Fill in page number attributes where NVDA expects
-		try:
-			page = fields[0].field["page-number"]
-		except KeyError:
-			page = None
+		# Get page number from control field (automation ID), which is reliable.
+		# Only use page numbers from control fields, not format fields,
+		# as format fields may have invalid values from Custom Attributes API.
+		page = None
+		if (
+			len(fields) > 0
+			and isinstance(fields[0], textInfos.FieldCommand)
+			and fields[0].command == "controlStart"
+			and isinstance(fields[0].field, textInfos.ControlField)
+		):
+			page = fields[0].field.get("page-number")
+			# Convert to int to match the type used by Custom Attributes API
+			# Control fields extract page numbers as strings from automation IDs
+			if page is not None:
+				try:
+					page = int(page)
+				except (ValueError, TypeError):
+					page = None
 		if page is not None:
+			# Propagate control field page number to format fields that don't already have one.
+			# This serves as a fallback when the Custom Attributes API returns invalid values,
+			# particularly when navigating backwards to the first line of a page.
 			for field in fields:
 				if isinstance(field, textInfos.FieldCommand) and isinstance(
 					field.field,
 					textInfos.FormatField,
 				):
-					field.field["page-number"] = page
+					# Only set if not already set by Custom Attributes API
+					if "page-number" not in field.field:
+						field.field["page-number"] = page
 		# MS Word can sometimes return a higher ancestor in its textRange's children.
 		# E.g. a table inside a table header.
 		# This does not cause a loop, but does cause information to be doubled
@@ -479,6 +525,16 @@ class WordDocumentTextInfo(UIATextInfo):
 				if isinstance(lineNumber, int):
 					formatField.field["line-number"] = lineNumber
 			if formatConfig["reportPage"]:
+				pageNumber = UIARemote.msWord_getCustomAttributeValue(
+					docElement,
+					textRange,
+					UIACustomAttributeID.PAGE_NUMBER,
+				)
+				# Only use valid page numbers (>= 1). Word returns -1 when the value is not available,
+				# particularly when navigating backwards to the first line of a page.
+				# In such cases, we fall back to the control field page number in getTextWithFields.
+				if isinstance(pageNumber, int) and pageNumber > 0:
+					formatField.field["page-number"] = pageNumber
 				sectionNumber = UIARemote.msWord_getCustomAttributeValue(
 					docElement,
 					textRange,

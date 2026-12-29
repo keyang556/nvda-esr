@@ -10,6 +10,8 @@ import typing
 import unittest
 
 import config
+import speech.speech as speechModule
+import textInfos
 from characterProcessing import processSpeechSymbol
 from speech import (
 	_getSpellingCharAddCapNotification,
@@ -29,6 +31,49 @@ from speech.commands import (
 )
 
 from .extensionPointTestHelpers import actionTester
+
+
+class Test_getFormatFieldSpeech(unittest.TestCase):
+	def test_links(self):
+		assert config.conf is not None
+		formatConfig = dict.fromkeys(config.conf["documentFormatting"], False)
+		formatConfig["reportLinks"] = True
+
+		# Entering link on line reading
+		self.assertEqual(
+			speechModule.getFormatFieldSpeech(
+				textInfos.FormatField({"link": True}),
+				attrsCache=textInfos.FormatField({"link": False}),
+				formatConfig=formatConfig,
+				unit=textInfos.UNIT_LINE,
+				extraDetail=False,
+			),
+			["link"],
+		)
+
+		# Exiting link on line reading: should NOT report "out of link" (#21182)
+		self.assertEqual(
+			speechModule.getFormatFieldSpeech(
+				textInfos.FormatField({"link": False}),
+				attrsCache=textInfos.FormatField({"link": True}),
+				formatConfig=formatConfig,
+				unit=textInfos.UNIT_LINE,
+				extraDetail=False,
+			),
+			[],
+		)
+
+		# Exiting link on character navigation: SHOULD report "out of link"
+		self.assertEqual(
+			speechModule.getFormatFieldSpeech(
+				textInfos.FormatField({"link": False}),
+				attrsCache=textInfos.FormatField({"link": True}),
+				formatConfig=formatConfig,
+				unit=textInfos.UNIT_CHARACTER,
+				extraDetail=True,
+			),
+			["out of link"],
+		)
 
 
 class Test_getSpellingSpeechAddCharMode(unittest.TestCase):
@@ -104,6 +149,7 @@ class Test_getSpellingSpeechAddCharMode(unittest.TestCase):
 				CharacterModeCommand(True),
 				"b",
 				EndUtteranceCommand(),
+				CharacterModeCommand(False),
 			],
 		)
 		output = _getSpellingSpeechAddCharMode(seq)
@@ -526,6 +572,53 @@ class Test_getSpellingSpeechWithoutCharMode(unittest.TestCase):
 			reportNormalizedForCharacterNavigation=True,
 		)
 		self.assertEqual(repr(list(output)), expected)
+
+	def test_decomposedBindingToSpace(self):
+		# Note, with this test string, no normalization occurs at all.
+		# Yet we need to test this explicitly because splitAtCharacterBoundaries treats
+		# space plus acute as one character.
+		text = " ́"
+		expected = repr(
+			[
+				"space",
+				EndUtteranceCommand(),
+				"́",
+				EndUtteranceCommand(),
+			],
+		)
+		output1 = _getSpellingSpeechWithoutCharMode(
+			text=text,
+			locale=None,
+			useCharacterDescriptions=False,
+			sayCapForCapitals=False,
+			capPitchChange=0,
+			beepForCapitals=False,
+			unicodeNormalization=False,
+			reportNormalizedForCharacterNavigation=False,
+		)
+		self.assertEqual(repr(list(output1)), expected)
+		output2 = _getSpellingSpeechWithoutCharMode(
+			text=text,
+			locale=None,
+			useCharacterDescriptions=False,
+			sayCapForCapitals=False,
+			capPitchChange=0,
+			beepForCapitals=False,
+			unicodeNormalization=True,
+			reportNormalizedForCharacterNavigation=False,
+		)
+		self.assertEqual(repr(list(output2)), expected)
+		output3 = _getSpellingSpeechWithoutCharMode(
+			text=text,
+			locale=None,
+			useCharacterDescriptions=False,
+			sayCapForCapitals=False,
+			capPitchChange=0,
+			beepForCapitals=False,
+			unicodeNormalization=True,
+			reportNormalizedForCharacterNavigation=True,
+		)
+		self.assertEqual(repr(list(output3)), expected)
 
 	def test_normalizedInSymbolDict_normalizeOff(self):
 		expected = repr(

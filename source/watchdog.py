@@ -4,7 +4,6 @@
 # See the file COPYING for more details.
 
 import sys
-import os
 import time
 from time import perf_counter as _timer
 import threading
@@ -14,13 +13,18 @@ from typing import (
 import inspect
 from ctypes import windll, oledll
 import ctypes.wintypes
-import msvcrt
 import comtypes
 import winUser
 import winKernel
 from logHandler import log
 import logHandler
 import globalVars
+from utils._crashHandler import (
+	CRASH_STATS,
+	MINIDUMP_EXCEPTION_INFORMATION,  # noqa: F401
+	crashHandler,
+	loadRecentCrashTimestamps,
+)
 import core
 import exceptions
 import NVDAHelper
@@ -234,57 +238,6 @@ def _recoverAttempt():
 		pass
 
 
-class MINIDUMP_EXCEPTION_INFORMATION(ctypes.Structure):
-	_fields_ = (
-		("ThreadId", ctypes.wintypes.DWORD),
-		("ExceptionPointers", ctypes.c_void_p),
-		("ClientPointers", ctypes.wintypes.BOOL),
-	)
-
-
-@ctypes.WINFUNCTYPE(ctypes.wintypes.LONG, ctypes.c_void_p)
-def _crashHandler(exceptionInfo):
-	threadId = ctypes.windll.kernel32.GetCurrentThreadId()
-	# An exception might have been set for this thread.
-	# Clear it so that it doesn't get raised in this function.
-	ctypes.pythonapi.PyThreadState_SetAsyncExc(threadId, None)
-
-	# Write a minidump.
-	dumpPath = os.path.join(os.path.dirname(globalVars.appArgs.logFileName), "nvda_crash.dmp")
-	try:
-		# Though we aren't using pythonic functions to write to the dump file,
-		# open it in binary mode as opening it in text mode (the default) doesn't make sense.
-		with open(dumpPath, "wb") as mdf:
-			mdExc = MINIDUMP_EXCEPTION_INFORMATION(
-				ThreadId=threadId,
-				ExceptionPointers=exceptionInfo,
-				ClientPointers=False,
-			)
-			if not ctypes.windll.DbgHelp.MiniDumpWriteDump(
-				winKernel.kernel32.GetCurrentProcess(),
-				globalVars.appPid,
-				msvcrt.get_osfhandle(mdf.fileno()),
-				0,  # MiniDumpNormal
-				ctypes.byref(mdExc),
-				None,
-				None,
-			):
-				raise ctypes.WinError()
-	except:  # noqa: E722
-		log.critical("NVDA crashed! Error writing minidump", exc_info=True)
-	else:
-		log.critical("NVDA crashed! Minidump written to %s" % dumpPath)
-
-	# Log Python stacks for every thread.
-	stacks = logHandler.getFormattedStacksForAllThreads()
-	log.info(f"Listing stacks for Python threads:\n{stacks}")
-
-	log.info("Restarting due to crash")
-	# if NVDA has crashed we cannot rely on the queue handler to start the new NVDA instance
-	core.restartUnsafely()
-	return 1  # EXCEPTION_EXECUTE_HANDLER
-
-
 @ctypes.WINFUNCTYPE(None)
 def _notifySendMessageCancelled():
 	caller = inspect.currentframe().f_back
@@ -306,8 +259,19 @@ def initialize():
 	if isRunning:
 		raise RuntimeError("already running")
 	isRunning = True
-	# Catch application crashes.
-	windll.kernel32.SetUnhandledExceptionFilter(_crashHandler)
+	if not globalVars.appArgs.secure:
+		now = time.time()
+		recentCrashes = loadRecentCrashTimestamps(now)
+		if len(recentCrashes) >= CRASH_STATS.maxCount:
+			log.error(
+				f"Crash loop detected ({len(recentCrashes)} crashes in {CRASH_STATS.timeout:.0f} seconds). "
+				"Automatic crash recovery will remain disabled until the loop clears.",
+			)
+		else:
+			# Catch application crashes if the handler is enabled.
+			windll.kernel32.SetUnhandledExceptionFilter(crashHandler)
+	else:
+		log.debug("Not enabling crash recovery as NVDA is running in secure mode.")
 	oledll.ole32.CoEnableCallCancellation(None)
 	# Cache cancelCallEvent.
 	_cancelCallEvent = ctypes.wintypes.HANDLE.in_dll(

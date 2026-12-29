@@ -1892,7 +1892,15 @@ class BrowseModeDocumentTreeInterceptor(
 	def event_focusEntered(self, obj, nextHandler):
 		if obj == self.rootNVDAObject:
 			self._enteringFromOutside = True
-		# Even if passThrough is enabled, we still completely drop focusEntered events here.
+		focusTreeInterceptor = api.getFocusObject().treeInterceptor
+		if focusTreeInterceptor is not self and (
+			not focusTreeInterceptor or not focusTreeInterceptor.passThrough
+		):
+			# #20753: Focus is outside this document (e.g. in an application), so our gainFocus
+			# handler won't run to replay these ancestor events. Call nextHandler immediately
+			# unless the focused treeInterceptor is in focus mode and will replay all ancestors itself.
+			return nextHandler()
+		# For focus within this document, drop focusEntered events even if passThrough is enabled.
 		# In order to get them back when passThrough is enabled, we replay them with the _replayFocusEnteredEvents method in event_gainFocus.
 		# The reason for this is to ensure that focusEntered events are delayed until a focus event has had a chance to disable passthrough mode.
 		# As in this case we would  not want them.
@@ -2019,12 +2027,15 @@ class BrowseModeDocumentTreeInterceptor(
 				# we need to call it manually here.
 				vision.handler.handleGainFocus(obj)
 			else:
-				# Although we are going to speak the object rather than textInfo content, we still need to silently speak the textInfo content so that the textInfo speech cache is updated correctly.
-				# Not doing this would cause  later browseMode speaking to either not speak controlFields it had entered, or speak controlField exits after having already exited.
-				# See #7435 for a discussion on this.
-				speech.speakTextInfo(focusInfo, reason=OutputReason.ONLYCACHE)
 				self._replayFocusEnteredEvents()
 				nextHandler()
+				# Although we spoke the object rather than textInfo content, we still need to silently speak the textInfo content so that the textInfo speech cache is updated correctly.
+				# Not doing this would cause  later browseMode speaking to either not speak controlFields it had entered, or speak controlField exits after having already exited.
+				# See #7435 for a discussion on this.
+				# #17750: It's important that we do this *after* speaking the object.
+				# Otherwise, the cached info would prevent NVDA from detecting things like
+				# row and column changes.
+				speech.speakTextInfo(focusInfo, reason=OutputReason.ONLYCACHE)
 			focusInfo.collapse()
 			if self._focusEventMustUpdateCaretPosition:
 				self._set_selection(focusInfo, reason=OutputReason.FOCUS)
@@ -2608,6 +2619,15 @@ class BrowseModeDocumentTreeInterceptor(
 		"kb:,": "movePastEndOfContainer",
 	}
 
+	def _toggleScreenLayout(self) -> None:
+		"""Toggles whether the document is presented as it appears visually, or with interactive controls on their own lines.
+
+		Subclasses that support toggling this option should implement this method.
+
+		:raises NotImplementedError: If toggling this option is not supported by this document.
+		"""
+		raise NotImplementedError
+
 	@script(
 		description=_(
 			# Translators: the description for the toggleScreenLayout script.
@@ -2615,17 +2635,33 @@ class BrowseModeDocumentTreeInterceptor(
 		),
 		gesture="kb:NVDA+v",
 	)
-	def script_toggleScreenLayout(self, gesture):
-		# Translators: The message reported for not supported toggling of screen layout
-		ui.message(_("Not supported in this document."))
+	def script_toggleScreenLayout(self, gesture: inputCore.InputGesture) -> None:
+		try:
+			self._toggleScreenLayout()
+		except NotImplementedError:
+			# Translators: The message reported for not supported toggling of screen layout
+			ui.message(_("Not supported in this document."))
 
 	def updateAppSelection(self):
 		"""Update the native selection in the application to match the browse mode selection in NVDA."""
 		raise NotImplementedError
 
 	def clearAppSelection(self):
-		"""Clear the native selection in the application."""
+		"""Clear the native selection in the application, leaving it without a caret."""
 		raise NotImplementedError
+
+	def collapseAppSelection(self):
+		"""Collapse the native selection in the application to a caret at the browse mode cursor."""
+		raise NotImplementedError
+
+	def _set_disableAutoPassThrough(self, state: bool):
+		syncAppSelection = state and self.passThrough and self._nativeAppSelectionMode
+		super()._set_disableAutoPassThrough(state)
+		if syncAppSelection:
+			try:
+				self.updateAppSelection()
+			except (NotImplementedError, COMError):
+				log.debugWarning("Synchronising the native selection with focus mode failed", exc_info=True)
 
 	@script(
 		gesture="kb:NVDA+shift+f10",
@@ -2658,9 +2694,9 @@ class BrowseModeDocumentTreeInterceptor(
 			ui.message(_("Native app selection mode enabled"))
 		else:
 			try:
-				self.clearAppSelection()
-			except NotImplementedError:
-				log.debugWarning("clearAppSelection failed", exc_info=True)
+				self.collapseAppSelection()
+			except (NotImplementedError, COMError):
+				log.debugWarning("collapseAppSelection failed", exc_info=True)
 			self._nativeAppSelectionMode = False
 			# Translators: reported when native selection mode is toggled off.
 			ui.message(_("Native app selection mode disabled"))

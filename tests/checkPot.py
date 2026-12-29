@@ -57,8 +57,6 @@ EXPECTED_MESSAGES_WITHOUT_COMMENTS = {
 	"right",
 	"Error renaming profile.",
 	"Use this profile for:",
-	"This change requires administrator privileges.",
-	"Insufficient Privileges",
 	"word",
 	"Taskbar",
 	"invoke",

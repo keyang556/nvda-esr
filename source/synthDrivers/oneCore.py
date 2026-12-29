@@ -381,6 +381,7 @@ class OneCoreSynthDriver(SynthDriver):
 
 	def _processQueue(self):
 		if not self._queuedSpeech and self._player is None:
+			self._isProcessing = False
 			# If oneCore speech has not been successful yet the player will not have initialised. (#11544)
 			# We can't sync the player in this instance.
 			log.debugWarning("Cannot process speech queue as player not set and no speech queued")
@@ -451,8 +452,15 @@ class OneCoreSynthDriver(SynthDriver):
 			self._consecutiveSpeechFailures = 0
 		# This gets called in a background thread.
 		stream = io.BytesIO(ctypes.string_at(bytes, WAVE_HEADER_LENGTH))
-		wav = wave.open(stream, "r")
-		self._maybeInitPlayer(wav)
+		wav = wave.open(stream, "r")  # noqa: SIM115
+		try:
+			self._maybeInitPlayer(wav)
+		except OSError:
+			# The audio device may be unavailable, e.g. in a disconnected remote session.
+			# Continue with the queue so speech resumes once the device becomes available.
+			log.exception("Error initializing OneCore audio playback")
+			self._processQueue()
+			return
 		data = bytes + WAVE_HEADER_LENGTH
 		dataLen = wav.getnframes() * wav.getnchannels() * wav.getsampwidth()
 		if markers:

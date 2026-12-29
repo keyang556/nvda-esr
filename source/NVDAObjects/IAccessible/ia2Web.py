@@ -10,6 +10,7 @@ from typing import (
 	Optional,
 	Tuple,
 )
+import re
 from ctypes import c_short
 from comtypes import COMError, BSTR
 from comtypes.hresult import E_NOTIMPL
@@ -24,6 +25,7 @@ from comInterfaces import IAccessible2Lib as IA2
 import controlTypes
 from logHandler import log
 from documentBase import DocumentWithTableNavigation
+from IAccessibleHandler.utils import isMSAADebugLoggingEnabled
 from NVDAObjects.behaviors import Dialog, WebDialog
 from . import IAccessible, Groupbox
 from .ia2TextMozilla import MozillaCompoundTextInfo
@@ -110,7 +112,7 @@ class Ia2Web(IAccessible):
 		if not isinstance(obj, Ia2Web):
 			# #4080: Input composition NVDAObjects are the same window but not IAccessible2!
 			raise NotImplementedError
-		accId = obj.IA2UniqueID
+		accId = self.IA2UniqueID
 		try:
 			res = obj.IAccessibleObject.accChild(accId)
 		except COMError:
@@ -329,7 +331,21 @@ class EditorChunk(Ia2Web):
 
 
 class Math(Ia2Web):
-	def _get_mathMl(self):
+	def _get_mathMl(self) -> str:
+		isNativeMath = self.IA2Attributes.get("tag") == "math"
+		# Chromium exposes an element's inner HTML through the IA2 'math' attribute
+		# for both native MathML and HTML elements with role="math".
+		mathAttr = self.IA2Attributes.get("math")
+		if mathAttr and isNativeMath:
+			# Chromium sometimes embeds HTML comments in the MathML, strip them
+			mathAttr = re.sub(r"<!--.*?-->", "", mathAttr, flags=re.DOTALL)
+
+			langAttr = f' xml:lang="{self.language}"' if self.language else ""
+			mathMl = f"<math{langAttr}>{mathAttr}</math>"
+			if log.isEnabledFor(log.DEBUG) and isMSAADebugLoggingEnabled():
+				log.debug(f"Got MathML from IA2 math attribute: {mathMl}")
+			return mathMl
+
 		from comtypes.gen.ISimpleDOM import ISimpleDOMNode  # type: ignore[reportMissingImports]
 
 		try:
@@ -350,28 +366,28 @@ class Math(Ia2Web):
 				if not mathPres.getLanguageFromMath(attr) and self.language:
 					attr = mathPres.insertLanguageIntoMath(attr, self.language)
 				return attr
-			if self.IA2Attributes.get("tag") != "math":
-				# Could be a <span> (etc) that has role = math -- check the child
-				# If there is a single <math> child, recurse on the assumption that is what was the intended math
-				mathObjs: list["NVDAObjects.NVDAObject"] = [
-					child for child in self.children if child.IA2Attributes.get("tag") == "math"
-				]
-				if len(mathObjs) == 1:
-					return mathObjs[0].mathMl
-				# This isn't MathML
-				raise LookupError
-			if self.language:
-				attrs = ' xml:lang="%s"' % self.language
-			else:
-				attrs = ""
-			return "<math%s>%s</math>" % (attrs, node.innerHTML)
+			if isNativeMath:
+				if self.language:
+					attrs = ' xml:lang="%s"' % self.language  # noqa: UP031
+				else:
+					attrs = ""
+				return "<math%s>%s</math>" % (attrs, node.innerHTML)  # noqa: UP031
 		except COMError:
 			log.debugWarning(
 				"Error retrieving math. "
 				"Not supported in this browser or ISimpleDOM COM proxy not registered.",
 				exc_info=True,
 			)
-			raise LookupError
+			if isNativeMath:
+				raise LookupError
+		# This could be an HTML element with role="math" wrapping native MathML.
+		mathObjs: list["NVDAObjects.NVDAObject"] = [
+			child for child in self.children if child.IA2Attributes.get("tag") == "math"
+		]
+		if len(mathObjs) == 1:
+			return mathObjs[0].mathMl
+		# This isn't MathML.
+		raise LookupError
 
 	def _get_role(self):
 		if self.IA2Attributes.get("tag") == "img":

@@ -1,7 +1,7 @@
 # A part of NonVisual Desktop Access (NVDA)
-# Copyright (C) 2020-2022 NV Access Limited, Leonard de Ruijter, Cyrille Bougot
-# This file may be used under the terms of the GNU General Public License, version 2 or later.
-# For more details see: https://www.gnu.org/licenses/gpl-2.0.html
+# Copyright (C) 2020-2026 NV Access Limited, Leonard de Ruijter, Cyrille Bougot
+# This file may be used under the terms of the GNU General Public License, version 2 or later, as modified by the NVDA license.
+# For full terms and any additional permissions, see the NVDA license file: https://github.com/nvaccess/nvda/blob/master/copying.txt
 
 """Logic for NVDA + Google Chrome tests"""
 
@@ -927,7 +927,7 @@ def test_pr11606():
 	actualSpeech = _chrome.getSpeechAfterKey("end")
 	_asserts.strings_match(
 		actualSpeech,
-		"link",
+		"blank",
 	)
 	# Read the current line.
 	# Before pr #11606 the next line ("C D")  would have been read.
@@ -3024,4 +3024,172 @@ def test_reportNotSupportedLanguageAndOtherLanguages():
 				"in the same sentence.",
 			),
 		),
+	)
+
+
+# Constants for link destination tests
+REPORT_LINK_DESTINATION_GESTURE = "NVDA+k"
+
+
+def test_reportLinkDestination_plainLink():
+	"""Test NVDA+K reports the URL of a plain link."""
+	_chrome.prepareChrome('<p><a href="https://example.com/plain">Plain link</a></p>')
+
+	# Move to the first link line
+	actualSpeech = _NvdaLib.getSpeechAfterKey("downArrow")
+	_builtIn.should_contain(actualSpeech, "Plain link")
+
+	# Report link destination
+	actualSpeech = _NvdaLib.getSpeechAfterKey(REPORT_LINK_DESTINATION_GESTURE)
+	_asserts.strings_match(
+		actualSpeech,
+		"https: slash  slash example dot com slash plain",
+		message="NVDA+K should report the URL of a plain link",
+	)
+
+
+def test_reportLinkDestination_nestedStrong():
+	"""Test NVDA+K reports the URL when caret is on text inside a <strong> tag within a link (#17363)."""
+	_chrome.prepareChrome(
+		'<p><a href="https://example.com/strong"><strong>Bold link text</strong></a></p>',
+	)
+
+	# Move to the link
+	actualSpeech = _NvdaLib.getSpeechAfterKey("downArrow")
+	_builtIn.should_contain(actualSpeech, "Bold link text")
+
+	# Report link destination - this was broken before #17363 fix
+	actualSpeech = _chrome.getSpeechAfterKey("NVDA+k")
+	_asserts.strings_match(
+		actualSpeech,
+		"https: slash  slash example dot com slash strong",
+		message="NVDA+K should report the URL when caret is on nested <strong> inside a link",
+	)
+
+
+def test_reportLinkDestination_nestedEm():
+	"""Test NVDA+K reports the URL when caret is on text inside an <em> tag within a link (#17363)."""
+	_chrome.prepareChrome(
+		'<p><a href="https://example.com/em"><em>Italic link text</em></a></p>',
+	)
+
+	# Move to the link
+	actualSpeech = _NvdaLib.getSpeechAfterKey("downArrow")
+	_builtIn.should_contain(actualSpeech, "Italic link text")
+
+	# Report link destination
+	actualSpeech = _chrome.getSpeechAfterKey("NVDA+k")
+	_asserts.strings_match(
+		actualSpeech,
+		"https: slash  slash example dot com slash em",
+		message="NVDA+K should report the URL when caret is on nested <em> inside a link",
+	)
+
+
+def test_reportLinkDestination_deeplyNested():
+	"""Test NVDA+K reports the URL when caret is on deeply nested elements within a link (#17363)."""
+	_chrome.prepareChrome(
+		'<p><a href="https://example.com/nested"><strong><em><span>Deeply nested</span></em></strong></a></p>',
+	)
+
+	# Move to the link
+	actualSpeech = _NvdaLib.getSpeechAfterKey("downArrow")
+	_builtIn.should_contain(actualSpeech, "Deeply nested")
+
+	# Report link destination
+	actualSpeech = _chrome.getSpeechAfterKey("NVDA+k")
+	_asserts.strings_match(
+		actualSpeech,
+		"https: slash  slash example dot com slash nested",
+		message="NVDA+K should report the URL when caret is on deeply nested elements within a link",
+	)
+
+
+def test_reportLinkDestination_imageLink():
+	"""Test NVDA+K reports the URL of an image link (#14779)."""
+	_chrome.prepareChrome(
+		'<p><a href="https://example.com/image">'
+		'<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" '
+		'alt="Test image"></a></p>',
+	)
+
+	# Move to the image link
+	actualSpeech = _NvdaLib.getSpeechAfterKey("downArrow")
+	_builtIn.should_contain(actualSpeech, "Test image")
+
+	# Report link destination
+	actualSpeech = _chrome.getSpeechAfterKey("NVDA+k")
+	_asserts.strings_match(
+		actualSpeech,
+		"https: slash  slash example dot com slash image",
+		message="NVDA+K should report the URL of an image link",
+	)
+
+
+def test_reportLinkDestination_notALink():
+	"""Test NVDA+K reports 'Not a link' when caret is not on a link."""
+	_chrome.prepareChrome("<p><strong>Not a link</strong></p>")
+
+	# Move to the non-link element
+	actualSpeech = _NvdaLib.getSpeechAfterKey("downArrow")
+	_builtIn.should_contain(actualSpeech, "Not a link")
+
+	# Report link destination - should say "Not a link"
+	actualSpeech = _NvdaLib.getSpeechAfterKey(REPORT_LINK_DESTINATION_GESTURE)
+	_asserts.strings_match(
+		actualSpeech,
+		"Not a link.",
+		message="NVDA+K should report 'Not a link' when caret is not on a link",
+	)
+
+
+def test_nativeSelectionMode_focusModeCaretMovement():
+	"""The caret can be moved in focus mode while native selection mode is enabled (#19075)"""
+	_chrome.prepareChrome(
+		r"""
+			<div contenteditable="true">
+				<p>before</p>
+				<ul>
+					<li>frogs</li>
+					<li>birds</li>
+				</ul>
+				<p>after</p>
+			</div>
+		""",
+	)
+	# Enable native selection mode
+	actualSpeech = _chrome.getSpeechAfterKey("NVDA+shift+f10")
+	_asserts.strings_match(
+		actualSpeech,
+		"Native app selection mode enabled",
+	)
+	# Force focus mode
+	actualSpeech = _chrome.getSpeechAfterKey("NVDA+space")
+	_asserts.strings_match(
+		actualSpeech,
+		"Focus mode",
+	)
+	# Tab into the contenteditable
+	actualSpeech = _chrome.getSpeechAfterKey("tab")
+	_asserts.strings_match(
+		actualSpeech,
+		"section  multi line  editable  before",
+	)
+	# DownArrow into the list.
+	actualSpeech = _chrome.getSpeechAfterKey("downArrow")
+	_asserts.strings_match(
+		actualSpeech,
+		"list  bullet  frogs",
+	)
+	# DownArrow to the second list item.
+	actualSpeech = _chrome.getSpeechAfterKey("downArrow")
+	_asserts.strings_match(
+		actualSpeech,
+		"bullet  birds",
+	)
+	# DownArrow out of the list.
+	actualSpeech = _chrome.getSpeechAfterKey("downArrow")
+	_asserts.strings_match(
+		actualSpeech,
+		"out of list  after",
 	)

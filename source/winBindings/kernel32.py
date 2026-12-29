@@ -6,8 +6,10 @@
 """Functions exported by kernel32.dll, and supporting data structures and enumerations."""
 
 from ctypes import (
+	WINFUNCTYPE,
+	c_void_p,
 	c_wchar_p,
-	windll,
+	WinDLL,
 	POINTER,
 	c_size_t,
 )
@@ -28,7 +30,8 @@ __all__ = (
 )
 
 
-dll = windll.kernel32
+# A separate instance, as setting argument types on the shared one would affect all other callers.
+dll = WinDLL("kernel32")
 
 GetModuleHandle = dll.GetModuleHandleW
 """
@@ -239,3 +242,56 @@ GlobalUnlock.argtypes = (
 	HGLOBAL,  # hMem
 )
 GlobalUnlock.restype = BOOL
+
+GetCurrentThreadId = WINFUNCTYPE(None)(("GetCurrentThreadId", dll))
+"""
+Retrieves the thread identifier of the calling thread.
+
+.. seealso::
+	https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getcurrentthreadid
+"""
+GetCurrentThreadId.argtypes = ()
+GetCurrentThreadId.restype = DWORD
+
+LPSECURITY_ATTRIBUTES = c_void_p  # Always pass None: the structure itself is not declared.
+
+CreateEvent = WINFUNCTYPE(None)(("CreateEventW", dll))
+"""
+Creates or opens a named or unnamed event object.
+
+.. seealso::
+	https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-createeventw
+"""
+CreateEvent.argtypes = (
+	LPSECURITY_ATTRIBUTES,  # lpEventAttributes: A pointer to a SECURITY_ATTRIBUTES structure
+	BOOL,  # bManualReset: If TRUE, the function creates a manual-reset event object
+	BOOL,  # bInitialState: If TRUE, the initial state of the event object is signaled
+	LPCWSTR,  # lpName: The name of the event object
+)
+CreateEvent.restype = HANDLE
+
+SetEvent = WINFUNCTYPE(None)(("SetEvent", dll))
+"""
+Sets the specified event object to the signaled state.
+
+.. seealso::
+	https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-setevent
+"""
+SetEvent.argtypes = (
+	HANDLE,  # hEvent: A handle to the event object
+)
+SetEvent.restype = BOOL
+
+CopyFile = WINFUNCTYPE(None)(("CopyFileW", dll))
+"""
+Copies an existing file to a new file.
+
+.. seealso::
+	https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfilew
+"""
+CopyFile.argtypes = (
+	LPCWSTR,  # lpExistingFileName: The name of an existing file
+	LPCWSTR,  # lpNewFileName: The name of the new file
+	BOOL,  # bFailIfExists: If TRUE, the function fails if the new file already exists
+)
+CopyFile.restype = BOOL

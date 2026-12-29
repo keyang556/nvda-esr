@@ -67,12 +67,14 @@ class RemoteClient:
 		if not isRunningOnSecureDesktop():
 			self.menu: Optional[RemoteMenu] = RemoteMenu(self)
 		self._connecting = False
+		self._followerConnectFailures: int = 0
 		urlHandler.registerURLHandler()
 		self.leaderTransport = None
 		self.followerTransport = None
 		self.localControlServer = None
 		self.sendingKeys = False
 		self._wasSendingKeysBeforeLock: bool = False
+		self._disconnectConfirmationDialog: MessageDialog | None = None
 		try:
 			self.sdHandler = SecureDesktopHandler()
 		except RuntimeError:
@@ -220,6 +222,10 @@ class RemoteClient:
 	@alwaysCallAfter
 	def doDisconnect(self) -> None:
 		"""Seek confirmation from the user before disconnecting."""
+		if self._disconnectConfirmationDialog:
+			self._disconnectConfirmationDialog.Raise()
+			self._disconnectConfirmationDialog.SetFocus()
+			return
 		if (
 			self.followerSession is not None
 			and configuration.getRemoteConfig()["ui"]["confirmDisconnectAsFollower"]
@@ -245,9 +251,16 @@ class RemoteClient:
 					buttons=confirmation_buttons,
 				)
 
-				if dialog.ShowModal() != ReturnCode.YES:
-					log.info("Remote disconnection cancelled by user.")
+				self._disconnectConfirmationDialog = dialog
+				try:
+					if dialog.ShowModal() != ReturnCode.YES:
+						log.info("Remote disconnection cancelled by user.")
+						return
+				except Exception:
+					log.error("Error showing disconnect confirmation dialog", exc_info=True)
 					return
+				finally:
+					self._disconnectConfirmationDialog = None
 		self.disconnect()
 
 	def disconnect(self, *, _silent: bool = False):
@@ -303,6 +316,33 @@ class RemoteClient:
 				# Translators: Message shown when unable to connect to the remote computer.
 				message=_("Unable to connect to the remote computer"),
 				style=wx.OK | wx.ICON_WARNING,
+			)
+
+	@alwaysCallAfter
+	def onConnectAsFollowerFailed(self):
+		"""Notify the user when initially connecting as the controlled computer fails.
+
+		:note: Connection attempts continue in the background
+			(:class:`~.transport.ConnectorThread` retries roughly every 5 seconds),
+			so a transient message is used rather than a dialog,
+			and only for the first failed attempt of a connection that has never succeeded.
+			The retry loop must not be stopped here,
+			as unattended autoconnect relies on it (see #20131).
+			This is logged as a warning rather than an error,
+			as NVDA has not given up on the connection.
+		"""
+		if self.followerTransport is None or self.followerTransport.successfulConnects > 0:
+			return
+		self._followerConnectFailures += 1
+		if self._followerConnectFailures == 1:
+			log.warning(f"Failed to connect to {self.followerTransport.address}. Retrying.")
+			ui.delayedMessage(
+				pgettext(
+					"remote",
+					# Translators: Reported when connecting as the controlled computer fails.
+					# NVDA will keep trying to connect in the background.
+					"Unable to connect to the Remote Access server. Retrying",
+				),
 			)
 
 	def doConnect(self, evt: inputCore.InputGesture = None):
@@ -416,10 +456,12 @@ class RemoteClient:
 		if self.sdHandler is not None:
 			self.sdHandler.followerSession = self.followerSession
 		self.followerTransport = transport
+		self._followerConnectFailures = 0
 		transport.transportCertificateAuthenticationFailed.register(
 			self.onFollowerCertificateFailed,
 		)
 		transport.transportConnected.register(self.onConnectedAsFollower)
+		transport.transportConnectionFailed.register(self.onConnectAsFollowerFailed)
 		transport.transportDisconnected.register(self.onDisconnectedAsFollower)
 		transport.reconnectorThread.start()
 		if self.menu:

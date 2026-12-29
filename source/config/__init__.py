@@ -330,31 +330,26 @@ def setStartAfterLogon(enable: bool) -> None:
 	Toggle if NVDA automatically starts after a logon.
 	Sets easeOfAccess related registry keys.
 
-	When toggling off, always delete the registry run key
-	in case it was set by an earlier version of NVDA.
+	:raises OSError: For registry errors.
+	:raises TypeError: If the configuration data is not a string.
 	"""
-	if getStartAfterLogon() == enable:
-		return
 	easeOfAccess.setAutoStart(easeOfAccess.AutoStartContext.AFTER_LOGON, enable)
 	if enable:
 		return
 	# We're disabling, so ensure the run key is cleared,
 	# as it might have been set by an old version.
-	k = winreg.OpenKey(winreg.HKEY_CURRENT_USER, _RegistryKey.RUN.value, access=winreg.KEY_WRITE)
 	try:
-		winreg.QueryValue(k, "nvda")
+		with winreg.OpenKey(
+			winreg.HKEY_CURRENT_USER,
+			_RegistryKey.RUN.value,
+			access=winreg.KEY_WRITE,
+		) as k:
+			winreg.DeleteValue(k, "nvda")
 	except FileNotFoundError:
+		# Either the run key itself or its nvda value does not exist.
 		log.debug(
-			"The run registry key is not set for setStartAfterLogon."
+			"The run registry key is not set for setStartAfterLogon. "
 			"This is expected since ease of access is used",
-		)
-		return
-	try:
-		winreg.DeleteValue(k, "nvda")
-	except WindowsError:
-		log.error(
-			"Couldn't unset registry key for nvda to start after logon.",
-			exc_info=True,
 		)
 
 
@@ -448,17 +443,20 @@ def setStartOnLogonScreen(enable: bool) -> None:
 	Not to be confused with setStartAfterLogon.
 
 	Toggle whether NVDA starts on the logon screen automatically.
-	On failure to set, retries with escalated permissions.
+	On permission errors, retries with escalated permissions.
 
-	Raises a RuntimeError on failure.
+	:raises RuntimeError: If the elevated process fails.
+	:raises OSError: For registry or elevation errors.
+	:raises TypeError: If the configuration data is not a string.
 	"""
-	if getStartOnLogonScreen() == enable:
-		return
 	try:
 		# Try setting it directly.
 		_setStartOnLogonScreen(enable)
-	except WindowsError:
-		log.debugWarning("Failed to set start on logon screen's config.")
+	except PermissionError:
+		log.debugWarning(
+			"Failed to set start on logon screen's config, retrying elevated.",
+			exc_info=True,
+		)
 		# We probably don't have admin privs, so we need to elevate to do this using the slave.
 		import systemUtils
 
@@ -754,7 +752,8 @@ class ConfigManager(object):
 		@type name: str
 		@raise ValueError: If a profile with this name already exists.
 		"""
-		if globalVars.appArgs.secure:
+		if not NVDAState.shouldWriteToDisk():
+			log.debug("Not creating configuration profile, as shouldWriteToDisk returned False.")
 			return
 		if not name:
 			raise ValueError("Missing name.")
@@ -775,7 +774,8 @@ class ConfigManager(object):
 		@type name: str
 		@raise LookupError: If the profile doesn't exist.
 		"""
-		if globalVars.appArgs.secure:
+		if not NVDAState.shouldWriteToDisk():
+			log.debug("Not deleting profile, as shouldSaveToDisk returned False.")
 			return
 		fn = self._getProfileFn(name)
 		if not os.path.isfile(fn):
@@ -831,7 +831,8 @@ class ConfigManager(object):
 		@raise LookupError: If the profile doesn't exist.
 		@raise ValueError: If a profile with the new name already exists.
 		"""
-		if globalVars.appArgs.secure:
+		if not NVDAState.shouldWriteToDisk():
+			log.debug("Not renaming profile, as shouldWriteToDisk returned False.")
 			return
 		if newName == oldName:
 			return
@@ -1008,8 +1009,9 @@ class ConfigManager(object):
 		"""Save profile trigger information to disk.
 		This should be called whenever L{profilesToTriggers} is modified.
 		"""
-		if globalVars.appArgs.secure:
+		if not NVDAState.shouldWriteToDisk():
 			# Never save if running securely.
+			log.debug("Not saving profile triggers, as shouldWriteToDisk returned False.")
 			return
 		self.triggersToProfiles.parent.write()
 		log.info("Profile triggers saved")

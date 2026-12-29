@@ -28,6 +28,121 @@ Kérjük, a biztonsági hibákat felelősségteljesen, az NVDA [biztonsági irá
   * Az eSpeak NG frissült az alábbi verzióra: [commit `c6c19ba85`](https://github.com/nvaccess/espeak-ng/commit/c6c19ba855410c788a0afbd9b517b9ae66f19986).
     * Ligur és abház nyelv támogatása.
   * A CLDR frissült a 48.2 verzióra. (#20234, @OzancanKaratas)
+* Az NVDA most már a megfelelő egyes- és többes számú alakot használja az akkumulátor üzemidejének bemondásakor. (#9003, @tareh7z)
+
+### Hibajavítások
+
+* OneCore speech resumes when an audio device becomes available after NVDA started without one, for example in a Remote Desktop session. (#21212, @helmsaccess)
+* Ha az NVDA indítása során a beállított eSpeak NG beszédszintetizátor valamilyen okból nem tud betöltődni, akkor az NVDA előbb az alapértelmezett onecore hangot kísérli meg használni mielőtt még csendes üzemmódra váltana. (#19603)
+* Fixed a problem where some SAPI 4 voices (e.g. IBM ViaVoice) start speaking in the maximum volume instead of the current volume when speaking capital letters. (#18866, @gexgd0419)
+* A nagybetűjelzések mostantól helyesen kerülnek bejelentésre egyes karakterek kijelölésekor. (#19505, @cary-rowen)
+* Csendes vagy On-demand üzemmódban az NVDA már nem jelzi a helyesírási hibákat írás közben. (#19323, @CyrilleB79)
+* Ha egy szintetizátor rendelkezik tartalék nyelvvel egy nem támogatott nyelvjáráshoz, akkor az olvasott szöveg nyelve már nem lesz jelentve nem támogatottként. (#18876, @nvdaes)
+* Javítva egy hiba, amely akkor fordulhatott elő, amikor az NVDA azt ellenőrizte, hogy egy nyelvet támogat-e egy érvénytelen nyelvekkel rendelkező szintetizátor. (#20080, @nvdaes)
+* Ha az Unicode-normalizálás be van kapcsolva a beszédhez, a karakterenkénti navigáció ismét helyesen jelenti be a kombináló ékezetes karaktereket, például az éles ékezetet ( &#x0301; ). (#18722, @LeonarddeR)
+* A dekoratív Unicode-betűk — például a negatív négyzetbe vagy negatív körbe zárt, valamint a regionális jelzőszimbólum-karakterek — mostantól az alap latin betűikre normalizálódnak, ha az Unicode-normalizálás be van kapcsolva. (#19608, @bramd)
+* Corrected the English pronunciation of Unicode braille characters ⡸, ⢸ and ⣸, and several mathematical symbols. (#20632)
+* NVDA now announces the newly focused window after switching windows with `alt+tab` or `windows+tab`, such as from Windows Terminal to Firefox, or after hiding or closing a window.
+Previously, NVDA could stay silent and keep reporting the old window until focus moved again. (#20822, @nibarAhmed)
+* NVDA and add-on windows now restore correctly after pressing `windows+d` followed by `alt+tab`. (#21230, @cary-rowen)
+* After marking the start of text for review cursor copy with `NVDA+f9`, moving with Find or Go To no longer causes `NVDA+f10` to report that no start marker is set. (#13864, @Cary-rowen)
+* A böngészőmód kiemelője már megjelenik a felismertetett szövegen, pl. ha windows OCR-t használunk. (#19168, @hwf1324)
+* Fixed an issue where updates were blocked when launching the speech viewer without moving the mouse. (#21265, @hwf1324)
+* The NVDA settings dialog can now be cancelled after changing the synthesizer or reverting the configuration while it is open, and the voice settings are no longer drawn on top of each other. (#6469, @akj)
+* The "Start NVDA after I sign in" and "Use NVDA during sign-in" settings: (#20864, @cary-rowen)
+  * Fixed an issue that could prevent automatic startup from being enabled on some systems.
+  * Saving other settings no longer unexpectedly disables automatic startup.
+  * If saving fails, NVDA now reports the error and continues saving other settings.
+* NVDA now retries copying user settings for use during sign-in and on secure screens when a configuration file is temporarily locked. (#20118, @b-tanyileke)
+* Bizonyos beállítások már nem kerülnek tévesen lemezre mentésre, amikor az NVDA-t a launcherből futtatjuk. (#18171)
+* When upgrading NVDA, old library directories whose contents were locked are now also queued for deletion on reboot, keeping the `lib` folder clean after restart. (#19778, @kefaslungu)
+* Az NVDA beviteli parancsai között, ha egy parancshoz a Num Lock bekapcsolt állapotát jelző operátor tartozik,akkor az már megfelelően jelenik meg. (#19214, @CyrilleB79)
+* Ensure the Input Gestures dialog is still accessible even if a new Input Gesture is not added. (#21058, @theshippeys)
+* Prevent adding a duplicate gesture for the same script. (#20890, @theshippeys)
+* A Beviteli parancsok párbeszédablak „Böngészőmód” kategóriájában a „Ki- és bekapcsolja, hogy a dokumentum tartalmának megjelenítésekor megmaradjon-e a képernyőelrendezés” elem mostantól helyesen működik. (#18378)
+* Remote Access: NVDA now reports when connecting as the controlled computer fails, while continuing to retry the connection in the background. (#19103, @danielw97)
+* Az NVDA többé nem nyit meg több példányban kapcsolatbontást megerősítő párbeszédablakokat, akkor sem ha a művelet többször is el lett indítva. (#19442, @Cary-rowen)
+* Javítva azok az esetek, amikor az NVDA nem tudott információkat lekérni egy alkalmazásról, például a termék nevét, verzióját és architektúráját. (#18826, @LeonarddeR)
+
+#### Add-on Store
+
+* The Add-on Store no longer becomes unresponsive when navigating the list of add-ons quickly, such as by holding down an arrow key. (#17351, @christopherpross)
+* A Bővítménykezelő már nem hibázik az újbóli megnyitáskor egy bővítmény telepítése után. (#19900, @CyrilleB79)
+* The actions button can now be used when selecting multiple add-ons in the Add-on Store to perform batch actions, instead of just via the context menu in the add-ons list. (#19971, @amirmahdifard)
+* A konfigurációsprofil-triggerek mostantól akkor is aktiválódnak, amikor a Bővítménykezelő nyitva van. (#19583, @bramd)
+* Egy bővítmény letöltésének megszakítása és a Bővítménykezelő újbóli megnyitása után egy másik bővítmény letöltése már nem hiúsul meg. (#20015, @Cary-rowen)
+* Az NVDA már nem omlik össze, ha a Bővítménykezelő letöltési könyvtára fájljogosultsági hibák miatt nem takarítható ki. (#19202, @christopherpross)
+* Ha egy fájlkezelőből kísérlünk meg telepíteni egy olyan bővítményt, ami a telepített NVDA verziónál újabbat igényel, akkor már nem szakad meg a folyamat csendben és nem jelenik meg a nem kompatibilis bővítmények párbeszédablaka. (#19260, #19261)
+* A bővítmények automatikus frissítése a háttérben most már megfelelően működik. (#18965, @nvdaes)
+* NVDA now restarts reliably when requested after installing an add-on package from File Explorer. (#17925, @cary-rowen)
+* Updating an add-on no longer leaves modules of the old version loaded.
+This could cause errors in the updated add-on on the first start of NVDA after the update. (#18971, @LeonarddeR)
+
+#### Alkalmazások
+
+* In classic Microsoft Outlook and Microsoft Word with UI Automation enabled, pressing Down Arrow on the last line or pressing Control+End now reads the final line instead of an earlier line. (#21047, @chojiro)
+* A Microsoft Wordben, engedélyezett UIA mellett, mostantól helyesen kerül bejelentésre az oldalváltás, amikor több oldalon átívelő táblázatsorok között navigál. (#19386, @akj)
+* NVDA no longer announces "out of link" when navigating by line in some documents or edit fields, such as in Microsoft Word, Microsoft PowerPoint, and LibreOffice. (#21182, @daarshnicsanjeev)
+* Excelben, bekapcsolt fókuszkiemelés mellett, mostantól helyesen emelődik ki a fókuszban lévő cella. (#19641, @CyrilleB79)
+* Fixed an issue where formulas and notes were not listed in Excel's elements list when it was opened from a sheet with multiple cells selected. (#20806, @CyrilleB79)
+* In PowerPoint and other Office applications, NVDA will now correctly read and navigate the edit fields in the insert hyperlink dialog. (#17390, @aryanchoudharypro)
+* In Notepad++, NVDA now continues to report IME composition text in speech and braille while selecting or navigating within Chinese IME composition. (#14140, #14152, @keyang556)
+* A klasszikus Notepad verziókban és más Win32 szerkesztőkben a kurzor helyének jelölésekor a szöveg pozíciója mostantól pontosabb. (#18767, @LeonarddeR)
+* Javítva az NVDA lefagyása a JetBrains fejlesztőkörnyezetekben való navigáláskor. (#16741, @christopherpross)
+* NVDA now reports the selected item when using the arrow keys in collapsed .NET Framework Windows Forms combo boxes. (#17454, @Cary-rowen)
+* NVDA now reports checked ToolStrip menu items in .NET Framework Windows Forms applications using UI Automation. (#19335, @Cary-rowen)
+* Object descriptions are now reported for .NET Framework Windows Forms ToolStrip menu items exposed through UI Automation. (#20486, @Cary-rowen)
+* Az NVDA már képes a wx Web View vezérlők tartalmának olvasására. (#17273, @LeonarddeR)
+* Focus is no longer silent on list items in Qt-based applications (such as Telegram Desktop). (#20255, @rezabakhshilaktasaraei)
+* Fixed UAC slider not being read when changing values with arrow keys. (#9356, @tareh7z)
+* A Foxit PDF Editorban az NVDA ismét képes böngészni a PDF-dokumentumokat. (#20440, @cary-rowen)
+* In Adobe Acrobat, NVDA now reports the correct column for every cell in tables where a header or cell in the last column spans several rows, so table navigation no longer skips that cell or reports "edge of table". (#21020, #5140, @raebened)
+* Javították azt a hibát,ami miatt pdf dokumentumokban nem sikerült kilépni a matematikai tartalomból. (#18520, @NSoiffer)
+* In Windows Terminal, NVDA is less likely to report stale characters when moving the caret in delayed remote sessions such as SSH. (#19503, @sheldon-im)
+* In Windows Terminal, mouse tracking now reports the line of text under the mouse pointer. (#20448, @DataTriny)
+
+#### Braille
+
+* HID braille displays connected via USB are now detected more reliably when they are plugged in. (#21294, @bramd)
+* Braille now follows the spoken text during say all in browse mode when braille is tethered to focus. (#3287, @LeonarddeR)
+* In Microsoft Word, when UIA is enabled, NVDA will no longer braille redundant table start markers at the start of table cells and at the cursor position, and leave out the cell content before the cursor. (#20938, @LeonarddeR)
+* LibreOffice Writer: Ha Brailleban navigálunk a következő sorra úgy, hogy a kurzor az utolsó sor elején van, akkor mostantól már következetesen a dokumentum végére fogunk jutni. (#19152, @LeonarddeR, @nvdaes)
+* Az Outlook Classic üzenetlistájának böngészése során már nem jelennek meg hibás információk braille-írással. (#18993, @nvdaes)
+* A braille már nem szűnik meg követni a fókuszt a Microsoft Copilot alkalmazásban való navigálás közben. (#19646, @Emil-18)
+* Javítva egy hiba, amely miatt a braille kimenet hibaüzenettel megszakadt. (#19025, @LeonarddeR)
+* The HID keyboard input simulation setting for ALVA braille displays is now remembered across reconnects and restarts. (#20455, @Cary-rowen)
+
+#### Web browsers
+
+* In Mozilla Firefox and Chromium based browsers with native selection mode enabled, the caret no longer gets stuck when switching to focus mode, and typing in edit fields works again. (#19075, #18028, @LeonarddeR)
+* In Chromium-based web browsers, opening the context menu from browse mode with the applications key or `shift+f10` no longer bounces focus back to browse mode. (#18670, @nibarAhmed)
+* In web browsers such as Google Chrome and Microsoft Edge, switching between ARIA tabs with arrow keys no longer causes the newly selected tab to be announced twice. (#21166, @daarshnicsanjeev)
+* NVDA now announces heading, paragraph, list, and list item children inside webpage alerts (`role="alert"`). (#14990, @mehm8128)
+* In web browsers, NVDA now announces the labels of enclosing regions and groupings when tabbing to an element with the application role. (#20753)
+* When moving to an ARIA grid cell in focus mode in web browsers, NVDA no longer reports both the row and column headers even if only the row or only the column changed. (#17750, @jcsteh)
+* Webböngészőkben böngészőmódban az NVDA már nem kezeli láthatatlannak a 0 vizuális szélességű vagy magasságú vezérlőket.
+Ez a technika főként arra használható, hogy a tartalom képernyőolvasók számára hozzáférhető legyen, anélkül, hogy vizuálisan látható lenne.
+Ezek a vezérlők mostantól böngészőmódban elérhetők lesznek ott is, ahol korábban nem voltak. (#13897, @jcsteh)
+* Firefox böngészőmódban az űrlapvezérlők (például jelölőnégyzetek és választógombok) akadálymentes neve mostantól helyesen kerül bejelentésre, ha a vezérlőnek van `aria-label` attribútuma és egy hozzá tartozó `<label>` eleme, amely csak `aria-hidden` tartalmat tartalmaz. (#19409, @bramd)
+* In Mozilla Firefox, reporting annotation details now works correctly in focus mode on controls which are not editable text. (#20208, @jcsteh)
+* In browse mode in Mozilla Firefox, NVDA no longer fails to read content containing markup with invalid XML attribute names. (#7173, @akj)
+* Chromium alapú böngészőkben, ha egy dokumentum hibás linkeket tartalmaz, a dokumentum olvasása ismét lehetséges lesz. (#19125, @nvdaes)
+* In Chromium based browsers, NVDA no longer reports invalid math formatting for ARIA `role="math"` elements with an author-provided accessible name and no MathML. (#20727, @cary-rowen)
+* A Chromiumban lévő MathML megbízhatóbban olvasható az NVDA indítása vagy újraindítása után. (#20049, @RyanMcCleary)
+* Az `NVDA+k` parancs mostantól helyesen jelenti be a formázott szöveget — például félkövért vagy dőltet — tartalmazó hivatkozások célját. (#19428, @Cary-rowen)
+* NVDA should no longer fail to navigate tables, read editable text fields or enable native app selection mode in Web browsers after a random period of time. (#16020)
+
+#### Performance
+
+* When an application stops responding, NVDA no longer freezes or floods its log with errors; it stays responsive and drops UIA and MSAA events from the unresponsive application until it recovers. (#16749, @heath-toby)
+* NVDA recovers more quickly when an application stops responding; in particular, switching away from a hung application returns NVDA to responsiveness immediately. (#20169, @heath-toby)
+* Az NVDA egyes alkalmazások lefagyásából — különösen a Java nyelven íródottakéból — mostantól gyorsabban próbál helyreállni. (#14396, @thgcode)
+* Reduced lag on UI Automation text change events, improving the responsiveness of controls such as combo boxes and of File Explorer, by using the cached element class name instead of a live cross-process fetch. (#16749, @heath-toby)
+* Fixed an issue that could make NVDA progressively less responsive each time Windows Terminal, Windows Console, or a Microsoft Word document accessed via UI Automation regained focus. (#21326, @codeofdusk)
+* Javítva a túlzott erőforrás-használat és a kiemelés villódzása a Fókuszkiemelés használatakor. (#17434, @hwf1324)
+* Az NVDA most már felismeri és leállítja az ismétlődő összeomlási ciklusokat, hogy megakadályozza a rendszer leállását, amikor indítási hibák lépnek fel. (#19133, @derekriemer)
+* NVDA should no longer cause File Explorer or other applications to crash when NVDA is exited or restarted. (#16207)
+* NVDA no longer floods its log with errors while Windows is locked and a browse mode document keeps updating in the background, such as a playing video in Mozilla Firefox. (#18861, @bramd)
 
 ### Változások fejlesztőknek
 
@@ -56,6 +171,25 @@ Az NVDA API-elavulási és -eltávolítási folyamatáról a [fejlesztői útmut
   * Sonic a `b93885d` commitra
   * WAI-ARIA Authoring Practices Guide a `84b921a0` commitra (#19196)
   * Windows Implementation Libraries (WIL) a `7cf4193` commitra (#19196)
+* The remote Python console, available when running NVDA from source, works again. (#20626, @LeonarddeR)
+* Javítva a `TextInfo.collapse()` viselkedése – korábban bizonyos esetekben a következő bekezdésre mozgatta a TextInfo-t. (#18320, @mltony)
+* Javítva az `OffsetTextInfo.move()` viselkedése – korábban csak karakterenkénti mozgáskor jutott el a dokumentum legvégére. (#18348, @mltony)
+* Javítva egy versenyhelyzet a `nvdaController_speakSsml`-ben `asynchronous=False` esetén, ahol egy `speechCanceled` jel, amely a `queueFunction` visszatérése és a `CallbackCommand` szintézisszál általi végrehajtása között sült el, nem került elkapásra, ami a hívás végtelen blokkolását okozta. (#20220, @LeonarddeR)
+* Handlers registered on an `extensionPoints` registrar (`Action`, `Filter`, `Decider`, `AccumulatingDecider`, `Chain`) may now register or unregister handlers while being called, without raising `RuntimeError: OrderedDict mutated during iteration`. (#20545, @LeonarddeR)
+  * `HandlerRegistrar.handlers` now iterates over a snapshot of the registered handlers taken before the first handler is yielded.
+* A `browseMode.BrowseModeDocumentTreeInterceptor` azon alosztályainak, amelyek támogatják a képernyőelrendezés be- és kikapcsolását, a `_toggleScreenLayout` metódust kell felülírniuk, ahelyett hogy közvetlenül a `script_toggleScreenLayout`-ot valósítanák meg. (#19487)
+* Új `api.fakeNVDAObjectClasses` halmaz és `api.isFakeNVDAObject` függvény a hamis NVDAObject-példányok azonosítására. (#19168, @hwf1324)
+* A `synthDriverHandler.setSynth` és a `synthDriverHandler.findAndSetNextSynth` mostantól a `defaultSynthPriorityList` elejétől kezdve keresi a tartalék szintetizátorokat, nem pedig közvetlenül a `name`, illetve a `currentSynthName` után. (#19603)
+* Overlapped writes in `hwIo.base.IoBase` now wait for completion on a dedicated event rather than on the device handle.
+A read completing on the same handle no longer ends the wait while the write is still pending. (#20569, @LeonarddeR)
+  * `IoBase.write` now raises `OSError` when a write fails, instead of returning silently.
+  * Closing a device now cancels a pending write, and repeated `close()` calls are safe.
+  * A failure to start a background read is now reported through the driver's read error callback, instead of silently ending the read loop.
+* Az `addonStore.models.addon.AddonManifestModel` és az `addonStore.models.addon.InstalledAddonStoreModel` `installDate` tulajdonságának típusa mostantól `datetime | None`. (#19901, @CyrilleB79)
+* A new method has been added to the UIA.UIA class, called `_getUIACacheablePropertyValue_handlesCOMErrors`. (#19713, @Emil-18)
+  * Ez a metódus a `_getUIACacheablePropertyValue`-t hívja meg, és egy extra argumentumot (`onError`) fogad, amely megadja a `COMError` kiváltása esetén visszaadandó értéket.
+* A `textInfos.OffsetsTextInfo.allowMoveToOffsetPastEnd` elavult.
+Helyette a `OffsetsTextInfo.allowMoveToUnitOffsetPastEnd` metódust használja. (#19152, @LeonarddeR)
 
 ## 2025.3.4
 

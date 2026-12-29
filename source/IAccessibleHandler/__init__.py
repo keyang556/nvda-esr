@@ -9,6 +9,7 @@ import typing
 # should be used to export it.
 from .types import RelationType  # noqa: F401
 
+import functools
 import re
 import struct
 from typing import (
@@ -52,7 +53,7 @@ import NVDAObjects.IAccessible
 import NVDAObjects.window
 import winUser
 
-from . import internalWinEventHandler
+from . import _droppedFocus, internalWinEventHandler
 from .orderedWinEventLimiter import MENU_EVENTIDS
 from .utils import getWinEventLogInfo, getWinEventName, isMSAADebugLoggingEnabled
 
@@ -555,6 +556,24 @@ def winEventToNVDAEvent(  # noqa: C901
 				f"Ghosted hung window. Dropping winEvent {getWinEventLogInfo(window, objectID, childID, eventID)}",
 			)
 		return None
+	# If the owning application has stopped responding, drop the event. Building
+	# the object would make a synchronous cross-process call (e.g. IAccessible
+	# accParent during the focus ancestor walk) that blocks the core until the
+	# watchdog cancels it. This engages as soon as the system flags the app,
+	# without waiting for its DWM ghost window to be created (which is the gap
+	# that previously froze NVDA for several seconds on first contact, and on
+	# every subsequent interaction with the hung window).
+	# The classic task switcher is reported as hung while it emits MSAA focus events (#21052).
+	if winUser.isHungAppWindow(window) and not (
+		eventID in (winUser.EVENT_OBJECT_FOCUS, winUser.EVENT_SYSTEM_FOREGROUND)
+		and objectID == winUser.OBJID_CLIENT
+		and winUser.getClassName(window) in ("#32771", "TaskSwitcherWnd")
+	):
+		if isMSAADebugLoggingEnabled():
+			log.debugWarning(
+				f"Hung application. Dropping winEvent {getWinEventLogInfo(window, objectID, childID, eventID)}",
+			)
+		return None
 	# We do not support MSAA object proxied from native UIA
 	if UIAHandler.handler and UIAHandler.handler.isUIAWindow(window, isDebug=isMSAADebugLoggingEnabled()):
 		if isMSAADebugLoggingEnabled():
@@ -750,6 +769,32 @@ def processFocusWinEvent(window, objectID, childID, force=False):
 	return processFocusNVDAEvent(obj, force=force)
 
 
+def _hasActiveUIAFocusInSameProcess(obj: NVDAObjects.IAccessible.IAccessible) -> bool:
+	"""Return whether the last queued focus object is a UIA object in the same process
+	that still holds keyboard focus, when the incoming MSAA event is for Chromium web content.
+
+	Used to prevent delayed or racing MSAA/IAccessible focus events from a Chromium renderer
+	(for example, after focusing an element while opening a native UIA context menu) from
+	overriding a newer UIA focus object, without affecting legitimate MSAA controls such as
+	Win32 popup menus.
+	"""
+	if obj.windowClassName != "Chrome_RenderWidgetHostHWND":
+		return False
+	if not UIAHandler.handler:
+		return False
+	import NVDAObjects.UIA
+
+	focus = eventHandler.lastQueuedFocusObject
+	if not isinstance(focus, NVDAObjects.UIA.UIA):
+		return False
+	if focus.processID != obj.processID:
+		return False
+	try:
+		return bool(focus.UIAElement.currentHasKeyboardFocus)
+	except COMError:
+		return False
+
+
 def processFocusNVDAEvent(obj, force=False):
 	"""Processes a focus NVDA event.
 	If the focus event is valid, it is queued.
@@ -769,6 +814,13 @@ def processFocusNVDAEvent(obj, force=False):
 		if not obj.shouldAllowIAccessibleFocusEvent:
 			if isMSAADebugLoggingEnabled():
 				log.debug(f"IAccessible focus event not allowed by {obj}")
+			return False
+		if _hasActiveUIAFocusInSameProcess(obj):
+			if isMSAADebugLoggingEnabled():
+				log.debug(
+					f"Dropping IAccessible focus event for {obj} as UIA focus object "
+					f"{eventHandler.lastQueuedFocusObject} still has keyboard focus",
+				)
 			return False
 	eventHandler.queueEvent("gainFocus", obj)
 	return True
@@ -804,6 +856,12 @@ def _handleUserDesktop():
 	post_secureDesktopStateChange.notify(isSecureDesktop=False)
 
 
+@functools.cache
+def _getDroppedFocusRecovery() -> _droppedFocus.DroppedFocusRecovery:
+	"""Get the one object that recovers NVDA's focus after a focus or foreground winEvent is dropped."""
+	return _droppedFocus.DroppedFocusRecovery()
+
+
 def processForegroundWinEvent(window, objectID, childID):
 	"""checks to see if the foreground win event is not the same as the existing focus or any of its parents,
 	then converts the win event to an NVDA event (instantiating an NVDA Object) and then checks the NVDAObject
@@ -824,6 +882,7 @@ def processForegroundWinEvent(window, objectID, childID):
 		)
 	# Ignore foreground events on windows that aren't the current foreground window
 	if window != winUser.getForegroundWindow():
+		_getDroppedFocusRecovery().noteDroppedWinEvent()
 		if isMSAADebugLoggingEnabled():
 			log.debug(
 				f"Dropping foreground winEvent as it does not match GetForegroundWindow. "
@@ -1046,6 +1105,8 @@ def pumpAll():  # noqa: C901
 			internalWinEventHandler.winEventIDsToNVDAEventNames[winEvent[0]],
 			windowHandle=winEvent[1],
 		):
+			if winEvent[0] in (winUser.EVENT_OBJECT_FOCUS, winUser.EVENT_SYSTEM_FOREGROUND):
+				_getDroppedFocusRecovery().noteDroppedWinEvent()
 			continue
 		# We want to only pass on one focus event to NVDA, but we always want to use the most recent possible one
 		if winEvent[0] in (
@@ -1090,6 +1151,7 @@ def pumpAll():  # noqa: C901
 		elif not validFocus:
 			# Other fake focus events only need to be handled if there was no valid focus event.
 			processFakeFocusWinEvent(*fakeFocusEvent)
+	_getDroppedFocusRecovery().recover()
 
 
 def terminate():
