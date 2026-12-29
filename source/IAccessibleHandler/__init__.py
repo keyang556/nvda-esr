@@ -750,6 +750,32 @@ def processFocusWinEvent(window, objectID, childID, force=False):
 	return processFocusNVDAEvent(obj, force=force)
 
 
+def _hasActiveUIAFocusInSameProcess(obj: NVDAObjects.IAccessible.IAccessible) -> bool:
+	"""Return whether the last queued focus object is a UIA object in the same process
+	that still holds keyboard focus, when the incoming MSAA event is for Chromium web content.
+
+	Used to prevent delayed or racing MSAA/IAccessible focus events from a Chromium renderer
+	(for example, after focusing an element while opening a native UIA context menu) from
+	overriding a newer UIA focus object, without affecting legitimate MSAA controls such as
+	Win32 popup menus.
+	"""
+	if obj.windowClassName != "Chrome_RenderWidgetHostHWND":
+		return False
+	if not UIAHandler.handler:
+		return False
+	import NVDAObjects.UIA
+
+	focus = eventHandler.lastQueuedFocusObject
+	if not isinstance(focus, NVDAObjects.UIA.UIA):
+		return False
+	if focus.processID != obj.processID:
+		return False
+	try:
+		return bool(focus.UIAElement.currentHasKeyboardFocus)
+	except COMError:
+		return False
+
+
 def processFocusNVDAEvent(obj, force=False):
 	"""Processes a focus NVDA event.
 	If the focus event is valid, it is queued.
@@ -769,6 +795,13 @@ def processFocusNVDAEvent(obj, force=False):
 		if not obj.shouldAllowIAccessibleFocusEvent:
 			if isMSAADebugLoggingEnabled():
 				log.debug(f"IAccessible focus event not allowed by {obj}")
+			return False
+		if _hasActiveUIAFocusInSameProcess(obj):
+			if isMSAADebugLoggingEnabled():
+				log.debug(
+					f"Dropping IAccessible focus event for {obj} as UIA focus object "
+					f"{eventHandler.lastQueuedFocusObject} still has keyboard focus",
+				)
 			return False
 	eventHandler.queueEvent("gainFocus", obj)
 	return True
