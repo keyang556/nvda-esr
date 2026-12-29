@@ -18,6 +18,7 @@ from typing import (
 	Any,
 )
 import array
+import ctypes
 from ctypes.wintypes import POINT
 from comtypes import COMError
 import time
@@ -34,6 +35,7 @@ from controlTypes import TextPosition, TextAlign
 import config
 import speech
 import api
+import eventHandler
 import textInfos
 from logHandler import log
 from UIAHandler.types import (
@@ -69,6 +71,7 @@ import braille
 import locationHelper
 import ui
 import winVersion
+from winBindings import user32
 import NVDAObjects
 
 
@@ -1396,6 +1399,19 @@ class UIA(Window):
 			try:
 				if not self._getUIACacheablePropertyValue(UIAHandler.UIA_IsValuePatternAvailablePropertyId):
 					clsList.append(ComboBoxWithoutValuePattern)
+				# #17454: Classic .NET Framework WinForms combo boxes expose a ValuePattern,
+				# but don't fire value change events when their selection changes.
+				elif (
+					UIAControlType == UIAHandler.UIA_ComboBoxControlTypeId
+					and self.UIAElement.cachedFrameworkID == "WinForm"
+					and self.normalizeWindowClassName(self.windowClassName) == "COMBOBOX"
+					and "System.Windows.Forms, Version=4.0.0.0"
+					in (self.UIAElement.cachedProviderDescription or "")
+					and not self._getUIACacheablePropertyValue(
+						UIAHandler.UIA_IsSelectionPatternAvailablePropertyId,
+					)
+				):
+					clsList.append(_NetFrameworkWinFormsComboBox)
 			except COMError:
 				pass
 		elif UIAControlType == UIAHandler.UIA_ListItemControlTypeId:
@@ -2696,6 +2712,18 @@ class ControlPanelLink(UIA):
 		return desc
 
 
+class _NetFrameworkWinFormsComboBox(UIA):
+	"""A classic .NET Framework WinForms combo box that does not fire UIA value change events."""
+
+	def initOverlayClass(self) -> None:
+		# Ensure selection events from the separate ComboLBox window are accepted.
+		eventHandler.requestEvents(
+			"UIA_elementSelected",
+			processId=self.processID,
+			windowClassName="ComboLBox",
+		)
+
+
 class ComboBoxWithoutValuePattern(UIA):
 	"""A combo box without the Value pattern.
 	UIA combo boxes don't necessarily support the Value pattern unless they take arbitrary text values.
@@ -2720,6 +2748,22 @@ class ComboBoxWithoutValuePattern(UIA):
 
 
 class ListItem(UIA):
+	def event_UIA_elementSelected(self) -> None:
+		super().event_UIA_elementSelected()
+		focus = api.getFocusObject()
+		if (
+			isinstance(focus, _NetFrameworkWinFormsComboBox)
+			and self.processID == focus.processID
+			and self.windowClassName == "ComboLBox"
+		):
+			comboBoxInfo = user32.COMBOBOXINFO()
+			comboBoxInfo.cbSize = ctypes.sizeof(comboBoxInfo)
+			if (
+				user32.GetComboBoxInfo(focus.windowHandle, ctypes.byref(comboBoxInfo))
+				and comboBoxInfo.hwndList == self.windowHandle
+			):
+				focus.event_valueChange()
+
 	def event_stateChange(self):
 		if not self.hasFocus:
 			parent = self.parent
