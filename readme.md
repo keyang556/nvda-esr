@@ -9,7 +9,7 @@ NVDA (NonVisual Desktop Access) is a free and open source screen reader for Micr
 | Your system | Recommended version | For testing |
 |---|---|---|
 | 64-bit Windows 10 or 11, and Windows Server 2016 or later, which meet the requirements of NVDA 2026.1 | [Latest official NVDA](https://www.nvaccess.org/download/) | |
-| Windows 8.1, 32-bit Windows 10, Windows 10 on ARM64, and Windows Server 2012 R2 | [NVDA ESR 2025.3.4](https://github.com/keyang556/nvda-esr/releases/latest) | [2025.4beta1](https://github.com/keyang556/nvda-esr/releases/tag/release-2025.4beta1) |
+| Windows 8.1, 32-bit Windows 10, Windows 10 on ARM64, and Windows Server 2012 R2 | [NVDA ESR 2025.3.4](https://github.com/keyang556/nvda-esr/releases/latest) | [2025.4beta2](https://github.com/keyang556/nvda-esr/releases/tag/release-2025.4beta2) |
 | Windows 7 Service Pack 1, Windows 8, Windows Server 2008 R2 Service Pack 1, and Windows Server 2012 | No stable NVDA ESR release yet | [2023.3.5beta1](https://github.com/keyang556/nvda-esr/releases/tag/release-2023.3.5beta1) |
 | Windows XP and Windows Vista | Not supported by NVDA ESR yet | |
 

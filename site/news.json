@@ -1,5 +1,231 @@
 [
 	{
+		"version": "2025.4beta2",
+		"date": "2026-12-29",
+		"highlights": {
+			"en": [
+				"When an application stops responding, NVDA no longer freezes or floods its log with errors; it stays responsive and drops UIA and MSAA events from the unresponsive application until it recovers.",
+				"NVDA recovers more quickly when an application stops responding; in particular, switching away from a hung application returns NVDA to responsiveness immediately.",
+				"NVDA now detects and stops repeated crash loops to prevent system lockups when startup failures occur.",
+				"NVDA should no longer cause File Explorer or other applications to crash when NVDA is exited or restarted.",
+				"Fixed NVDA freezing when navigating in JetBrains IDEs.",
+				"The Add-on Store no longer becomes unresponsive when navigating the list of add-ons quickly, such as by holding down an arrow key.",
+				"Braille should no longer stop following focus when moving around in the Microsoft Copilot application.",
+				"NVDA should no longer fail to navigate tables, read editable text fields or enable native app selection mode in Web browsers after a random period of time."
+			],
+			"bg": [
+				"Когато дадено приложение спре да отговаря, NVDA вече не замръзва или „наводнява“ своя протокол с грешки. Той остава отзивчив и пренебрегва UIA и MSAA събитията от неотговарящото приложение, докато то не се възстанови.",
+				"NVDA се възстановява по-бързо, когато дадено приложение спре да отговаря. По-специално, превключването от блокирало приложение незабавно възстановява отзивчивостта на NVDA.",
+				"NVDA вече открива и спира повтарящи се цикли на сривове, за да предотврати забиване на системата при възникване на грешки при стартиране.",
+				"NVDA вече не би трябвало да предизвиква File Explorer или други приложения да се сриват, когато NVDA се затвори или се рестартира.",
+				"Поправено е замръзване на NVDA при навигация в JetBrains IDE.",
+				"Магазинът за добавки вече не спира да реагира при бързо навигиране в списъка с добавки, като например при задържане на клавиш със стрелка.",
+				"Брайлът вече не би трябвало да спира да следва фокуса при обхождане на приложението Microsoft Copilot.",
+				"NVDA вече не би трябвало да се проваля при навигация в таблици, четене на редактируеми текстови полета или ввключване на режима за пряко маркиране в уеб браузъри след произволен период от време."
+			],
+			"da": [
+				"Når et program holder op med at svare, fryser NVDA ikke længere eller fylder sin log med fejl; NVDA reagerer fortsat og ignorerer UIA- og MSAA-hændelser fra programmet, indtil det svarer igen.",
+				"NVDA genvinder hurtigere sin funktionalitet, når et program holder op med at svare; især reagerer NVDA straks igen, når du skifter væk fra et program, der er gået i stå.",
+				"NVDA registrerer nu gentagne nedbrudsloops og stopper dem for at forhindre, at systemet låser, når der opstår opstartsfejl.",
+				"NVDA bør ikke længere få Stifinder eller andre programmer til at gå ned, når NVDA afsluttes eller genstartes.",
+				"Rettet et problem, hvor NVDA frøs under navigation i JetBrains-IDE'er.",
+				"Tilføjelsescenteret holder ikke længere op med at reagere, når man hurtigt navigerer på listen over tilføjelser, f.eks. ved at holde en piletast nede.",
+				"Punkt følger nu fortsat fokus under navigation i Microsoft Copilot-appen.",
+				"NVDA bør ikke længere efter et vilkårligt tidsrum miste evnen til at navigere i tabeller, læse redigerbare tekstfelter eller aktivere oprindelig markeringstilstand for app i webbrowsere."
+			],
+			"de": [
+				"Wenn eine Anwendung nicht mehr reagiert, friert NVDA nicht mehr ein und überflutet auch sein Protokoll nicht mehr mit Fehlern. NVDA bleibt reaktionsfähig und ignoriert UIA- und MSAA-Ereignisse der nicht reagierenden Anwendung, bis diese sich wieder erholt.",
+				"NVDA erholt sich schneller, wenn eine Anwendung nicht mehr reagiert; insbesondere reagiert NVDA sofort wieder, wenn Sie von einer nicht reagierenden Anwendung wegwechseln.",
+				"NVDA erkennt und stoppt jetzt wiederholte Absturzschleifen, um Systemabstürze bei Startfehlern zu verhindern.",
+				"NVDA sollte den Datei-Explorer oder andere Anwendungen nicht mehr zum Absturz bringen, wenn NVDA beendet oder neu gestartet wird.",
+				"Das Einfrieren von NVDA beim Navigieren in IDES von JetBrains wurde behoben.",
+				"Der Add-on-Store reagiert nun wieder, wenn man schnell durch die Liste der Add-ons navigiert, beispielsweise durch Gedrückthalten einer Pfeiltaste.",
+				"Der Fokus auf der Braillezeile sollte nicht mehr verloren gehen, wenn man im Microsoft Copilot navigiert.",
+				"NVDA sollte nach einer zufälligen Zeitspanne nicht mehr beim Navigieren in Tabellen, beim Lesen bearbeitbarer Textfelder oder beim Aktivieren des nativen App-Auswahlmodus in Browsern fehlschlagen."
+			],
+			"es": [
+				"Cuando una aplicación deja de responder, NVDA ya no se bloquea ni inunda su registro con errores; sigue respondiendo y descarta los eventos UIA y MSAA de la aplicación que no responde hasta que esta se recupere.",
+				"NVDA se recupera más rápidamente cuando una aplicación deja de responder; en concreto, al cambiar de una aplicación bloqueada a otra, NVDA vuelve a responder de inmediato.",
+				"NVDA ahora detecta y detiene los bucles de bloqueo repetidos para evitar que el sistema se bloquee cuando se producen fallos de inicio.",
+				"NVDA ya no debería provocar que el Explorador de archivos u otras aplicaciones se cuelguen al salir de NVDA o al reiniciarlo.",
+				"Se ha solucionado el bloqueo de NVDA al navegar por los IDE de JetBrains.",
+				"La Tienda de complementos ya no deja de responder al navegar rápidamente por la lista de complementos, por ejemplo, al mantener pulsada una tecla de flecha.",
+				"El Braille ya no debería dejar de seguir el foco al desplazarse por la aplicación Microsoft Copilot.",
+				"NVDA ya no debería dejar de navegar por las tablas, leer los campos de texto editables ni activar el modo de selección de aplicaciones nativas en los navegadores web tras un periodo de tiempo aleatorio."
+			],
+			"fi": [
+				"Kun sovellus lakkaa vastaamasta, NVDA pysyy nyt toimintakykyisenä sen sijaan, että jumiutuisi tai täyttäisi lokin virheillä. Reagoimattoman sovelluksen UIA- ja MSAA-tapahtumat jätetään käsittelemättä siihen asti, että sovelluksen tila palautuu normaaliksi.",
+				"NVDA palautuu nyt nopeammin tilanteista, joissa sovellus lakkaa vastaamasta. Erityisesti jumiutuneesta sovelluksesta pois siirryttäessä NVDA alkaa jälleen reagoida välittömästi.",
+				"NVDA havaitsee nyt toistuvat kaatumissilmukat ja pysäyttää ne estääkseen järjestelmän jumiutumisen käynnistysvirheiden yhteydessä.",
+				"NVDA:n sulkemisen tai uudelleenkäynnistämisen ei pitäisi enää aiheuttaa Resurssienhallinnan tai muiden sovellusten kaatumista.",
+				"Korjattu NVDA:n jumiutuminen JetBrainsin IDE-ympäristöissä navigoitaessa.",
+				"Lisäosakauppa ei lakkaa enää vastaamasta, kun lisäosien luettelossa liikutaan nopeasti, esimerkiksi pitämällä nuolinäppäintä painettuna.",
+				"Pistenäyttö ei lakkaa enää seuraamasta kohdistusta Microsoft Copilot -sovelluksessa liikuttaessa.",
+				"Korjattu ongelma, jonka vuoksi NVDA saattoi ennalta arvaamattoman ajan kuluttua lakata liikkumasta taulukoissa, lukemasta muokattavia tekstikenttiä tai ottamasta käyttöön alkuperäistä valintatilaa verkkoselaimissa."
+			],
+			"fr": [
+				"Lorsqu'une application cesse de répondre, NVDA ne se bloque plus et ne sature plus son journal d'erreurs ; il reste réactif et ignore les événements UIA et MSAA de l'application non réactive jusqu'à ce qu'elle reprenne son fonctionnement normal.",
+				"NVDA récupère plus rapidement lorsqu'une application cesse de répondre ; en particulier, le passage à une autre application bloquée permet à NVDA de redevenir immédiatement réactif.",
+				"NVDA détecte et arrête désormais les boucles de plantage répétées afin d'éviter les blocages système en cas d'échec au démarrage.",
+				"NVDA ne devrait plus provoquer de plantage de l'Explorateur de fichiers ou d'autres applications lors de sa fermeture ou de son redémarrage.",
+				"Correction d'un problème de blocage de NVDA lors de la navigation dans les IDE JetBrains.",
+				"L'add-on store ne se bloque plus lors de la navigation rapide dans la liste des extensions, par exemple en maintenant une touche fléchée enfoncée.",
+				"Le braille ne devrait plus cesser de suivre le focus lors des déplacements dans l'application Microsoft Copilot.",
+				"NVDA ne devrait plus rencontrer de problèmes de navigation dans les tableaux, de lecture des champs de texte modifiables ou d'activation du mode de sélection d'applications natives dans les navigateurs Web après une période de temps aléatoire."
+			],
+			"gl": [
+				"Cando unha aplicación deixa de responder, NVDA xa non conxela nin inunda o seu rexistro con erros; permanece sensible e elimina os eventos UIA e MSAA da aplicación que non responde ata que se recupera.",
+				"O NVDA recupérase máis rapidamente cando unha aplicación deixa de responder; en particular, cambiar dunha aplicación colgada.",
+				"O NVDA agora detecta e detén bucles de fallo repetidos para evitar bloqueos do sistema cando se producen fallos de inicio.",
+				"O NVDA xa non debería causar que o Explorador de ficheiros ou outras aplicacións fallen cando se saia ou se reinicie NVDA.",
+				"Arranxouse a conxelación de NVDA ao navegar nos IDE de JetBrains.",
+				"A tenda de complementos xa non deixa de responder ao navegar rapidamente pola lista de complementos, como mantendo premida unha tecla de frecha.",
+				"O braille xa non debería deixar de seguir o foco ao moverse na aplicación Microsoft Copilot.",
+				"O NVDA xa non debería deixar de navegar polas táboas, ler campos de texto editables ou activar o modo de selección de aplicacións nativas nos navegadores web despois dun período de tempo aleatorio."
+			],
+			"hr": [
+				"Kada aplikacija prestane odgovarati, NVDA više ne zamrzava niti preplavljuje svoj log greškama; ostaje responzivna i uklanja UIA i MSAA događaje iz neodgovarajuće aplikacije dok se ne oporavi.",
+				"NVDA se brže oporavlja kada aplikacija prestane odgovarati; posebno, prebacivanje s zaglavljene aplikacije odmah vraća NVDA u responzivnost.",
+				"NVDA sada otkriva i zaustavlja ponovljene petlje pada kako bi spriječila zamrzavanje sustava pri neuspjehu pokretanja.",
+				"NVDA više ne bi smio uzrokovati rušenje File Explorer ili drugih aplikacija prilikom izlaska ili ponovnog pokretanja NVDA.",
+				"Popravljeno zamrzavanje NVDA prilikom navigacije u JetBrains IDE-ovima.",
+				"Upravitelj dodataka sada ne ostaje zaglavljen pri brzom kretanju popisom dodataka, primjerice držanjem strelice.",
+				"Brajični redak više ne bi smio prestati pratiti fokus pri kretanju u Microsoft Copilot aplikaciji.",
+				"NVDA više ne bi smjela prestati navigirati tablicama, čitati uređiva tekstualna polja ili omogućiti način odabira nativnih aplikacija u web preglednicima nakon nasumičnog vremenskog razdoblja."
+			],
+			"it": [
+				"Quando un'applicazione smette di rispondere, NVDA non si blocca più né riempie il registro di errori: continua a rispondere e ignora gli eventi UIA e MSAA provenienti dall'applicazione finché questa non torna operativa.",
+				"NVDA torna a rispondere più rapidamente quando un'applicazione si blocca; in particolare, passando a un'altra applicazione, NVDA riprende immediatamente a rispondere.",
+				"NVDA ora rileva e arresta i loop di crash ripetuti per prevenire blocchi del sistema quando si verificano errori all'avvio.",
+				"La chiusura o il riavvio di NVDA non dovrebbe più provocare arresti anomali di Esplora file o di altre applicazioni.",
+				"Corretto il blocco di NVDA durante la navigazione negli IDE JetBrains.",
+				"L'Add-on Store non smette più di rispondere quando si scorre rapidamente l'elenco dei componenti aggiuntivi, per esempio tenendo premuto un tasto freccia.",
+				"Il braille non dovrebbe più smettere di seguire il focus quando ci si sposta nell'applicazione Microsoft Copilot.",
+				"NVDA non dovrebbe più avere problemi, dopo un periodo di tempo casuale, nella navigazione le tabelle, leggere i campi di testo modificabili o attivare la modalità selezione nativa nei browser web."
+			],
+			"ja": [
+				"アプリケーションが応答しなくなっても、NVDAがフリーズしたりログをエラーで埋め尽くしたりしなくなりました。応答しないアプリケーションが回復するまで、NVDAは操作可能な状態を保ち、そのアプリケーションからのUIAおよびMSAAイベントを破棄します。",
+				"アプリケーションが応答しなくなった場合のNVDAの回復が速くなりました。特に、停止したアプリケーションから切り替えると、NVDAが直ちに操作可能な状態に戻ります。",
+				"NVDA はクラッシュループを検出して停止し、起動時のシステムのロックアップを防ぎます。",
+				"NVDAを終了または再起動しても、ファイルエクスプローラーやその他のアプリケーションがクラッシュしなくなりました。",
+				"JetBrains IDEでナビゲーションを行うとNVDAがフリーズする問題の修正",
+				"矢印キーを押し続けるなどしてアドオン一覧をすばやく移動しても、アドオンストアが応答しなくならなくなりました。",
+				"Microsoft Copilot アプリケーション内で移動する際、点字表示がフォーカスを追従しなくなる不具合を修正しました。",
+				"ウェブブラウザーで、一定時間が経過するとNVDAが表を移動できなくなったり、編集可能なテキストフィールドを読み上げられなくなったり、ネイティブ選択モードを有効にできなくなったりする問題が発生しなくなりました。"
+			],
+			"ko": [
+				"응용 프로그램이 응답하지 않아도 NVDA가 멈추거나 로그에 오류를 쏟아내지 않습니다. NVDA는 계속 응답하며, 해당 응용 프로그램이 복구될 때까지 그 프로그램의 UIA 및 MSAA 이벤트를 무시합니다.",
+				"응용 프로그램이 응답하지 않을 때 NVDA가 더 빨리 복구됩니다. 특히 멈춘 응용 프로그램에서 다른 곳으로 전환하면 NVDA가 즉시 다시 응답합니다.",
+				"NVDA는 이제 시작 오류가 발생했을 때 반복되는 충돌 루프를 감지해 중단함으로써, 시스템이 멈추는 상황을 방지합니다.",
+				"NVDA를 종료하거나 다시 시작할 때 파일 탐색기나 다른 응용 프로그램이 충돌하지 않습니다.",
+				"JetBrains IDE에서 탐색할 때 NVDA가 멈추던 문제를 수정했습니다.",
+				"화살표 키를 누르고 있는 등 추가기능 목록을 빠르게 탐색해도 추가기능 스토어가 응답하지 않는 상태가 되지 않습니다.",
+				"Microsoft Copilot 응용 프로그램에서 이동할 때 점자가 더 이상 초점 따라가기를 중지하지 않습니다.",
+				"웹 브라우저에서 일정 시간이 지난 뒤 표 탐색, 편집 가능한 텍스트 읽기, 네이티브 응용프로그램 선택 모드 활성화가 되지 않던 문제가 발생하지 않습니다."
+			],
+			"pl": [
+				"Gdy aplikacja przestaje odpowiadać, NVDA nie zawiesza się ani nie zalewa swojego logu błędami; pozostaje responsywna i usuwa zdarzenia UIA oraz MSAA z nieodpowiadającej aplikacji do czasu jej regeneracji.",
+				"NVDA odzyskuje się szybciej, gdy aplikacja przestaje odpowiadać; w szczególności, przełączanie się z zawieszonej aplikacji natychmiast przywraca NVDA do responsywności.",
+				"NVDA teraz wykrywa i zatrzymuje powtarzające się pętle awarii, aby zapobiec zawieszaniu się systemu podczas awarii uruchamiania.",
+				"NVDA nie powinna już powodować awarii Eksploratora plików ani innych aplikacji po wyjściu lub ponownym uruchomieniu NVDA.",
+				"Naprawiono zawieszanie NVDA podczas nawigacji w IDE JetBrains.",
+				"Add-on Store nie staje się już nieresponsywny przy szybkim nawigowaniu po liście dodatków, na przykład przytrzymując strzałkę.",
+				"Brajl nie powinien już zatrzymywać podążanie za fokusem podczas poruszania się w aplikacji Microsoft Copilot.",
+				"NVDA nie powinna już przestawać nawigować po tabelach, czytać edytowalnych pól tekstowych ani włączać zaznaczania z zachowaniem formatowania w przeglądarkach internetowych po upływie losowego czasu."
+			],
+			"pt_BR": [
+				"Quando um aplicativo para de responder, o NVDA não congela nem inunda seu log com erros; ele permanece responsivo e descarta eventos UIA e MSAA do aplicativo que não responde até que ele se recupere.",
+				"O NVDA se recupera mais rapidamente quando um aplicativo para de responder; em particular, alternar para longe de um aplicativo travado faz com que o NVDA volte a responder imediatamente.",
+				"O NVDA agora detecta e interrompe laços — loops — de travamento repetidos para evitar bloqueios do sistema quando ocorrem falhas na inicialização.",
+				"NVDA não deve mais causar o travamento do Explorador de Arquivos ou de outros aplicativos quando o NVDA for fechado ou reiniciado.",
+				"Corrigido o congelamento do NVDA ao navegar em IDEs do JetBrains.",
+				"A Loja de Complementos não fica mais sem resposta ao navegar rapidamente pela lista de complementos, como ao manter pressionada uma tecla de seta.",
+				"O Braille não deve mais parar de seguir o foco ao se movimentar no aplicativo Microsoft Copilot.",
+				"O NVDA não deve mais falhar ao navegar por tabelas, ler campos de texto editáveis ou habilitar o modo nativo de seleção em aplicativos nos navegadores Web após um período aleatório de tempo."
+			],
+			"pt_PT": [
+				"Quando um aplicativo para de responder, o NVDA não congela nem inunda seu log com erros; ele permanece responsivo e remove eventos UIA e MSAA do aplicativo não responsivo até que ele se recupere.",
+				"O NVDA se recupera mais rapidamente quando um aplicativo para de responder; em particular, ao sair de um aplicativo travado, o NVDA retorna imediatamente à capacidade de resposta.",
+				"O NVDA agora detecta e interrompe repetidos ciclos de travamento para evitar travamentos do sistema quando ocorrem falhas de inicialização.",
+				"O NVDA não deve mais causar o travamento do Explorador de Arquivos ou de outros aplicativos quando o NVDA for fechado ou reiniciado.",
+				"Corrigido o travamento do NVDA ao navegar nos IDEs da JetBrains.",
+				"A Loja de Complementos não fica mais sem resposta ao navegar rapidamente pela lista de complementos, como mantendo uma tecla de seta segura.",
+				"O Braille não deve mais deixar de acompanhar o foco ao navegar pelo aplicativo Microsoft Copilot.",
+				"O NVDA não deve mais falhar em navegar por tabelas, ler campos de texto editáveis ou ativar o modo nativo de seleção de aplicativos em navegadores web após um período aleatório de tempo."
+			],
+			"ru": [
+				"Когда приложение перестаёт отвечать, NVDA больше не зависает и не заполняет свой журнал ошибками; оно остаётся отзывчивым и отбрасывает события UIA и MSAA от зависшего приложения до тех пор, пока не восстановит его работу.",
+				"NVDA быстрее восстанавливает работу, когда приложение перестаёт отвечать; в частности, переключение с зависшего приложения на другое немедленно возвращает NVDA в рабочее состояние.",
+				"NVDA теперь обнаруживает и останавливает повторяющиеся циклы сбоев для предотвращения зависания системы в случае сбоев при запуске.",
+				"NVDA больше не должна вызывать сбои в работе проводника файлов или других приложений при закрытии или перезапуске NVDA.",
+				"Исправлено зависание NVDA при навигации в IDE JetBrains.",
+				"Теперь магазин дополнений больше не зависает при быстрой навигации по списку дополнений, например, при удерживании стрелки.",
+				"Брайль больше не должен переставать следить за фокусом при перемещении по приложению Microsoft Copilot.",
+				"NVDA больше не должна давать сбои при навигации по таблицам, чтении редактируемых текстовых полей или включении режима выбора встроенного приложения в веб-браузерах после случайного промежутка времени."
+			],
+			"sk": [
+				"Ak aplikácia neodpovedá, NVDA viac nezamrzne a nezahlcuje záznam chybami, sleduje UIA a MSAA udalosti zo zamrznutej aplikácie až kým znovu nezačne program odpovedať.",
+				"NVDA viac nezamrzne, ak aplikácia v popredí neodpovedá, opustenie zamrznutej aplikácie spôsobí okamžité správne fungovanie NVDA.",
+				"Ak NVDA spadne opakovane viackrát za sebou, dôjde k automatickému detegovaniu pádov a prerušeniu reštartovania NVDA. Opakované pády NVDA tak nespôsobujú viac zamrznutie celého systému.",
+				"Po reštarte alebo ukončení NVDA viac nedochádza k zamrznutiu alebo pádom Windows prieskumníka a iných aplikácií.",
+				"NVDA viac nemrzne pri navigácii v prostredí JetBrains IDE.",
+				"Katalóg s doplnkami správne reaguje aj pri rýchlom prechádzaní doplnkov, napríklad pri dlhšom podržaní šípky.",
+				"Na brailových riadkoch sa viac nezasekne zameranie pri pohybe v aplikácii Microsoft Copilot.",
+				"NVDA viac v náhodných časoch nemá problémy s navigáciou v tabuľkách, čítaním textu v editačných poliach alebo aktivovaním formátovaného výberu."
+			],
+			"sr": [
+				"Kada aplikacija prestane da reaguje, NVDA se više ne zamrzava ili pretrpava dnevnik greškama; ostaje stabilan a odbacuje UIA i MSAA događaje aplikacije koja ne reaguje dok se ne oporavi.",
+				"NVDA se brže oporavlja kada aplikacija prestane da reaguje; konkretno, prelazak sa aplikacije koja je zamrznuta odmah vraća NVDA u stabilno stanje.",
+				"NVDA sada prepoznaje i zaustavlja ponovljena rušenja kako bi se sprečilo zaključavanje sistema kada dođe do greške pri pokretanju.",
+				"NVDA više ne bi trebao da izazove rušenje Istraživača datoteka ili drugih aplikacija kada se zatvori ili ponovo pokrene.",
+				"Ispravljeno zamrzavanje programa NVDA kada se krećete kroz JetBrains IDE-ove.",
+				"Prodavnica dodataka više ne usporava kada se brzo krećete kroz listu dodataka, kao što je kretanje držanjem strelice.",
+				"Brajevi redovi više ne bi trebali da prestanu da prate fokus kada se krećete po Microsoft Kopilot aplikaciji.",
+				"NVDA više ne bi trebao da prestane da se kreće po tabelama, čita polja za uređivanje teksta ili da ne može da omogući režim ugrađenog izbora u web pretraživačima nakon nasumičnog vremenskog perioda."
+			],
+			"tr": [
+				"Bir uygulama yanıt vermeyi durdurduğunda NVDA'nın donmasına veya günlüğüne çok sayıda hata kaydetmesine neden olan sorun düzeltildi. NVDA yanıt vermeye devam eder ve uygulama yeniden yanıt vermeye başlayana kadar bu uygulamadan gelen UIA ve MSAA etkinliklerini yok sayar.",
+				"Bir uygulama yanıt vermeyi durdurduğunda NVDA'nın daha hızlı toparlanması sağlandı. Özellikle, donmuş bir uygulamadan başka bir uygulamaya geçildiğinde NVDA hemen yanıt vermeye başlar.",
+				"NVDA başlangıç hataları oluştuğunda sistem kilitlenmelerini önlemek için tekrarlanan çökme döngülerini algılıyor ve durduruyor.",
+				"NVDA kapatıldığında veya yeniden başlatıldığında Dosya Gezgini'nin ya da diğer uygulamaların çökmesine neden olan sorun düzeltildi.",
+				"JetBrains IDE'lerinde gezinirken NVDA'nın donması düzeltildi.",
+				"Eklenti mağazası, bir ok tuşunu basılı tutmak gibi yollarla eklenti listesinde hızlıca dolaşırken artık yanıtsız kalmıyor.",
+				"Microsoft Copilot uygulamasında gezinirken, braille ekran odağı takip etmeyi durdurmayacaktır.",
+				"Web tarayıcılarda belirsiz bir süre geçtikten sonra NVDA'nın tablolarda dolaşamaması, düzenlenebilir metin alanlarını okuyamaması veya yerel seçim kipini etkinleştirememesi sorunu düzeltildi."
+			],
+			"uk": [
+				"Коли програма перестає відповідати, NVDA більше не зависає й не переповнює свій журнал повідомленнями про помилки; вона продовжує працювати та ігнорує події UIA та MSAA від програми, що не відповідає, доки та не відновиться.",
+				"NVDA швидше відновлює роботу, коли програма перестає відповідати; зокрема, перехід з завислої програми в іншу миттєво відновлює реагування NVDA.",
+				"Тепер NVDA виявляє та припиняє цикли повторних збоїв, щоб запобігти зависанню системи у разі невдалого запуску.",
+				"NVDA більше не повинна спричиняти збій у роботі Файлового провідника або інших застосунків під час виходу з NVDA чи її перезапуску.",
+				"Виправлено зависання NVDA під час навігації в інтегрованих середовищах розробки JetBrains.",
+				"Магазин додатків більше не зависає під час швидкого перегляду списку додатків, наприклад, при тривалому натисканні клавіші зі стрілкою.",
+				"Брайль більше не повинен втрачати відстежування фокуса під час навігації в застосунку Microsoft Copilot.",
+				"NVDA більше не втрачає здатність переміщатися таблицями, зчитувати вміст полів редагування або активувати режим рідного виділення у браузерах після довільного проміжку часу."
+			],
+			"zh_CN": [
+				"修复了应用程序停止响应时，NVDA 冻结或向日志写入大量错误的问题。现在 NVDA 会保持响应，并丢弃该应用程序发来的 UIA 和 MSAA 事件，直到该应用程序恢复响应。",
+				"修复了应用程序停止响应时 NVDA 恢复缓慢的问题。从挂起的应用程序切换到其他程序后，NVDA 现在会立即恢复响应。",
+				"修复了 NVDA 未检测并停止重复的崩溃循环，导致启动失败时系统锁定的问题。",
+				"修复了退出或重启 NVDA 时，偶发导致文件资源管理器或其他应用程序崩溃的问题。",
+				"修复了在 JetBrains IDE 中导航时 NVDA 卡死的问题。",
+				"修复了快速浏览插件列表（例如按住光标键）时，插件商店停止响应的问题。",
+				"修复了在 Microsoft Copilot 应用中移动时，盲文停止跟随焦点的问题。",
+				"修复了 NVDA 在运行一段时间后，可能无法在浏览器中导航表格、朗读可编辑文本字段或启用应用原生选择的问题。"
+			],
+			"zh_TW": [
+				"修正應用程式停止回應時，NVDA 可能卡住或在記錄中產生大量錯誤訊息的問題。NVDA 現在會保持正常回應，並在該應用程式恢復回應前，暫時捨棄其 UIA 及 MSAA 事件。",
+				"改善應用程式停止回應時 NVDA 的恢復速度；從無回應的應用程式切換至其他應用程式時，NVDA 現在會立即恢復回應。",
+				"NVDA 現在會偵測並停止反覆的當機循環，以防在啟動失敗時導致系統鎖死。",
+				"修正結束或重新啟動 NVDA 時，可能導致檔案總管或其他應用程式當機的問題。",
+				"修正在 JetBrains IDE 中瀏覽時，NVDA 可能發生凍結的問題。",
+				"修正在快速瀏覽附加元件清單時，例如按住方向鍵不放，可能導致「附加元件商店」停止回應的問題。",
+				"在 Microsoft Copilot 應用程式中移動焦點時，點字跟隨焦點將不再中斷。",
+				"修正使用網頁瀏覽器一段不定時間後，NVDA 可能無法導覽表格、讀出可編輯文字欄位或啟用原生應用程式選取模式的問題。"
+			]
+		}
+	},
+	{
 		"version": "2025.4beta1",
 		"date": "2026-12-26",
 		"highlights": {
