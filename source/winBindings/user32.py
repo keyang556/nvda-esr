@@ -409,3 +409,23 @@ GetComboBoxInfo.argtypes = (
 	HWND,  # hwndCombo: Handle to the combo box.
 	PCOMBOBOXINFO,  # pcbi: Pointer to the structure that receives the combo box information.
 )
+
+WNDENUMPROC = WINFUNCTYPE(BOOL, HWND, LPARAM)
+"""
+An application-defined callback function used with the EnumWindows or EnumDesktopWindows function.
+It receives top-level window handles.
+"""
+
+EnumWindows = WINFUNCTYPE(None)(("EnumWindows", dll))
+"""
+Enumerates all top-level windows on the screen by passing the handle to each window,
+in turn, to an application-defined callback function.
+EnumWindows continues until the last top-level window is enumerated or the callback function returns FALSE.
+.. seealso::
+	https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enumwindows
+"""
+EnumWindows.argtypes = (
+	WNDENUMPROC,  # lpEnumFunc
+	LPARAM,  # lParam
+)
+EnumWindows.restype = BOOL

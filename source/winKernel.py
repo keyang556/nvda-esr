@@ -183,7 +183,7 @@ def setWaitableTimer(handle, dueTime, period=0, completionRoutine=None, arg=None
 
 
 def openProcess(*args):
-	return kernel32.OpenProcess(*args)
+	return kernel32.OpenProcess(*args) or 0
 
 
 def closeHandle(*args):
