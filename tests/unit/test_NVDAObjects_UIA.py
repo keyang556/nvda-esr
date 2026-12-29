@@ -6,7 +6,7 @@
 """Unit tests for NVDAObjects.UIA."""
 
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import controlTypes
 from NVDAObjects.UIA import MenuItem, UIA

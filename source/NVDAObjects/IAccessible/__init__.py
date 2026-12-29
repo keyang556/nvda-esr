@@ -40,6 +40,7 @@ import displayModel
 import IAccessibleHandler
 import oleacc
 import JABHandler
+import winBindings.ole32
 import winUser
 import globalVars  # noqa: F401
 from logHandler import log

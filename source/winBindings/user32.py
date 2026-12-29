@@ -34,10 +34,12 @@ from ctypes.wintypes import (
 	LPWSTR,
 	LPCWSTR,
 	LPMSG,
+	PMSG,
 	UINT,
 	WPARAM,
 	ATOM,
 )
+from enum import IntEnum
 
 
 class WH(IntEnum):
@@ -302,3 +304,108 @@ SetClipboardData.argtypes = (
 	HANDLE,  # hMem
 )
 SetClipboardData.restype = HANDLE
+
+UnhookWindowsHookEx = WINFUNCTYPE(None)(("UnhookWindowsHookEx", dll))
+"""
+Removes a hook procedure installed in a hook chain by the ``SetWindowsHookEx`` function.
+
+.. seealso::
+	https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-UnhookWindowsHookEx
+"""
+UnhookWindowsHookEx.restype = BOOL
+UnhookWindowsHookEx.argtypes = (
+	HHOOK,  # hhk: Handle to the hook to be removed
+)
+
+DispatchMessage = WINFUNCTYPE(None)(("DispatchMessageW", dll))
+"""
+Dispatches a message to a window procedure.
+
+.. seealso::
+	https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-dispatchmessagew
+"""
+DispatchMessage.restype = LRESULT
+DispatchMessage.argtypes = (
+	PMSG,  # lpMsg
+)
+
+PostMessage = WINFUNCTYPE(None)(("PostMessageW", dll))
+"""
+Places a message in the message queue associated with the thread that created the specified window and returns without waiting for the thread to process the message.
+
+.. seealso::
+	https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-postmessagew
+"""
+PostMessage.restype = BOOL
+PostMessage.argtypes = (
+	HWND,  # hWnd: Handle to the window whose window procedure is to receive the message
+	UINT,  # Msg: The message to be posted
+	WPARAM,  # wParam: Additional message-specific information
+	LPARAM,  # lParam: Additional message-specific information
+)
+
+PeekMessage = WINFUNCTYPE(None)(("PeekMessageW", dll))
+"""
+Dispatches incoming nonqueued messages, checks the thread message queue for a posted message, and retrieves the message (if any exist).
+
+.. seealso::
+	https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-peekmessagew
+"""
+PeekMessage.restype = BOOL
+PeekMessage.argtypes = (
+	LPMSG,  # lpMsg: Pointer to an MSG structure that receives message information
+	HWND,  # hWnd: Handle to the window whose messages are to be retrieved
+	UINT,  # wMsgFilterMin: The value of the first message in the range of messages to be examined
+	UINT,  # wMsgFilterMax: The value of the last message in the range of messages to be examined
+	UINT,  # wRemoveMsg: Specifies how messages are to be handled
+)
+
+IsHungAppWindow = WINFUNCTYPE(None)(("IsHungAppWindow", dll))
+"""
+Determines whether the system considers that a specified application is not responding.
+An application is considered to be not responding if it is not waiting for input,
+is not in startup processing, and has not called PeekMessage within the internal
+timeout period (5 seconds).
+
+.. seealso::
+	https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-ishungappwindow
+"""
+IsHungAppWindow.restype = BOOL
+IsHungAppWindow.argtypes = (
+	HWND,  # hWnd: A handle to the window to be tested
+)
+
+
+class COMBOBOXINFO(Structure):
+	"""
+	Contains status information for a combo box.
+
+	.. seealso::
+		https://learn.microsoft.com/en-us/windows/win32/api/winuser/ns-winuser-comboboxinfo
+	"""
+
+	_fields_ = (
+		("cbSize", DWORD),
+		("rcItem", RECT),
+		("rcButton", RECT),
+		("stateButton", DWORD),
+		("hwndCombo", HWND),
+		("hwndItem", HWND),
+		("hwndList", HWND),
+	)
+
+
+PCOMBOBOXINFO = POINTER(COMBOBOXINFO)
+
+GetComboBoxInfo = WINFUNCTYPE(None)(("GetComboBoxInfo", dll))
+"""
+Retrieves information about the specified combo box.
+
+.. seealso::
+	https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getcomboboxinfo
+"""
+GetComboBoxInfo.restype = BOOL
+GetComboBoxInfo.argtypes = (
+	HWND,  # hwndCombo: Handle to the combo box.
+	PCOMBOBOXINFO,  # pcbi: Pointer to the structure that receives the combo box information.
+)

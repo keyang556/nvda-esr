@@ -6,6 +6,8 @@
 """Functions exported by kernel32.dll, and supporting data structures and enumerations."""
 
 from ctypes import (
+	WINFUNCTYPE,
+	c_void_p,
 	c_wchar_p,
 	windll,
 	POINTER,
@@ -239,3 +241,58 @@ GlobalUnlock.argtypes = (
 	HGLOBAL,  # hMem
 )
 GlobalUnlock.restype = BOOL
+
+GetCurrentThreadId = WINFUNCTYPE(None)(("GetCurrentThreadId", dll))
+"""
+Retrieves the thread identifier of the calling thread.
+
+.. seealso::
+	https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getcurrentthreadid
+"""
+GetCurrentThreadId.argtypes = ()
+GetCurrentThreadId.restype = DWORD
+
+LPSECURITY_ATTRIBUTES = c_void_p  # Always pass None: the structure itself is not declared.
+
+CreateEvent = WINFUNCTYPE(None)(("CreateEventW", dll))
+"""
+Creates or opens a named or unnamed event object.
+
+.. seealso::
+	https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-createeventw
+"""
+CreateEvent.argtypes = (
+	LPSECURITY_ATTRIBUTES,  # lpEventAttributes: A pointer to a SECURITY_ATTRIBUTES structure
+	BOOL,  # bManualReset: If TRUE, the function creates a manual-reset event object
+	BOOL,  # bInitialState: If TRUE, the initial state of the event object is signaled
+	LPCWSTR,  # lpName: The name of the event object
+)
+CreateEvent.restype = HANDLE
+
+SetEvent = WINFUNCTYPE(None)(("SetEvent", dll))
+"""
+Sets the specified event object to the signaled state.
+
+.. seealso::
+	https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-setevent
+"""
+SetEvent.argtypes = (
+	HANDLE,  # hEvent: A handle to the event object
+)
+SetEvent.restype = BOOL
+
+UnhandledExceptionFilter = WINFUNCTYPE(
+	c_void_p,  # lpTopLevelExceptionFilter: The pointer to the old unhandled exception filter function.
+	c_void_p,  # lpTopLevelExceptionFilter: A pointer to the new unhandled exception filter function.
+)
+
+SetUnhandledExceptionFilter = WINFUNCTYPE(None)(("SetUnhandledExceptionFilter", dll))
+"""
+Sets a new unhandled exception filter function for the current process.
+.. seealso::
+	https://learn.microsoft.com/en-us/windows/win32/api/errhandlingapi/nf-errhandlingapi-setunhandledexceptionfilter
+"""
+SetUnhandledExceptionFilter.argtypes = (
+	UnhandledExceptionFilter,  # lpTopLevelExceptionFilter: A pointer to the new unhandled exception filter function.
+)
+SetUnhandledExceptionFilter.restype = UnhandledExceptionFilter
