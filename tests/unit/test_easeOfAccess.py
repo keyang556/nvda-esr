@@ -106,7 +106,10 @@ class TestAutoStartDialogs(unittest.TestCase):
 			languageNames=[("en", "English")],
 			_hasStartAfterLogonChanged=False,
 			_hasStartOnLogonScreenChanged=False,
+			LOG_LEVELS=settingsDialogs.GeneralSettingsPanel.LOG_LEVELS,
 		)
+		self.panel.logLevelList.GetSelection.return_value = 0
+		self.enterContext(patch("logHandler.isLogLevelForced", return_value=True))
 		self.panel.languageList.GetSelection.return_value = 0
 		self.panel.startOnLogonScreenCheckBox.IsEnabled.return_value = True
 

@@ -9,6 +9,7 @@ import typing
 # should be used to export it.
 from .types import RelationType  # noqa: F401
 
+import functools
 import re
 import struct
 from typing import (
@@ -52,7 +53,7 @@ import NVDAObjects.IAccessible
 import NVDAObjects.window
 import winUser
 
-from . import internalWinEventHandler
+from . import _droppedFocus, internalWinEventHandler
 from .orderedWinEventLimiter import MENU_EVENTIDS
 from .utils import getWinEventLogInfo, getWinEventName, isMSAADebugLoggingEnabled
 
@@ -855,6 +856,12 @@ def _handleUserDesktop():
 	post_secureDesktopStateChange.notify(isSecureDesktop=False)
 
 
+@functools.cache
+def _getDroppedFocusRecovery() -> _droppedFocus.DroppedFocusRecovery:
+	"""Get the one object that recovers NVDA's focus after a focus or foreground winEvent is dropped."""
+	return _droppedFocus.DroppedFocusRecovery()
+
+
 def processForegroundWinEvent(window, objectID, childID):
 	"""checks to see if the foreground win event is not the same as the existing focus or any of its parents,
 	then converts the win event to an NVDA event (instantiating an NVDA Object) and then checks the NVDAObject
@@ -875,6 +882,7 @@ def processForegroundWinEvent(window, objectID, childID):
 		)
 	# Ignore foreground events on windows that aren't the current foreground window
 	if window != winUser.getForegroundWindow():
+		_getDroppedFocusRecovery().noteDroppedWinEvent()
 		if isMSAADebugLoggingEnabled():
 			log.debug(
 				f"Dropping foreground winEvent as it does not match GetForegroundWindow. "
@@ -1097,6 +1105,8 @@ def pumpAll():  # noqa: C901
 			internalWinEventHandler.winEventIDsToNVDAEventNames[winEvent[0]],
 			windowHandle=winEvent[1],
 		):
+			if winEvent[0] in (winUser.EVENT_OBJECT_FOCUS, winUser.EVENT_SYSTEM_FOREGROUND):
+				_getDroppedFocusRecovery().noteDroppedWinEvent()
 			continue
 		# We want to only pass on one focus event to NVDA, but we always want to use the most recent possible one
 		if winEvent[0] in (
@@ -1141,6 +1151,7 @@ def pumpAll():  # noqa: C901
 		elif not validFocus:
 			# Other fake focus events only need to be handled if there was no valid focus event.
 			processFakeFocusWinEvent(*fakeFocusEvent)
+	_getDroppedFocusRecovery().recover()
 
 
 def terminate():
