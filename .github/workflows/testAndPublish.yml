@@ -1,0 +1,65 @@
+name: CI/CD
+
+on:
+  push:
+    branches:
+      - 'legacy-**'
+      - 'try-**'
+    tags:
+      - 'release-2017.3**'
+
+  pull_request:
+    branches:
+      - 'legacy-**'
+
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  buildNVDA:
+    name: Build NVDA
+    runs-on: windows-2022
+    steps:
+    - name: Checkout NVDA
+      uses: actions/checkout@v4
+      with:
+        submodules: true
+    - name: Install Visual C++ 2015 and the Windows XP SDK
+      run: ci/scripts/installVisualCpp.ps1
+    - name: Install Python
+      run: ci/scripts/installPython.ps1
+    - name: Show the toolchain
+      if: always()
+      shell: cmd
+      run: |
+        dir "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC"
+        dir "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcpackages"
+        dir /s /b "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\redist"
+        dir "C:\Program Files (x86)\Microsoft SDKs\Windows"
+        dir "C:\Program Files (x86)\Windows Kits\10\Include" "C:\Program Files (x86)\Windows Kits\10\UnionMetadata" "C:\Program Files (x86)\Windows Kits\10\Lib"
+        reg query "HKLM\SOFTWARE\Microsoft\Microsoft SDKs\Windows" /s /reg:32
+        reg query "HKLM\SOFTWARE\Microsoft\VisualStudio\14.0\Setup" /s /reg:32
+        py -0p
+        exit /b 0
+    - name: Prepare source code
+      shell: cmd
+      run: py -2.7-32 scons.py source user_docs
+    - name: Run unit tests
+      shell: cmd
+      run: py -2.7-32 scons.py tests
+    - name: Create launcher
+      shell: cmd
+      run: py -2.7-32 scons.py launcher client
+    - name: Upload launcher
+      uses: actions/upload-artifact@v4
+      with:
+        name: NVDA launcher
+        path: |
+          output/nvda*.exe
+          output/nvda*controllerClient.zip
