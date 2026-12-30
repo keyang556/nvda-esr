@@ -33,10 +33,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-2025, windows-11-arm]
-        scenario: [launcher-natural, installed-natural]
+        scenario: [limited, limited-ime]
         variant: [modal, fixed]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 12
+    timeout-minutes: 15
     permissions:
       contents: read
       actions: read

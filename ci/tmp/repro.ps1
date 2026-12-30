@@ -46,37 +46,48 @@ function Log($path) { Say "LOG $path"; if (Test-Path $path) { Get-Content -Encod
 $ENTER = 13; $TAB = 9; $ALT = 18; $CTRL = 17
 Get-Service Audiosrv, AudioEndpointBuilder | ForEach-Object { Say "service $($_.Name) $($_.Status)" }
 Say "audio: $([Audio]::Init())"
-# the initial setup of Windows 11 and the start menu keep the foreground
+Add-Type -TypeDefinition @'
+using System; using System.Runtime.InteropServices;
+public static class IL { [DllImport("kernel32")] static extern IntPtr OpenProcess(int a, bool b, int p); [DllImport("advapi32")] static extern bool OpenProcessToken(IntPtr h, int a, out IntPtr t); [DllImport("advapi32")] static extern bool GetTokenInformation(IntPtr t, int c, IntPtr b, int n, out int r); [DllImport("advapi32")] static extern IntPtr GetSidSubAuthority(IntPtr s, int i); [DllImport("advapi32")] static extern IntPtr GetSidSubAuthorityCount(IntPtr s);
+ [DllImport("user32")] static extern IntPtr GetKeyboardLayout(int t); [DllImport("user32")] static extern int GetWindowThreadProcessId(IntPtr h, out int p);
+ public static string Layout(IntPtr h) { int p; return GetKeyboardLayout(GetWindowThreadProcessId(h, out p)).ToInt64().ToString("x8"); }
+ public static string Get(int pid) { IntPtr h = OpenProcess(0x1000, false, pid), t; if (!OpenProcessToken(h, 8, out t)) return "?"; IntPtr b = Marshal.AllocHGlobal(200); int r; if (!GetTokenInformation(t, 25, b, 200, out r)) return "?"; IntPtr s = Marshal.ReadIntPtr(b); int n = Marshal.ReadByte(GetSidSubAuthorityCount(s)); return Marshal.ReadInt32(GetSidSubAuthority(s, n - 1)).ToString("x"); } }
+'@
+# The bopomofo input method of Traditional Chinese Windows
+if ($scenario -match "ime") {
+	$j = Start-Job { Add-WindowsCapability -Online -Name "Language.Basic~~~zh-TW~0.0.1.0" | Out-String }; Wait-Job $j -Timeout 240 | Out-Null; Say "capability: $($j.State) $((Receive-Job $j) -replace '\s+', ' ')"
+	Set-WinUserLanguageList zh-TW -Force; Set-WinDefaultInputMethodOverride -InputTip "0404:{B115690A-EA02-48D5-A231-E3578D2FDF80}{B2F9C502-1742-11D4-9790-0080C882687E}"
+	Say "languages: $((Get-WinUserLanguageList | ForEach-Object { "$($_.LanguageTag) $($_.InputMethodTips)" }) -join ', ')"
+}
 for ($i = 0; $i -lt 12; $i++) {
 	$f = Title ([Win.U]::GetForegroundWindow()); Say "foreground before: $f"
 	if ($f -notmatch "Microsoft account|Search|Start|CoreWindow|Shell_Experience") { break }
 	Get-Process WWAHost, CloudExperienceHost*, WebExperienceHost*, UserOOBEBroker -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 	Start-Sleep 1; Press @(27); (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 1 }
 $launcher = (Get-ChildItem "output\nvda*.exe")[0].FullName; Say $launcher
-$script:bad = $false
-function Peak($what) { $p = [Audio]::Peak(2500); Say "PEAK $what $p"; $p -gt 0.01 }
-function Check($what, $ok) { Write-Host "CHECK $(if ($ok) { 'ok    ' } else { 'FAILED' }) $scenario $variant $what" }
-$cfg = "$env:TEMP\cfg"; New-Item -ItemType Directory -Force "$cfg\globalPlugins" | Out-Null; Copy-Item ci\tmp\diag.py "$cfg\globalPlugins\diag.py"
-"schemaVersion = 2`r`n[update]`r`n`tautoCheck = False`r`n" | Out-File -Encoding ascii "$cfg\nvda.ini"
-$where, $mode = $scenario -split "-"; [Environment]::SetEnvironmentVariable("ESRDIAG", $mode, "User"); $env:ESRDIAG = $mode
-if ($where -eq "launcher") { $exe = $launcher } else { Start-Process $launcher -ArgumentList "--install-silent" -Wait; $exe = (Get-ChildItem "${env:ProgramFiles(x86)}\NVDA\nvda.exe").FullName }
-$log = "$env:TEMP\test.log"; $a = "--debug-logging --log-file `"$log`" --config-path `"$cfg`""
-$next = if ($where -eq "launcher") { "'NVDA' \[" } else { "Welcome" }
-$cores = [Environment]::ProcessorCount; $bad = 0; $nested = 0; $n = 0
-while (((Get-Date) - $t0).TotalSeconds -lt 330 -and $n -lt 30) {
+$cfg = "$env:PUBLIC\cfg"; New-Item -ItemType Directory -Force "$cfg\globalPlugins" | Out-Null; Copy-Item ci\tmp\diag.py "$cfg\globalPlugins\diag.py"
+"schemaVersion = 2`r`n[general]`r`n`tlanguage = zh_TW`r`n[update]`r`n`tautoCheck = False`r`n" | Out-File -Encoding ascii "$cfg\nvda.ini"
+Start-Process $launcher -ArgumentList "--install-silent" -Wait; $exe = (Get-ChildItem "${env:ProgramFiles(x86)}\NVDA\nvda.exe").FullName
+$log = "$cfg\test.log"; $a = "--debug-logging --log-file $log --config-path $cfg"; icacls $cfg /grant "Everyone:(OI)(CI)F" /T | Out-Null
+$shellIL = [IL]::Get((Get-Process explorer)[0].Id); Say "integrity of explorer: $shellIL"
+$cores = [Environment]::ProcessorCount; $bad = 0; $nested = 0; $n = 0; $env0 = 0; $begin = Get-Date
+while (((Get-Date) - $begin).TotalSeconds -lt 300 -and $n -lt 30) {
+	Get-Process WindowsTerminal, wsl, WWAHost -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -match "wsl" -or $_.Name -ne "WindowsTerminal" } | Stop-Process -Force -ErrorAction SilentlyContinue
 	$n++; Remove-Item $log -ErrorAction SilentlyContinue
 	$load = @(); if ($n % 2 -eq 0) { $load = 1..$cores | ForEach-Object { Start-Process pwsh -ArgumentList "-NoProfile", "-Command", "`$e=(Get-Date).AddSeconds(40); while ((Get-Date) -lt `$e) {}" -PassThru -WindowStyle Hidden } }
-	Explore $exe $a
-	$seen = WaitTitle "NVDA ESR" 40; Start-Sleep -Milliseconds 700; $fg = (Title ([Win.U]::GetForegroundWindow())) -match "NVDA ESR"
-	Press @($CTRL); Press @($TAB); Press @(0x10, $TAB); Press @($ENTER); $ok = WaitTitle $next 12
+	if ($scenario -match "limited" -and $shellIL -ne "2000") { runas /trustlevel:0x20000 "`"$exe`" $a" | Out-Null } else { Explore $exe $a }
+	$seen = WaitTitle "NVDA ESR" 40; Start-Sleep -Milliseconds 900; $h = [Win.U]::GetForegroundWindow(); $fg = (Title $h) -match "NVDA ESR"
+	$p = Get-Process nvda -ErrorAction SilentlyContinue | Select-Object -First 1; $il = if ($p) { [IL]::Get($p.Id) }; $kl = [IL]::Layout($h)
+	Press @($CTRL); Press @($TAB); Press @(0x10, $TAB); $fg2 = (Title ([Win.U]::GetForegroundWindow())) -match "NVDA ESR"; Press @($ENTER); $ok = WaitTitle "Welcome|歡迎" 12
 	$l = @(if (Test-Path $log) { Get-Content -Encoding UTF8 $log }); $st = "$($l -match 'DIAG dialog requested')" -replace ".*stack: ", ""
 	$isNested = $st -ne "<module> > main > MainLoop > MainLoop > <lambda> > ask > stackNames"; if ($isNested) { $nested++ }
-	$tabs = @($l -match "^Speaking.*(Download the official|Continue using NVDA)").Count
-	if (!$ok -or !$seen) { $bad++ }
-	Say "START $n load=$($load.Count) dialog=$seen foreground=$fg spoken=$tabs next=$ok nested=$isNested $(if ($isNested) { $st })"
-	if (!$ok) { State "failure"; $l | Select-Object -Last 25 | ForEach-Object { Write-Host "  | $($_.Substring(0, [Math]::Min(200, $_.Length)))" }; if ($bad -le 2) { Shot "fail$n" } }
+	$tabs = @($l -match "^Speaking.*Alt\+[cd]").Count
+	if (!$ok) { if ($fg -and $fg2) { $bad++ } else { $env0++ } }
+	Say "START $n load=$($load.Count) il=$il layout=$kl dialog=$seen foreground=$fg/$fg2 spoken=$tabs next=$ok nested=$isNested $(if ($isNested) { $st })"
+	if (!$ok) { State "failure"; $l | Select-Object -Last 25 | ForEach-Object { Write-Host "  | $($_.Substring(0, [Math]::Min(200, $_.Length)))" }; if ($bad + $env0 -le 3) { Shot "fail$n" } }
+	if ($n -eq 1) { $l -match "^Speaking|^(ERROR|WARNING|CRITICAL)|Error|DIAG" | Select-Object -First 30 | ForEach-Object { Write-Host "  1| $($_.Substring(0, [Math]::Min(200, $_.Length)))" } }
 	$load | Stop-Process -Force -ErrorAction SilentlyContinue
-	Get-Process | Where-Object { $_.Name -match "^nvda" } | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 700
+	Start-Process $exe -ArgumentList "--quit" -Wait; Start-Sleep -Milliseconds 500; $left = @(Get-Process nvda -ErrorAction SilentlyContinue); if ($left) { Say "still running after --quit"; $left | Stop-Process -Force -ErrorAction SilentlyContinue }
 }
-Say "TOTAL $scenario $variant starts=$n failed=$bad nested=$nested"
+Say "TOTAL $scenario $variant starts=$n failed=$bad lostForeground=$env0 nested=$nested"
 exit 0
