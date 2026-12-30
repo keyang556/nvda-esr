@@ -13,6 +13,7 @@ from ..behaviors import EditableTextWithAutoSelectDetection
 import locale
 import watchdog
 import eventHandler
+from logHandler import log
 
 # Window messages
 SCI_POSITIONFROMPOINT=2022
@@ -156,6 +157,9 @@ class ScintillaTextInfo(textInfos.offsets.OffsetsTextInfo):
 		return watchdog.cancellableSendMessage(self.obj.windowHandle,SCI_GETLINECOUNT,0,0)
 
 	def _getTextRange(self,start,end):
+		if end<start:
+			log.error("End offset must be greater than or equal to start offset. Got start=%s, end=%s."%(start,end),stack_info=True)
+			return u""
 		bufLen=(end-start)+1
 		textRange=self.TextRangeStruct()
 		textRange.chrg.cpMin=start

@@ -12,6 +12,12 @@ This module is mapped to the right binary separately.
 import ctypes
 
 import appModuleHandler
+from NVDAObjects.inputComposition import (
+	CandidateItem,
+	CandidateList,
+	InputComposition,
+	InputCompositionTextInfo,
+)
 import NVDAObjects.window.scintilla as ScintillaBase
 
 
@@ -38,9 +44,24 @@ class ScintillaTextInfoNpp83(ScintillaBase.ScintillaTextInfo):
 		]
 
 
+def _hasActiveInputComposition(obj):
+	"""Return True when NVDA has current IME composition text on this object."""
+	if getattr(obj, "isReading", False):
+		return bool(getattr(obj, "readingString", ""))
+	return bool(getattr(obj, "compositionString", ""))
+
+
 class NppEdit(ScintillaBase.Scintilla):
 
+	def _get_name(self):
+		if isinstance(self, InputComposition):
+			# Don't replace the name of the composition with the name of the window.
+			return InputComposition.name
+		return super(NppEdit, self).name
+
 	def _get_TextInfo(self):
+		if _hasActiveInputComposition(self):
+			return InputCompositionTextInfo
 		if self.appModule.is64BitProcess:
 			appVerMajor, appVerMinor = self.appModule.productVersion.split(".")[:2]
 			# When retrieving the version, Notepad++ concatenates
@@ -56,5 +77,9 @@ class NppEdit(ScintillaBase.Scintilla):
 class AppModule(appModuleHandler.AppModule):
 
 	def chooseNVDAObjectOverlayClasses(self, obj, clsList):
+		if isinstance(obj, (CandidateList, CandidateItem)):
+			# NVDA creates these objects for the window of the editor while text is being composed.
+			# They aren't editors, so NppEdit would replace their names and roles.
+			return
 		if obj.windowClassName == "Scintilla" and obj.windowControlID == 0:
 			clsList.insert(0, NppEdit)
