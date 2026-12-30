@@ -3,6 +3,85 @@
 
 %!includeconf: ../changes.t2tconf
 
+= 2017.3.1 =
+這是適用於 Windows XP 及更新版本的 NVDA ESR 版本。NVDA ESR 是由社群維護的非官方版本，本版以 NVDA 2017.3 為基礎，包含來自較新版 NVDA 的安全性修正及錯誤修正，不包含新功能。
+請遵循 NVDA 的[安全性政策 https://github.com/nvaccess/nvda/blob/master/security.md]，以負責任揭露的方式通報安全性問題。
+
+== 安全性修正 ==
+- 在 Windows 鎖定畫面上（Windows 10 及更新版本的鎖定畫面與登入畫面是分開的）：
+ - 無法再執行 NVDA 的 Python 主控台，也無法再使用物件瀏覽離開鎖定畫面。 ([GHSA-rmq3-vvhq-gp32 https://github.com/nvaccess/nvda/security/advisories/GHSA-rmq3-vvhq-gp32], [GHSA-585m-rpvv-93qg https://github.com/nvaccess/nvda/security/advisories/GHSA-585m-rpvv-93qg], [GHSA-72mj-mqhj-qh4w https://github.com/nvaccess/nvda/security/advisories/GHSA-72mj-mqhj-qh4w])
+ - 鎖定 Windows 時會清除「檢視報讀」視窗的內容，並且無法再從鎖定畫面變更其設定。 ([GHSA-grvr-j2h8-3qm4 https://github.com/nvaccess/nvda/security/advisories/GHSA-grvr-j2h8-3qm4])
+ - 防止裝置鎖定時在點字顯示器上顯示可能的敏感資訊。 ([GHSA-8f8q-2jc3-6rf4 https://github.com/nvaccess/nvda/security/advisories/GHSA-8f8q-2jc3-6rf4])
+- 防止在電腦關機或重新啟動時，點字顯示器顯示可能包含敏感資訊的內容。 ([GHSA-qhjv-3xf4-9c66 https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66])
+- 在安全模式下，例如在安全畫面上：
+ - 無法再開啟通用、特定語音及暫存語音字庫對話框、輸入手勢對話框、標點符號/特殊符號讀音對話框及附加元件管理員。 ([GHSA-wg65-7r23-h6p9 https://github.com/nvaccess/nvda/security/advisories/GHSA-wg65-7r23-h6p9], [GHSA-xc5m-v23f-pgr7 https://github.com/nvaccess/nvda/security/advisories/GHSA-xc5m-v23f-pgr7])
+ - 無法再以啟用偵錯紀錄的方式啟動 NVDA。 ([GHSA-354r-wr4v-cx28 https://github.com/nvaccess/nvda/security/advisories/GHSA-354r-wr4v-cx28])
+ - 在安全畫面上無法再開啟可瀏覽訊息。 ([GHSA-3jj9-295f-h69w https://github.com/nvaccess/nvda/security/advisories/GHSA-3jj9-295f-h69w])
+ - 其他應用程式無法再安裝附加元件。 ([GHSA-q7c2-pgqm-vvw5 https://github.com/nvaccess/nvda/security/advisories/GHSA-q7c2-pgqm-vvw5])
+ - 不再使用自訂的設定路徑。 ([GHSA-727q-h8j2-6p45 https://github.com/nvaccess/nvda/security/advisories/GHSA-727q-h8j2-6p45])
+ - 不再顯示 wxWidgets 的錯誤對話框。 ([GHSA-h7pp-6jqw-g3pj https://github.com/nvaccess/nvda/security/advisories/GHSA-h7pp-6jqw-g3pj])
+- 防止可能導致 NVDA 意外以系統管理員身分執行的情況。以系統管理員身分執行安裝程式時，安裝完成後不再啟動已安裝的 NVDA。 ([GHSA-cq78-fjp7-3rp5 https://github.com/nvaccess/nvda/security/advisories/GHSA-cq78-fjp7-3rp5])
+- 防止安裝程式從其目錄載入非預期的 DLL。 ([GHSA-qf5h-qw92-rx2f https://github.com/nvaccess/nvda/security/advisories/GHSA-qf5h-qw92-rx2f])
+- 已將 Python 更新到 2.7.18，這是最後一個支援 Windows XP 的版本。
+
+== 變更 ==
+- NVDA 安裝程式啟動時不再播放提示音。 (#14068)
+
+== 錯誤修正 ==
+- Notepad++ 及其他以 Scintilla 為基礎的編輯器：
+ - NVDA 不再導致 64 位元版本的 Notepad++ 8.3 及更新版本當機。 (#13311)
+ - 在 Notepad++ 中，於中文輸入法組字期間選取或移動游標時，NVDA 會繼續以語音及點字報讀組字內容。 (#14140, #14152)
+ - NVDA 不再導致某些使用 Scintilla 的應用程式當機。 (#19729)
+ - 在 64 位元的 Notepad++ 7.7 中讀取文件的第一個字元時，NVDA 不再停止回應長達十秒。 (#9609)
+ - 啟用自動換行時，NVDA 現在會讀出正確的行，全文朗讀時也是如此。 (#9424, #9521)
+ - NVDA 現在會正確報讀滑鼠游標所在的行。 (#5450)
+- 網頁瀏覽器及其他文件：
+ - 當 Firefox 或 Chrome 因停止回應或當機而沒有反應時，NVDA 不再於每次焦點改變時停止回應。 (#7818)
+ - 在 Mozilla Firefox 中，瀏覽模式現在可在 LastPass 和 bitwarden 等擴充套件建立的彈出視窗中正常運作。 (#7809)
+ - 在 Mozilla Firefox 或 Google Chrome 中與使用 base64 URI 的圖片互動時，NVDA 不再停止回應。 (#10227)
+ - 在新版 Gmail 網頁介面中閱讀郵件並使用快速導覽時，不再於移到的元素之後報讀整封郵件的內文。 (#8887)
+ - 在 Microsoft Edge 中回到上一頁時，NVDA 不再無法讀取網頁。 (#7997)
+ - 在「設定」的 Microsoft 帳戶登入畫面輸入電子郵件地址後，NVDA 不再無法讀取取得焦點的控制項。 (#7997)
+ - 值為 false 的 aria-current 不再報讀為目前項目。 (#7892)
+ - NVDA 不再導致某些使用 MSHTML 的應用程式當機，例如 HTML 說明。 (#9052)
+ - 修正以句子等單位讀取文字時可能停止回應的問題。 (#12253)
+- Microsoft Office：
+ - 在 Microsoft Word 等應用程式中，現在會以點字標示連結。 (#6780)
+ - 在 Microsoft Word 中，NVDA 現在可以報讀更多種項目符號。 (#6778)
+ - 修正在 Microsoft Word 中報讀表格標題時的錯誤。 (#7777)
+ - 在 Microsoft Excel 中，以 shift+enter 或 shift+數字鍵盤 enter 改變儲存格位置後，現在會報讀儲存格位置。 (#9499)
+ - 少數使用者在 Excel 中以方向鍵移動儲存格時，不再停止回應數秒。 (#11818)
+ - NVDA 不再無止盡地等待未出現的 Microsoft Outlook 或 PowerPoint 視窗。 (#9921)
+- Windows：
+ - 電腦解除鎖定時，NVDA 不再誤報 Windows 10 登入 PIN 碼的最後一個字元。 (#7908)
+ - 在 Windows 10 2018 年 4 月更新 (1803) 及更新版本中，Windows OneCore 語音的音調和語速不再偏高。 (#8082)
+ - 在 Windows 10 Fall Creators Update 中，於 Windows Defender 資訊安全中心啟用「受控資料夾存取權」時，NVDA 不再無法更新。 (#7696)
+ - 結束 Windows 10「郵件」應用程式後，NVDA 不再變得無聲。 (#9341)
+ - 在 Windows 8 及更新版本中，開啟快速連結選單 (Windows+X) 並選擇其中的項目時，NVDA 不再報讀「不明」。 (#8137)
+ - 在 Windows 10 1803 及更新版本中，啟用「使用 Unicode UTF-8 提供全球語言支援」功能時，現在可以安裝附加元件。 (#8599)
+- 其他應用程式：
+ - NVDA 不再導致 iTunes 12.9 及更新版本完全無法使用。 (#8744)
+ - 在 Oracle VirtualBox 5.2 及更新版本的主視窗中，NVDA 不再停止回應。 (#9202)
+ - 在系統通知區域開啟 1Password 的內容功能表時，NVDA 不再停止回應。 (#11017)
+ - NVDA 不再導致 Foobar2000 當機。 (#7737)
+ - 在某些應用程式（例如 Twitter 用戶端）的清單中，現在會完整讀出超過 260 個字元的欄位文字。 (#7829)
+ - 在記事本及其他純文字編輯控制項中，當文件超過 65535 個字元時，滑鼠追蹤現在準確得多。 (#8397)
+- 點字：
+ - 使用 MDV Lilli 點字顯示器的游標指派鍵時，不再多移動一方。 (#7469)
+ - 修正具有左側緩衝列的 Freedom Scientific 點字顯示器的向後捲動功能。 (#7713)
+- NVDA 本身：
+ - 選取文字時，NVDA 現在會使用正確的語言報讀符號。 (#7687)
+ - 修正控制項先前為部分勾選時，語音不會報讀「沒勾選」狀態的問題。 (#6946)
+ - 語音字庫中無效的規則運算式不再導致 NVDA 完全無法發音。 (#10334)
+ - 初始化 eSpeak 發生錯誤時，NVDA 不再結束執行。 (#10607)
+ - 無法使用記錄檔時，NVDA 現在仍可啟動。 (#10802)
+ - 使用內容辨識指令（例如 NVDA+r）時，若瀏覽物件已消失，NVDA 現在會報讀錯誤訊息，而不是毫無反應。 (#7567)
+ - NVDA 安裝在含有非 ASCII 字元的路徑時，不再無法顯示可瀏覽訊息，例如快速按兩次 NVDA+f 顯示目前格式。 (#7474)
+ - 目前的瀏覽物件沒有開發者資訊時，現在也能以 NVDA+F1 開啟紀錄。 (#8613)
+ - 修正儲存設定時，在少數情況下可能無法儲存所有組態設定檔的問題。 (#16343)
+ - 在安全畫面上，移除 NVDA 功能表中的「歡迎視窗」項目。 (#8520)
+
+
 = 2017.3 =
 Highlights of this release include input of contracted braille, support for new Windows OneCore voices available on Windows 10, in-built support for Windows 10 OCR, and many significant improvements regarding Braille and the web. 對在Windows 10上可取得的新Windows   OneCore 語音的支援、I內鍵對 Windows 10 OCR 的支援以及許多對點字及網頁上的重要支援。
 摘譯重要新功能如下：.

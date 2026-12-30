@@ -3,6 +3,85 @@
 
 %!includeconf: ../changes.t2tconf
 
+= 2017.3.1 =
+This is a release of NVDA ESR, an unofficial version of NVDA which is maintained by the community, for Windows XP and later. It is based on NVDA 2017.3, and includes security fixes and bug fixes from newer versions of NVDA. It does not include new features.
+Please responsibly disclose security issues following NVDA's [security policy https://github.com/nvaccess/nvda/blob/master/security.md].
+
+== Security Fixes ==
+- On the Windows lock screen, which is separate from the sign-in screen in Windows 10 and later:
+ - It is no longer possible to run the NVDA Python console, or to escape the lock screen using object navigation. ([GHSA-rmq3-vvhq-gp32 https://github.com/nvaccess/nvda/security/advisories/GHSA-rmq3-vvhq-gp32], [GHSA-585m-rpvv-93qg https://github.com/nvaccess/nvda/security/advisories/GHSA-585m-rpvv-93qg], [GHSA-72mj-mqhj-qh4w https://github.com/nvaccess/nvda/security/advisories/GHSA-72mj-mqhj-qh4w])
+ - Speech viewer is now cleared when locking Windows. Its settings can no longer be changed from the lock screen. ([GHSA-grvr-j2h8-3qm4 https://github.com/nvaccess/nvda/security/advisories/GHSA-grvr-j2h8-3qm4])
+ - Prevents showing potentially sensitive information on braille displays when the device is locked. ([GHSA-8f8q-2jc3-6rf4 https://github.com/nvaccess/nvda/security/advisories/GHSA-8f8q-2jc3-6rf4])
+- Prevents showing potentially sensitive information on braille displays when the computer is shut down or restarted. ([GHSA-qhjv-3xf4-9c66 https://github.com/nvaccess/nvda/security/advisories/GHSA-qhjv-3xf4-9c66])
+- In secure mode, such as on secure screens:
+ - It is no longer possible to open the default, voice and temporary dictionary dialogs, the input gestures dialog, the punctuation/symbol pronunciation dialog or the add-ons manager. ([GHSA-wg65-7r23-h6p9 https://github.com/nvaccess/nvda/security/advisories/GHSA-wg65-7r23-h6p9], [GHSA-xc5m-v23f-pgr7 https://github.com/nvaccess/nvda/security/advisories/GHSA-xc5m-v23f-pgr7])
+ - It is no longer possible to start NVDA with debug logging enabled. ([GHSA-354r-wr4v-cx28 https://github.com/nvaccess/nvda/security/advisories/GHSA-354r-wr4v-cx28])
+ - Browseable messages can no longer be opened on secure screens. ([GHSA-3jj9-295f-h69w https://github.com/nvaccess/nvda/security/advisories/GHSA-3jj9-295f-h69w])
+ - Add-ons can no longer be installed by other applications. ([GHSA-q7c2-pgqm-vvw5 https://github.com/nvaccess/nvda/security/advisories/GHSA-q7c2-pgqm-vvw5])
+ - A custom configuration path is no longer used. ([GHSA-727q-h8j2-6p45 https://github.com/nvaccess/nvda/security/advisories/GHSA-727q-h8j2-6p45])
+ - The error dialogs of wxWidgets are no longer shown. ([GHSA-h7pp-6jqw-g3pj https://github.com/nvaccess/nvda/security/advisories/GHSA-h7pp-6jqw-g3pj])
+- Prevents a situation where NVDA may unexpectedly run as an administrator. When the installer is run as an administrator, it no longer starts the installed copy after installation. ([GHSA-cq78-fjp7-3rp5 https://github.com/nvaccess/nvda/security/advisories/GHSA-cq78-fjp7-3rp5])
+- Prevents the installer from loading unwanted DLLs from its directory. ([GHSA-qf5h-qw92-rx2f https://github.com/nvaccess/nvda/security/advisories/GHSA-qf5h-qw92-rx2f])
+- Updated Python to 2.7.18, which is the last version that supports Windows XP.
+
+== Changes ==
+- The NVDA installer no longer plays a sound when launched. (#14068)
+
+== Bug Fixes ==
+- Notepad++ and other Scintilla based editors:
+ - NVDA no longer causes 64-bit versions of Notepad++ 8.3 and above to crash. (#13311)
+ - In Notepad++, NVDA now continues to report IME composition text in speech and braille while selecting or navigating within Chinese IME composition. (#14140, #14152)
+ - NVDA no longer causes some applications which use Scintilla to crash. (#19729)
+ - When reading the first character of a document in Notepad++ 7.7 X64, NVDA no longer freezes for up to ten seconds. (#9609)
+ - NVDA can now read the correct line when word wrap is enabled, including during say all. (#9424, #9521)
+ - NVDA now properly reports the line at the mouse cursor. (#5450)
+- Web browsers and other documents:
+ - NVDA no longer sometimes freezes on every focus change if Firefox or Chrome have stopped responding such as due to a freeze or crash. (#7818)
+ - In Mozilla Firefox, browse mode now works correctly in pop-ups created by extensions such as LastPass and bitwarden. (#7809)
+ - NVDA no longer freezes when interacting with images with a base64 URI in Mozilla Firefox or Google Chrome. (#10227)
+ - In the new Gmail web interface, when using quick navigation inside messages while reading them, the entire body of the message is no longer reported after the element to which you just navigated. (#8887)
+ - NVDA no longer fails to read the page when going back to a previous page in Microsoft Edge. (#7997)
+ - NVDA no longer fails to read focused controls in the Microsoft Account sign-in screen in Settings after entering an email address. (#7997)
+ - aria-current with a value of false is no longer announced as current. (#7892)
+ - NVDA no longer causes some applications which use MSHTML, such as HTML Help, to crash. (#9052)
+ - Fixed a potential freeze when reading text by units such as sentences. (#12253)
+- Microsoft Office:
+ - Links are now indicated in braille in applications such as Microsoft Word. (#6780)
+ - NVDA can now report more bullet types in Microsoft Word. (#6778)
+ - Fixed an error when reporting table headers in Microsoft Word. (#7777)
+ - In Microsoft Excel, the cell location is announced after it changes due to the shift+enter or shift+numpadEnter gestures. (#9499)
+ - A freeze of several seconds experienced by a small amount of users when arrowing between cells in Excel should no longer occur. (#11818)
+ - NVDA no longer waits forever for a window of Microsoft Outlook or PowerPoint which does not appear. (#9921)
+- Windows:
+ - NVDA will no longer incorrectly announce the final character of a Windows 10 sign-in PIN as the machine unlocks. (#7908)
+ - Windows OneCore voices no longer speak with a higher pitch and speed in Windows 10 April 2018 Update (1803) and later. (#8082)
+ - In Windows 10 Fall Creators Update, NVDA no longer fails to update when Controlled Folder Access is enabled from Windows Defender Security Center. (#7696)
+ - NVDA will no longer become silent after exiting the Windows 10 Mail app. (#9341)
+ - On Windows 8 and later, NVDA will no longer announce "unknown" when opening the quick link menu (Windows+X) and selecting items from this menu. (#8137)
+ - In Windows 10 1803 and later, it is now possible to install add-ons if the "Use Unicode UTF-8 for worldwide language support" feature is enabled. (#8599)
+- Other applications:
+ - NVDA will no longer make iTunes 12.9 and newer completely unusable to interact with. (#8744)
+ - NVDA no longer freezes in the main window of Oracle VirtualBox 5.2 and above. (#9202)
+ - NVDA no longer freezes when you open the context menu for 1Password in the system notification area. (#11017)
+ - NVDA no longer causes Foobar2000 to crash. (#7737)
+ - In lists of some applications, such as Twitter clients, column text longer than 260 characters is now read completely. (#7829)
+ - Mouse tracking is now much more accurate in Notepad and other plain text edit controls when in a document with more than 65535 characters. (#8397)
+- Braille:
+ - Cursor routing for the MDV Lilli Braille display no longer incorrectly moves one braille cell ahead of where it should be. (#7469)
+ - Backward scrolling functionality has been fixed for Freedom Scientific braille displays containing a left bumper bar. (#7713)
+- NVDA itself:
+ - NVDA now uses the correct language when announcing symbols when text is selected. (#7687)
+ - Fixed an issue where the "not checked" state on controls is not reported in speech if the control has previously been half checked. (#6946)
+ - Invalid regular expressions in speech dictionaries no longer completely break speech in NVDA. (#10334)
+ - NVDA no longer exits if there is an error initializing eSpeak. (#10607)
+ - NVDA can now start when its log file is not available. (#10802)
+ - When using a content recognition command (e.g. NVDA+r), NVDA now reports an error message instead of nothing if the navigator object has disappeared. (#7567)
+ - Browseable messages such as showing current formatting when pressing NVDA+f twice quickly no longer fails when NVDA is installed on a path with non-ASCII characters. (#7474)
+ - The log can now be opened with NVDA+F1 when there is no developer info for the current navigator object. (#8613)
+ - Fixed a rare case when saving the configuration may fail to save all profiles. (#16343)
+ - Removed the "Welcome Dialog" entry in the NVDA menu while on secure screens. (#8520)
+
+
 = 2017.3 =
 Highlights of this release include input of contracted braille, support for new Windows OneCore voices available on Windows 10, in-built support for Windows 10 OCR, and many significant improvements regarding Braille and the web.
 

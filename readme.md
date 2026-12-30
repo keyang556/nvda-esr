@@ -1,8 +1,33 @@
-# NVDA
+# NVDA ESR
 
-NVDA is a free, open source screen reader for Microsoft Windows.
-It is developed by NV Access in collaboration with a global community of contributors.
-To learn more about NVDA or download a copy, visit the main [NV Access](http://www.nvaccess.org/) website.
+NVDA ESR (Extended Support Release) is an unofficial, community-maintained continuation of [NVDA 2017.3](https://github.com/nvaccess/nvda/tree/release-2017.3), intended for users who cannot migrate to newer official releases because of their operating system or architecture.
+
+NVDA (NonVisual Desktop Access) is a free and open source screen reader for Microsoft Windows developed by [NV Access](https://www.nvaccess.org/) and the wider NVDA community. This independent project is not an official NV Access release.
+
+This branch maintains NVDA ESR 2017.3.x for Windows XP and Windows Vista. NVDA ESR 2023.3.x, for Windows 7, is maintained in the [legacy-2023.3.4 branch](https://github.com/keyang556/nvda-esr/tree/legacy-2023.3.4). NVDA ESR 2025.x, for Windows 8.1 and 32-bit Windows 10, is maintained in the [master branch](https://github.com/keyang556/nvda-esr/tree/master).
+
+## System requirements
+
+NVDA ESR 2017.3.x retains the original system requirements of NVDA 2017.3: all 32-bit and 64-bit editions of Windows XP, Windows Vista, Windows 7, Windows 8, Windows 8.1 and Windows 10, including server operating systems.
+
+* 32-bit Windows XP requires Service Pack 2 or later.
+* Windows Server 2003 requires Service Pack 1 or later.
+* Windows Vista requires Service Pack 2 and the KB2763674 update.
+
+This does not extend Microsoft's support for obsolete operating systems or guarantee that all security vulnerabilities can be fixed. If your system runs Windows 7 or later, we recommend installing a newer version of NVDA or NVDA ESR instead.
+
+## Maintenance scope
+
+This is a maintenance-only project, not an alternative feature-development branch of NVDA.
+
+* Backport security fixes and bug fixes from subsequent official NVDA releases where applicable.
+* Fix bugs specific to NVDA ESR, including regressions introduced by backports.
+* Preserve the original system requirements and functionality as far as possible.
+* No new features, including feature requests and pull requests for functionality absent from official NVDA. New features from upstream are also outside the scope of ESR.
+
+Please report issues which are specific to NVDA ESR in the [NVDA ESR repository](https://github.com/keyang556/nvda-esr/issues), and not to NV Access.
+
+The rest of this document is the original documentation of NVDA 2017.3 for developers.
 
 ## Key Project Links
 * [NV Access](http://www.nvaccess.org/): The main home of NVDA
@@ -21,10 +46,10 @@ To learn more about NVDA or download a copy, visit the main [NV Access](http://w
 ## Getting the Source Code
 The NVDA project uses the [Git](http://www.git-scm.com/) version control system for its source code and documentation.
 
-The NVDA Git repository is located at https://github.com/nvaccess/nvda.git. You can clone it with the following command, which will place files in a directory named nvda:
+The Git repository of NVDA ESR is located at https://github.com/keyang556/nvda-esr.git. You can clone the branch for NVDA ESR 2017.3.x with the following command, which will place files in a directory named nvda-esr:
 
 ```
-git clone --recursive https://github.com/nvaccess/nvda.git
+git clone --recursive --branch legacy-2017.3 https://github.com/keyang556/nvda-esr.git
 ```
 
 The --recursive option is needed to retrieve various Git submodules we use.
@@ -35,7 +60,7 @@ The NVDA source depends on several other packages to run correctly.
 ### Installed Dependencies
 The following dependencies need to be installed on your system:
 
-* [Python](http://www.python.org/), version 2.7.13, 32 bit
+* [Python](http://www.python.org/), version 2.7.18, 32 bit
 * Microsoft Visual Studio Community 2015 with Update 3:
 	* To download, you will need to [join the Visual Studio Dev Essentials program](https://my.visualstudio.com/Benefits?wt.mc_id=o~msft~vscom~devessentials-hero~30569&campaign=o~msft~vscom~devessentials-hero~30569).
 		After you have joined, Visual Studio Community 2015 with Update 3 will be available on the Downloads tab.
