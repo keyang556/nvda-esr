@@ -46,21 +46,28 @@ function Log($path) { Say "LOG $path"; if (Test-Path $path) { Get-Content -Encod
 $ENTER = 13; $TAB = 9; $ALT = 18; $CTRL = 17
 Get-Service Audiosrv, AudioEndpointBuilder | ForEach-Object { Say "service $($_.Name) $($_.Status)" }
 Say "audio: $([Audio]::Init())"
-# the initial setup of Windows 11 keeps the foreground
-Get-Process WWAHost, CloudExperienceHost*, WebExperienceHost* -ErrorAction SilentlyContinue | ForEach-Object { Say "stopping $($_.Name)"; Stop-Process $_ -Force }; Start-Sleep 1
-Say "$([Environment]::OSVersion.VersionString) $env:PROCESSOR_ARCHITECTURE"
-$launcher = (Get-ChildItem "output\nvda*.exe")[0].FullName
-function Peak($what) { Say "PEAK $what $([Audio]::Peak(2500))" }
-$log = "$env:TEMP\nvda.log"
-if ($scenario -eq "launcher") { Explore $launcher "--debug-logging" }
-else {
-	Start-Process $launcher -ArgumentList "--install-silent" -Wait; $d = (Get-ChildItem "${env:ProgramFiles(x86)}\NVDA\nvda.exe").DirectoryName
-	if ($scenario -eq "ducking") { New-Item -ItemType Directory -Force "$env:APPDATA\nvda" | Out-Null; "schemaVersion = 2`r`n[audio]`r`n`taudioDuckingMode = 1`r`n" | Out-File -Encoding ascii "$env:APPDATA\nvda\nvda.ini" }
-	Explore "$d\nvda.exe" "--debug-logging" }
-$first = if ($variant -eq "dialog") { "NVDA ESR" } elseif ($scenario -eq "launcher") { "'NVDA'" } else { "Welcome" }
-Say "appeared: $(WaitTitle $first 45)"; Peak "first dialog"; Start-Sleep 2; State "first dialog"
-Press @($CTRL); Press @($TAB); Peak "after Tab"; Press @(0x10, $TAB); Peak "after Shift+Tab"
-if ($variant -eq "dialog") { Press @($CTRL); Press @($ENTER); Peak "after Continue"; Start-Sleep 2; State "after Continue"; Press @($TAB); Peak "Tab after Continue" }
-Shot "end"; Log $log
-Get-WinEvent -FilterHashtable @{ LogName = "Application"; ProviderName = "Application Error", "Windows Error Reporting", "Application Hang" } -MaxEvents 6 -ErrorAction SilentlyContinue | Where-Object { $_.Message -match "nvda" } | ForEach-Object { Say "EVENT $($_.Message.Substring(0, [Math]::Min(500, $_.Message.Length)))" }
+# the initial setup of Windows 11 and the start menu keep the foreground
+for ($i = 0; $i -lt 12; $i++) {
+	$f = Title ([Win.U]::GetForegroundWindow()); Say "foreground before: $f"
+	if ($f -notmatch "Microsoft account|Search|Start|CoreWindow|Shell_Experience") { break }
+	Get-Process WWAHost, CloudExperienceHost*, WebExperienceHost*, UserOOBEBroker -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+	Start-Sleep 1; Press @(27); (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 1 }
+$launcher = (Get-ChildItem "output\nvda*.exe")[0].FullName; Say $launcher
+$script:bad = $false
+function Peak($what) { $p = [Audio]::Peak(2500); Say "PEAK $what $p"; $p -gt 0.01 }
+function Check($what, $ok) { Write-Host "CHECK $(if ($ok) { 'ok    ' } else { 'FAILED' }) $scenario $variant $what" }
+$cfg = "$env:TEMP\cfg"; New-Item -ItemType Directory -Force "$cfg\globalPlugins" | Out-Null; Copy-Item ci\tmp\diag.py "$cfg\globalPlugins\diag.py"
+"schemaVersion = 2`r`n[update]`r`n`tautoCheck = False`r`n" | Out-File -Encoding ascii "$cfg\nvda.ini"
+$where, $mode = $scenario -split "-"; [Environment]::SetEnvironmentVariable("ESRDIAG", $mode, "User"); $env:ESRDIAG = $mode
+if ($where -eq "launcher") { $exe = $launcher } else { Start-Process $launcher -ArgumentList "--install-silent" -Wait; $exe = (Get-ChildItem "${env:ProgramFiles(x86)}\NVDA\nvda.exe").FullName }
+$log = "$env:TEMP\test.log"; $a = "--debug-logging --log-file `"$log`" --config-path `"$cfg`""
+if ($mode -eq "natural") { Explore $exe $a } else { Start-Process $exe -ArgumentList $a } # the environment variable is needed
+$next = if ($where -eq "launcher") { "'NVDA' \[" } else { "Welcome" }
+Check "dialog appears" (WaitTitle "NVDA ESR" 45); Check "dialog is spoken" (Peak "dialog"); Start-Sleep 1; State "dialog"
+Check "dialog is in the foreground" ((Title ([Win.U]::GetForegroundWindow())) -match "NVDA ESR")
+Press @($CTRL); Press @($TAB); Check "Tab is spoken" (Peak "Tab"); Press @(0x10, $TAB); Check "Shift+Tab is spoken" (Peak "Shift+Tab")
+Press @($CTRL); Press @($ENTER); Check "next dialog appears" (WaitTitle $next 8); Check "next dialog is spoken" (Peak "next dialog"); State "after Continue"
+Check "ESR dialog is gone" (!(WaitTitle "NVDA ESR" 1)); Check "next dialog is in the foreground" ((Title ([Win.U]::GetForegroundWindow())) -match $next)
+Shot "end"
+if (Test-Path $log) { Get-Content -Encoding UTF8 $log | Select-String "DIAG|^Speaking|^Input|^(ERROR|CRITICAL|WARNING)|Traceback|Error|^  File|NVDA initialized|frozen" | Select-Object -First 90 | ForEach-Object { $l = "$_"; Write-Host "  | $($l.Substring(0, [Math]::Min(230, $l.Length)))" } }
 exit 0
