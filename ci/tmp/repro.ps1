@@ -12,6 +12,16 @@ public delegate bool EnumProc(IntPtr h, IntPtr l);
 [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc p, IntPtr l);
 [DllImport("user32.dll")] public static extern bool IsHungAppWindow(IntPtr h);
 '@
+Add-Type -TypeDefinition @'
+using System; using System.Runtime.InteropServices;
+[Guid("A95664D2-9614-4F35-A746-DE8DB63617E6"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface IEnum { int a(); [PreserveSig] int GetDefaultAudioEndpoint(int f, int r, out IDev d); }
+[Guid("D666063F-1587-4E43-81F1-B948E807363F"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface IDev { [PreserveSig] int Activate(ref Guid i, int c, IntPtr p, [MarshalAs(UnmanagedType.IUnknown)] out object o); }
+[Guid("C02216F6-8C67-4B5B-9D00-D008E73E0064"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface IMeter { [PreserveSig] int GetPeakValue(out float p); }
+[ComImport, Guid("BCDE0395-E52F-467C-8E3D-C4579291692E")] class Enumr { }
+public static class Audio { static IMeter m;
+ public static string Init() { try { IDev d; int r = ((IEnum)new Enumr()).GetDefaultAudioEndpoint(0, 1, out d); if (r != 0) return "no device " + r.ToString("x"); object o; Guid g = typeof(IMeter).GUID; r = d.Activate(ref g, 23, IntPtr.Zero, out o); m = (IMeter)o; return "device ok"; } catch (Exception e) { return "error " + e.Message; } }
+ public static float Peak(int ms) { float best = 0; if (m == null) return -1; for (int i = 0; i < ms / 10; i++) { float p; m.GetPeakValue(out p); if (p > best) best = p; System.Threading.Thread.Sleep(10); } return best; } }
+'@
 $t0 = Get-Date
 function Say($s) { Write-Host ("[{0,5:n1}] {1}" -f ((Get-Date) - $t0).TotalSeconds, $s) }
 function Press([byte[]]$ks) { foreach ($k in $ks) { [Win.U]::keybd_event($k, 0, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 60 }; [array]::Reverse($ks); foreach ($k in $ks) { [Win.U]::keybd_event($k, 0, 2, [UIntPtr]::Zero); Start-Sleep -Milliseconds 60 }; Start-Sleep -Milliseconds 700 }
@@ -33,30 +43,24 @@ function WaitTitle($re, $sec) { for ($i = 0; $i -lt $sec * 4; $i++) { $script:hi
 function Explore($exe, $arguments) { # start it the way a user does, from Explorer
 	$l = "$env:TEMP\start$(Get-Random).lnk"; $sc = (New-Object -ComObject WScript.Shell).CreateShortcut($l); $sc.TargetPath = $exe; $sc.Arguments = $arguments; $sc.Save(); & explorer.exe $l }
 function Log($path) { Say "LOG $path"; if (Test-Path $path) { Get-Content -Encoding UTF8 $path | Where-Object { $_ -notmatch "^(IO|DEBUG) - (?!speech|inputCore)" } | Select-Object -First 260 | ForEach-Object { Write-Host "  | $($_.Substring(0, [Math]::Min(260, $_.Length)))" } } else { Say "  missing" } }
-$ENTER = 13; $TAB = 9; $SPACE = 32; $ALT = 18
-Say "$([Environment]::OSVersion.VersionString) $env:PROCESSOR_ARCHITECTURE explorer: $((Get-Process explorer -ErrorAction SilentlyContinue).Count) uac: $((Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System).EnableLUA)"
-$launcher = (Get-ChildItem "output\nvda*.exe")[0].FullName; Say $launcher
-$esr = "ESR|歡迎|Welcome|'NVDA'"
-if ($scenario -eq "overNew") { # a newer version is installed and running
-	Invoke-WebRequest "https://github.com/keyang556/nvda-esr/releases/download/release-2025.3.4/nvda_2025.3.4.exe" -OutFile "$env:TEMP\new.exe"
-	Start-Process "$env:TEMP\new.exe" -ArgumentList "--install-silent" -Wait
-	$n = (Get-ChildItem "$env:ProgramFiles*\NVDA\nvda.exe" | Select-Object -First 1).FullName; Say "newer NVDA: $n"
-	Explore $n ""; Start-Sleep 20; State "newer NVDA started"; Press @($ENTER); Start-Sleep 3; State "newer NVDA, after Enter"
-	Get-ChildItem "$env:APPDATA\nvda" -ErrorAction SilentlyContinue | ForEach-Object { Say "  config: $($_.Name)" }
-}
-$first = if ($variant -eq "dialog") { "NVDA ESR" } else { "'NVDA'" }
-Explore $launcher $(if ($scenario -eq "debug") { "--debug-logging" } else { "" })
-Say "dialog appeared: $(WaitTitle $first 60)"; Start-Sleep 4; State "launcher started"; Shot "1"
-if ($variant -eq "dialog") { Press @($ENTER); Start-Sleep 5; State "after Continue"; Shot "2" }
-Press @($ALT, 0x41); State "after Alt+A"
-if ($scenario -eq "install") { Press @($ALT, 0x49); Start-Sleep 4; State "install"; Press @($ALT, 0x43); Start-Sleep 25; State "after installing"; Shot "3"; Press @($ENTER); Start-Sleep 15; State "installed copy?"; Shot "4" }
-else { Press @($ALT, 0x43); Start-Sleep 5; State "after Continue running"; Shot "3" }
-Log "$env:TEMP\nvda.log"; Log "$env:TEMP\nvda-old.log"
-if ($scenario -eq "install") {
-	Get-Process | Where-Object { $_.Name -match "nvda" } | Stop-Process -Force; Start-Sleep 2
-	$d = (Get-ChildItem "${env:ProgramFiles(x86)}\NVDA", "$env:ProgramFiles\NVDA" -ErrorAction SilentlyContinue | Where-Object Name -eq "nvda.exe" | Select-Object -First 1).DirectoryName; Say "installed: $d"
-	Explore "$d\nvda_slave.exe" "launchNVDA -r"; Start-Sleep 12; State "started with the desktop shortcut"; Shot "5"; Press @($ENTER); Start-Sleep 4; State "after Continue"; Log "$env:TEMP\nvda.log"
-	Explore "$d\nvda_slave.exe" "launchNVDA -r"; Start-Sleep 14; State "restarted while running"; Shot "6"; Log "$env:TEMP\nvda.log"
-}
+$ENTER = 13; $TAB = 9; $ALT = 18; $CTRL = 17
+Get-Service Audiosrv, AudioEndpointBuilder | ForEach-Object { Say "service $($_.Name) $($_.Status)" }
+Say "audio: $([Audio]::Init())"
+# the initial setup of Windows 11 keeps the foreground
+Get-Process WWAHost, CloudExperienceHost*, WebExperienceHost* -ErrorAction SilentlyContinue | ForEach-Object { Say "stopping $($_.Name)"; Stop-Process $_ -Force }; Start-Sleep 1
+Say "$([Environment]::OSVersion.VersionString) $env:PROCESSOR_ARCHITECTURE"
+$launcher = (Get-ChildItem "output\nvda*.exe")[0].FullName
+function Peak($what) { Say "PEAK $what $([Audio]::Peak(2500))" }
+$log = "$env:TEMP\nvda.log"
+if ($scenario -eq "launcher") { Explore $launcher "--debug-logging" }
+else {
+	Start-Process $launcher -ArgumentList "--install-silent" -Wait; $d = (Get-ChildItem "${env:ProgramFiles(x86)}\NVDA\nvda.exe").DirectoryName
+	if ($scenario -eq "ducking") { New-Item -ItemType Directory -Force "$env:APPDATA\nvda" | Out-Null; "schemaVersion = 2`r`n[audio]`r`n`taudioDuckingMode = 1`r`n" | Out-File -Encoding ascii "$env:APPDATA\nvda\nvda.ini" }
+	Explore "$d\nvda.exe" "--debug-logging" }
+$first = if ($variant -eq "dialog") { "NVDA ESR" } elseif ($scenario -eq "launcher") { "'NVDA'" } else { "Welcome" }
+Say "appeared: $(WaitTitle $first 45)"; Peak "first dialog"; Start-Sleep 2; State "first dialog"
+Press @($CTRL); Press @($TAB); Peak "after Tab"; Press @(0x10, $TAB); Peak "after Shift+Tab"
+if ($variant -eq "dialog") { Press @($CTRL); Press @($ENTER); Peak "after Continue"; Start-Sleep 2; State "after Continue"; Press @($TAB); Peak "Tab after Continue" }
+Shot "end"; Log $log
 Get-WinEvent -FilterHashtable @{ LogName = "Application"; ProviderName = "Application Error", "Windows Error Reporting", "Application Hang" } -MaxEvents 6 -ErrorAction SilentlyContinue | Where-Object { $_.Message -match "nvda" } | ForEach-Object { Say "EVENT $($_.Message.Substring(0, [Math]::Min(500, $_.Message.Length)))" }
 exit 0

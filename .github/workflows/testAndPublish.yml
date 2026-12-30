@@ -16,13 +16,8 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-2022, windows-2025, windows-11-arm]
-        scenario: [plain, debug, install, overNew]
-        variant: [dialog]
-        include:
-        - { os: windows-2025, scenario: plain, variant: old }
-        - { os: windows-11-arm, scenario: plain, variant: old }
-        - { os: windows-11-arm, scenario: install, variant: old }
-        - { os: windows-2025, scenario: overNew, variant: old }
+        scenario: [launcher, installed, ducking]
+        variant: [dialog, old]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12
     steps:
@@ -33,5 +28,7 @@ jobs:
         path: output
         run-id: ${{ matrix.variant == 'dialog' && '52679480570' || '52673684035' }}
         github-token: ${{ github.token }}
+    - uses: LABSN/sound-ci-helpers@v1
+      continue-on-error: true
     - run: ci/tmp/repro.ps1 -scenario ${{ matrix.scenario }} -variant ${{ matrix.variant }}
       shell: pwsh
