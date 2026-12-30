@@ -1,6 +1,6 @@
 #winUser.py
 #A part of NonVisual Desktop Access (NVDA)
-#Copyright (C) 2006-2007 NVDA Contributors <http://www.nvda-project.org/>
+#Copyright (C) 2006-2017 NV Access Limited, Babbage B.V.
 #This file is covered by the GNU General Public License.
 #See the file COPYING for more details.
 
@@ -130,8 +130,8 @@ VK_LBUTTON=1
 VK_RBUTTON=2
 VK_CANCEL=3
 VK_MBUTTON=4
-VK_XBUTTON=15
-VK_XBUTTON=26
+VK_XBUTTON1=5
+VK_XBUTTON2=6
 VK_BACK=8
 VK_TAB=9
 VK_CLEAR=12
@@ -322,9 +322,15 @@ def MAKEWORD(lo,hi):
 
 def LOWORD(long):
 	return long&0xFFFF
- 
+
 def HIWORD(long):
 	return long>>16
+
+def GET_X_LPARAM(lp):
+	return c_short(LOWORD(lp)).value
+
+def GET_Y_LPARAM(lp):
+	return c_short(HIWORD(lp)).value
 
 def MAKELONG(lo,hi):
 	return (hi<<16)+lo
@@ -513,6 +519,11 @@ def VkKeyScanEx(ch, hkl):
 def ScreenToClient(hwnd, x, y):
 	point = POINT(x, y)
 	user32.ScreenToClient(hwnd, byref(point))
+	return point.x, point.y
+
+def ClientToScreen(hwnd, x, y):
+	point = POINT(x, y)
+	user32.ClientToScreen(hwnd, byref(point))
 	return point.x, point.y
 
 class STICKYKEYS(Structure):
