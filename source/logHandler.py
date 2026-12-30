@@ -329,7 +329,13 @@ def initialize(shouldDoRemoteLogging=False):
 			except (IOError, WindowsError):
 				pass # Probably log does not exist, don't care.
 			# Our FileHandler always outputs in UTF-8.
-			logHandler = FileHandler(globalVars.appArgs.logFileName, mode="wt")
+			try:
+				logHandler = FileHandler(globalVars.appArgs.logFileName, mode="wt")
+			except IOError:
+				# if log cannot be opened, we use NullHandler to avoid logging preserving logger behaviour
+				# and set log filename to None to inform logViewer about it
+				globalVars.appArgs.logFileName = None
+				logHandler = logging.NullHandler()
 	else:
 		logHandler = RemoteHandler()
 		logFormatter = Formatter("%(codepath)s:\n%(message)s")

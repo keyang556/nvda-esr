@@ -15,6 +15,7 @@ import re
 import baseObject
 import config
 import controlTypes
+from logHandler import log
 
 class Field(dict):
 	"""Provides information about a piece of text."""
@@ -427,6 +428,9 @@ class TextInfo(baseObject.AutoPropertyObject):
 				chunkInfo.setEndPoint(self,"endToEnd")
 			yield chunkInfo.text
 			unitInfo.collapse(end=True)
+			if unitInfo.compareEndPoints(chunkInfo,"startToEnd")<0:
+				log.debugWarning("Could not move TextInfo completely to end, breaking")
+				break
 
 	def getControlFieldSpeech(self, attrs, ancestorAttrs, fieldType, formatConfig=None, extraDetail=False, reason=None):
 		# Import late to avoid circular import.

@@ -568,6 +568,14 @@ def winEventCallback(handle,eventID,window,objectID,childID,threadID,timestamp):
 				window=tempWindow
 
 		windowClassName=winUser.getClassName(window)
+		# Excel produces UI automation events
+		# Which are proxied by Windows into MSAA winEvents.
+		# However in certain builds of Excel 2016
+		# calling UIAHasServerSideProvider on the EXCEL7 window in responce to these events
+		# causes a freeze of several seconds.
+		# As we don't need these MSAA events for our Excel support, just ignore them early.
+		if windowClassName=="EXCEL7" and objectID>0:
+			return
 		#At the moment we can't handle show, hide or reorder events on Mozilla Firefox Location bar,as there are just too many of them
 		#Ignore show, hide and reorder on MozillaDropShadowWindowClass windows.
 		if windowClassName.startswith('Mozilla') and eventID in (winUser.EVENT_OBJECT_SHOW,winUser.EVENT_OBJECT_HIDE,winUser.EVENT_OBJECT_REORDER) and childID<0:
@@ -950,7 +958,12 @@ def findGroupboxObject(obj):
 				return
 			if groupObj.IAccessibleRole==oleacc.ROLE_SYSTEM_GROUPING and left>=groupLeft and (left+width)<=(groupLeft+groupWidth) and top>=groupTop and (top+height)<=(groupTop+groupHeight):
 				return groupObj
-		prevWindow=winUser.getPreviousWindow(prevWindow)
+		tempWindow=winUser.getPreviousWindow(prevWindow)
+		if tempWindow==prevWindow:
+			# In rare cases (e.g. HWND 65554 "Message"), getPreviousWindow can return
+			# the window passed to it, causing an infinite loop.
+			break
+		prevWindow=tempWindow
 
 def getRecursiveTextFromIAccessibleTextObject(obj,startOffset=0,endOffset=-1):
 	if not isinstance(obj,IAccessibleText):

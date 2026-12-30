@@ -59,13 +59,13 @@ class CharacterRangeStruct(ctypes.Structure):
 		('cpMax',ctypes.c_long),
 	]
 
-class TextRangeStruct(ctypes.Structure):
-	_fields_=[
-		('chrg',CharacterRangeStruct),
-		('lpstrText',ctypes.c_char_p),
-	]
-
 class ScintillaTextInfo(textInfos.offsets.OffsetsTextInfo):
+
+	class TextRangeStruct(ctypes.Structure):
+		_fields_=[
+			('chrg',CharacterRangeStruct),
+			('lpstrText',ctypes.c_char_p),
+		]
 
 	def _getOffsetFromPoint(self,x,y):
 		x, y = winUser.ScreenToClient(self.obj.windowHandle, x, y)
@@ -157,7 +157,7 @@ class ScintillaTextInfo(textInfos.offsets.OffsetsTextInfo):
 
 	def _getTextRange(self,start,end):
 		bufLen=(end-start)+1
-		textRange=TextRangeStruct()
+		textRange=self.TextRangeStruct()
 		textRange.chrg.cpMin=start
 		textRange.chrg.cpMax=end
 		processHandle=self.obj.processHandle

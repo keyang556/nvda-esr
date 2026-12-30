@@ -46,6 +46,9 @@ class LogViewer(wx.Frame):
 		self.outputCtrl.SetFocus()
 
 	def refresh(self, evt=None):
+		# Ignore if log is not initialized
+		if globalVars.appArgs.logFileName is None:
+			return
 		pos = self.outputCtrl.GetInsertionPoint()
 		# Append new text to the output control which has been written to the log file since the last refresh.
 		try:
