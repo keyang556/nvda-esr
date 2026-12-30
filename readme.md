@@ -4,20 +4,20 @@ NVDA ESR (Extended Support Release) is an unofficial, community-maintained conti
 
 NVDA (NonVisual Desktop Access) is a free and open source screen reader for Microsoft Windows developed by [NV Access](https://www.nvaccess.org/) and the wider NVDA community. This independent project is not an official NV Access release.
 
-This branch maintains NVDA ESR 2023.3.x for Windows 7. NVDA ESR 2025.x, for Windows 8.1 and 32-bit Windows 10, is maintained in the [master branch](https://github.com/keyang556/nvda-esr/tree/master).
+This branch maintains NVDA ESR 2023.3.x for Windows 7. NVDA ESR 2025.x, for Windows 8.1 and 32-bit Windows 10, is maintained in the [master branch](https://github.com/keyang556/nvda-esr/tree/master). NVDA ESR 2017.3.x, for Windows XP and Windows Vista, is maintained in the [legacy-2017.3 branch](https://github.com/keyang556/nvda-esr/tree/legacy-2017.3).
 
 ## Which version should I use?
 
 | Your system | Recommended version | For testing |
 |---|---|---|
 | 64-bit Windows 10 or 11, and Windows Server 2016 or later, which meet the requirements of NVDA 2026.1 | [Latest official NVDA](https://www.nvaccess.org/download/) | |
-| Windows 8.1, 32-bit Windows 10, Windows 10 on ARM64, and Windows Server 2012 R2 | [NVDA ESR 2025.3.4](https://github.com/keyang556/nvda-esr/releases/latest) | [2025.4beta1](https://github.com/keyang556/nvda-esr/releases/tag/release-2025.4beta1) |
+| Windows 8.1, 32-bit Windows 10, Windows 10 on ARM64, and Windows Server 2012 R2 | [NVDA ESR 2025.3.4](https://github.com/keyang556/nvda-esr/releases/latest) | [2025.4beta2](https://github.com/keyang556/nvda-esr/releases/tag/release-2025.4beta2) |
 | Windows 7 Service Pack 1, Windows 8, Windows Server 2008 R2 Service Pack 1, and Windows Server 2012 | No stable NVDA ESR release yet | [2023.3.5beta1](https://github.com/keyang556/nvda-esr/releases/tag/release-2023.3.5beta1) |
-| Windows XP and Windows Vista | Not supported by NVDA ESR yet | |
+| Windows XP, Windows Vista, Windows Server 2003, and Windows Server 2008 | No stable NVDA ESR release yet | [2017.3.1beta1](https://github.com/keyang556/nvda-esr/releases/tag/release-2017.3.1beta1) |
 
 NVDA ESR 2025.3.4 is the latest stable release. Beta releases are for testing only, and may contain bugs. Install a beta only if you can go back to another version.
 
-Support for Windows XP and Windows Vista has not been integrated yet, so no current release of NVDA ESR runs on them.
+32-bit Windows XP requires Service Pack 2 or later, and Windows Vista requires Service Pack 2 and an update. See the [system requirements of NVDA ESR 2017.3.x](https://github.com/keyang556/nvda-esr/tree/legacy-2017.3#system-requirements) for details.
 
 ## System requirements
 
