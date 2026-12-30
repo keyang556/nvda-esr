@@ -27,6 +27,7 @@ Please responsibly disclose security issues following NVDA's [security policy ht
 == Changes ==
 - When NVDA ESR starts on Windows 7 Service Pack 1 or later, it asks whether to continue and offers to open the download page for a newer version of NVDA.
 - The NVDA installer no longer plays a sound when launched. (#14068)
+- The audio ducking option is now only available if NVDA has UI Access privilege, which audio ducking requires. NVDA ESR does not have this privilege as it is not signed, so the option is no longer shown. (#12456)
 
 == Bug Fixes ==
 - Notepad++ and other Scintilla based editors:
