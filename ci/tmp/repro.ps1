@@ -70,24 +70,29 @@ $cfg = "$env:PUBLIC\cfg"; New-Item -ItemType Directory -Force "$cfg\globalPlugin
 Start-Process $launcher -ArgumentList "--install-silent" -Wait; $exe = (Get-ChildItem "${env:ProgramFiles(x86)}\NVDA\nvda.exe").FullName
 $log = "$cfg\test.log"; $a = "--debug-logging --log-file $log --config-path $cfg"; icacls $cfg /grant "Everyone:(OI)(CI)F" /T | Out-Null
 $shellIL = [IL]::Get((Get-Process explorer)[0].Id); Say "integrity of explorer: $shellIL"
+# A standard user, without administrator rights
+Copy-Item $launcher "$env:PUBLIC\esr.exe"; $pw = "Aa1!" + [guid]::NewGuid().ToString("N"); $sec = ConvertTo-SecureString $pw -AsPlainText -Force
+New-LocalUser -Name esruser -Password $sec | Out-Null; Add-LocalGroupMember -SID S-1-5-32-545 -Member esruser -ErrorAction SilentlyContinue
+$cred = New-Object Management.Automation.PSCredential "$env:COMPUTERNAME\esruser", $sec
+$isLauncher = $scenario -match "launcher"; $start = if ($isLauncher) { "$env:PUBLIC\esr.exe" } else { $exe }; $next = if ($isLauncher) { "'NVDA' \[" } else { "Welcome|歡迎" }; $most = if ($isLauncher) { 10 } else { 30 }
 $cores = [Environment]::ProcessorCount; $bad = 0; $nested = 0; $n = 0; $env0 = 0; $begin = Get-Date
-while (((Get-Date) - $begin).TotalSeconds -lt 300 -and $n -lt 30) {
+while (((Get-Date) - $begin).TotalSeconds -lt 300 -and $n -lt $most) {
 	Get-Process WindowsTerminal, wsl, WWAHost -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -match "wsl" -or $_.Name -ne "WindowsTerminal" } | Stop-Process -Force -ErrorAction SilentlyContinue
 	$n++; Remove-Item $log -ErrorAction SilentlyContinue
 	$load = @(); if ($n % 2 -eq 0) { $load = 1..$cores | ForEach-Object { Start-Process pwsh -ArgumentList "-NoProfile", "-Command", "`$e=(Get-Date).AddSeconds(40); while ((Get-Date) -lt `$e) {}" -PassThru -WindowStyle Hidden } }
-	if ($scenario -match "limited" -and $shellIL -ne "2000") { runas /trustlevel:0x20000 "`"$exe`" $a" | Out-Null } else { Explore $exe $a }
+	Start-Process $start -ArgumentList $a -Credential $cred -LoadUserProfile -WorkingDirectory $env:PUBLIC
 	$seen = WaitTitle "NVDA ESR" 40; Start-Sleep -Milliseconds 900; $h = [Win.U]::GetForegroundWindow(); $fg = (Title $h) -match "NVDA ESR"
-	$p = Get-Process nvda -ErrorAction SilentlyContinue | Select-Object -First 1; $il = if ($p) { [IL]::Get($p.Id) }; $kl = [IL]::Layout($h)
-	Press @($CTRL); Press @($TAB); Press @(0x10, $TAB); $fg2 = (Title ([Win.U]::GetForegroundWindow())) -match "NVDA ESR"; Press @($ENTER); $ok = WaitTitle "Welcome|歡迎" 12
+	$p = Get-Process nvda, nvda_noUIAccess -ErrorAction SilentlyContinue | Select-Object -First 1; $il = if ($p) { [IL]::Get($p.Id) }; $kl = [IL]::Layout($h)
+	Press @($CTRL); Press @($TAB); Press @(0x10, $TAB); $fg2 = (Title ([Win.U]::GetForegroundWindow())) -match "NVDA ESR"; Press @($ENTER); $ok = WaitTitle $next 12
 	$l = @(if (Test-Path $log) { Get-Content -Encoding UTF8 $log }); $st = "$($l -match 'DIAG dialog requested')" -replace ".*stack: ", ""
 	$isNested = $st -ne "<module> > main > MainLoop > MainLoop > <lambda> > ask > stackNames"; if ($isNested) { $nested++ }
 	$tabs = @($l -match "^Speaking.*Alt\+[cd]").Count
 	if (!$ok) { if ($fg -and $fg2) { $bad++ } else { $env0++ } }
-	Say "START $n load=$($load.Count) il=$il layout=$kl dialog=$seen foreground=$fg/$fg2 spoken=$tabs next=$ok nested=$isNested $(if ($isNested) { $st })"
+	Say "START $n load=$($load.Count) il=$il layout=$kl dialog=$seen foreground=$fg/$fg2 spoken=$tabs next=$ok ducking=$(@($l -match "DIAG _setDuckingState end").Count)/$(@($l -match "DIAG _setDuckingState\(").Count) nested=$isNested $(if ($isNested) { $st })"
 	if (!$ok) { State "failure"; $l | Select-Object -Last 25 | ForEach-Object { Write-Host "  | $($_.Substring(0, [Math]::Min(200, $_.Length)))" }; if ($bad + $env0 -le 3) { Shot "fail$n" } }
-	if ($n -eq 1) { $l -match "^Speaking|^(ERROR|WARNING|CRITICAL)|Error|DIAG" | Select-Object -First 30 | ForEach-Object { Write-Host "  1| $($_.Substring(0, [Math]::Min(200, $_.Length)))" } }
+	if ($n -eq 1) { $l -match "^Speaking|^(ERROR|WARNING|CRITICAL)|Error|DIAG" | Select-Object -First 45 | ForEach-Object { Write-Host "  1| $($_.Substring(0, [Math]::Min(200, $_.Length)))" } }
 	$load | Stop-Process -Force -ErrorAction SilentlyContinue
-	Start-Process $exe -ArgumentList "--quit" -Wait; Start-Sleep -Milliseconds 500; $left = @(Get-Process nvda -ErrorAction SilentlyContinue); if ($left) { Say "still running after --quit"; $left | Stop-Process -Force -ErrorAction SilentlyContinue }
+	Start-Process $exe -ArgumentList "--quit" -Wait; Start-Sleep -Milliseconds 500; $left = @(Get-Process nvda, nvda_noUIAccess -ErrorAction SilentlyContinue); if ($left) { Say "still running after --quit"; $left | Stop-Process -Force -ErrorAction SilentlyContinue }
 }
 Say "TOTAL $scenario $variant starts=$n failed=$bad lostForeground=$env0 nested=$nested"
 exit 0
