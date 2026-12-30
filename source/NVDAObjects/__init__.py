@@ -26,6 +26,8 @@ import treeInterceptorHandler
 import braille
 import globalPluginHandler
 import brailleInput
+from utils.security import _isObjectBelowLockScreen, objectBelowLockScreenAndWindowsIsLocked
+from winAPI.sessionTracking import isLockScreenModeActive
 
 class NVDAObjectTextInfo(textInfos.offsets.OffsetsTextInfo):
 	"""A default TextInfo which is used to enable text review of information about widgets that don't support text content.
@@ -89,6 +91,12 @@ class DynamicNVDAObjectType(baseObject.ScriptableObject.__class__):
 			if "chooseNVDAObjectOverlayClasses" in plugin.__class__.__dict__:
 				plugin.chooseNVDAObjectOverlayClasses(obj, clsList)
 
+		# After all other mutation has finished,
+		# add LockScreenObject if Windows is locked.
+		# LockScreenObject must become the first class to be resolved,
+		# i.e. insertion order of 0.
+		self._insertLockScreenObject(clsList)
+
 		# Determine the bases for the new class.
 		bases=[]
 		for index in xrange(len(clsList)):
@@ -138,6 +146,14 @@ class DynamicNVDAObjectType(baseObject.ScriptableObject.__class__):
 		This should be called when a plugin is unloaded so that any used overlay classes in the unloaded plugin can be garbage collected.
 		"""
 		cls._dynamicClassCache.clear()
+
+	def _insertLockScreenObject(self, clsList):
+		"""Inserts LockScreenObject to the start of the clsList if Windows is locked.
+		"""
+		if isLockScreenModeActive():
+			from .lockscreen import LockScreenObject
+			# This must be resolved first to prevent object navigation outside of the lockscreen.
+			clsList.insert(0, LockScreenObject)
 
 class NVDAObject(baseObject.ScriptableObject):
 	"""NVDA's representation of a single control/widget.
@@ -921,6 +937,10 @@ Tries to force this object to take the focus.
 			info=NVDAObjectTextInfo(self,textInfos.POSITION_FIRST)
 		except LookupError:
 			return
+		# This event may fire on the lock screen, as such
+		# ensure the target TextInfo does not contain secure information.
+		if objectBelowLockScreenAndWindowsIsLocked(info.obj):
+			return
 		if config.conf["reviewCursor"]["followMouse"]:
 			api.setReviewPosition(info)
 		info.expand(info.unit_mouseChunk)
@@ -1174,3 +1194,11 @@ This code is executed if a gain focus event is received by this object.
 			return True
 		else:
 			return False
+
+	def _get_isBelowLockScreen(self):
+		"""Whether Windows is locked and this object is below the lock screen.
+		@rtype: bool
+		"""
+		if not isLockScreenModeActive():
+			return False
+		return _isObjectBelowLockScreen(self)

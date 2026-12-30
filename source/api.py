@@ -24,6 +24,7 @@ import eventHandler
 import braille
 import watchdog
 import appModuleHandler
+from utils.security import objectBelowLockScreenAndWindowsIsLocked
 
 #User functions
 
@@ -49,6 +50,8 @@ def setForegroundObject(obj):
 """
 	if not isinstance(obj,NVDAObjects.NVDAObject):
 		return False
+	if objectBelowLockScreenAndWindowsIsLocked(obj):
+		return False
 	globalVars.foregroundObject=obj
 	return True
 
@@ -59,6 +62,8 @@ Before overriding the last object, this function calls event_loseFocus on the ob
 @type obj: NVDAObjects.NVDAObject
 """
 	if not isinstance(obj,NVDAObjects.NVDAObject):
+		return False
+	if objectBelowLockScreenAndWindowsIsLocked(obj):
 		return False
 	if globalVars.focusObject:
 		eventHandler.executeEvent("loseFocus",globalVars.focusObject)
@@ -156,15 +161,24 @@ def getMouseObject():
 	return globalVars.mouseObject
 
 def setMouseObject(obj):
-	"""Tells NVDA to remember the given object as the object that is directly under the mouse"""
+	"""Tells NVDA to remember the given object as the object that is directly under the mouse
+@returns: True if the object was set, False if it can't be used because it is below the lock screen.
+@rtype: bool
+"""
+	if objectBelowLockScreenAndWindowsIsLocked(obj):
+		return False
 	globalVars.mouseObject=obj
+	return True
 
 def getDesktopObject():
 	"""Get the desktop object"""
 	return globalVars.desktopObject
 
 def setDesktopObject(obj):
-	"""Tells NVDA to remember the given object as the desktop object"""
+	"""Tells NVDA to remember the given object as the desktop object.
+	We cannot prevent setting this when objectBelowLockScreenAndWindowsIsLocked is True,
+	as NVDA needs to set the desktopObject on start, and NVDA may start from the lockscreen.
+	"""
 	globalVars.desktopObject=obj
 
 def getReviewPosition():
@@ -179,11 +193,16 @@ def getReviewPosition():
 
 def setReviewPosition(reviewPosition,clearNavigatorObject=True):
 	"""Sets a TextInfo instance as the review position. if clearNavigatorObject is true, It sets the current navigator object to None so that the next time the navigator object is asked for it fetches it from the review position.
+@returns: True if the review position was set, False if it can't be used because it is below the lock screen.
+@rtype: bool
 	"""
+	if objectBelowLockScreenAndWindowsIsLocked(reviewPosition.obj):
+		return False
 	globalVars.reviewPosition=reviewPosition.copy()
 	globalVars.reviewPositionObj=reviewPosition.obj
 	if clearNavigatorObject: globalVars.navigatorObject=None
 	braille.handler.handleReviewMove()
+	return True
 
 def getNavigatorObject():
 	"""Gets the current navigator object. Navigator objects can be used to navigate around the operating system (with the number pad) with out moving the focus. If the navigator object is not set, it fetches it from the review position. 
@@ -200,7 +219,10 @@ def getNavigatorObject():
 				obj=globalVars.reviewPosition.NVDAObjectAtStart
 			except (NotImplementedError,LookupError):
 				obj=globalVars.reviewPosition.obj
-		globalVars.navigatorObject=getattr(obj,'rootNVDAObject',None) or obj
+		obj=getattr(obj,'rootNVDAObject',None) or obj
+		if objectBelowLockScreenAndWindowsIsLocked(obj):
+			return globalVars.navigatorObject
+		globalVars.navigatorObject=obj
 		return globalVars.navigatorObject
 
 def setNavigatorObject(obj,isFocus=False):
@@ -209,8 +231,12 @@ def setNavigatorObject(obj,isFocus=False):
 @type obj: NVDAObjects.NVDAObject  
 @param isFocus: true if the navigator object was set due to a focus change.
 @type isFocus: bool
+@returns: True if the navigator object was set, False otherwise.
+@rtype: bool
 """
 	if not isinstance(obj,NVDAObjects.NVDAObject):
+		return False
+	if objectBelowLockScreenAndWindowsIsLocked(obj):
 		return False
 	globalVars.navigatorObject=obj
 	oldPos=globalVars.reviewPosition
@@ -228,6 +254,7 @@ def setNavigatorObject(obj,isFocus=False):
 			globalVars.reviewPosition=obj.treeInterceptor.makeTextInfo(textInfos.POSITION_CARET)
 			globalVars.reviewPositionObj=globalVars.reviewPosition
 	eventHandler.executeEvent("becomeNavigatorObject",obj)
+	return True
 
 def isTypingProtected():
 	"""Checks to see if key echo should be suppressed because the focus is currently on an object that has its protected state set.

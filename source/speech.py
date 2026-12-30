@@ -27,6 +27,7 @@ import queueHandler
 import speechDictHandler
 import characterProcessing
 import languageHandler
+from utils.security import objectBelowLockScreenAndWindowsIsLocked
 
 speechMode_off=0
 speechMode_beeps=1
@@ -258,6 +259,8 @@ def _speakSpellingGen(text,locale,useCharacterDescriptions):
 		if args: buf.append(args)
 
 def speakObjectProperties(obj,reason=controlTypes.REASON_QUERY,index=None,**allowedProperties):
+	if objectBelowLockScreenAndWindowsIsLocked(obj):
+		return
 	#Fetch the values for all wanted properties
 	newPropertyValues={}
 	positionInfo=None
@@ -328,6 +331,8 @@ def _speakPlaceholderIfEmpty(info, obj, reason):
 	return False
 
 def speakObject(obj,reason=controlTypes.REASON_QUERY,index=None):
+	if objectBelowLockScreenAndWindowsIsLocked(obj):
+		return
 	from NVDAObjects import NVDAObjectTextInfo
 	role=obj.role
 	# Choose when we should report the content of this object's textInfo, rather than just the object's value

@@ -18,6 +18,7 @@ from logHandler import log
 import gui
 import speech
 import braille
+from utils.security import isRunningOnSecureDesktop
 
 # From urlmon.h
 URL_MK_UNIFORM = 1
@@ -42,6 +43,14 @@ def browseableMessage(message,title=None , isHtml=False):
 	@param isHtml: Whether the message is html
 	@type isHtml: boolean
 	"""
+	if isRunningOnSecureDesktop():
+		log.warning(
+			"While on secure screens browsable messages can not be used."
+			" The browsable message window creates a security risk."
+			" Attempted to open message with title: %r" % title
+		)
+		return
+
 	htmlFileName  = os.path.realpath( u'message.html' )
 	if not os.path.isfile(htmlFileName ): 
 		raise LookupError(htmlFileName )

@@ -16,6 +16,7 @@ from logHandler import log
 import globalPluginHandler
 import config
 import winUser
+from utils.security import objectBelowLockScreenAndWindowsIsLocked
 
 #Some dicts to store event counts by name and or obj
 _pendingEventCountsByName={}
@@ -33,7 +34,7 @@ def queueEvent(eventName,obj,**kwargs):
 	@type eventName: string
 	"""
 	global lastQueuedFocusObject
-	if eventName=="gainFocus":
+	if eventName=="gainFocus" and not objectBelowLockScreenAndWindowsIsLocked(obj):
 		lastQueuedFocusObject=obj
 	with _pendingEventCountsLock:
 		_pendingEventCountsByName[eventName]=_pendingEventCountsByName.get(eventName,0)+1
@@ -133,6 +134,8 @@ def executeEvent(eventName,obj,**kwargs):
 	@type obj: L{NVDAObjects.NVDAObject}
 	@param kwargs: Additional event parameters as keyword arguments.
 	"""
+	if objectBelowLockScreenAndWindowsIsLocked(obj):
+		return
 	try:
 		sleepMode=obj.sleepMode
 		if eventName=="gainFocus" and not doPreGainFocus(obj,sleepMode=sleepMode):
@@ -145,11 +148,24 @@ def executeEvent(eventName,obj,**kwargs):
 		log.exception("error executing event: %s on %s with extra args of %s"%(eventName,obj,kwargs))
 
 def doPreGainFocus(obj,sleepMode=False):
+	from IAccessibleHandler import SecureDesktopNVDAObject
+	if objectBelowLockScreenAndWindowsIsLocked(obj):
+		return False
 	oldForeground=api.getForegroundObject()
 	oldFocus=api.getFocusObject()
 	oldTreeInterceptor=oldFocus.treeInterceptor if oldFocus else None
-	api.setFocusObject(obj)
-	if globalVars.focusDifferenceLevel<=1:
+	if not api.setFocusObject(obj):
+		return False
+	if (
+		globalVars.focusDifferenceLevel<=1
+		# This object should not set off a foreground event.
+		# SecureDesktopNVDAObject uses a gainFocus event to trigger NVDA
+		# to sleep as the secure instance of NVDA starts for the
+		# secure desktop.
+		# The newForeground object fetches from the User Desktop,
+		# not the secure desktop.
+		and not isinstance(obj,SecureDesktopNVDAObject)
+	):
 		newForeground=api.getDesktopObject().objectInForeground()
 		if not newForeground:
 			log.debugWarning("Can not get real foreground, resorting to focus ancestors")
@@ -158,7 +174,8 @@ def doPreGainFocus(obj,sleepMode=False):
 				newForeground=ancestors[1]
 			else:
 				newForeground=obj
-		api.setForegroundObject(newForeground)
+		if not api.setForegroundObject(newForeground):
+			return False
 		executeEvent('foreground',newForeground)
 	if sleepMode: return True
 	#Fire focus entered events for all new ancestors of the focus if this is a gainFocus event

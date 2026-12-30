@@ -3,6 +3,7 @@ import tones
 import controlTypes
 import textInfos
 import speech
+from utils.security import objectBelowLockScreenAndWindowsIsLocked
 
 class ScreenExplorer(object):
 
@@ -27,7 +28,8 @@ class ScreenExplorer(object):
 			self._obj=obj
 			hasNewObj=True
 			if self.updateReview:
-				api.setNavigatorObject(obj)
+				if not api.setNavigatorObject(obj):
+					return
 		else:
 			obj=self._obj
 		pos=None
@@ -49,11 +51,15 @@ class ScreenExplorer(object):
 		if pos and self.updateReview:
 			api.setReviewPosition(pos)
 		speechCanceled=False
-		if hasNewObj:
+		if hasNewObj and not objectBelowLockScreenAndWindowsIsLocked(obj):
 			speech.cancelSpeech()
 			speechCanceled=True
 			speech.speakObject(obj)
-		if pos  and (new or not self._pos or pos.__class__!=self._pos.__class__ or pos.compareEndPoints(self._pos,"startToStart")!=0 or pos.compareEndPoints(self._pos,"endToEnd")!=0):
+		if (
+			pos
+			and (new or not self._pos or pos.__class__!=self._pos.__class__ or pos.compareEndPoints(self._pos,"startToStart")!=0 or pos.compareEndPoints(self._pos,"endToEnd")!=0)
+			and not objectBelowLockScreenAndWindowsIsLocked(pos.obj)
+		):
 				self._pos=pos
 				if not speechCanceled:
 					speech.cancelSpeech()

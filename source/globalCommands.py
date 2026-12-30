@@ -41,6 +41,7 @@ import characterProcessing
 from baseObject import ScriptableObject
 import core
 import winVersion
+from utils.security import objectBelowLockScreenAndWindowsIsLocked
 
 #: Script category for text review commands.
 # Translators: The name of a category of NVDA commands.
@@ -689,6 +690,8 @@ class GlobalCommands(ScriptableObject):
 
 	def script_moveMouseToNavigatorObject(self,gesture):
 		obj=api.getNavigatorObject() 
+		if objectBelowLockScreenAndWindowsIsLocked(obj):
+			return
 		try:
 			p=api.getReviewPosition().pointAtStart
 		except (NotImplementedError, LookupError):
@@ -715,8 +718,8 @@ class GlobalCommands(ScriptableObject):
 		# Translators: Reported when attempting to move the navigator object to the object under mouse pointer.
 		ui.message(_("Move navigator object to mouse"))
 		obj=api.getMouseObject()
-		api.setNavigatorObject(obj)
-		speech.speakObject(obj)
+		if api.setNavigatorObject(obj):
+			speech.speakObject(obj)
 	# Translators: Input help mode message for move navigator object to mouse command.
 	script_moveNavigatorObjectToMouse.__doc__=_("Sets the navigator object to the current object under the mouse pointer and speaks it")
 	script_moveNavigatorObjectToMouse.category=SCRCAT_MOUSE
@@ -770,6 +773,8 @@ class GlobalCommands(ScriptableObject):
 			# but there is no current navigator object.
 			speech.speakMessage(_("No navigator object"))
 			return
+		if objectBelowLockScreenAndWindowsIsLocked(curObject):
+			return
 		if scriptHandler.getLastScriptRepeatCount()>=1:
 			if curObject.TextInfo!=NVDAObjectTextInfo:
 				textList=[]
@@ -803,8 +808,11 @@ class GlobalCommands(ScriptableObject):
 	script_navigatorObject_current.category=SCRCAT_OBJECTNAVIGATION
 
 	def script_navigatorObject_currentDimensions(self,gesture):
+		reviewPosition=api.getReviewPosition()
+		if objectBelowLockScreenAndWindowsIsLocked(reviewPosition.obj):
+			return
 		count=scriptHandler.getLastScriptRepeatCount()
-		locationText=api.getReviewPosition().locationText if count==0 else None
+		locationText=reviewPosition.locationText if count==0 else None
 		if not locationText:
 			locationText=api.getNavigatorObject().locationText
 		if not locationText:
@@ -822,7 +830,8 @@ class GlobalCommands(ScriptableObject):
 			pos=obj.makeTextInfo(textInfos.POSITION_CARET)
 		except (NotImplementedError,RuntimeError):
 			pos=obj.makeTextInfo(textInfos.POSITION_FIRST)
-		api.setReviewPosition(pos)
+		if not api.setReviewPosition(pos):
+			return
 		# Translators: Reported when attempting to move the navigator object to focus.
 		speech.speakMessage(_("Move to focus"))
 		speech.speakObject(obj,reason=controlTypes.REASON_FOCUS)
@@ -837,6 +846,8 @@ class GlobalCommands(ScriptableObject):
 			# 1. There is no focusable object e.g. cannot use tab and shift tab to move to controls.
 			# 2. Trying to move focus to navigator object but there is no focus.
 			ui.message(_("No focus"))
+		if objectBelowLockScreenAndWindowsIsLocked(obj):
+			return
 		if scriptHandler.getLastScriptRepeatCount()==0:
 			# Translators: Reported when attempting to move focus to navigator object.
 			ui.message(_("Move focus"))
@@ -866,8 +877,8 @@ class GlobalCommands(ScriptableObject):
 		simpleReviewMode=config.conf["reviewCursor"]["simpleReviewMode"]
 		curObject=curObject.simpleParent if simpleReviewMode else curObject.parent
 		if curObject is not None:
-			api.setNavigatorObject(curObject)
-			speech.speakObject(curObject,reason=controlTypes.REASON_FOCUS)
+			if api.setNavigatorObject(curObject):
+				speech.speakObject(curObject,reason=controlTypes.REASON_FOCUS)
 		else:
 			# Translators: Reported when there is no containing (parent) object such as when focused on desktop.
 			ui.reviewMessage(_("No containing object"))
@@ -885,8 +896,8 @@ class GlobalCommands(ScriptableObject):
 		simpleReviewMode=config.conf["reviewCursor"]["simpleReviewMode"]
 		curObject=curObject.simpleNext if simpleReviewMode else curObject.next
 		if curObject is not None:
-			api.setNavigatorObject(curObject)
-			speech.speakObject(curObject,reason=controlTypes.REASON_FOCUS)
+			if api.setNavigatorObject(curObject):
+				speech.speakObject(curObject,reason=controlTypes.REASON_FOCUS)
 		else:
 			# Translators: Reported when there is no next object (current object is the last object).
 			ui.reviewMessage(_("No next"))
@@ -904,8 +915,8 @@ class GlobalCommands(ScriptableObject):
 		simpleReviewMode=config.conf["reviewCursor"]["simpleReviewMode"]
 		curObject=curObject.simplePrevious if simpleReviewMode else curObject.previous
 		if curObject is not None:
-			api.setNavigatorObject(curObject)
-			speech.speakObject(curObject,reason=controlTypes.REASON_FOCUS)
+			if api.setNavigatorObject(curObject):
+				speech.speakObject(curObject,reason=controlTypes.REASON_FOCUS)
 		else:
 			# Translators: Reported when there is no previous object (current object is the first object).
 			ui.reviewMessage(_("No previous"))
@@ -923,8 +934,8 @@ class GlobalCommands(ScriptableObject):
 		simpleReviewMode=config.conf["reviewCursor"]["simpleReviewMode"]
 		curObject=curObject.simpleFirstChild if simpleReviewMode else curObject.firstChild
 		if curObject is not None:
-			api.setNavigatorObject(curObject)
-			speech.speakObject(curObject,reason=controlTypes.REASON_FOCUS)
+			if api.setNavigatorObject(curObject):
+				speech.speakObject(curObject,reason=controlTypes.REASON_FOCUS)
 		else:
 			# Translators: Reported when there is no contained (first child) object such as inside a document.
 			ui.reviewMessage(_("No objects inside"))
@@ -936,6 +947,8 @@ class GlobalCommands(ScriptableObject):
 		# Translators: a message reported when the action at the position of the review cursor or navigator object is performed.
 		actionName=_("Activate")
 		pos=api.getReviewPosition()
+		if objectBelowLockScreenAndWindowsIsLocked(pos.obj):
+			return
 		try:
 			pos.activate()
 			if isinstance(gesture,touchHandler.TouchInputGesture):
@@ -945,7 +958,7 @@ class GlobalCommands(ScriptableObject):
 		except NotImplementedError:
 			pass
 		obj=api.getNavigatorObject()
-		while obj:
+		while obj and not objectBelowLockScreenAndWindowsIsLocked(obj):
 			realActionName=actionName
 			try:
 				realActionName=obj.getActionName()
@@ -968,7 +981,8 @@ class GlobalCommands(ScriptableObject):
 
 	def script_review_top(self,gesture):
 		info=api.getReviewPosition().obj.makeTextInfo(textInfos.POSITION_FIRST)
-		api.setReviewPosition(info)
+		if not api.setReviewPosition(info):
+			return
 		info.expand(textInfos.UNIT_LINE)
 		speech.speakMessage(_("Top"))
 		speech.speakTextInfo(info,unit=textInfos.UNIT_LINE,reason=controlTypes.REASON_CARET)
@@ -978,6 +992,8 @@ class GlobalCommands(ScriptableObject):
 
 	def script_review_previousLine(self,gesture):
 		info=api.getReviewPosition().copy()
+		if objectBelowLockScreenAndWindowsIsLocked(info.obj):
+			return
 		info.expand(textInfos.UNIT_LINE)
 		info.collapse()
 		res=info.move(textInfos.UNIT_LINE,-1)
@@ -995,6 +1011,8 @@ class GlobalCommands(ScriptableObject):
 
 	def script_review_currentLine(self,gesture):
 		info=api.getReviewPosition().copy()
+		if objectBelowLockScreenAndWindowsIsLocked(info.obj):
+			return
 		info.expand(textInfos.UNIT_LINE)
 		scriptCount=scriptHandler.getLastScriptRepeatCount()
 		if scriptCount==0:
@@ -1007,6 +1025,8 @@ class GlobalCommands(ScriptableObject):
  
 	def script_review_nextLine(self,gesture):
 		info=api.getReviewPosition().copy()
+		if objectBelowLockScreenAndWindowsIsLocked(info.obj):
+			return
 		info.expand(textInfos.UNIT_LINE)
 		info.collapse()
 		res=info.move(textInfos.UNIT_LINE,1)
@@ -1024,7 +1044,8 @@ class GlobalCommands(ScriptableObject):
 
 	def script_review_bottom(self,gesture):
 		info=api.getReviewPosition().obj.makeTextInfo(textInfos.POSITION_LAST)
-		api.setReviewPosition(info)
+		if not api.setReviewPosition(info):
+			return
 		info.expand(textInfos.UNIT_LINE)
 		speech.speakMessage(_("Bottom"))
 		speech.speakTextInfo(info,unit=textInfos.UNIT_LINE,reason=controlTypes.REASON_CARET)
@@ -1034,6 +1055,8 @@ class GlobalCommands(ScriptableObject):
 
 	def script_review_previousWord(self,gesture):
 		info=api.getReviewPosition().copy()
+		if objectBelowLockScreenAndWindowsIsLocked(info.obj):
+			return
 		info.expand(textInfos.UNIT_WORD)
 		info.collapse()
 		res=info.move(textInfos.UNIT_WORD,-1)
@@ -1050,6 +1073,8 @@ class GlobalCommands(ScriptableObject):
 
 	def script_review_currentWord(self,gesture):
 		info=api.getReviewPosition().copy()
+		if objectBelowLockScreenAndWindowsIsLocked(info.obj):
+			return
 		info.expand(textInfos.UNIT_WORD)
 		scriptCount=scriptHandler.getLastScriptRepeatCount()
 		if scriptCount==0:
@@ -1062,6 +1087,8 @@ class GlobalCommands(ScriptableObject):
 
 	def script_review_nextWord(self,gesture):
 		info=api.getReviewPosition().copy()
+		if objectBelowLockScreenAndWindowsIsLocked(info.obj):
+			return
 		info.expand(textInfos.UNIT_WORD)
 		info.collapse()
 		res=info.move(textInfos.UNIT_WORD,1)
@@ -1078,6 +1105,8 @@ class GlobalCommands(ScriptableObject):
 
 	def script_review_startOfLine(self,gesture):
 		info=api.getReviewPosition().copy()
+		if objectBelowLockScreenAndWindowsIsLocked(info.obj):
+			return
 		info.expand(textInfos.UNIT_LINE)
 		info.collapse()
 		api.setReviewPosition(info)
@@ -1090,6 +1119,8 @@ class GlobalCommands(ScriptableObject):
 
 	def script_review_previousCharacter(self,gesture):
 		lineInfo=api.getReviewPosition().copy()
+		if objectBelowLockScreenAndWindowsIsLocked(lineInfo.obj):
+			return
 		lineInfo.expand(textInfos.UNIT_LINE)
 		charInfo=api.getReviewPosition().copy()
 		charInfo.expand(textInfos.UNIT_CHARACTER)
@@ -1111,6 +1142,8 @@ class GlobalCommands(ScriptableObject):
 
 	def script_review_currentCharacter(self,gesture):
 		info=api.getReviewPosition().copy()
+		if objectBelowLockScreenAndWindowsIsLocked(info.obj):
+			return
 		info.expand(textInfos.UNIT_CHARACTER)
 		scriptCount=scriptHandler.getLastScriptRepeatCount()
 		if scriptCount==0:
@@ -1130,6 +1163,8 @@ class GlobalCommands(ScriptableObject):
 
 	def script_review_nextCharacter(self,gesture):
 		lineInfo=api.getReviewPosition().copy()
+		if objectBelowLockScreenAndWindowsIsLocked(lineInfo.obj):
+			return
 		lineInfo.expand(textInfos.UNIT_LINE)
 		charInfo=api.getReviewPosition().copy()
 		charInfo.expand(textInfos.UNIT_CHARACTER)
@@ -1151,6 +1186,8 @@ class GlobalCommands(ScriptableObject):
 
 	def script_review_endOfLine(self,gesture):
 		info=api.getReviewPosition().copy()
+		if objectBelowLockScreenAndWindowsIsLocked(info.obj):
+			return
 		info.expand(textInfos.UNIT_LINE)
 		info.collapse(end=True)
 		info.move(textInfos.UNIT_CHARACTER,-1)
@@ -1329,6 +1366,8 @@ class GlobalCommands(ScriptableObject):
 
 	def script_reportCurrentFocus(self,gesture):
 		focusObject=api.getFocusObject()
+		if objectBelowLockScreenAndWindowsIsLocked(focusObject):
+			return
 		if isinstance(focusObject,NVDAObject):
 			if scriptHandler.getLastScriptRepeatCount()==0:
 				speech.speakObject(focusObject, reason=controlTypes.REASON_QUERY)
@@ -1385,6 +1424,8 @@ class GlobalCommands(ScriptableObject):
 
 	def script_title(self,gesture):
 		obj=api.getForegroundObject()
+		if objectBelowLockScreenAndWindowsIsLocked(obj):
+			return
 		title=obj.name
 		if not isinstance(title,basestring) or not title or title.isspace():
 			title=obj.appModule.appName  if obj.appModule else None
@@ -1963,8 +2004,8 @@ class GlobalCommands(ScriptableObject):
 			if parent:
 				newObject=parent.simpleNext
 		if newObject:
-			api.setNavigatorObject(newObject)
-			speech.speakObject(newObject,reason=controlTypes.REASON_FOCUS)
+			if api.setNavigatorObject(newObject):
+				speech.speakObject(newObject,reason=controlTypes.REASON_FOCUS)
 		else:
 			# Translators: a message when there is no next object when navigating
 			ui.reviewMessage(_("No next"))
@@ -1981,8 +2022,8 @@ class GlobalCommands(ScriptableObject):
 		else:
 			newObject=curObject.simpleParent
 		if newObject:
-			api.setNavigatorObject(newObject)
-			speech.speakObject(newObject,reason=controlTypes.REASON_FOCUS)
+			if api.setNavigatorObject(newObject):
+				speech.speakObject(newObject,reason=controlTypes.REASON_FOCUS)
 		else:
 			# Translators: a message when there is no previous object when navigating
 			ui.reviewMessage(_("No previous"))

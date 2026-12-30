@@ -16,6 +16,7 @@ import speech
 from keyboardHandler import KeyboardInputGesture
 import braille
 import mathPres
+from utils.security import objectBelowLockScreenAndWindowsIsLocked
 
 RE_MP_SPEECH = re.compile(
 	# Break.
@@ -86,6 +87,8 @@ class MathPlayerInteraction(mathPres.MathInteractionNVDAObject):
 			self.provider._language))
 
 	def getBrailleRegions(self, review=False):
+		if objectBelowLockScreenAndWindowsIsLocked(self):
+			return
 		yield braille.NVDAObjectRegion(self, appendText=" ")
 		region = braille.Region()
 		region.focusToHardLeft = True

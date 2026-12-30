@@ -44,6 +44,16 @@ class SpeechViewerFrame(wx.Dialog):
 			return
 		evt.Veto()
 
+	def onSessionLockStateChange(self, isNowLocked):
+		"""
+		@param isNowLocked: True if new state is locked, False if new state is unlocked
+		"""
+		if isNowLocked:
+			self.textCtrl.Clear()
+			self.shouldShowOnStartupCheckBox.Disable()
+		else:
+			self.shouldShowOnStartupCheckBox.Enable()
+
 	def onShouldShowOnStartupChanged(self, evt):
 		config.conf["speechViewer"]["showSpeechViewerAtStartup"] = self.shouldShowOnStartupCheckBox.IsChecked()
 
@@ -99,6 +109,14 @@ def appendText(text):
 	if _guiFrame.FindFocus()==_guiFrame.textCtrl:
 		return
 	_guiFrame.textCtrl.AppendText(text + "\n")
+
+def handleSessionLockStateChanged(isNowLocked):
+	"""Called when the session of the user was locked or unlocked.
+	@param isNowLocked: C{True} if the session is now locked, C{False} if it is now unlocked.
+	@type isNowLocked: bool
+	"""
+	if isActive:
+		_guiFrame.onSessionLockStateChange(isNowLocked)
 
 def _cleanup():
 	global isActive

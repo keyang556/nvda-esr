@@ -26,6 +26,7 @@ import brailleDisplayDrivers
 import inputCore
 import brailleTables
 from collections import namedtuple
+from utils.security import objectBelowLockScreenAndWindowsIsLocked
 
 roleLabels = {
 	# Translators: Displayed in braille for an object which is a
@@ -272,6 +273,8 @@ focusContextPresentations=[
 RegionWithPositions = namedtuple("RegionWithPositions",("region","start","end"))
 
 def NVDAObjectHasUsefulText(obj):
+	if objectBelowLockScreenAndWindowsIsLocked(obj):
+		return False
 	import displayModel
 	if issubclass(obj.TextInfo,displayModel.DisplayModelTextInfo):
 		# #1711: Flat review (using displayModel) should always be presented on the braille display
@@ -540,6 +543,8 @@ class NVDAObjectRegion(Region):
 		@param appendText: Text which should always be appended to the NVDAObject text, useful if this region will always precede other regions.
 		@type appendText: str
 		"""
+		if objectBelowLockScreenAndWindowsIsLocked(obj):
+			raise RuntimeError("NVDA object is secure and should not be initialized as a braille region")
 		super(NVDAObjectRegion, self).__init__()
 		self.obj = obj
 		self.appendText = appendText
@@ -706,6 +711,8 @@ class TextInfoRegion(Region):
 	allowPageTurns=True #: True if a page turn should be tried when a TextInfo cannot move anymore and the object supports page turns.
 
 	def __init__(self, obj):
+		if objectBelowLockScreenAndWindowsIsLocked(obj):
+			raise RuntimeError("NVDA object is secure and should not be initialized as a braille region")
 		super(TextInfoRegion, self).__init__()
 		self.obj = obj
 
@@ -1314,6 +1321,8 @@ def invalidateCachedFocusAncestors(index):
 	_cachedFocusAncestorsEnd = min(_cachedFocusAncestorsEnd, index)
 
 def getFocusContextRegions(obj, oldFocusRegions=None):
+	if objectBelowLockScreenAndWindowsIsLocked(obj):
+		return
 	global _cachedFocusAncestorsEnd
 	# Late import to avoid circular import.
 	from treeInterceptorHandler import TreeInterceptor
@@ -1381,6 +1390,8 @@ def getFocusContextRegions(obj, oldFocusRegions=None):
 	_cachedFocusAncestorsEnd = ancestorsEnd
 
 def getFocusRegions(obj, review=False):
+	if objectBelowLockScreenAndWindowsIsLocked(obj):
+		return
 	# Allow objects to override normal behaviour.
 	try:
 		regions = obj.getBrailleRegions(review=review)
@@ -1624,8 +1635,25 @@ class BrailleHandler(baseObject.AutoPropertyObject):
 		else:
 			self._messageCallLater = wx.CallLater(timeout, self._dismissMessage)
 
-	def _dismissMessage(self):
+	def _clearAll(self):
+		"""Clear the braille buffers and update the braille display."""
+		self.mainBuffer.clear()
+		if self.buffer is self.messageBuffer:
+			self._dismissMessage(shouldUpdate=False)
+		self.update()
+
+	def _onSessionLockStateChanged(self, isNowLocked):
+		"""Clear the braille buffers and update the braille display to prevent leaking potentially sensitive information from a locked session.
+		@param isNowLocked: C{True} if the session is now locked, C{False} if it is now unlocked.
+		@type isNowLocked: bool
+		"""
+		if isNowLocked:
+			self._clearAll()
+
+	def _dismissMessage(self, shouldUpdate=True):
 		"""Dismiss the current message.
+		@param shouldUpdate: Whether to call update after dismissing.
+		@type shouldUpdate: bool
 		@precondition: A message is currently being displayed.
 		@postcondition: The display returns to the main buffer.
 		"""
@@ -1634,10 +1662,13 @@ class BrailleHandler(baseObject.AutoPropertyObject):
 		if self._messageCallLater:
 			self._messageCallLater.Stop()
 			self._messageCallLater = None
-		self.update()
+		if shouldUpdate:
+			self.update()
 
 	def handleGainFocus(self, obj):
 		if not self.enabled:
+			return
+		if objectBelowLockScreenAndWindowsIsLocked(obj):
 			return
 		if self.tether != self.TETHER_FOCUS:
 			return
@@ -1670,6 +1701,8 @@ class BrailleHandler(baseObject.AutoPropertyObject):
 
 	def handleCaretMove(self, obj):
 		if not self.enabled:
+			return
+		if objectBelowLockScreenAndWindowsIsLocked(obj):
 			return
 		if self.tether != self.TETHER_FOCUS:
 			return
@@ -1714,6 +1747,8 @@ class BrailleHandler(baseObject.AutoPropertyObject):
 	# #6862: The value change of a progress bar change often goes together with changes of other objects in the dialog,
 	# e.g. the time remaining. Therefore, update the dialog when a contained progress bar changes.
 	def _handleProgressBarUpdate(self, obj):
+		if objectBelowLockScreenAndWindowsIsLocked(obj):
+			return
 		oldTime = getattr(self, "_lastProgressBarUpdateTime", None)
 		newTime = time.time()
 		if oldTime and newTime - oldTime < 1:
@@ -1727,6 +1762,8 @@ class BrailleHandler(baseObject.AutoPropertyObject):
 
 	def handleUpdate(self, obj):
 		if not self.enabled:
+			return
+		if objectBelowLockScreenAndWindowsIsLocked(obj):
 			return
 		# Optimisation: It is very likely that it is the focus object that is being updated.
 		# If the focus object is in the braille buffer, it will be the last region, so scan the regions backwards.
@@ -1760,6 +1797,8 @@ class BrailleHandler(baseObject.AutoPropertyObject):
 		if self.tether != self.TETHER_REVIEW:
 			return
 		reviewPos = api.getReviewPosition()
+		if objectBelowLockScreenAndWindowsIsLocked(reviewPos.obj):
+			return
 		region = self.mainBuffer.regions[-1] if self.mainBuffer.regions else None
 		if region and region.obj == reviewPos.obj:
 			self._doCursorMove(region)
@@ -1854,6 +1893,14 @@ def initialize():
 def pumpAll():
 	"""Runs tasks at the end of each core cycle. For now just caret updates."""
 	handler.handlePendingCaretUpdate()
+
+def handleSessionLockStateChanged(isNowLocked):
+	"""Called when the session of the user was locked or unlocked.
+	@param isNowLocked: C{True} if the session is now locked, C{False} if it is now unlocked.
+	@type isNowLocked: bool
+	"""
+	if handler:
+		handler._onSessionLockStateChanged(isNowLocked)
 
 def terminate():
 	global handler

@@ -369,6 +369,13 @@ def nvdaControllerInternal_vbufChangeNotify(rootDocHandle, rootID):
 
 @WINFUNCTYPE(c_long, c_wchar_p)
 def nvdaControllerInternal_installAddonPackageFromPath(addonPath):
+	from winAPI.sessionTracking import isLockScreenModeActive
+	if globalVars.appArgs.secure:
+		log.debugWarning("Unable to install add-on into secure copy of NVDA.")
+		return 0
+	if isLockScreenModeActive():
+		log.debugWarning("Unable to install add-on while Windows is locked.")
+		return 0
 	import wx
 	from gui import addonGui
 	log.debug("Requesting installation of add-on from %s", addonPath)

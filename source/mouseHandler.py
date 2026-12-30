@@ -179,8 +179,8 @@ def executeMouseMoveEvent(x,y):
 		return
 	if oldMouseObject==mouseObject:
 		mouseObject=oldMouseObject
-	else:
-		api.setMouseObject(mouseObject)
+	elif not api.setMouseObject(mouseObject):
+		return
 	try:
 		eventHandler.executeEvent("mouseMove",mouseObject,x=x,y=y)
 		oldMouseObject=mouseObject

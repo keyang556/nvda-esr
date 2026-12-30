@@ -169,7 +169,17 @@ This initializes all modules such as audio, IAccessible, keyboard, mouse, and GU
 		pass
 
 	import config
-	if not globalVars.appArgs.configPath:
+	from utils.security import isRunningOnSecureDesktop
+	if (
+		# No config flag was set, use default config path.
+		not globalVars.appArgs.configPath
+		or (
+			# Secure mode enabled, force default config path.
+			globalVars.appArgs.secure
+			# Secure desktop config is forced to sys.prefix/systemConfig
+			and not isRunningOnSecureDesktop()
+		)
+	):
 		globalVars.appArgs.configPath=config.getUserDefaultConfigPath(useInstalledPathIfExists=globalVars.appArgs.launcher)
 	#Initialize the config path (make sure it exists)
 	config.initConfigPath()
@@ -219,6 +229,9 @@ This initializes all modules such as audio, IAccessible, keyboard, mouse, and GU
 		# Translators: This is spoken when NVDA is starting.
 		speech.speakMessage(_("Loading NVDA. Please wait..."))
 	import wx
+	# wxWidgets shows its own messages about errors in dialogs, from which the log can be saved to a file.
+	# Therefore, disable them in secure mode.
+	wx.Log.EnableLogging(not globalVars.appArgs.secure)
 	log.info("Using wx version %s"%wx.version())
 	class App(wx.App):
 		def OnAssert(self,file,line,cond,msg):
@@ -231,6 +244,10 @@ This initializes all modules such as audio, IAccessible, keyboard, mouse, and GU
 		# NVDA will be terminated as soon as this function returns, so save configuration if appropriate.
 		config.saveOnExit()
 		speech.cancelSpeech()
+		if braille.handler:
+			# The display might keep showing what was written to it last after Windows shuts down.
+			braille.handler._clearAll()
+			braille.handler.enabled = False
 		if not globalVars.appArgs.minimal and config.conf["general"]["playStartAndExitSounds"]:
 			try:
 				nvwave.playWaveFile("waves\\exit.wav",async=False)
@@ -349,6 +366,7 @@ This initializes all modules such as audio, IAccessible, keyboard, mouse, and GU
 	queueHandler.queueFunction(queueHandler.eventQueue, _setInitialFocus)
 	import watchdog
 	import baseObject
+	from winAPI import sessionTracking
 
 	# Doing this here is a bit ugly, but we don't want these modules imported
 	# at module level, including wx.
@@ -367,6 +385,7 @@ This initializes all modules such as audio, IAccessible, keyboard, mouse, and GU
 				queueHandler.pumpAll()
 				mouseHandler.pumpAll()
 				braille.pumpAll()
+				sessionTracking.pumpAll()
 			except:
 				log.exception("errors in this core pump cycle")
 			baseObject.AutoPropertyObject.invalidateCaches()
@@ -390,6 +409,8 @@ This initializes all modules such as audio, IAccessible, keyboard, mouse, and GU
 	else:
 		log.debug("initializing updateCheck")
 		updateCheck.initialize()
+
+	sessionTracking.initialize()
 	log.info("NVDA initialized")
 
 	log.debug("entering wx application main loop")

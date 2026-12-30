@@ -14,6 +14,7 @@ import globalVars
 import versionInfo
 import installer
 from logHandler import log
+from utils.security import _isRunningElevated
 import gui
 from gui import guiHelper
 import tones
@@ -55,15 +56,19 @@ def doInstall(createDesktopShortcut,startOnLogon,copyPortableConfig,isUpdate,sil
 			_("Error"),
 			wx.OK | wx.ICON_ERROR)
 		return
+	# If this copy was started with elevated privileges, the installed copy would inherit them.
+	startAfterInstall = startAfterInstall and not _isRunningElevated()
 	if not silent:
 		msg = (
 			# Translators: The message displayed when NVDA has been successfully installed.
 			_("Successfully installed NVDA. ") if not isUpdate
 			# Translators: The message displayed when NVDA has been successfully updated.
 			else _("Successfully updated your installation of NVDA. "))
-		# Translators: The message displayed to the user after NVDA is installed
-		# and the installed copy is about to be started.
-		gui.messageBox(msg+_("Please press OK to start the installed copy."),
+		if startAfterInstall:
+			# Translators: The message displayed to the user after NVDA is installed
+			# and the installed copy is about to be started.
+			msg += _("Please press OK to start the installed copy.")
+		gui.messageBox(msg,
 			# Translators: The title of a dialog presented to indicate a successful operation.
 			_("Success"))
 	if startAfterInstall:

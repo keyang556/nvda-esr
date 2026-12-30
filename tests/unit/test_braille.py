@@ -92,3 +92,22 @@ class TestFocusContextPresentation(unittest.TestCase):
 		self.assertEqual(braille.handler.buffer.windowEndPos,self.regionsWithPositions[2].end)
 		# The window start position is equal to the start position of the 2nd region
 		self.assertEqual(braille.handler.buffer.windowStartPos,self.regionsWithPositions[1].start)
+
+class TestClearing(unittest.TestCase):
+	"""Tests that nothing stays on the display when it shouldn't be readable anymore,
+	e.g. because Windows was locked or shuts down."""
+
+	def _showObject(self):
+		braille.handler.handleGainFocus(NVDAObjectWithRole(role=controlTypes.ROLE_BUTTON))
+		self.assertTrue(any(braille.handler._cells))
+
+	def test_locked(self):
+		self._showObject()
+		braille.handler._onSessionLockStateChanged(isNowLocked=True)
+		self.assertFalse(any(braille.handler._cells))
+		self.assertEqual(braille.handler.mainBuffer.regions, [])
+
+	def test_unlocked(self):
+		self._showObject()
+		braille.handler._onSessionLockStateChanged(isNowLocked=False)
+		self.assertTrue(any(braille.handler._cells))

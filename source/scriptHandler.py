@@ -58,6 +58,18 @@ def _getObjScript(obj, gesture, globalMapScripts):
 	return obj.getScript(gesture)
 
 def findScript(gesture):
+	from utils.security import getSafeScripts
+	from winAPI.sessionTracking import isLockScreenModeActive
+	foundScript = _findScript(gesture)
+	if (
+		foundScript is not None
+		and isLockScreenModeActive()
+		and foundScript not in getSafeScripts()
+	):
+		return None
+	return foundScript
+
+def _findScript(gesture):
 	focus = api.getFocusObject()
 	if not focus:
 		return None

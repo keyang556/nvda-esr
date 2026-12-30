@@ -9,12 +9,19 @@ import inputCore
 import api
 import eventHandler
 import config
+from logHandler import log
+from NVDAObjects.lockscreen import LockScreenObject
 from NVDAObjects.UIA import UIA
-from globalCommands import GlobalCommands
+from utils.security import getSafeScripts
+from winAPI.sessionTracking import isLockScreenModeActive
 
-"""App module for the Windows 10 lock screen.
+"""App module for the Windows 10 and 11 lock screen.
 The lock screen runs as the logged in user on the default desktop,
 so we need to explicitly stop people from accessing/changing things outside of the lock screen.
+
+The lock screen allows other windows to be opened, so security related functions
+are done at a higher level than the lockapp app module.
+Refer to usages of `winAPI.sessionTracking.isLockScreenModeActive`.
 """
 
 # Windows 10 lock screen container
@@ -28,61 +35,29 @@ class AppModule(appModuleHandler.AppModule):
 		if isinstance(obj,UIA) and obj.role==controlTypes.ROLE_PANE and obj.UIAElement.cachedClassName=="LockAppContainer":
 			clsList.insert(0,LockAppContainer)
 
-	def event_NVDAObject_init(self, obj):
-		if obj.role == controlTypes.ROLE_WINDOW:
-			# Stop users from being able to object navigate out of the lock screen.
-			obj.parent = None
+		if not isLockScreenModeActive():
+			log.debugWarning(
+				"LockApp is being initialized but NVDA does not expect Windows to be locked. "
+				"DynamicNVDAObjectType may have failed to apply LockScreenObject. "
+				"This means session lock state tracking has failed. "
+			)
+			clsList.insert(0, LockScreenObject)
 
-	SAFE_SCRIPTS = {
-		GlobalCommands.script_reportCurrentFocus.__func__,
-		GlobalCommands.script_title.__func__,
-		GlobalCommands.script_dateTime.__func__,
-		GlobalCommands.script_say_battery_status.__func__,
-		GlobalCommands.script_navigatorObject_current.__func__,
-		GlobalCommands.script_navigatorObject_currentDimensions.__func__,
-		GlobalCommands.script_navigatorObject_toFocus.__func__,
-		GlobalCommands.script_navigatorObject_moveFocus.__func__,
-		GlobalCommands.script_navigatorObject_parent.__func__,
-		GlobalCommands.script_navigatorObject_next.__func__,
-		GlobalCommands.script_navigatorObject_previous.__func__,
-		GlobalCommands.script_navigatorObject_firstChild.__func__,
-		GlobalCommands.script_review_activate.__func__,
-		GlobalCommands.script_review_top.__func__,
-		GlobalCommands.script_review_previousLine.__func__,
-		GlobalCommands.script_review_currentLine.__func__,
-		GlobalCommands.script_review_nextLine.__func__,
-		GlobalCommands.script_review_bottom.__func__,
-		GlobalCommands.script_review_previousWord.__func__,
-		GlobalCommands.script_review_currentWord.__func__,
-		GlobalCommands.script_review_nextWord.__func__,
-		GlobalCommands.script_review_startOfLine.__func__,
-		GlobalCommands.script_review_previousCharacter.__func__,
-		GlobalCommands.script_review_currentCharacter.__func__,
-		GlobalCommands.script_review_nextCharacter.__func__,
-		GlobalCommands.script_review_endOfLine.__func__,
-		GlobalCommands.script_review_sayAll.__func__,
-		GlobalCommands.script_braille_scrollBack.__func__,
-		GlobalCommands.script_braille_scrollForward.__func__,
-		GlobalCommands.script_braille_routeTo.__func__,
-		GlobalCommands.script_braille_previousLine.__func__,
-		GlobalCommands.script_braille_nextLine.__func__,
-		GlobalCommands.script_navigatorObject_nextInFlow.__func__,
-		GlobalCommands.script_navigatorObject_previousInFlow.__func__,
-		GlobalCommands.script_touch_changeMode.__func__,
-		GlobalCommands.script_touch_newExplore.__func__,
-		GlobalCommands.script_touch_explore.__func__,
-		GlobalCommands.script_touch_hoverUp.__func__,
-		GlobalCommands.script_moveMouseToNavigatorObject.__func__,
-		GlobalCommands.script_moveNavigatorObjectToMouse.__func__,
-		GlobalCommands.script_leftMouseClick.__func__,
-		GlobalCommands.script_rightMouseClick.__func__,
-	}
+	def event_foreground(self, obj, nextHandler):
+		"""Set mouse object explicitly before continuing to the next handler.
+		This is to prevent the mouse focus remaining on the desktop when locking the screen.
+		"""
+		api.setMouseObject(obj)
+		nextHandler()
+
+	SAFE_SCRIPTS = getSafeScripts()
+
 	def _inputCaptor(self, gesture):
 		script = gesture.script
 		if not script:
 			return True
 		# Only allow specific scripts so people can't touch the clipboard, change NVDA config, etc.
-		return script.__func__ in self.SAFE_SCRIPTS
+		return script in self.SAFE_SCRIPTS
 
 	def event_appModule_gainFocus(self):
 		inputCore.manager._captureFunc = self._inputCaptor

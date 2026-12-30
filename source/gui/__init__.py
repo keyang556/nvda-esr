@@ -192,14 +192,20 @@ class MainFrame(wx.Frame):
 		self.postPopup()
 
 	def onDefaultDictionaryCommand(self,evt):
+		if globalVars.appArgs.secure:
+			return
 		# Translators: Title for default speech dictionary dialog.
 		self._popupSettingsDialog(DictionaryDialog,_("Default dictionary"),speechDictHandler.dictionaries["default"])
 
 	def onVoiceDictionaryCommand(self,evt):
+		if globalVars.appArgs.secure:
+			return
 		# Translators: Title for voice dictionary for the current voice such as current eSpeak variant.
 		self._popupSettingsDialog(DictionaryDialog,_("Voice dictionary (%s)")%speechDictHandler.dictionaries["voice"].fileName,speechDictHandler.dictionaries["voice"])
 
 	def onTemporaryDictionaryCommand(self,evt):
+		if globalVars.appArgs.secure:
+			return
 		# Translators: Title for temporary speech dictionary dialog (the voice dictionary that is active as long as NvDA is running).
 		self._popupSettingsDialog(DictionaryDialog,_("Temporary dictionary"),speechDictHandler.dictionaries["temp"])
 
@@ -250,9 +256,13 @@ class MainFrame(wx.Frame):
 		self._popupSettingsDialog(UwpOcrDialog)
 
 	def onSpeechSymbolsCommand(self, evt):
+		if globalVars.appArgs.secure:
+			return
 		self._popupSettingsDialog(SpeechSymbolsDialog)
 
 	def onInputGesturesCommand(self, evt):
+		if globalVars.appArgs.secure:
+			return
 		self._popupSettingsDialog(InputGesturesDialog)
 
 	def onAboutCommand(self,evt):
@@ -283,7 +293,7 @@ class MainFrame(wx.Frame):
 		pythonConsole.activate()
 
 	def onAddonsManagerCommand(self,evt):
-		if isInMessageBox:
+		if isInMessageBox or globalVars.appArgs.secure:
 			return
 		self.prePopup()
 		from addonGui import AddonsDialog
@@ -367,20 +377,19 @@ class SysTrayIcon(wx.TaskBarIcon):
 			# Translators: The label for the menu item to open the Windows 10 OCR settings dialog.
 			item = menu_preferences.Append(wx.ID_ANY, _("Windows 10 OCR..."))
 			self.Bind(wx.EVT_MENU, frame.onUwpOcrCommand, item)
-		subMenu_speechDicts = wx.Menu()
 		if not globalVars.appArgs.secure:
+			subMenu_speechDicts = wx.Menu()
 			# Translators: The label for the menu item to open Default speech dictionary dialog.
 			item = subMenu_speechDicts.Append(wx.ID_ANY,_("&Default dictionary..."),_("A dialog where you can set default dictionary by adding dictionary entries to the list"))
 			self.Bind(wx.EVT_MENU, frame.onDefaultDictionaryCommand, item)
 			# Translators: The label for the menu item to open Voice specific speech dictionary dialog.
 			item = subMenu_speechDicts.Append(wx.ID_ANY,_("&Voice dictionary..."),_("A dialog where you can set voice-specific dictionary by adding dictionary entries to the list"))
 			self.Bind(wx.EVT_MENU, frame.onVoiceDictionaryCommand, item)
-		# Translators: The label for the menu item to open Temporary speech dictionary dialog.
-		item = subMenu_speechDicts.Append(wx.ID_ANY,_("&Temporary dictionary..."),_("A dialog where you can set temporary dictionary by adding dictionary entries to the edit box"))
-		self.Bind(wx.EVT_MENU, frame.onTemporaryDictionaryCommand, item)
-		# Translators: The label for a submenu under NvDA Preferences menu to select speech dictionaries.
-		menu_preferences.AppendMenu(wx.ID_ANY,_("Speech &dictionaries"),subMenu_speechDicts)
-		if not globalVars.appArgs.secure:
+			# Translators: The label for the menu item to open Temporary speech dictionary dialog.
+			item = subMenu_speechDicts.Append(wx.ID_ANY,_("&Temporary dictionary..."),_("A dialog where you can set temporary dictionary by adding dictionary entries to the edit box"))
+			self.Bind(wx.EVT_MENU, frame.onTemporaryDictionaryCommand, item)
+			# Translators: The label for a submenu under NvDA Preferences menu to select speech dictionaries.
+			menu_preferences.AppendMenu(wx.ID_ANY,_("Speech &dictionaries"),subMenu_speechDicts)
 			# Translators: The label for the menu item to open Punctuation/symbol pronunciation dialog.
 			item = menu_preferences.Append(wx.ID_ANY, _("&Punctuation/symbol pronunciation..."))
 			self.Bind(wx.EVT_MENU, frame.onSpeechSymbolsCommand, item)
@@ -770,9 +779,12 @@ class ExitDialog(wx.Dialog):
 		# Translators: An option in the combo box to choose exit action.
 		_("Restart"),
 		# Translators: An option in the combo box to choose exit action.
-		_("Restart with add-ons disabled"),
-		# Translators: An option in the combo box to choose exit action.
-		_("Restart with debug logging enabled")]
+		_("Restart with add-ons disabled")]
+		# Debug logging is not available in secure mode.
+		# This must stay the last action, because onOk uses the index of the selected action.
+		if not globalVars.appArgs.secure:
+			# Translators: An option in the combo box to choose exit action.
+			self.actions.append(_("Restart with debug logging enabled"))
 		self.actionsList = contentSizerHelper.addLabeledControl(labelText, wx.Choice, choices=self.actions)
 		self.actionsList.SetSelection(0)
 

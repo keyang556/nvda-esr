@@ -14,6 +14,7 @@ import api
 import tones
 import time
 import controlTypes
+from utils.security import objectBelowLockScreenAndWindowsIsLocked
 
 CURSOR_CARET=0
 CURSOR_REVIEW=1
@@ -111,8 +112,14 @@ def readTextHelper_generator(cursor):
 	speakTextInfoState=speech.SpeakTextInfoState(reader.obj)
 	with SayAllProfileTrigger():
 		while True:
-			if not reader.obj:
+			if (
 				# The object died, so we should too.
+				not reader.obj
+				# SayAll is available on the lock screen via getSafeScripts, as such
+				# ensure the say all reader does not contain secure information
+				# before continuing
+				or objectBelowLockScreenAndWindowsIsLocked(reader.obj)
+			):
 				return
 			# lastReceivedIndex might be None if other speech was interspersed with this say all.
 			# In this case, we want to send more text in case this was the last chunk spoken.
