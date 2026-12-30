@@ -38,16 +38,13 @@ jobs:
       if: always()
       shell: cmd
       run: |
-        dir "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC"
-        dir "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcpackages"
-        dir /s /b "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\redist"
-        dir "C:\Program Files (x86)\Microsoft SDKs\Windows"
-        dir "C:\Program Files (x86)\Windows Kits\10\Include" "C:\Program Files (x86)\Windows Kits\10\UnionMetadata" "C:\Program Files (x86)\Windows Kits\10\Lib"
-        reg query "HKLM\SOFTWARE\Microsoft\Microsoft SDKs\Windows" /s /reg:32
-        reg query "HKLM\SOFTWARE\Microsoft\VisualStudio\14.0\Setup" /s /reg:32
-        py -0p
+        dir /s /b "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\include\collection.h" "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\*.winmd"
+        type "C:\Program Files (x86)\Microsoft Visual Studio 14.0\Common7\Tools\VCVarsQueryRegistry.bat"
+        call "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat" x86
+        set
         exit /b 0
     - name: Prepare source code
+      id: source
       shell: cmd
       run: py -2.7-32 scons.py source user_docs
     - name: Run unit tests
@@ -56,6 +53,14 @@ jobs:
     - name: Create launcher
       shell: cmd
       run: py -2.7-32 scons.py launcher client
+    - name: Upload the libraries
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: Libraries
+        path: |
+          source/lib
+          source/lib64
     - name: Upload launcher
       uses: actions/upload-artifact@v4
       with:

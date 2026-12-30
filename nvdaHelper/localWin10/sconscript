@@ -72,7 +72,7 @@ env.Install(libInstallDir, localWin10Lib)
 # UWP dlls can only be dynamically linked with the CRT,
 # but some systems might not have this version of the CRT.
 # Therefore, we must include it.
-vcRedist = os.path.join(progFilesX86, r"Microsoft Visual Studio 14.0\VC\redist\onecore\x86\Microsoft.VC140.CRT")
+vcRedist = os.path.join(progFilesX86, r"Microsoft Visual Studio 14.0\VC\redist\x86\Microsoft.VC140.CRT")
 for fn in ("msvcp140.dll", "vccorlib140.dll", "vcruntime140.dll"):
 	fn = os.path.join(vcRedist, fn)
 	env.Install(sourceDir, fn)
