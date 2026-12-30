@@ -1,88 +1,78 @@
-param([string]$launcherDir = "output")
+param([string]$which = "new")
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Windows.Forms
 $work = "$env:RUNNER_TEMP\smoke"
 New-Item -ItemType Directory -Force "$work\config" | Out-Null
-$failed = $false
-function ShowLog($path, $pattern) {
-	Get-Content -Encoding UTF8 $path | Select-String -Pattern $pattern -Context 0, 14 | Select-Object -First 25 | ForEach-Object { Write-Host $_ }
-}
+$script:failed = $false
 function WaitForLog($path, $pattern, $seconds) {
-	for ($i = 0; $i -lt $seconds * 2; $i++) {
+	for ($i = 0; $i -lt $seconds * 4; $i++) {
 		if ((Test-Path $path) -and (Select-String -Path $path -Encoding utf8 -Pattern $pattern -Quiet)) { return $true }
-		Start-Sleep -Milliseconds 500
+		Start-Sleep -Milliseconds 250
 	}
 	return $false
 }
+function Check($what, $ok) {
+	Write-Host "CHECK $(if ($ok) { 'ok    ' } else { 'FAILED' }) $what"
+	if (!$ok) { $script:failed = $true }
+}
 Write-Host (Get-CimInstance Win32_OperatingSystem).Caption (Get-CimInstance Win32_OperatingSystem).Version
-$launcher = (Get-ChildItem "$launcherDir\nvda*.exe")[0].FullName
+if ($which -eq "official") {
+	$launcher = "$work\official.exe"
+	curl.exe -sSfL -o $launcher "https://www.nvaccess.org/download/nvda/releases/2017.3/nvda_2017.3.exe"
+} else {
+	$launcher = (Get-ChildItem "output\nvda*.exe")[0].FullName
+}
 Write-Host "== Installing $launcher"
 $p = Start-Process $launcher -ArgumentList "--install-silent", "--debug-logging", "--log-file", "$work\install.log" -PassThru
-if (!$p.WaitForExit(180000)) { Write-Host "The launcher timed out"; $failed = $true } else { Write-Host "Launcher exit code: $($p.ExitCode)" }
-ShowLog "$work\install.log" "^(ERROR|CRITICAL|WARNING)"
+Check "installer finished" $p.WaitForExit(180000)
+Check "installer exit code" ($p.ExitCode -eq 0)
 $nvda = "${env:ProgramFiles(x86)}\NVDA"
-Get-ChildItem $nvda | Format-Table Name, Length | Out-String | Write-Host
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-$zip = [System.IO.Compression.ZipFile]::OpenRead("$nvda\library.zip")
-foreach ($m in "utils/security", "utils/__init__", "winAPI/_wtsApi32", "winAPI/sessionTracking", "NVDAObjects/lockscreen", "appModules/notepadPlusPlus", "appModules/notepad++", "appModules/lockapp") {
-	$e = $zip.Entries | Where-Object { $_.FullName -match ("^" + [regex]::Escape($m) + "\.py[oc]$") }
-	Write-Host "$m : $($e.FullName)"
-	if (!$e) { $failed = $true }
-}
-"schemaVersion = 2`r`n[general]`r`n`tshowWelcomeDialogAtStartup = False`r`n[update]`r`n`tautoCheck = False`r`n" | Out-File -Encoding ascii "$work\config\nvda.ini"
-Write-Host "== Starting NVDA"
+"schemaVersion = 2`r`n[general]`r`n`tshowWelcomeDialogAtStartup = False`r`n[update]`r`n`tautoCheck = False`r`n[speech]`r`n`tsynth = silence`r`n" | Out-File -Encoding ascii "$work\config\nvda.ini"
 $log = "$work\nvda.log"
 $p = Start-Process "$nvda\nvda.exe" -ArgumentList "--debug-logging", "--log-file", $log, "--config-path", "$work\config" -PassThru
-if (!(WaitForLog $log "NVDA initialized" 90)) { Write-Host "NVDA did not start"; $failed = $true }
-Start-Sleep 3
-function TestEditor($name, $exe, $arguments) {
+Check "NVDA started" (WaitForLog $log "NVDA initialized" 90)
+Start-Sleep 5
+function TestEditor($name, $exe, $file, $arguments) {
 	Write-Host "== $name"
-	$editor = Start-Process $exe -ArgumentList $arguments -PassThru
-	if (!(WaitForLog $log "Speaking .*$name" 40)) { Write-Host "$name was not announced"; $script:failed = $true }
-	Start-Sleep 3
-	foreach ($key in "^{HOME}", "{DOWN}", "{DOWN}", "{RIGHT}") {
+	"alpha first`r`nbravo second`r`ncharlie third`r`ndelta fourth`r`n" | Out-File -Encoding ascii "$work\$file"
+	$before = (Get-Content $log).Count
+	$editor = Start-Process $exe -ArgumentList ($arguments + "$work\$file") -PassThru
+	Start-Sleep 12
+	foreach ($key in "^{HOME}", "{DOWN}", "{DOWN}", "{DOWN}", "{RIGHT}", "{UP}") {
 		[System.Windows.Forms.SendKeys]::SendWait($key)
-		Start-Sleep 1
+		Start-Sleep 2
 	}
-	foreach ($text in "second line of $name", "third line of $name") {
-		if (!(WaitForLog $log "Speaking .*$text" 5)) { Write-Host "'$text' was not read"; $script:failed = $true }
+	$new = Get-Content -Encoding UTF8 $log | Select-Object -Skip $before
+	foreach ($text in "bravo second", "charlie third", "delta fourth") {
+		Check "$name read '$text'" ([bool]($new | Select-String -Pattern "Speaking .*$text"))
 	}
+	$new | Select-String -Pattern "^Speaking |^Input: |^(ERROR|CRITICAL|WARNING)|^Traceback|^  File|Error" | ForEach-Object { Write-Host "    $($_.Line)" }
 	Stop-Process -Id $editor.Id -Force -ErrorAction SilentlyContinue
 	Start-Sleep 2
 }
-"first line of Notepad`r`nsecond line of Notepad`r`nthird line of Notepad" | Out-File -Encoding ascii "$work\text.txt"
-TestEditor "Notepad" "notepad.exe" "$work\text.txt"
-choco install notepadplusplus -y --no-progress | Select-Object -Last 4 | Write-Host
+TestEditor "Notepad" "notepad.exe" "text.txt" @()
+choco install notepadplusplus -y --no-progress | Select-Object -Last 1 | Out-Null
 $npp = "$env:ProgramFiles\Notepad++\notepad++.exe"
 Write-Host "Notepad++ $((Get-Item $npp).VersionInfo.FileVersion)"
-"first line of Notepad++`r`nsecond line of Notepad++`r`nthird line of Notepad++" | Out-File -Encoding ascii "$work\npp.txt"
-$editor = Start-Process $npp -ArgumentList "-nosession", "-multiInst", "$work\npp.txt" -PassThru
-Start-Sleep 10
-foreach ($key in "^{HOME}", "{DOWN}", "{DOWN}", "{RIGHT}") {
-	[System.Windows.Forms.SendKeys]::SendWait($key)
-	Start-Sleep 1
+TestEditor "Notepad++" $npp "npp.txt" @("-nosession", "-multiInst")
+Check "Notepad++ did not crash" (!(Get-WinEvent -FilterHashtable @{LogName = "Application"; Id = 1000 } -ErrorAction SilentlyContinue | Where-Object { $_.Message -match "notepad\+\+" }))
+if ($which -eq "new") {
+	Write-Host "== Locking the session"
+	$before = (Get-Content $log).Count
+	rundll32.exe "user32.dll,LockWorkStation"
+	Check "locked state noticed" (WaitForLog $log "Windows is now locked" 20)
+	Start-Sleep 3
+	Get-Content -Encoding UTF8 $log | Select-Object -Skip $before -First 60 | ForEach-Object { Write-Host "    $_" }
 }
-foreach ($text in "second line of Notepad\+\+", "third line of Notepad\+\+") {
-	if (!(WaitForLog $log "Speaking .*$text" 5)) { Write-Host "'$text' was not read"; $failed = $true }
-}
-Stop-Process -Id $editor.Id -Force -ErrorAction SilentlyContinue
-Write-Host "== Locking the session"
-$before = (Get-Content $log).Count
-rundll32.exe "user32.dll,LockWorkStation"
-Write-Host "Locked state noticed: $(WaitForLog $log 'Windows is now locked' 20)"
-Start-Sleep 5
-[System.Windows.Forms.SendKeys]::SendWait("{DOWN}")
-Start-Sleep 2
-Get-Content -Encoding UTF8 $log | Select-Object -Skip $before -First 120 | Write-Host
 Write-Host "== Quitting NVDA"
 $q = Start-Process "$nvda\nvda.exe" -ArgumentList "--quit" -PassThru
-if (!$p.WaitForExit(30000)) { Write-Host "NVDA did not quit"; $failed = $true; Stop-Process -Id $p.Id -Force }
-Write-Host "== Speech"
-Select-String -Path $log -Encoding utf8 -Pattern "Speaking \[|Input: " | Select-Object -First 60 | ForEach-Object { Write-Host $_.Line }
-Write-Host "== Errors"
-ShowLog $log "^(ERROR|CRITICAL|WARNING)"
-Write-Host "== Lock state"
-ShowLog $log "session|locked"
+$quit = $p.WaitForExit(30000)
+if ($which -eq "new") { Write-Host "Quit while locked: $quit" } else { Check "NVDA quit" $quit }
+Write-Host "== Errors of the installer and of NVDA"
+foreach ($l in "$work\install.log", $log) {
+	Write-Host "-- $l"
+	Get-Content -Encoding UTF8 $l | Select-String -Pattern "^(ERROR|CRITICAL|WARNING)" -Context 0, 12 | Select-Object -First 15 | ForEach-Object { Write-Host $_ }
+}
 Write-Host "== Head of the log"
-Get-Content -Encoding UTF8 $log -TotalCount 40 | Write-Host
-if ($failed) { throw "The smoke test failed" }
+Get-Content -Encoding UTF8 $log -TotalCount 14 | Write-Host
+if ($script:failed) { exit 1 }

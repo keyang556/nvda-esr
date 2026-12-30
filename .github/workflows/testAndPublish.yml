@@ -43,6 +43,8 @@ jobs:
       run: ci/scripts/installPython.ps1
     - name: Set version variables
       run: ci/scripts/setBuildVersionVars.ps1
+    - name: "TEMPORARY: build like a release"
+      run: echo 'sconsArgs=version=2017.3.1beta1 release=1 updateVersionType=beta publisher="keyang556" version_build=99' >> $env:GITHUB_ENV
     - name: Prepare source code
       shell: cmd
       run: py -2.7-32 scons.py source %sconsArgs%
@@ -108,6 +110,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-2022, windows-2025]
+        which: [official, new]
     runs-on: ${{ matrix.os }}
     steps:
     - uses: actions/checkout@v4
@@ -115,12 +118,24 @@ jobs:
       with:
         name: NVDA launcher
         path: output
-    - run: ci/tmp/smokeTest.ps1
-    - uses: actions/upload-artifact@v4
-      if: always()
+    - run: ci/tmp/smokeTest.ps1 ${{ matrix.which }}
+
+  tmpWine:
+    name: "TEMPORARY: start NVDA in Wine as Windows XP"
+    needs: buildNVDA
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/download-artifact@v4
       with:
-        name: smoke logs ${{ matrix.os }}
-        path: ${{ runner.temp }}/smoke/*.log
+        name: NVDA launcher
+        path: output
+    - run: |
+        sudo dpkg --add-architecture i386
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq --no-install-recommends wine wine32:i386 xvfb p7zip-full > /dev/null
+        wine --version
+    - run: bash ci/tmp/wineXP.sh
 
   release:
     name: Release NVDA
