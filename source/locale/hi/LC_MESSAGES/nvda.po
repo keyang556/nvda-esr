@@ -8775,3 +8775,36 @@ msgstr "एच आई एम एस ब्रेल सैंस / ब्रे�
 #. Translators: The name of a braille display.
 msgid "HIMS SyncBraille"
 msgstr "एच आई एम एस सिंक ब्रेल"
+
+#. Translators: The label of a button to continue using NVDA ESR.
+msgid "&Continue using NVDA ESR"
+msgstr "NVDA ESR का उपयोग जारी रखें (&C)"
+
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"आपका सिस्टम NVDA के नए आधिकारिक संस्करण की सिस्टम आवश्यकताओं को पूरा करता है।\n"
+"हम NV Access से आधिकारिक संस्करण डाउनलोड करने की सलाह देते हैं।\n"
+"क्या आप NVDA ESR का उपयोग जारी रखना चाहते हैं?"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+msgid "&Download the official version"
+msgstr "आधिकारिक संस्करण डाउनलोड करें (&D)"
+
+#. Translators: Shown when NVDA ESR for Windows XP starts on a system which can't run the newest
+#. official version of NVDA, but can run a newer version of NVDA ESR.
+msgid ""
+"Your system meets the system requirements of a newer version of NVDA ESR.\n"
+"We recommend downloading the newer version.\n"
+"Do you want to continue using this version?"
+msgstr ""
+"आपका सिस्टम NVDA ESR के एक नए संस्करण की सिस्टम आवश्यकताओं को पूरा करता है।\n"
+"हम नया संस्करण डाउनलोड करने की सलाह देते हैं।\n"
+"क्या आप इस संस्करण का उपयोग जारी रखना चाहते हैं?"
+
+#. Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+msgid "&Download the newer version"
+msgstr "नया संस्करण डाउनलोड करें (&D)"

@@ -10253,3 +10253,36 @@ msgstr "HIMS SyncBraille"
 #~ msgid "Are you sure you want to delete this profile? This cannot be undone."
 #~ msgstr ""
 #~ "Er du sikker på, at du vil slette denne profil? Det kan ikke fortrydes."
+
+#. Translators: The label of a button to continue using NVDA ESR.
+msgid "&Continue using NVDA ESR"
+msgstr "&Fortsæt med at bruge NVDA ESR"
+
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"Dit system opfylder systemkravene til den nyere officielle version af NVDA.\n"
+"Vi anbefaler, at du downloader den officielle version fra NV Access.\n"
+"Vil du fortsætte med at bruge NVDA ESR?"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+msgid "&Download the official version"
+msgstr "&Download den officielle version"
+
+#. Translators: Shown when NVDA ESR for Windows XP starts on a system which can't run the newest
+#. official version of NVDA, but can run a newer version of NVDA ESR.
+msgid ""
+"Your system meets the system requirements of a newer version of NVDA ESR.\n"
+"We recommend downloading the newer version.\n"
+"Do you want to continue using this version?"
+msgstr ""
+"Dit system opfylder systemkravene til en nyere version af NVDA ESR.\n"
+"Vi anbefaler, at du downloader den nyere version.\n"
+"Vil du fortsætte med at bruge denne version?"
+
+#. Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+msgid "&Download the newer version"
+msgstr "&Download den nyere version"

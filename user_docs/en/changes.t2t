@@ -25,6 +25,7 @@ Please responsibly disclose security issues following NVDA's [security policy ht
 - Updated Python to 2.7.18, which is the last version that supports Windows XP.
 
 == Changes ==
+- When NVDA ESR starts on Windows 7 Service Pack 1 or later, it asks whether to continue and offers to open the download page for a newer version of NVDA.
 - The NVDA installer no longer plays a sound when launched. (#14068)
 
 == Bug Fixes ==

@@ -14,7 +14,15 @@ NVDA ESR 2017.3.x retains the original system requirements of NVDA 2017.3: all 3
 * Windows Server 2003 requires Service Pack 1 or later.
 * Windows Vista requires Service Pack 2 and the KB2763674 update.
 
-This does not extend Microsoft's support for obsolete operating systems or guarantee that all security vulnerabilities can be fixed. If your system runs Windows 7 or later, we recommend installing a newer version of NVDA or NVDA ESR instead.
+This does not extend Microsoft's support for obsolete operating systems or guarantee that all security vulnerabilities can be fixed.
+
+If your system runs Windows 7 Service Pack 1, Windows Server 2008 R2 Service Pack 1 or later, it meets the minimum requirements of NVDA 2017.4, and we recommend installing a newer version instead:
+
+* The **latest official stable NVDA** from [the NV Access download page](https://www.nvaccess.org/download/), if your system meets its requirements.
+* Otherwise, on Windows 8.1, Windows Server 2012 R2 or later, such as 32-bit Windows 10, the latest stable [NVDA ESR](https://github.com/keyang556/nvda-esr/releases/latest) based on NVDA 2025.3.3.
+* On Windows 7, Windows 8, Windows Server 2008 R2 and Windows Server 2012, [NVDA ESR 2023.3.x](https://github.com/keyang556/nvda-esr#which-version-should-i-use).
+
+When this version starts on Windows 7 Service Pack 1 or later, it asks whether to continue and offers to open the download page for a newer version.
 
 ## Maintenance scope
 

@@ -743,6 +743,85 @@ class LauncherDialog(wx.Dialog):
 		d.Show()
 		mainFrame.postPopup()
 
+class ContinueRunningESRDialog(wx.Dialog):
+	"""A dialog which recommends a newer version of NVDA on systems which can run it.
+	Its modal result is one of C{wx.ID_YES} to continue, C{wx.ID_SAVE} to download the newer version
+	or C{wx.ID_NO} to exit.
+	"""
+
+	def __init__(self, message, downloadLabel):
+		super(ContinueRunningESRDialog, self).__init__(mainFrame, title="NVDA ESR")
+		mainSizer = wx.BoxSizer(wx.VERTICAL)
+		sHelper = guiHelper.BoxSizerHelper(self, orientation=wx.VERTICAL)
+		sHelper.addItem(wx.StaticText(self, label=message))
+
+		bHelper = sHelper.addDialogDismissButtons(guiHelper.ButtonHelper(wx.HORIZONTAL))
+		# Translators: The label of a button to continue using NVDA ESR.
+		continueButton = bHelper.addButton(self, id=wx.ID_YES, label=_("&Continue using NVDA ESR"))
+		continueButton.SetDefault()
+		continueButton.SetFocus()
+		bHelper.addButton(self, id=wx.ID_SAVE, label=downloadLabel)
+		# Translators: The label for a button to exit NVDA.
+		bHelper.addButton(self, id=wx.ID_NO, label=_("E&xit"))
+		self.Bind(wx.EVT_BUTTON, lambda evt: self.EndModal(evt.GetId()))
+		# Escape and closing the dialog continue, so that NVDA never exits by accident.
+		self.SetEscapeId(wx.ID_YES)
+
+		mainSizer.Add(sHelper.sizer, border=guiHelper.BORDER_FOR_DIALOGS, flag=wx.ALL)
+		self.Sizer = mainSizer
+		mainSizer.Fit(self)
+		self.Center(wx.BOTH | wx.CENTER_ON_SCREEN)
+
+def askContinueRunningESR(onContinue):
+	"""If the system can run a newer version of NVDA, ask whether to continue running this version of NVDA ESR.
+	This version is only intended for Windows XP and Windows Vista.
+	NVDA also keeps running if the user chooses to download the newer version,
+	as they may need it to complete the download.
+	@param onContinue: Called when NVDA should continue starting.
+	@type onContinue: callable
+	"""
+	# Links must not be opened in secure mode.
+	if globalVars.appArgs.secure or not winVersion.isSupportedByNewerNVDA():
+		onContinue()
+		return
+	if winVersion.isSupportedByOfficialNVDA():
+		# Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+		message = _("Your system meets the system requirements of the newer official version of NVDA.\n"
+			"We recommend downloading the official version from NV Access.\n"
+			"Do you want to continue using NVDA ESR?")
+		# Translators: The label of a button to open the download page for the official version of NVDA.
+		downloadLabel = _("&Download the official version")
+		downloadUrl = "https://www.nvaccess.org/download/"
+	else:
+		# Translators: Shown when NVDA ESR for Windows XP starts on a system which can't run the newest
+		# official version of NVDA, but can run a newer version of NVDA ESR.
+		message = _("Your system meets the system requirements of a newer version of NVDA ESR.\n"
+			"We recommend downloading the newer version.\n"
+			"Do you want to continue using this version?")
+		# Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+		downloadLabel = _("&Download the newer version")
+		if winVersion.isSupportedByLatestESR():
+			downloadUrl = "https://github.com/keyang556/nvda-esr/releases/latest"
+		else:
+			# The latest release doesn't run on Windows 7 and Windows 8.
+			# This lists the version to use on each system.
+			downloadUrl = "https://github.com/keyang556/nvda-esr#which-version-should-i-use"
+
+	mainFrame.prePopup()
+	dialog = ContinueRunningESRDialog(message, downloadLabel)
+	result = dialog.ShowModal()
+	dialog.Destroy()
+	mainFrame.postPopup()
+	if result == wx.ID_NO:
+		wx.GetApp().ExitMainLoop()
+		return
+	if result == wx.ID_SAVE:
+		try:
+			os.startfile(downloadUrl)
+		except OSError:
+			log.exception("Unable to open the NVDA download page")
+	onContinue()
+
 class ExitDialog(wx.Dialog):
 	_instance = None
 

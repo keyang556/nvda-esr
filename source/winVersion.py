@@ -31,6 +31,32 @@ def canRunVc2010Builds():
 			return winVersion.service_pack_major >= 1
 	return True
 
+def isSupportedByNewerNVDA():
+	"""Whether this system meets the minimum system requirements of NVDA 2017.4 to 2023.3, and of the NVDA ESR
+	versions based on NVDA 2023.3: Windows 7 Service Pack 1, Windows Server 2008 R2 Service Pack 1 and above.
+	@rtype: bool
+	"""
+	return (winVersion.major, winVersion.minor, winVersion.service_pack_major) >= (6, 1, 1)
+
+def isSupportedByLatestESR():
+	"""Whether this system meets the minimum system requirements of the NVDA ESR versions based on NVDA 2025.3:
+	Windows 8.1 and above, including 32-bit editions.
+	@rtype: bool
+	"""
+	return (winVersion.major, winVersion.minor) >= (6, 3)
+
+def isSupportedByOfficialNVDA():
+	"""Whether this system meets the minimum system requirements of NVDA 2026.1:
+	64-bit editions of Windows 10, Windows Server 2016 and above, except for Windows 10 on ARM64.
+	@rtype: bool
+	"""
+	# PROCESSOR_ARCHITEW6432 is only set for 32-bit processes on 64-bit editions of Windows.
+	architecture = os.environ.get("PROCESSOR_ARCHITEW6432") or os.environ.get("PROCESSOR_ARCHITECTURE")
+	if architecture == "ARM64":
+		# Windows 11
+		return (winVersion.major, winVersion.minor, winVersion.build) >= (10, 0, 22000)
+	return architecture == "AMD64" and winVersion.major >= 10
+
 UWP_OCR_DATA_PATH = os.path.expandvars(r"$windir\OCR")
 def isUwpOcrAvailable():
 	return os.path.isdir(UWP_OCR_DATA_PATH)

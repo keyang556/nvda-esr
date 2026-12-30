@@ -10664,3 +10664,36 @@ msgstr "HIMS SyncBraille"
 #~ msgstr ""
 #~ "Είστε βέβαιοι ότι θέλετε να διαγράψετε αυτό το προφίλ; Αυτή η ενέργεια δε "
 #~ "μπορεί να αναιρεθεί"
+
+#. Translators: The label of a button to continue using NVDA ESR.
+msgid "&Continue using NVDA ESR"
+msgstr "&Συνέχιση χρήσης του NVDA ESR"
+
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"Το σύστημά σας πληροί τις απαιτήσεις συστήματος της νεότερης επίσημης έκδοσης του NVDA.\n"
+"Συνιστούμε να κατεβάσετε την επίσημη έκδοση από τη NV Access.\n"
+"Θέλετε να συνεχίσετε να χρησιμοποιείτε το NVDA ESR;"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+msgid "&Download the official version"
+msgstr "&Λήψη της επίσημης έκδοσης"
+
+#. Translators: Shown when NVDA ESR for Windows XP starts on a system which can't run the newest
+#. official version of NVDA, but can run a newer version of NVDA ESR.
+msgid ""
+"Your system meets the system requirements of a newer version of NVDA ESR.\n"
+"We recommend downloading the newer version.\n"
+"Do you want to continue using this version?"
+msgstr ""
+"Το σύστημά σας πληροί τις απαιτήσεις συστήματος μιας νεότερης έκδοσης του NVDA ESR.\n"
+"Συνιστούμε να κατεβάσετε τη νεότερη έκδοση.\n"
+"Θέλετε να συνεχίσετε να χρησιμοποιείτε αυτήν την έκδοση;"
+
+#. Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+msgid "&Download the newer version"
+msgstr "&Λήψη της νεότερης έκδοσης"

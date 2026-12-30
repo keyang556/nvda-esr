@@ -10524,3 +10524,36 @@ msgstr "HIMS SyncBraille"
 #~ msgstr ""
 #~ "An bhfuil tú cinnte gur mian leat an phróifíl seo a scriosadh? Ní féidir "
 #~ "í a fháil ar ais arís."
+
+#. Translators: The label of a button to continue using NVDA ESR.
+msgid "&Continue using NVDA ESR"
+msgstr "&Lean ar aghaidh le NVDA ESR"
+
+#. Translators: Shown when NVDA ESR starts on a system which can run the newer official version of NVDA.
+msgid ""
+"Your system meets the system requirements of the newer official version of NVDA.\n"
+"We recommend downloading the official version from NV Access.\n"
+"Do you want to continue using NVDA ESR?"
+msgstr ""
+"Comhlíonann do chóras riachtanais chórais an leagain oifigiúil níos nuaí de NVDA.\n"
+"Molaimid an leagan oifigiúil a íoslódáil ó NV Access.\n"
+"Ar mhaith leat leanúint ar aghaidh ag úsáid NVDA ESR?"
+
+#. Translators: The label of a button to open the download page for the official version of NVDA.
+msgid "&Download the official version"
+msgstr "&Íoslódáil an leagan oifigiúil"
+
+#. Translators: Shown when NVDA ESR for Windows XP starts on a system which can't run the newest
+#. official version of NVDA, but can run a newer version of NVDA ESR.
+msgid ""
+"Your system meets the system requirements of a newer version of NVDA ESR.\n"
+"We recommend downloading the newer version.\n"
+"Do you want to continue using this version?"
+msgstr ""
+"Comhlíonann do chóras riachtanais chórais leagain níos nuaí de NVDA ESR.\n"
+"Molaimid an leagan níos nuaí a íoslódáil.\n"
+"Ar mhaith leat leanúint ar aghaidh ag úsáid an leagain seo?"
+
+#. Translators: The label of a button to open the download page for a newer version of NVDA ESR.
+msgid "&Download the newer version"
+msgstr "&Íoslódáil an leagan níos nuaí"
