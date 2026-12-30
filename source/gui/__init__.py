@@ -745,12 +745,26 @@ class LauncherDialog(wx.Dialog):
 
 class ContinueRunningESRDialog(wx.Dialog):
 	"""A dialog which recommends a newer version of NVDA on systems which can run it.
-	Its modal result is one of C{wx.ID_YES} to continue, C{wx.ID_SAVE} to download the newer version
-	or C{wx.ID_NO} to exit.
+	Like L{LauncherDialog}, this must not be modal.
+	wx might show it while another function is still waiting for Windows; e.g. L{audioDucking.initialize}.
+	A modal dialog would block that function until it is dismissed.
+	If that function holds a lock, NVDA freezes, so the user can't dismiss the dialog.
 	"""
 
-	def __init__(self, message, downloadLabel):
-		super(ContinueRunningESRDialog, self).__init__(mainFrame, title="NVDA ESR")
+	def __init__(self, parent, message, downloadLabel, downloadUrl, onContinue):
+		"""Constructor.
+		@param message: The message to show.
+		@type message: basestring
+		@param downloadLabel: The label of the button which opens L{downloadUrl}.
+		@type downloadLabel: basestring
+		@param downloadUrl: The address of the page to download the newer version.
+		@type downloadUrl: str
+		@param onContinue: Called when NVDA should continue starting.
+		@type onContinue: callable
+		"""
+		super(ContinueRunningESRDialog, self).__init__(parent, title="NVDA ESR")
+		self.downloadUrl = downloadUrl
+		self.onContinue = onContinue
 		mainSizer = wx.BoxSizer(wx.VERTICAL)
 		sHelper = guiHelper.BoxSizerHelper(self, orientation=wx.VERTICAL)
 		sHelper.addItem(wx.StaticText(self, label=message))
@@ -763,7 +777,9 @@ class ContinueRunningESRDialog(wx.Dialog):
 		bHelper.addButton(self, id=wx.ID_SAVE, label=downloadLabel)
 		# Translators: The label for a button to exit NVDA.
 		bHelper.addButton(self, id=wx.ID_NO, label=_("E&xit"))
-		self.Bind(wx.EVT_BUTTON, lambda evt: self.EndModal(evt.GetId()))
+		self.Bind(wx.EVT_BUTTON, self.onContinueRunning, id=wx.ID_YES)
+		self.Bind(wx.EVT_BUTTON, self.onDownload, id=wx.ID_SAVE)
+		self.Bind(wx.EVT_BUTTON, self.onExit, id=wx.ID_NO)
 		# Escape and closing the dialog continue, so that NVDA never exits by accident.
 		self.SetEscapeId(wx.ID_YES)
 
@@ -771,6 +787,21 @@ class ContinueRunningESRDialog(wx.Dialog):
 		self.Sizer = mainSizer
 		mainSizer.Fit(self)
 		self.Center(wx.BOTH | wx.CENTER_ON_SCREEN)
+
+	def onContinueRunning(self, evt):
+		self.Destroy()
+		self.onContinue()
+
+	def onDownload(self, evt):
+		self.Destroy()
+		try:
+			os.startfile(self.downloadUrl)
+		except OSError:
+			log.exception("Unable to open the NVDA download page")
+		self.onContinue()
+
+	def onExit(self, evt):
+		wx.GetApp().ExitMainLoop()
 
 def askContinueRunningESR(onContinue):
 	"""If the system can run a newer version of NVDA, ask whether to continue running this version of NVDA ESR.
@@ -808,19 +839,9 @@ def askContinueRunningESR(onContinue):
 			downloadUrl = "https://github.com/keyang556/nvda-esr#which-version-should-i-use"
 
 	mainFrame.prePopup()
-	dialog = ContinueRunningESRDialog(message, downloadLabel)
-	result = dialog.ShowModal()
-	dialog.Destroy()
+	d = ContinueRunningESRDialog(mainFrame, message, downloadLabel, downloadUrl, onContinue)
+	d.Show()
 	mainFrame.postPopup()
-	if result == wx.ID_NO:
-		wx.GetApp().ExitMainLoop()
-		return
-	if result == wx.ID_SAVE:
-		try:
-			os.startfile(downloadUrl)
-		except OSError:
-			log.exception("Unable to open the NVDA download page")
-	onContinue()
 
 class ExitDialog(wx.Dialog):
 	_instance = None

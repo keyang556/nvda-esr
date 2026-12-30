@@ -123,6 +123,7 @@ def isAudioDuckingSupported():
 	global _isAudioDuckingSupported
 	if _isAudioDuckingSupported is None:
 		_isAudioDuckingSupported=config.isInstalledCopy() and hasattr(oledll.oleacc,'AccSetRunningUtilityState')
+		_isAudioDuckingSupported &= config.hasUiAccess()
 	return _isAudioDuckingSupported
 
 def handleConfigProfileSwitch():
