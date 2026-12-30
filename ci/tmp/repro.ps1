@@ -88,7 +88,7 @@ while (((Get-Date) - $begin).TotalSeconds -lt 300 -and $n -lt $most) {
 	$isNested = $st -ne "<module> > main > MainLoop > MainLoop > <lambda> > ask > stackNames"; if ($isNested) { $nested++ }
 	$tabs = @($l -match "^Speaking.*Alt\+[cd]").Count
 	if (!$ok) { if ($fg -and $fg2) { $bad++ } else { $env0++ } }
-	Say "START $n load=$($load.Count) il=$il layout=$kl dialog=$seen foreground=$fg/$fg2 spoken=$tabs next=$ok ducking=$(@($l -match "DIAG _setDuckingState end").Count)/$(@($l -match "DIAG _setDuckingState\(").Count) nested=$isNested $(if ($isNested) { $st })"
+	Say "START $n load=$($load.Count) il=$il layout=$kl dialog=$seen foreground=$fg/$fg2 spoken=$tabs next=$ok ducking=$(@($l -match 'DIAG _setDuckingState end').Count)/$(@($l -match 'DIAG _setDuckingState.False').Count) nested=$isNested $(if ($isNested) { $st })"
 	if (!$ok) { State "failure"; $l | Select-Object -Last 25 | ForEach-Object { Write-Host "  | $($_.Substring(0, [Math]::Min(200, $_.Length)))" }; if ($bad + $env0 -le 3) { Shot "fail$n" } }
 	if ($n -eq 1) { $l -match "^Speaking|^(ERROR|WARNING|CRITICAL)|Error|DIAG" | Select-Object -First 45 | ForEach-Object { Write-Host "  1| $($_.Substring(0, [Math]::Min(200, $_.Length)))" } }
 	$load | Stop-Process -Force -ErrorAction SilentlyContinue
