@@ -61,13 +61,22 @@ $cfg = "$env:TEMP\cfg"; New-Item -ItemType Directory -Force "$cfg\globalPlugins"
 $where, $mode = $scenario -split "-"; [Environment]::SetEnvironmentVariable("ESRDIAG", $mode, "User"); $env:ESRDIAG = $mode
 if ($where -eq "launcher") { $exe = $launcher } else { Start-Process $launcher -ArgumentList "--install-silent" -Wait; $exe = (Get-ChildItem "${env:ProgramFiles(x86)}\NVDA\nvda.exe").FullName }
 $log = "$env:TEMP\test.log"; $a = "--debug-logging --log-file `"$log`" --config-path `"$cfg`""
-if ($mode -eq "natural") { Explore $exe $a } else { Start-Process $exe -ArgumentList $a } # the environment variable is needed
 $next = if ($where -eq "launcher") { "'NVDA' \[" } else { "Welcome" }
-Check "dialog appears" (WaitTitle "NVDA ESR" 45); Check "dialog is spoken" (Peak "dialog"); Start-Sleep 1; State "dialog"
-Check "dialog is in the foreground" ((Title ([Win.U]::GetForegroundWindow())) -match "NVDA ESR")
-Press @($CTRL); Press @($TAB); Check "Tab is spoken" (Peak "Tab"); Press @(0x10, $TAB); Check "Shift+Tab is spoken" (Peak "Shift+Tab")
-Press @($CTRL); Press @($ENTER); Check "next dialog appears" (WaitTitle $next 8); Check "next dialog is spoken" (Peak "next dialog"); State "after Continue"
-Check "ESR dialog is gone" (!(WaitTitle "NVDA ESR" 1)); Check "next dialog is in the foreground" ((Title ([Win.U]::GetForegroundWindow())) -match $next)
-Shot "end"
-if (Test-Path $log) { Get-Content -Encoding UTF8 $log | Select-String "DIAG|^Speaking|^Input|^(ERROR|CRITICAL|WARNING)|Traceback|Error|^  File|NVDA initialized|frozen" | Select-Object -First 90 | ForEach-Object { $l = "$_"; Write-Host "  | $($l.Substring(0, [Math]::Min(230, $l.Length)))" } }
+$cores = [Environment]::ProcessorCount; $bad = 0; $nested = 0; $n = 0
+while (((Get-Date) - $t0).TotalSeconds -lt 330 -and $n -lt 30) {
+	$n++; Remove-Item $log -ErrorAction SilentlyContinue
+	$load = @(); if ($n % 2 -eq 0) { $load = 1..$cores | ForEach-Object { Start-Process pwsh -ArgumentList "-NoProfile", "-Command", "`$e=(Get-Date).AddSeconds(40); while ((Get-Date) -lt `$e) {}" -PassThru -WindowStyle Hidden } }
+	Explore $exe $a
+	$seen = WaitTitle "NVDA ESR" 40; Start-Sleep -Milliseconds 700; $fg = (Title ([Win.U]::GetForegroundWindow())) -match "NVDA ESR"
+	Press @($CTRL); Press @($TAB); Press @(0x10, $TAB); Press @($ENTER); $ok = WaitTitle $next 12
+	$l = @(if (Test-Path $log) { Get-Content -Encoding UTF8 $log }); $st = "$($l -match 'DIAG dialog requested')" -replace ".*stack: ", ""
+	$isNested = $st -ne "<module> > main > MainLoop > MainLoop > <lambda> > ask > stackNames"; if ($isNested) { $nested++ }
+	$tabs = @($l -match "^Speaking.*(Download the official|Continue using NVDA)").Count
+	if (!$ok -or !$seen) { $bad++ }
+	Say "START $n load=$($load.Count) dialog=$seen foreground=$fg spoken=$tabs next=$ok nested=$isNested $(if ($isNested) { $st })"
+	if (!$ok) { State "failure"; $l | Select-Object -Last 25 | ForEach-Object { Write-Host "  | $($_.Substring(0, [Math]::Min(200, $_.Length)))" }; if ($bad -le 2) { Shot "fail$n" } }
+	$load | Stop-Process -Force -ErrorAction SilentlyContinue
+	Get-Process | Where-Object { $_.Name -match "^nvda" } | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 700
+}
+Say "TOTAL $scenario $variant starts=$n failed=$bad nested=$nested"
 exit 0
