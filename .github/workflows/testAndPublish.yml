@@ -28,7 +28,6 @@ env:
 
 jobs:
   buildNVDA:
-    if: false
     name: Build NVDA
     runs-on: windows-2022
     outputs:
@@ -44,8 +43,6 @@ jobs:
       run: ci/scripts/installPython.ps1
     - name: Set version variables
       run: ci/scripts/setBuildVersionVars.ps1
-    - name: "TEMPORARY: build like a release"
-      run: echo 'sconsArgs=version=2017.3.1beta1 release=1 updateVersionType=beta publisher="keyang556" version_build=99' >> $env:GITHUB_ENV
     - name: Prepare source code
       shell: cmd
       run: py -2.7-32 scons.py source %sconsArgs%
@@ -57,21 +54,6 @@ jobs:
     - name: Create launcher, controller client and documentation
       shell: cmd
       run: py -2.7-32 scons.py launcher client changes userGuide developerGuide symbolsArchive %sconsArgs%
-    - name: "TEMPORARY: check compatibility with Windows XP"
-      if: always()
-      run: |
-        python -m pip install --quiet pefile
-        python ci/tmp/checkXPCompat.py dist
-        Write-Host "exit code $LASTEXITCODE"
-        foreach ($url in "https://www.nvaccess.org/download/nvda/releases/2017.3/nvda_2017.3.exe", "https://github.com/nvaccess/nvda/releases/download/release-2017.3/nvda_2017.3.exe") {
-          curl.exe -sSfL -o "$env:RUNNER_TEMP\official.exe" $url
-          if ($LASTEXITCODE -eq 0) { Write-Host "Downloaded $url"; break }
-        }
-        Get-AuthenticodeSignature "$env:RUNNER_TEMP\official.exe" | Format-List Status, SignerCertificate
-        7z x "$env:RUNNER_TEMP\official.exe" "-o$env:RUNNER_TEMP\official" -y | Select-Object -Last 5
-        7z x (Get-Item output\nvda*.exe).FullName "-o$env:RUNNER_TEMP\new" -y | Select-Object -Last 5
-        python ci/tmp/tmpCompareImports.py "$env:RUNNER_TEMP\official" "$env:RUNNER_TEMP\new"
-        exit 0
     - name: Upload launcher
       id: uploadLauncher
       uses: actions/upload-artifact@v4
@@ -103,27 +85,6 @@ jobs:
         echo "* [Download the NVDA launcher](${{ steps.uploadLauncher.outputs.artifact-url }})" >> $GITHUB_STEP_SUMMARY
         echo "    * SHA256 of launcher exe file: \`$SHA256\`" >> $GITHUB_STEP_SUMMARY
         echo "* [Download the documentation](${{ steps.uploadDocumentation.outputs.artifact-url }})" >> $GITHUB_STEP_SUMMARY
-
-  tmpSmokeTest:
-    name: "TEMPORARY: install and start NVDA"
-    permissions:
-      contents: read
-      actions: read
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-2022, windows-2025]
-        which: [official, new]
-    runs-on: ${{ matrix.os }}
-    steps:
-    - uses: actions/checkout@v4
-    - uses: actions/download-artifact@v4
-      with:
-        name: NVDA launcher
-        path: output
-        run-id: 52671190115
-        github-token: ${{ github.token }}
-    - run: ci/tmp/smokeTest.ps1 ${{ matrix.which }}
 
   release:
     name: Release NVDA

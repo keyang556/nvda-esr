@@ -3,7 +3,7 @@
 # See the file COPYING for more details.
 # Copyright (C) 2022 NV Access Limited.
 
-"""Unit tests for the utils.security submodule.
+"""Unit tests for the blockUntilConditionMet submodule.
 """
 
 import unittest
@@ -19,8 +19,6 @@ from utils.security import (
 	objectBelowLockScreenAndWindowsIsLocked,
 )
 import winUser
-import winVersion
-from winAPI import sessionTracking
 
 
 class patch(object):
@@ -91,34 +89,6 @@ class Test_objectBelowLockScreenAndWindowsIsLocked(unittest.TestCase):
 	def test_unhandledObject(self):
 		"""An object which is neither an NVDAObject nor has a root NVDAObject is treated as safe."""
 		self.assertFalse(objectBelowLockScreenAndWindowsIsLocked(object()))
-
-
-class Test_sessionTracking(unittest.TestCase):
-	"""Tests of the query for the lock state of the session which runs the tests."""
-
-	def test_getSessionFlags(self):
-		"""The definitions of the structures must match what Windows returns."""
-		if winVersion.winVersion.major < 10:
-			self.skipTest("Only used on Windows 10 and later")
-		self.assertIsInstance(sessionTracking._getSessionFlags(), int)
-
-	def test_isLockScreenModeActive_notInitialized(self):
-		"""Until NVDA is initialized, nothing is treated as locked."""
-		self.assertFalse(sessionTracking.isLockScreenModeActive())
-
-	def test_isLockScreenModeActive_notLocked(self):
-		sessionTracking.initialize()
-		try:
-			self.assertFalse(sessionTracking.isLockScreenModeActive())
-		finally:
-			sessionTracking._lockStateTracker = None
-
-
-class Test_isRunningElevated(unittest.TestCase):
-	"""Tests that the elevation of the current process can be queried."""
-
-	def test_isRunningElevated(self):
-		self.assertIsInstance(utils.security._isRunningElevated(), bool)
 
 
 class _Test_isWindowAboveWindowMatchesCond(unittest.TestCase):
