@@ -86,6 +86,38 @@ jobs:
         echo "    * SHA256 of launcher exe file: \`$SHA256\`" >> $GITHUB_STEP_SUMMARY
         echo "* [Download the documentation](${{ steps.uploadDocumentation.outputs.artifact-url }})" >> $GITHUB_STEP_SUMMARY
 
+  tmpDialog:
+    name: "TEMPORARY: startup dialog"
+    needs: buildNVDA
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/download-artifact@v4
+      with:
+        name: NVDA launcher
+        path: output
+    - run: ci/tmp/dialog.ps1
+
+  tmpWine:
+    name: "TEMPORARY: startup dialog in Wine"
+    needs: buildNVDA
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/download-artifact@v4
+      with:
+        name: NVDA launcher
+        path: output
+    - run: |
+        sudo dpkg --add-architecture i386
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq --no-install-recommends wine wine32:i386 xvfb xdotool openbox p7zip-full > /dev/null
+    - run: bash ci/tmp/wine.sh
+
   release:
     name: Release NVDA
     permissions:
