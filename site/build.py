@@ -70,8 +70,8 @@ def buildContent(page: str, locale: str, text: dict, about: list, news: list) ->
 	for post in news:
 		version = post["version"]
 		highlights = post["highlights"].get(locale)
-		# NVDA ESR 2023.3 still uses txt2tags for its documentation.
-		changes = "changes.t2t" if version.startswith("2023.") else "changes.md"
+		# NVDA ESR 2017.3 and 2023.3 still use txt2tags for their documentation.
+		changes = "changes.t2t" if version.startswith(("2017.", "2023.")) else "changes.md"
 		langAttr = "" if highlights else ' lang="en" dir="ltr"'
 		items = "\n".join(f"<li>{inline(i)}</li>" for i in highlights or post["highlights"]["en"])
 		# Releases on GitHub link to this ID.

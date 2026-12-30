@@ -1,5 +1,353 @@
 [
 	{
+		"version": "2017.3.1beta1",
+		"date": "2026-12-30",
+		"highlights": {
+			"en": [
+				"Prevents showing potentially sensitive information on braille displays when the device is locked.",
+				"Prevents showing potentially sensitive information on braille displays when the computer is shut down or restarted.",
+				"Prevents a situation where NVDA may unexpectedly run as an administrator.",
+				"Prevents the installer from loading unwanted DLLs from its directory.",
+				"Updated Python to 2.7.18.",
+				"When NVDA ESR starts on Windows 7 Service Pack 1 or later, it asks whether to continue and offers to open the download page for a newer version of NVDA.",
+				"In Notepad++, NVDA now continues to report IME composition text in speech and braille while selecting or navigating within Chinese IME composition."
+			],
+			"an": [
+				"Priva que s'amuestre información potencialment sensible en las linias braille quan lo dispositivo ye bloqueyau.",
+				"Priva que s'amuestre información potencialment sensible en las linias braille quan l'ordinador s'amorta u se reinicia.",
+				"Priva una situación en que NVDA podría executar-se inasperadament como administrador.",
+				"Priva que l'instalador cargue DLLs no deseyadas dende la suya carpeta.",
+				"S'ha esviellau Python ta 2.7.18.",
+				"Quan NVDA ESR s'inicia en Windows 7 Service Pack 1 u posterior, pregunta si se quiere continar y ofrex ubrir la pachina de descarga d'una versión mas nueva de NVDA.",
+				"En Notepad++, NVDA agora contina anunciando lo texto de composición IME con voz y braille en seleccionar u navegar dentro d'a composición IME chinesa."
+			],
+			"ar": [
+				"عدم إظهار معلومات حساسة على شاشة برايل عندما يكون الجهاز مغلقا.",
+				"منع إظهار المعلومات التي يُحتمل أن تكون حساسة على أسطر برايل الإلكترونية عند إيقاف تشغيل الكمبيوتر أو إعادة تشغيله.",
+				"تم حل مشكلة كانت تؤدي إلى قيام NVDA بالعمل كمسؤول في بعض الحالات.",
+				"منع مثبّت البرنامج من جلب ملفات DLL غير المرغوب فيها.",
+				"تم تحديث Python إلى 2.7.18.",
+				"عند بدء تشغيل NVDA ESR على Windows 7 Service Pack 1 أو أحدث، يسأل عما إذا كنت تريد المتابعة ويعرض فتح صفحة تنزيل إصدار أحدث من NVDA.",
+				"في برنامج Notepad++، يواصل برنامج NVDA الآن عرض نص IME الصيني عبر النطق وبطريقة برايل أثناء تحديده أو استعراضه."
+			],
+			"bg": [
+				"Предотвратява показването на потенциално чувствителна информация на брайлови дисплеи, когато устройството е заключено.",
+				"Предотвратява показването на потенциално чувствителна информация на брайловия дисплей, когато компютърът бива изключван или рестартиран.",
+				"Предотвратява ситуация, в която NVDA може неочаквано да се стартира с администраторски права.",
+				"Предотвратява зареждането на нежелани DLL файлове от директорията на инсталатора.",
+				"Python е обновен до версия 2.7.18.",
+				"Когато NVDA ESR се стартира на Windows 7 Service Pack 1 или по-нова версия, се задава въпрос дали да се продължи и се предлага отваряне на страницата за изтегляне на по-нова версия на NVDA.",
+				"В Notepad++, NVDA вече продължава да докладва IME композиционен текст чрез реч и брайл, докато се маркира или навигира в китайска IME композиция."
+			],
+			"ca": [
+				"Impedeix mostrar informació potencialment sensible a les línies braille quan el dispositiu està bloquejat.",
+				"Evita mostrar informació potencialment sensible a les línies braille quan l'ordinador s'apaga o es reinicia.",
+				"Evita una situació en què NVDA pot funcionar inesperadament com a administrador.",
+				"Impedeix que l'instal·lador carregui DLLS no desitjades des del seu directori.",
+				"S'ha actualitzat Python a 2.7.18.",
+				"Quan l'NVDA ESR s'inicia al Windows 7 Service Pack 1 o posterior, pregunta si es vol continuar i ofereix obrir la pàgina de baixada d'una versió més nova de l'NVDA.",
+				"A Notepad++, NVDA continua anunciant el text de composició IME en veu i braille mentre selecciona o navega dins la composició IME xinesa."
+			],
+			"cs": [
+				"Zabraňuje zobrazení potenciálně citlivých informací na braillských řádcích, když je zařízení zamčeno.",
+				"Zabraňuje zobrazení potenciálně citlivých informací na braillských řádcích při vypínání nebo restartování počítače.",
+				"Zabraňuje situaci, kdy by se NVDA mohlo neočekávaně spustit s oprávněním správce.",
+				"Zabraňuje instalačnímu programu načítat nežádoucí knihovny DLL ze své složky.",
+				"Python aktualizováno na verzi 2.7.18.",
+				"Při spuštění ve Windows 7 Service Pack 1 nebo novějším se NVDA ESR zeptá, zda pokračovat, a nabídne otevření stránky pro stažení novější verze NVDA.",
+				"V Notepad++ nyní NVDA nadále oznamuje text kompozice IME řečí i braillem při výběru nebo navigaci v čínské kompozici IME."
+			],
+			"da": [
+				"Forhindrer visning af potentielt følsomme oplysninger på punktdisplays, når enheden er låst.",
+				"Forhindrer, at potentielt følsomme oplysninger vises på punktdisplays, når computeren lukkes eller genstartes.",
+				"Forhindrer en situation, hvor NVDA uhensigtsmæssigt kunne køre som administrator.",
+				"Forhindrer installationsprogrammet i at indlæse uønskede DLL'er fra sin mappe.",
+				"Opdateret Python til 2.7.18.",
+				"Når NVDA ESR starter på Windows 7 Service Pack 1 eller nyere, spørger det, om du vil fortsætte, og tilbyder at åbne downloadsiden for en nyere version af NVDA.",
+				"I Notepad++ fortsætter NVDA nu med at annoncere tekst fra kinesisk IME-sammensætning både via tale og på punktskrift, mens du markerer eller navigerer i sammensætningen."
+			],
+			"de": [
+				"Verhindert die Anzeige potenziell sensibler Informationen auf Braillezeilen, sobald das Gerät gesperrt ist.",
+				"Verhindert, dass potenziell sensible Informationen auf Braillezeilen angezeigt werden, wenn der Computer heruntergefahren oder neu gestartet wird.",
+				"Verhindert, dass NVDA unerwartet als Administrator ausgeführt wird.",
+				"Verhindert, dass das Installationsprogramm unerwünschte Programmbibliotheken (DLLs) aus seinem Verzeichnis lädt.",
+				"Python auf 2.7.18 aktualisiert.",
+				"Wenn NVDA ESR unter Windows 7 Service Pack 1 oder neuer gestartet wird, wird gefragt, ob fortgefahren werden soll, und angeboten, die Download-Seite für eine neuere Version von NVDA zu öffnen.",
+				"In Notepad++ meldet NVDA nun weiterhin den IME-Kompositionstext in Sprachausgabe und Braille, wenn man innerhalb der chinesischen IME-Eingabe auswählt oder navigiert."
+			],
+			"de_CH": [
+				"Verhindert die Anzeige potenziell sensibler Informationen auf Braillezeilen, sobald das Gerät gesperrt ist.",
+				"Verhindert, dass potenziell sensible Informationen auf Braillezeilen angezeigt werden, wenn der Computer heruntergefahren oder neu gestartet wird.",
+				"Verhindert, dass NVDA unerwartet als Administrator ausgeführt wird.",
+				"Verhindert, dass das Installationsprogramm unerwünschte Programmbibliotheken (DLLs) aus seinem Verzeichnis lädt.",
+				"Python auf 2.7.18 aktualisiert.",
+				"Wenn NVDA ESR unter Windows 7 Service Pack 1 oder neuer gestartet wird, wird gefragt, ob fortgefahren werden soll, und angeboten, die Download-Seite für eine neuere Version von NVDA zu öffnen.",
+				"In Notepad++ meldet NVDA nun weiterhin den IME-Kompositionstext in Sprachausgabe und Braille, wenn man innerhalb der chinesischen IME-Eingabe auswählt oder navigiert."
+			],
+			"el": [
+				"Αποτρέπει την εμφάνιση δυνητικά ευαίσθητων πληροφοριών σε οθόνες braille όταν η συσκευή είναι κλειδωμένη.",
+				"Αποτρέπει την εμφάνιση δυνητικά ευαίσθητων πληροφοριών σε οθόνες braille κατά τον τερματισμό ή την επανεκκίνηση του υπολογιστή.",
+				"Αποτρέπει μια κατάσταση όπου το NVDA μπορεί να εκτελεστεί απροσδόκητα ως διαχειριστής.",
+				"Αποτρέπει τη φόρτωση ανεπιθύμητων DLL από τον φάκελο του προγράμματος εγκατάστασης.",
+				"Το Python ενημερώθηκε στην έκδοση 2.7.18.",
+				"Όταν το NVDA ESR εκκινείται σε Windows 7 Service Pack 1 ή νεότερα, ρωτά αν θέλετε να συνεχίσετε και προσφέρει το άνοιγμα της σελίδας λήψης μιας νεότερης έκδοσης του NVDA.",
+				"Στο Notepad++, το NVDA συνεχίζει πλέον να αναφέρει το κείμενο σύνθεσης IME με εκφώνηση και braille κατά την επιλογή ή την πλοήγηση μέσα στην κινεζική σύνθεση IME."
+			],
+			"es": [
+				"Evita que se muestre información potencialmente sensible en las pantallas braille cuando el dispositivo está bloqueado.",
+				"Evita que se muestre información potencialmente confidencial en las pantallas braille cuando se apaga o se reinicia el ordenador.",
+				"Evita que NVDA se ejecute inesperadamente como administrador.",
+				"Evita que el instalador cargue DLL no deseadas desde su directorio.",
+				"Actualizado Python a 2.7.18.",
+				"Cuando NVDA ESR se inicia en Windows 7 Service Pack 1 o posterior, pregunta si se desea continuar y ofrece abrir la página de descarga de una versión más reciente de NVDA.",
+				"En Notepad++, NVDA ahora sigue leyendo en voz alta y en braille el texto de composición del IME mientras se selecciona o se navega por el texto de composición del IME chino."
+			],
+			"es_CO": [
+				"Evita que se muestre información potencialmente sensible en las pantallas braille cuando el dispositivo está bloqueado.",
+				"Evita que se muestre información potencialmente confidencial en las pantallas braille cuando se apaga o se reinicia el ordenador.",
+				"Evita que NVDA se ejecute inesperadamente como administrador.",
+				"Evita que el instalador cargue DLL no deseadas desde su directorio.",
+				"Actualizado Python a 2.7.18.",
+				"Cuando NVDA ESR se inicia en Windows 7 Service Pack 1 o posterior, pregunta si se desea continuar y ofrece abrir la página de descarga de una versión más reciente de NVDA.",
+				"En Notepad++, NVDA ahora sigue leyendo en voz alta y en braille el texto de composición del IME mientras se selecciona o se navega por el texto de composición del IME chino."
+			],
+			"fi": [
+				"Estää mahdollisesti arkaluontoisten tietojen näyttämisen pistenäytöllä laitteen ollessa lukittuna.",
+				"Mahdollisesti arkaluonteisten tietojen näyttäminen pistenäytöllä estetään, kun tietokone sammutetaan tai käynnistetään uudelleen.",
+				"Estää tilanteen, jossa NVDA saattaa yllättäen käynnistyä järjestelmänvalvojan oikeuksin.",
+				"Estää asennusohjelmaa lataamasta ei-toivottuja DLL-tiedostoja hakemistostaan.",
+				"Päivitetty Python versioksi 2.7.18.",
+				"Kun NVDA ESR käynnistetään Windows 7 Service Pack 1:ssä tai uudemmassa, se kysyy, jatketaanko, ja tarjoutuu avaamaan NVDA:n uudemman version lataussivun.",
+				"NVDA puhuu edelleen IME-syöttömenetelmällä syötetyn tekstin ja näyttää sen pistenäytöllä Notepad++:ssa, kun kiinankielistä tekstiä valitaan tai siinä liikutaan."
+			],
+			"fr": [
+				"Empêche l'affichage d'informations potentiellement sensibles sur les afficheurs braille lorsque l'appareil est verrouillé.",
+				"Empêche l'affichage d'informations potentiellement sensibles sur les plages braille lorsque l'ordinateur est éteint ou redémarré.",
+				"Empêche une situation dans laquelle NVDA pourrait s'exécuter de manière inattendue en tant qu'administrateur.",
+				"Empêche l'installateur de charger des fichiers DLL indésirables depuis son répertoire.",
+				"Mise à jour de Python vers 2.7.18.",
+				"Lorsque NVDA ESR démarre sous Windows 7 Service Pack 1 ou ultérieur, il demande s'il faut continuer et propose d'ouvrir la page de téléchargement d'une version plus récente de NVDA.",
+				"Dans Notepad++, NVDA continue désormais à lire le texte de composition IME en synthèse vocale et en braille lors de la sélection ou de la navigation dans la composition IME chinoise."
+			],
+			"gl": [
+				"Evita que se amose información potencialmente sensible nas pantallas braille cando o dispositivo está bloqueado.",
+				"Evita que se amose información potencialmente sensible nas pantallas en braille cando o ordenador se apaga ou reinicia.",
+				"Impide unha situación na que NVDA se poida executar inesperadamente como administrador.",
+				"Evita que o instalador cargue DLL non desexadas dende o seu cartafol.",
+				"Actualizado Python a 2.7.18.",
+				"Cando o NVDA ESR se inicia en Windows 7 Service Pack 1 ou posterior, pregunta se se desexa continuar e ofrece abrir a páxina de descarga dunha versión máis recente do NVDA.",
+				"En Notepad++, o NVDA agora continúa a anunciar o texto de composición IME na fala e en braille mentres se selecciona ou se navega dentro dunha composición IME chinesa."
+			],
+			"hr": [
+				"Od sada je onemogućen prikaz potencijalno osjetljivih informacija kada je uređaj zaključan.",
+				"Sprječava se prikaz potencijalno osjetljivih informacija na brajičnim redcima prilikom isključivanja ili ponovnog pokretanja računala.",
+				"Sprječava situaciju u kojoj se NVDA neočekivano može pokrenuti kao administrator.",
+				"Od sada je onemogućeno učitavanje nepoželjnih Dll datoteka posredstvom instalacijskog programa.",
+				"Ažuriran Python na verziju 2.7.18.",
+				"Kad se NVDA ESR pokrene na Windowsu 7 Service Pack 1 ili novijem, pita želite li nastaviti i nudi otvaranje stranice za preuzimanje novije verzije NVDA-a.",
+				"U Notepad++, NVDA sada nastavlja izvještavati o tekstu IME sastava u govoru i brajici dok odabire ili navigira unutar kineskog IME sastava."
+			],
+			"hu": [
+				"Megakadályozza a potenciálisan érzékeny információk braille kijelzőn való megjelenítését, amikor az eszköz zárolva van.",
+				"Leállításkor vagy újraindításkor nem maradnak érzékeny adatok a Braille-kijelzőn.",
+				"Megakadályozták, hogy az NVDA váratlanul rendszergazdai jogosultsággal fusson.",
+				"Megakadályozza, hogy a telepítő nem kívánt DLL-eket töltsön be a könyvtárából.",
+				"A Python frissült a 2.7.18 verzióra.",
+				"Amikor az NVDA ESR Windows 7 Service Pack 1 vagy újabb rendszeren indul el, megkérdezi, hogy folytatja-e, és felajánlja az NVDA újabb verziójának letöltési oldalának megnyitását.",
+				"A Notepad++ programban az NVDA már folyamatosan bemondja és Braille-ben is megjeleníti az IME-összeállítás szövegét, miközben a kínai IME-összeállításon belül kijelöl vagy navigál."
+			],
+			"is": [
+				"Kemur í veg fyrir að mögulega viðkvæmar upplýsingar birtist á punktaletursskjáum þegar tækið er læst.",
+				"Kemur í veg fyrir að mögulega viðkvæmar upplýsingar birtist á punktaletursskjáum þegar slökkt er á tölvunni eða hún endurræst.",
+				"Kemur í veg fyrir aðstæður þar sem NVDA gæti óvænt keyrt sem kerfisstjóri.",
+				"Kemur í veg fyrir að uppsetningarforritið hlaði óæskilegum DLL skrám úr möppu sinni.",
+				"Python var uppfært í 2.7.18.",
+				"Þegar NVDA ESR er ræst á Windows 7 Service Pack 1 eða nýrra er spurt hvort halda eigi áfram og boðið upp á að opna niðurhalssíðu nýrri útgáfu af NVDA.",
+				"Í Notepad++ heldur NVDA nú áfram að tilkynna IME samsetningartexta með tali og punktaletri þegar valið er eða farið um kínverska IME samsetningu."
+			],
+			"it": [
+				"Impedisce la visualizzazione di informazioni potenzialmente sensibili sui display Braille quando il dispositivo è bloccato.",
+				"Impedisce la visualizzazione di informazioni potenzialmente riservate sui display braille quando il computer viene spento o riavviato.",
+				"Impedisce una situazione in cui NVDA potrebbe essere eseguito inaspettatamente come amministratore.",
+				"Impedisce al programma di installazione di caricare DLL indesiderate dalla sua directory.",
+				"Aggiornato Python alla versione 2.7.18.",
+				"Quando NVDA ESR viene avviato su Windows 7 Service Pack 1 o versioni successive, chiede se continuare e propone di aprire la pagina di download di una versione più recente di NVDA.",
+				"In Notepad++, NVDA continua ad annunciare tramite voce e braille il testo in composizione dell'IME cinese durante la selezione o la navigazione al suo interno."
+			],
+			"ja": [
+				"デバイスがロックされている場合に、点字ディスプレイに潜在的に機密情報が表示されることを防止します。",
+				"PCのシャットダウンまたは再起動時の、点字ディスプレイへの潜在的な機密情報表示を防止します。",
+				"NVDA が管理者として実行される可能性がある状況を防ぎます。",
+				"インストーラーが自身のディレクトリから不要なDLLを読み込むことを防止します。",
+				"Python を 2.7.18 に更新しました。",
+				"NVDA ESR を Windows 7 Service Pack 1 以降で起動すると、続行するかどうかを確認し、より新しいバージョンの NVDA のダウンロードページを開くことができます。",
+				"Notepad++で、中国語IMEの変換中に選択または移動している場合も、NVDAがIME変換テキストを音声と点字で通知し続けるようになりました。"
+			],
+			"ko": [
+				"기기가 잠겨 있을 때 점자 디스플레이에 민감할 수 있는 정보가 표시되지 않도록 수정했습니다.",
+				"컴퓨터가 종료되거나 재시작될 때 점자 디스플레이에 민감할 수 있는 정보가 표시되는 것을 방지합니다.",
+				"NVDA가 예상치 못하게 관리자 권한으로 실행될 수 있는 상황을 방지합니다.",
+				"설치 프로그램이 디렉토리에서 원치 않는 DLL을 로드하지 못하도록 합니다.",
+				"Python을 2.7.18로 업데이트했습니다.",
+				"Windows 7 Service Pack 1 이상에서 NVDA ESR을 시작하면 계속할지 묻고 최신 NVDA 버전의 다운로드 페이지를 열 수 있도록 안내합니다.",
+				"Notepad++에서 중국어 IME 조합 중에 선택하거나 이동할 때도 NVDA가 IME 조합 문자를 음성과 점자로 계속 알립니다."
+			],
+			"mk": [
+				"Спречува прикажување на потенцијално чувствителни информации на брајовите дисплеи кога уредот е заклучен.",
+				"Спречува прикажување на потенцијално чувствителни информации на брајовите дисплеи кога компјутерот се исклучува или рестартира.",
+				"Спречува ситуација во која NVDA може неочекувано да се изврши како администратор.",
+				"Спречува инсталаторот да вчитува несакани DLL-датотеки од својата папка.",
+				"Python е ажуриран на 2.7.18.",
+				"Кога NVDA ESR ќе се стартува на Windows 7 Service Pack 1 или понова верзија, прашува дали да продолжи и нуди отворање на страницата за преземање на понова верзија на NVDA.",
+				"Во Notepad++, NVDA сега продолжува да го соопштува текстот на IME-составувањето со говор и брајово при избирање или движење во кинеско IME-составување."
+			],
+			"mn": [
+				"Төхөөрөмж түгжигдсэн үед брайл дэлгэц дээр эмзэг байж болзошгүй мэдээлэл харагдахаас сэргийлнэ.",
+				"Компьютерийг унтраах эсвэл дахин эхлүүлэх үед брайл дэлгэц дээр эмзэг байж болзошгүй мэдээлэл харагдахаас сэргийлнэ.",
+				"NVDA санамсаргүйгээр администраторын эрхээр ажиллаж болзошгүй нөхцөлөөс сэргийлнэ.",
+				"Суулгагч өөрийн хавтаснаас хүсээгүй DLL ачаалахаас сэргийлнэ.",
+				"Python-г 2.7.18 хувилбар болгон шинэчилсэн.",
+				"NVDA ESR нь Windows 7 Service Pack 1 эсвэл түүнээс хойшхи хувилбар дээр эхлэхдээ үргэлжлүүлэх эсэхийг асууж, NVDA-гийн шинэ хувилбарыг татах хуудсыг нээхийг санал болгоно.",
+				"Notepad++ дотор хятад IME найруулгад сонгох эсвэл шилжих үед NVDA одоо IME найруулгын текстийг яриа болон брайлаар үргэлжлүүлэн мэдээлнэ."
+			],
+			"my": [
+				"ကိရိယာကို လော့ခ်ချထားသည့်အခါ ဘရေးပြသကိရိယာများတွင် အရေးကြီးနိုင်သော အချက်အလက်များ ပြသခြင်းကို တားဆီးသည်။",
+				"ကွန်ပျူတာကို ပိတ်သည့်အခါ သို့မဟုတ် ပြန်စတင်သည့်အခါ ဘရေးပြသကိရိယာများတွင် အရေးကြီးနိုင်သော အချက်အလက်များ ပြသခြင်းကို တားဆီးသည်။",
+				"NVDA သည် မမျှော်လင့်ဘဲ administrator အဖြစ် လည်ပတ်နိုင်သည့် အခြေအနေကို တားဆီးသည်။",
+				"Installer သည် ၎င်း၏ ဖိုင်တွဲမှ မလိုလားအပ်သော DLL များကို ဖွင့်ခြင်းမှ တားဆီးသည်။",
+				"Python ကို 2.7.18 သို့ အဆင့်မြှင့်ထားသည်။",
+				"NVDA ESR ကို Windows 7 Service Pack 1 သို့မဟုတ် နောက်ပိုင်းဗားရှင်းတွင် စတင်သည့်အခါ ဆက်လုပ်မလုပ် မေးမြန်းပြီး NVDA ဗားရှင်းအသစ်၏ ဒေါင်းလုဒ်စာမျက်နှာကို ဖွင့်ရန် ကမ်းလှမ်းသည်။",
+				"Notepad++ တွင် တရုတ် IME composition အတွင်း ရွေးချယ်စဉ် သို့မဟုတ် သွားလာစဉ် NVDA သည် IME composition စာသားကို စကားသံနှင့် ဘရေးဖြင့် ယခု ဆက်လက်ဖော်ပြသည်။"
+			],
+			"nl": [
+				"Voorkomt dat mogelijk gevoelige informatie op brailleleesregels wordt weergegeven wanneer het apparaat is vergrendeld.",
+				"Voorkomt dat potentieel gevoelige informatie op brailleleesregels wordt weergegeven wanneer de computer wordt afgesloten of opnieuw wordt opgestart.",
+				"Voorkomt een situatie waarin NVDA onverwacht als administrator kan worden uitgevoerd.",
+				"Voorkomt dat het installatieprogramma ongewenste DLL's uit zijn eigen map laadt.",
+				"Python bijgewerkt naar 2.7.18.",
+				"Wanneer NVDA ESR wordt gestart op Windows 7 Service Pack 1 of hoger, wordt gevraagd of u wilt doorgaan en wordt aangeboden de downloadpagina voor een nieuwere versie van NVDA te openen.",
+				"In Notepad++ blijft NVDA nu de IME-samenstellingstekst in spraak en braille melden tijdens het selecteren of navigeren binnen een Chinese IME-samenstelling."
+			],
+			"pl": [
+				"Zapobiega wyświetlaniu potencjalnie poufnych informacji, gdy urządzenie jest zablokowane.",
+				"Zapobiega wyświetlaniu potencjalnie wrażliwych informacji na monitorach brajlowskich podczas wyłączania lub ponownego uruchamiania komputera.",
+				"Zapobieganie sytuacji, w której NVDA może niespodziewanie uruchomić się jako administrator.",
+				"Uniemożliwia instalatorowi ładowanie niechcianych bibliotek DLL z jego katalogu.",
+				"Zaktualizowano Python do wersji 2.7.18.",
+				"Gdy NVDA ESR zostanie uruchomiony w systemie Windows 7 Service Pack 1 lub nowszym, pyta, czy kontynuować, i proponuje otwarcie strony pobierania nowszej wersji NVDA.",
+				"W Notepad++ NVDA nadal raportuje tekst kompozycji IME za pomocą mowy i brajla i podczas wybierania lub nawigacji w chińskiej kompozycji IME."
+			],
+			"pt_BR": [
+				"Impede a exibição de informações potencialmente confidenciais em linhas braille quando o dispositivo está bloqueado.",
+				"Evita a exibição de informações potencialmente sensíveis nas linhas braille quando o computador é desligado ou reiniciado.",
+				"Previne uma situação em que o NVDA seja executado inesperadamente como administrador.",
+				"Impede que o instalador carregue DLLs indesejadas de seu diretório.",
+				"Atualizado Python para 2.7.18.",
+				"Quando o NVDA ESR é iniciado no Windows 7 Service Pack 1 ou posterior, ele pergunta se deseja continuar e oferece a opção de abrir a página de download de uma versão mais recente do NVDA.",
+				"No Notepad++, o NVDA agora continua a relatar o texto da composição IME em fala e braille enquanto seleciona ou navega dentro da composição IME em chinês."
+			],
+			"pt_PT": [
+				"Evita a apresentação de informações potencialmente sensíveis em dispositivos Braille quando o dispositivo está bloqueado.",
+				"Impede que informações potencialmente confidenciais sejam exibidas em visores braille quando o computador é desligado ou reiniciado.",
+				"Impede uma situação em que o NVDA possa ser executado inesperadamente como administrador.",
+				"Impede que o instalador carregue DLLs indesejadas a partir do seu diretório.",
+				"Atualização do Python para 2.7.18.",
+				"Quando o NVDA ESR é iniciado no Windows 7 Service Pack 1 ou posterior, pergunta se pretende continuar e oferece a possibilidade de abrir a página de transferência de uma versão mais recente do NVDA.",
+				"No Notepad++, o NVDA agora continua a reportar texto da composição IME em fala e braille enquanto seleciona ou navega dentro da composição IME em chinês."
+			],
+			"ro": [
+				"Previne afișarea informațiilor potențial sensibile pe afișajele braille când dispozitivul este blocat.",
+				"Previne afișarea informațiilor potențial sensibile pe afișajele braille când calculatorul este închis sau repornit.",
+				"Previne o situație în care NVDA ar putea rula în mod neașteptat ca administrator.",
+				"Împiedică programul de instalare să încarce DLL-uri nedorite din directorul său.",
+				"Python a fost actualizat la 2.7.18.",
+				"Când NVDA ESR pornește pe Windows 7 Service Pack 1 sau o versiune ulterioară, întreabă dacă să continue și oferă deschiderea paginii de descărcare a unei versiuni mai noi a NVDA.",
+				"În Notepad++, NVDA continuă acum să raporteze textul compoziției IME prin vorbire și braille în timpul selectării sau navigării în compoziția IME chineză."
+			],
+			"ru": [
+				"Предотвращает отображение потенциально конфиденциальной информации на дисплеях Брайля, когда устройство заблокировано.",
+				"Предотвращает отображение потенциально конфиденциальной информации на брайлевских дисплеях при выключении или перезагрузке компьютера.",
+				"Предотвращается ситуация, когда NVDA может неожиданно запуститься от имени администратора.",
+				"Предотвращает загрузку установщиком нежелательных библиотек DLL из своего каталога.",
+				"Обновлён Python до 2.7.18.",
+				"При запуске NVDA ESR в Windows 7 Service Pack 1 или более новой версии программа спрашивает, следует ли продолжить, и предлагает открыть страницу загрузки более новой версии NVDA.",
+				"В Notepad++ NVDA теперь продолжает отображать текст, вводимый с помощью IME, в виде речи и брайля при выделении или навигации внутри китайского текста, вводимого с помощью IME."
+			],
+			"sk": [
+				"Ak je zariadenie uzamknuté, potom sa na brailovom riadku viac nezobrazujú potenciálne citlivé informácie.",
+				"Zabraňuje zobrazovaniu potenciálne citlivých informácií na brailovom riadku počas vypínania alebo reštartovania systému.",
+				"Odstránené situácie, keď NVDA neočakávane získal práva administrátora.",
+				"Zabraňuje inštalátoru načítať nežiadúce DLL knižnice z aktuálneho priečinka.",
+				"Python aktualizovaný na verziu 2.7.18.",
+				"Keď sa NVDA ESR spustí vo Windows 7 Service Pack 1 alebo novšom, opýta sa, či chcete pokračovať, a ponúkne otvorenie stránky na stiahnutie novšej verzie NVDA.",
+				"V Notepad++ teraz NVDA naďalej oznamuje text rozpracovaného vstupu pomocou editora IME cez hlasový výstup aj na brailovom riadku pri označovaní alebo navigácii v rámci rozpracovaného vstupu pomocou čínskeho editora IME."
+			],
+			"sr": [
+				"Sprečeno prikazivanje potencijalno osetljivih informacija na brajevim redovima kada je uređaj zaključan.",
+				"Sprečeno prikazivanje potencijalno osetljivih informacija na brajevim redovima kada se računar isključi ili ponovo pokrene.",
+				"Sprečava situaciju u kojoj se NVDA neočekivano može pokrenuti kao administrator.",
+				"Sprečava učitavanje neželjenih DLL datoteka instalacije iz njenog direktorijuma.",
+				"Ažuriran Python na 2.7.18.",
+				"Kada se NVDA ESR pokrene na Windowsu 7 Service Pack 1 ili novijem, pita da li želite da nastavite i nudi otvaranje stranice za preuzimanje novije verzije programa NVDA.",
+				"U Notepadu++, NVDA sada nastavlja da izgovara i prikazuje tekst IME sastava na brajevom redu kada birate ili se krećete po kineskom IME sastavu."
+			],
+			"sv": [
+				"Förhindrar att potentiellt känslig information visas på punktskriftsdisplayer när enheten är låst.",
+				"Förhindrar att potentiellt känslig information visas på punktskriftsdisplayer när datorn stängs av eller startas om.",
+				"Förhindrar en situation där NVDA oväntat kan köras som administratör.",
+				"Förhindrar att installationsprogrammet laddar oönskade DLL-filer från sin mapp.",
+				"Python har uppdaterats till 2.7.18.",
+				"När NVDA ESR startas på Windows 7 Service Pack 1 eller senare frågar det om du vill fortsätta och erbjuder att öppna nedladdningssidan för en nyare version av NVDA.",
+				"I Notepad++ fortsätter NVDA nu att rapportera IME-kompositionstext med tal och punktskrift när man markerar eller navigerar i en kinesisk IME-komposition."
+			],
+			"tr": [
+				"Cihaz kilitlendiğinde braille ekranlarda potansiyel olarak hassas bilgilerin gösterilmesi önlendi.",
+				"Bilgisayar kapatıldığında veya yeniden başlatıldığında potansiyel olarak hassas bilgilerin braille ekranlarda gösterilmesi engellenir.",
+				"NVDA'nın beklenmedik bir şekilde yönetici olarak çalışabileceği bir durum önlendi.",
+				"Kurulumun, dizininden istenmeyen DLL'leri yüklemesini önler.",
+				"Python 2.7.18 sürümüne güncellendi.",
+				"NVDA ESR, Windows 7 Service Pack 1 veya sonrasında başlatıldığında devam edilip edilmeyeceğini sorar ve NVDA'nın daha yeni bir sürümünün indirme sayfasını açmayı önerir.",
+				"Notepad++'ta Çince IME kompozisyonunda seçim yaparken veya dolaşırken NVDA artık IME kompozisyon metnini seslendirmeye ve braille ile göstermeye devam ediyor."
+			],
+			"uk": [
+				"Запобігає показу потенційно конфіденційної інформації на брайлівських дисплеях, коли пристрій заблоковано.",
+				"Запобігає показу потенційно чутливої інформації на брайлівських дисплеях, коли комп’ютер вимикається або перезавантажується.",
+				"Запобігає ситуації, коли NVDA може раптово запускатися від імені адміністратора.",
+				"Забороняє програмі встановлення завантажувати небажані DLL зі свого каталогу.",
+				"Оновлено Python до 2.7.18.",
+				"Коли NVDA ESR запускається у Windows 7 Service Pack 1 або новішій версії, програма запитує, чи продовжити, і пропонує відкрити сторінку завантаження новішої версії NVDA.",
+				"У Notepad++ NVDA тепер продовжує озвучувати та показувати брайлем текст, що вводиться за допомогою IME, під час виділення або навігації в межах тексту, що вводиться за допомогою китайського IME."
+			],
+			"vi": [
+				"Ngăn việc hiển thị thông tin có thể nhạy cảm trên màn hình nổi khi thiết bị bị khóa.",
+				"Thông tin nhạy cảm không còn lưu trên màn hình chữ nổi khi tắt hoặc khởi động lại máy tính.",
+				"Ngăn tình huống NVDA có thể bất ngờ chạy với quyền quản trị.",
+				"Ngăn trình cài đặt tải các DLL không mong muốn từ thư mục của nó.",
+				"Cập nhật Python lên 2.7.18.",
+				"Khi khởi động trên Windows 7 Service Pack 1 trở lên, NVDA ESR sẽ hỏi có tiếp tục hay không và đề nghị mở trang tải về của một phiên bản NVDA mới hơn.",
+				"Trong Notepad++, NVDA giờ đây tiếp tục thông báo văn bản đang soạn của IME bằng tiếng nói và chữ nổi khi chọn hoặc điều hướng bên trong phần đang soạn của IME tiếng Trung."
+			],
+			"zh_CN": [
+				"防止设备锁定时在点显器上显示潜在的敏感信息。",
+				"防止在计算机关机或重启时，在盲文点显器上显示可能敏感的信息。",
+				"修复了 NVDA 可能意外以管理员身份运行的问题。",
+				"防止安装程序从其目录加载不需要的 DLL 文件。",
+				"将 Python 更新到 2.7.18。",
+				"当 NVDA ESR 在 Windows 7 Service Pack 1 或更高版本上启动时，会询问是否继续，并提供打开较新版本 NVDA 下载页面的选项。",
+				"修复了在 Notepad++ 中选择或浏览中文输入法的上屏字串时，NVDA 无法通过语音和盲文提示字串内容的问题。"
+			],
+			"zh_TW": [
+				"防止裝置鎖定時在點字顯示器上顯示可能的敏感資訊。",
+				"防止在電腦關機或重新啟動時，點字顯示器顯示可能包含敏感資訊的內容。",
+				"防止可能導致 NVDA 意外以系統管理員身分執行的情況。",
+				"防止安裝程式從其目錄載入非預期的 DLL。",
+				"已將 Python 更新到 2.7.18。",
+				"當 NVDA ESR 在 Windows 7 Service Pack 1 或更新版本上啟動時，會詢問是否繼續，並提供開啟較新版 NVDA 下載頁面的選項。",
+				"修正 Notepad++ 中使用中文輸入法時，在組字內容中進行選取或導覽會導致 NVDA 停止以語音及點字報讀組字文字的問題。"
+			]
+		}
+	},
+	{
 		"version": "2025.4beta2",
 		"date": "2026-12-29",
 		"highlights": {
