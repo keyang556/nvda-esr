@@ -1,6 +1,12 @@
 param([string]$which = "new")
 $ErrorActionPreference = "Stop"
-Add-Type -AssemblyName System.Windows.Forms
+Add-Type -Namespace Win -Name Keys -MemberDefinition '[DllImport("user32.dll")] public static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);'
+# Unlike SendKeys, this doesn't block the keys which NVDA passes on.
+function Press([byte[]]$keys) {
+	foreach ($k in $keys) { [Win.Keys]::keybd_event($k, 0, $(if ($k -ge 0x21 -and $k -le 0x28) { 1 } else { 0 }), [UIntPtr]::Zero); Start-Sleep -Milliseconds 80 }
+	[array]::Reverse($keys)
+	foreach ($k in $keys) { [Win.Keys]::keybd_event($k, 0, $(if ($k -ge 0x21 -and $k -le 0x28) { 3 } else { 2 }), [UIntPtr]::Zero); Start-Sleep -Milliseconds 80 }
+}
 $work = "$env:RUNNER_TEMP\smoke"
 New-Item -ItemType Directory -Force "$work\config" | Out-Null
 $script:failed = $false
@@ -38,8 +44,8 @@ function TestEditor($name, $exe, $file, $arguments) {
 	$before = (Get-Content $log).Count
 	$editor = Start-Process $exe -ArgumentList ($arguments + "$work\$file") -PassThru
 	Start-Sleep 12
-	foreach ($key in "^{HOME}", "{DOWN}", "{DOWN}", "{DOWN}", "{RIGHT}", "{UP}") {
-		[System.Windows.Forms.SendKeys]::SendWait($key)
+	foreach ($keys in @(0x11, 0x24), @(0x28), @(0x28), @(0x28), @(0x27), @(0x26)) {
+		Press $keys
 		Start-Sleep 2
 	}
 	$new = Get-Content -Encoding UTF8 $log | Select-Object -Skip $before

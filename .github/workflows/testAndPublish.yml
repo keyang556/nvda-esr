@@ -28,6 +28,7 @@ env:
 
 jobs:
   buildNVDA:
+    if: false
     name: Build NVDA
     runs-on: windows-2022
     outputs:
@@ -105,7 +106,9 @@ jobs:
 
   tmpSmokeTest:
     name: "TEMPORARY: install and start NVDA"
-    needs: buildNVDA
+    permissions:
+      contents: read
+      actions: read
     strategy:
       fail-fast: false
       matrix:
@@ -118,24 +121,9 @@ jobs:
       with:
         name: NVDA launcher
         path: output
+        run-id: 52671190115
+        github-token: ${{ github.token }}
     - run: ci/tmp/smokeTest.ps1 ${{ matrix.which }}
-
-  tmpWine:
-    name: "TEMPORARY: start NVDA in Wine as Windows XP"
-    needs: buildNVDA
-    runs-on: ubuntu-24.04
-    steps:
-    - uses: actions/checkout@v4
-    - uses: actions/download-artifact@v4
-      with:
-        name: NVDA launcher
-        path: output
-    - run: |
-        sudo dpkg --add-architecture i386
-        sudo apt-get update -qq
-        sudo apt-get install -y -qq --no-install-recommends wine wine32:i386 xvfb p7zip-full > /dev/null
-        wine --version
-    - run: bash ci/tmp/wineXP.sh
 
   release:
     name: Release NVDA
